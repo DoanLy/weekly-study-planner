@@ -31,6 +31,7 @@ Ghi lại bối cảnh phiên làm việc gần nhất để phiên sau (ngườ
 ### Bấm từ tiếng Anh để nghe phát âm + xem nghĩa ở Notes/Documents/Daily Vlog/Speaking/Testing (mới nhất, 2026-12-10)
 - **`src/wordLookup.jsx` (mới)**: `useWordLookup()` (trả `open`, `popup`, `clickProps`, `dblClickProps`) và `<WordLookup>` (bọc nội dung HTML chỉ đọc). Bấm từ → tự đọc (`speakOnce` trong `speech.jsx`) + popup gồm từ, nút loa nghe lại, nghĩa tiếng Việt. Nghĩa: `TESTING_GLOSSARY` trước, rồi Google Translate (cache trong module). Tìm từ dưới con trỏ bằng `caretRangeFromPoint`/`caretPositionFromPoint`; bỏ qua chữ có dấu tiếng Việt, số, `a/button/input/img`.
 - **Gắn vào**: 5 chỗ `study-note-preview` trong `App.jsx` (Notes, Tasks, NoteViewModal, Documents, DocumentViewModal) đổi `div` → `WordLookup`; Speaking: câu hỏi bấm 1 lần, ô trả lời (contentEditable) bấm ĐÚP; Testing: bỏ tooltip riêng, dùng hook chung; Daily Vlog: bấm từ giờ vừa đọc vừa hiện nghĩa.
+- **Highlight vàng**: popup kèm 1 overlay `fixed` (`z-[69]`, nền vàng 70% + `mix-blend-mode: multiply`, `pointer-events-none`) phủ đúng rect của từ vừa bấm, dùng được cho cả HTML innerHTML lẫn span/nút. Đã verify ở Testing.
 - **Verify**: `vite build` pass; Testing (ui-only 5174) popup "principle" → "nguyên tắc". **Chưa thử** Notes/Documents/Vlog/Speaking với dữ liệu thật (ui-only không có data).
 
 ### Daily Vlog: bấm từ ở cột English để nghe phát âm (mới nhất, 2026-11-05)

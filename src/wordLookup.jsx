@@ -78,7 +78,13 @@ export function useWordLookup() {
     const id = ++token.current;
     const x = Math.max(8, Math.min(rect.left, window.innerWidth - 300));
     const y = rect.bottom + 8;
-    setPopup({ word, translation: null, x, y });
+    setPopup({
+      word,
+      translation: null,
+      x,
+      y,
+      hl: { left: rect.left - 2, top: rect.top - 1, width: rect.width + 4, height: rect.height + 2 },
+    });
     speakOnce(word);
     translateWord(word).then((translation) => {
       if (token.current === id) setPopup((prev) => (prev ? { ...prev, translation } : prev));
@@ -119,6 +125,16 @@ export function useWordLookup() {
   );
 
   const node = popup && (
+    <>
+    <span
+      aria-hidden="true"
+      className="pointer-events-none fixed z-[69] rounded-md"
+      style={{
+        ...popup.hl,
+        background: 'rgba(251, 217, 95, 0.7)',
+        mixBlendMode: 'multiply',
+      }}
+    />
     <div
       className="fixed z-[70] max-w-[18rem] rounded-2xl border-[1.5px] border-ink-800 bg-paper p-3 shadow-pop"
       style={{ top: popup.y, left: popup.x }}
@@ -142,6 +158,7 @@ export function useWordLookup() {
         <p className="text-xs font-semibold leading-relaxed text-ink-600">{popup.translation}</p>
       )}
     </div>
+    </>
   );
 
   return {
