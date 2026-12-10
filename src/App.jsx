@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import TESTING_DATA from './testing-data.json';
-import { TESTING_GLOSSARY } from './testing-glossary.js';
+import { WordLookup, useWordLookup } from './wordLookup.jsx';
 import DailyVlogView from './DailyVlogView.jsx';
 import { SpeakButton, useSpeech } from './speech.jsx';
 
@@ -54,7 +54,6 @@ import {
   X,
 } from 'lucide-react';
 
-const translationCache = new Map();
 
 const DATA_STORAGE_KEY = 'weekly-study-planner-data';
 const DATA_API_ENDPOINT = '/api/data';
@@ -1798,7 +1797,7 @@ function TaskCard({
               className="min-h-12 w-full rounded-2xl border-[1.5px] border-ink-800/20 bg-white p-3 text-left text-sm transition-all hover:border-ink-800"
             >
               {task.note ? (
-                <div
+                <WordLookup
                   className="study-note-preview"
                   dangerouslySetInnerHTML={{ __html: renderNoteHtml(task.note) }}
                 />
@@ -1875,7 +1874,7 @@ function NotesView({ notes, selectDate, openFullNote, openViewNote }) {
                       {task.title}
                     </span>
                   </div>
-                  <div
+                  <WordLookup
                     className="study-note-preview max-h-48 overflow-y-auto border-t-[1.5px] border-dashed border-ink-800/20 pt-3 text-ink-600"
                     dangerouslySetInnerHTML={{ __html: renderNoteHtml(task.note) }}
                   />
@@ -1939,7 +1938,7 @@ function NoteViewModal({ task, close, edit }) {
           </button>
         </div>
         <div className="flex-1 overflow-y-auto p-6">
-          <div
+          <WordLookup
             className="study-note-preview text-sm leading-relaxed text-ink-700"
             dangerouslySetInnerHTML={{ __html: renderNoteHtml(task.note) }}
           />
@@ -2047,7 +2046,7 @@ function DocumentsView({
                     {new Date(doc.updatedAt).toLocaleDateString('vi-VN')}
                   </span>
                 </div>
-                <div
+                <WordLookup
                   className="study-note-preview max-h-48 overflow-y-auto border-t-[1.5px] border-dashed border-ink-800/20 pt-3 text-ink-600"
                   dangerouslySetInnerHTML={{ __html: renderNoteHtml(doc.content) }}
                 />
@@ -2109,6 +2108,7 @@ function SpeakingView({ speakingTopics, setSpeakingTopics }) {
   const savingTimeouts = useRef({});
   const answerRefs = useRef({});
   const speech = useSpeech();
+  const lookup = useWordLookup();
 
   useEffect(() => {
     if (speech.supported) window.speechSynthesis.cancel();
@@ -2414,6 +2414,7 @@ function SpeakingView({ speakingTopics, setSpeakingTopics }) {
                           <Check size={12} strokeWidth={3} />
                         </button>
                         <p
+                          {...lookup.clickProps}
                           className={`flex-1 text-[15px] font-bold leading-relaxed ${
                             q.completed ? 'text-ink-500' : 'text-ink-900'
                           }`}
@@ -2492,6 +2493,7 @@ function SpeakingView({ speakingTopics, setSpeakingTopics }) {
                           }}
                           contentEditable
                           suppressContentEditableWarning
+                          {...lookup.dblClickProps}
                           onInput={(event) =>
                             updateQuestionNote(q.id, event.currentTarget.innerHTML)
                           }
@@ -2613,6 +2615,7 @@ function SpeakingView({ speakingTopics, setSpeakingTopics }) {
           </form>
         </div>
       )}
+      {lookup.popup}
     </section>
   );
 }
@@ -2657,7 +2660,7 @@ function TestingView() {
   });
   const [selectedQ, setSelectedQ] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
-  const [tooltip, setTooltip] = useState(null);
+  const lookup = useWordLookup();
 
   const query = searchQuery.trim().toLowerCase();
 
@@ -2705,61 +2708,12 @@ function TestingView() {
 
   function selectQuestion(sectionId, qId) {
     setSelectedQ({ sectionId, qId });
-    setTooltip(null);
   }
 
-  async function handleWordClick(word, event) {
+  function handleWordClick(word, event) {
     event.stopPropagation();
-    if (word.length < 2 || /^\d+$/.test(word)) return;
-    const rect = event.target.getBoundingClientRect();
-    const x = Math.min(rect.left, window.innerWidth - 320);
-    const y = rect.bottom + 8;
-
-    // Glossary takes priority (instant, no API needed)
-    const canonical = Object.keys(TESTING_GLOSSARY).find(
-      (k) => k.toLowerCase() === word.toLowerCase(),
-    );
-    if (canonical) {
-      setTooltip({ word: canonical, translation: TESTING_GLOSSARY[canonical], loading: false, x, y });
-      return;
-    }
-
-    // Check cache
-    const cacheKey = word.toLowerCase();
-    if (translationCache.has(cacheKey)) {
-      setTooltip({ word, translation: translationCache.get(cacheKey), loading: false, x, y });
-      return;
-    }
-
-    // Show loading → call Google Translate (unofficial, no key needed)
-    setTooltip({ word, translation: null, loading: true, x, y });
-    try {
-      const res = await fetch(
-        `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=vi&dt=t&q=${encodeURIComponent(word)}`,
-      );
-      const data = await res.json();
-      const translation = data?.[0]?.[0]?.[0];
-      const result =
-        translation && translation.toLowerCase() !== word.toLowerCase()
-          ? translation
-          : '(không tìm thấy)';
-      translationCache.set(cacheKey, result);
-      setTooltip((prev) => (prev?.word === word ? { ...prev, translation: result, loading: false } : prev));
-    } catch {
-      setTooltip((prev) =>
-        prev?.word === word ? { ...prev, translation: 'Lỗi kết nối', loading: false } : prev,
-      );
-    }
+    lookup.open(word, event.currentTarget.getBoundingClientRect());
   }
-
-  useEffect(() => {
-    if (!tooltip) return;
-    function close() {
-      setTooltip(null);
-    }
-    document.addEventListener('click', close);
-    return () => document.removeEventListener('click', close);
-  }, [tooltip]);
 
   const totalQuestions = TESTING_DATA.reduce((s, sec) => s + sec.questions.length, 0);
 
@@ -2889,22 +2843,7 @@ function TestingView() {
         </div>
       </div>
 
-      {tooltip && (
-        <div
-          className="fixed z-50 max-w-xs rounded-2xl border-[1.5px] border-ink-800 bg-paper p-3 shadow-pop"
-          style={{ top: tooltip.y, left: tooltip.x }}
-          onClick={(e) => e.stopPropagation()}
-        >
-          <p className="mb-1 text-xs font-extrabold text-teal-600">{tooltip.word}</p>
-          {tooltip.loading ? (
-            <p className="text-xs font-semibold italic text-ink-400">Đang dịch...</p>
-          ) : (
-            <p className="text-xs font-semibold leading-relaxed text-ink-600">
-              {tooltip.translation}
-            </p>
-          )}
-        </div>
-      )}
+      {lookup.popup}
     </section>
   );
 }
@@ -4091,7 +4030,7 @@ function DocumentViewModal({ doc, close, edit }) {
           </button>
         </div>
         <div className="flex-1 overflow-y-auto p-6 md:p-8">
-          <div
+          <WordLookup
             className="study-note-preview text-sm leading-relaxed text-ink-700"
             dangerouslySetInnerHTML={{
               __html: doc.content

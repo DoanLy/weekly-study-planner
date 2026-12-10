@@ -28,6 +28,11 @@ Ghi lại bối cảnh phiên làm việc gần nhất để phiên sau (ngườ
 
 ## Các việc đã hoàn thành (các phiên gần đây, mới nhất ở trên)
 
+### Bấm từ tiếng Anh để nghe phát âm + xem nghĩa ở Notes/Documents/Daily Vlog/Speaking/Testing (mới nhất, 2026-12-10)
+- **`src/wordLookup.jsx` (mới)**: `useWordLookup()` (trả `open`, `popup`, `clickProps`, `dblClickProps`) và `<WordLookup>` (bọc nội dung HTML chỉ đọc). Bấm từ → tự đọc (`speakOnce` trong `speech.jsx`) + popup gồm từ, nút loa nghe lại, nghĩa tiếng Việt. Nghĩa: `TESTING_GLOSSARY` trước, rồi Google Translate (cache trong module). Tìm từ dưới con trỏ bằng `caretRangeFromPoint`/`caretPositionFromPoint`; bỏ qua chữ có dấu tiếng Việt, số, `a/button/input/img`.
+- **Gắn vào**: 5 chỗ `study-note-preview` trong `App.jsx` (Notes, Tasks, NoteViewModal, Documents, DocumentViewModal) đổi `div` → `WordLookup`; Speaking: câu hỏi bấm 1 lần, ô trả lời (contentEditable) bấm ĐÚP; Testing: bỏ tooltip riêng, dùng hook chung; Daily Vlog: bấm từ giờ vừa đọc vừa hiện nghĩa.
+- **Verify**: `vite build` pass; Testing (ui-only 5174) popup "principle" → "nguyên tắc". **Chưa thử** Notes/Documents/Vlog/Speaking với dữ liệu thật (ui-only không có data).
+
 ### Daily Vlog: bấm từ ở cột English để nghe phát âm (mới nhất, 2026-11-05)
 - **Lưu ý repo**: user dán thông tin project `flashlearn`, nhưng trang Daily Vlog chỉ có ở repo này (`flashlearn` không có code vlog ở nhánh nào), nên sửa và push ở đây.
 - **`src/DailyVlogView.jsx`**: trong modal Luyện, mỗi từ (cả chữ lẫn phiên âm) là một nút; bấm thì đọc từ đó, đang đọc thì tô nền `teal-200`. `spokenWord` bỏ dấu câu hai đầu từ trước khi đọc. Token chỉ có dấu câu (`—`) vẫn là chữ thường. Thêm 1 dòng gợi ý trên đầu nội dung modal.

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Check, FileUp, Search, Upload, Video, X } from 'lucide-react';
 import { loadIpaDictionary, toIpaTokens } from './ipa.js';
 import { SpeakButton, useSpeech } from './speech.jsx';
+import { useWordLookup } from './wordLookup.jsx';
 
 const VIETNAMESE_LETTERS =
   /[ăâđêôơưàáạảãằắặẳẵầấậẩẫèéẹẻẽềếệểễìíịỉĩòóọỏõồốộổỗờớợởỡùúụủũừứựửữỳýỵỷỹ]/gi;
@@ -464,6 +465,7 @@ function VlogImportModal({ draft, close, save }) {
 
 function VlogReadModal({ vlog, close, edit, toggleLine }) {
   const speech = useSpeech();
+  const lookup = useWordLookup();
   const [dictionary, setDictionary] = useState(null);
   const [dictionaryFailed, setDictionaryFailed] = useState(false);
   const { total, done, percent } = progressOf(vlog);
@@ -532,6 +534,7 @@ function VlogReadModal({ vlog, close, edit, toggleLine }) {
                     line={line}
                     dictionary={dictionary}
                     speech={speech}
+                    lookup={lookup}
                     toggle={() => toggleLine(line.id)}
                   />
                 ))}
@@ -549,11 +552,12 @@ function VlogReadModal({ vlog, close, edit, toggleLine }) {
           </button>
         </div>
       </div>
+      {lookup.popup}
     </div>
   );
 }
 
-function VlogLine({ line, dictionary, speech, toggle }) {
+function VlogLine({ line, dictionary, speech, lookup, toggle }) {
   const tokens = useMemo(() => toIpaTokens(line.en, dictionary), [line.en, dictionary]);
   const isStageDirection = /^\(.*\)$/.test(line.en);
 
@@ -625,8 +629,11 @@ function VlogLine({ line, dictionary, speech, toggle }) {
               <button
                 key={index}
                 type="button"
-                onClick={() => speech.speak(wordKey, word)}
-                title={`Nghe từ "${word}"`}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  lookup.open(word, event.currentTarget.getBoundingClientRect());
+                }}
+                title={`Nghe và xem nghĩa của "${word}"`}
                 aria-label={`Nghe từ ${word}`}
                 className={`-mx-0.5 inline-flex cursor-pointer flex-col rounded px-0.5 text-left transition-colors hover:bg-teal-100 ${
                   speech.speakingKey === wordKey ? 'bg-teal-200' : ''

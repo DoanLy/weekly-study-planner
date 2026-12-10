@@ -11,6 +11,17 @@ function pickEnglishVoice() {
   );
 }
 
+// Đọc một lần, không cần state — dùng cho popup tra từ.
+export function speakOnce(text) {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window) || !text) return;
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  const voice = pickEnglishVoice();
+  if (voice) utterance.voice = voice;
+  utterance.lang = voice?.lang || 'en-US';
+  window.speechSynthesis.speak(utterance);
+}
+
 export function useSpeech() {
   const [speakingKey, setSpeakingKey] = useState(null);
   const currentUtterance = useRef(null);
