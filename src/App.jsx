@@ -10,7 +10,7 @@ import {
   htmlToCopyText,
   sortPinnedFirst,
 } from './cardActions.jsx';
-import { cleanPastedHtml, cleanPastedText, removeBlankLines } from './pasteCleanup.js';
+import { cleanPastedHtml } from './pasteCleanup.js';
 
 import {
   AArrowDown,
@@ -45,7 +45,6 @@ import {
   LayoutDashboard,
   Library,
   List,
-  ListCollapse,
   ListChecks,
   ListOrdered,
   Menu,
@@ -3795,17 +3794,7 @@ function DocumentModal({ draft, isEditing, setDraft, close, save }) {
       return;
     }
     const text = event.clipboardData.getData('text/plain');
-    document.execCommand('insertText', false, cleanPastedText(text));
-  }
-
-  /* Dọn dòng trống thừa trong tài liệu đã lỡ dán trước đây. */
-  function tidyBlankLines() {
-    const el = editorRef.current;
-    if (!el) return;
-    const before = el.innerHTML;
-    removeBlankLines(el);
-    if (el.innerHTML === before) return;
-    setDraft((current) => ({ ...current, content: el.innerHTML }));
+    document.execCommand('insertText', false, text);
   }
 
   return (
@@ -3972,19 +3961,9 @@ function DocumentModal({ draft, isEditing, setDraft, close, save }) {
           <button
             type="button"
             onMouseDown={(event) => event.preventDefault()}
-            onClick={tidyBlankLines}
-            title="Dọn dòng trống thừa (giữ tối đa 1 dòng trống giữa các đoạn)"
-            aria-label="Dọn dòng trống thừa"
-            className="icon-btn ml-auto h-8 w-8"
-          >
-            <ListCollapse size={16} />
-          </button>
-          <button
-            type="button"
-            onMouseDown={(event) => event.preventDefault()}
             onClick={clearFormatting}
             title="Xóa định dạng"
-            className="icon-btn h-8 w-8"
+            className="icon-btn ml-auto h-8 w-8"
           >
             <Eraser size={16} />
           </button>

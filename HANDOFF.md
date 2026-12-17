@@ -28,12 +28,11 @@ Ghi lại bối cảnh phiên làm việc gần nhất để phiên sau (ngườ
 
 ## Các việc đã hoàn thành (các phiên gần đây, mới nhất ở trên)
 
-### Dán vào Documents không còn bị dòng trống thừa (mới nhất, 2026-12-17)
-- **Nguyên nhân**: ô soạn (`.rich-note-cell`) và khung xem (`.study-note-preview`) dùng `white-space: pre-wrap`, nên ký tự xuống dòng "ẩn" giữa các thẻ trong HTML copy từ web/ChatGPT/Google Docs/Word hiện thành dòng trống; cộng thêm `<p><br></p>`, `<p>&nbsp;</p>`, `<br>` giữa các khối và margin inline.
-- **`src/pasteCleanup.js` (mới)**: `cleanPastedHtml` (bỏ comment, thẻ Word `o:p`, wrapper `<b style="font-weight:normal">` của Google Docs, mọi attribute trừ href/colspan/rowspan/src/alt/style; style chỉ giữ đậm/nghiêng/gạch chân/màu/nền/căn lề, bỏ đen/trắng mặc định), rồi `removeBlankLines` (bỏ text node toàn khoảng trắng chứa `\n` sát ranh giới khối, `<br>` thừa ở đầu/cuối khối hoặc giữa 2 khối, gộp khối rỗng liền nhau còn 1, bỏ khối rỗng đầu/cuối; không đụng ô bảng, `<br>` giữa dòng chữ, `pre/code`). `cleanPastedText`: tối đa 1 dòng trống.
-- **Lưu ý code**: `removeBlankLines` chạy trên div tạm chưa gắn vào trang → không dùng `el.isConnected` (luôn false), dùng `root.contains(el)`.
-- **`DocumentModal`**: `handlePaste` dùng 2 hàm trên (thay `sanitizePastedHtml`, đã xoá); thêm nút "Dọn dòng trống thừa" (icon `ListCollapse`, cạnh nút Xóa định dạng) để dọn tài liệu cũ đã dán lỗi — mở Sửa, bấm nút, Lưu.
-- **Verify**: build pass; ui-only 5174 giả lập paste Google-Docs-style và bấm nút dọn trên nội dung có 3 dòng trống → còn 1. Ô soạn Note (`FullNoteModal`) và Speaking vẫn dán chữ thường như cũ.
+### Dán vào Documents giữ nguyên định dạng, không thêm dòng trống (mới nhất, 2026-12-17)
+- **Nguyên nhân**: ô soạn (`.rich-note-cell`) và khung xem (`.study-note-preview`) dùng `white-space: pre-wrap`, nên ký tự xuống dòng "ẩn" giữa các thẻ trong HTML copy từ web/ChatGPT/Google Docs/Word (trình duyệt vốn bỏ qua) hiện thành dòng trống.
+- **`src/pasteCleanup.js`**: `cleanPastedHtml` chỉ (1) bỏ script/style/meta/comment, (2) bỏ attribute `on*` và URL `javascript:`, (3) gộp khoảng trắng/xuống dòng trong text node như `white-space: normal` và bỏ khoảng trắng sát ranh giới khối. Không đụng thẻ, style, cỡ chữ, màu hay đoạn trống thật (`<p><br></p>`); bỏ qua `pre`, `code`, `textarea` và phần tử có inline `white-space: pre*`. Thay `sanitizePastedHtml` cũ (đã xoá). Dán chữ thường vẫn `insertText` nguyên văn.
+- **Người dùng KHÔNG muốn** nút "Dọn dòng trống thừa" hay việc tự gộp/bỏ đoạn trống: bản đầu có làm (commit f125826) rồi đã gỡ. Đừng thêm lại.
+- **Verify**: build pass; ui-only 5174 giả lập paste HTML có h3/strong/em/span màu + cỡ chữ/ul/`<p><br></p>`/pre → giữ nguyên hết, không còn `\n` thừa giữa thẻ.
 
 ### Ghim lên đầu + nút Copy cho Notes/Documents/Daily Vlog (2026-12-17)
 - **`src/cardActions.jsx` (mới)**: `sortPinnedFirst` (mục ghim lên trước, ghim sau cùng nằm trên cùng, còn lại giữ thứ tự cũ), `PinButton`, `CopyButton` (icon hoặc có nhãn; hiện "Đã copy" 1.6s), `copyToClipboard(text, html)` (ghi cả `text/html` + `text/plain` để dán vào Word giữ định dạng; fallback `execCommand('copy')`), `htmlToCopyText`, `PINNED_CARD_CLASS` (viền vàng).
