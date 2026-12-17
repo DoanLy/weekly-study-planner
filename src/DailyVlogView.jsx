@@ -3,6 +3,7 @@ import { Check, FileUp, Search, Upload, Video, X } from 'lucide-react';
 import { loadIpaDictionary, toIpaTokens } from './ipa.js';
 import { SpeakButton, useSpeech } from './speech.jsx';
 import { useWordLookup } from './wordLookup.jsx';
+import { CopyButton, PINNED_CARD_CLASS, PinButton, sortPinnedFirst } from './cardActions.jsx';
 
 const VIETNAMESE_LETTERS =
   /[ăâđêôơưàáạảãằắặẳẵầấậẩẫèéẹẻẽềếệểễìíịỉĩòóọỏõồốộổỗờớợởỡùúụủũừứựửữỳýỵỷỹ]/gi;
@@ -134,7 +135,10 @@ export default function DailyVlogView({ vlogs, setVlogs, showToast }) {
 
   const query = searchQuery.trim().toLowerCase();
   const filtered = useMemo(
-    () => (query ? vlogs.filter((v) => v.title.toLowerCase().includes(query)) : vlogs),
+    () =>
+      sortPinnedFirst(
+        query ? vlogs.filter((v) => v.title.toLowerCase().includes(query)) : vlogs,
+      ),
     [vlogs, query],
   );
   const viewing = vlogs.find((v) => v.id === viewingId);
@@ -163,6 +167,16 @@ export default function DailyVlogView({ vlogs, setVlogs, showToast }) {
     setVlogs((current) => current.filter((v) => v.id !== id));
     if (viewingId === id) setViewingId(null);
     showToast('Đã xóa bài vlog.');
+  }
+
+  function togglePin(vlog) {
+    const pinned = !vlog.pinnedAt;
+    setVlogs((current) =>
+      current.map((v) =>
+        v.id === vlog.id ? { ...v, pinnedAt: pinned ? new Date().toISOString() : null } : v,
+      ),
+    );
+    showToast(pinned ? 'Đã ghim bài vlog lên đầu.' : 'Đã bỏ ghim bài vlog.');
   }
 
   function toggleLine(vlogId, lineId) {
@@ -240,16 +254,22 @@ export default function DailyVlogView({ vlogs, setVlogs, showToast }) {
             return (
               <div
                 key={vlog.id}
-                className="card flex flex-col justify-between p-5 transition-transform hover:-translate-y-0.5"
+                className={`card flex flex-col justify-between p-5 transition-transform hover:-translate-y-0.5 ${
+                  vlog.pinnedAt ? PINNED_CARD_CLASS : ''
+                }`}
               >
                 <div>
-                  <div className="mb-3 flex items-start justify-between gap-3">
-                    <h3 className="truncate font-display text-base font-bold text-ink-900">
+                  <div className="mb-3 flex items-center justify-between gap-3">
+                    <h3 className="min-w-0 flex-1 truncate font-display text-base font-bold text-ink-900">
                       {vlog.title}
                     </h3>
                     <span className="shrink-0 rounded-full border-[1.5px] border-ink-800 bg-sky-100 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-ink-900">
                       {new Date(vlog.updatedAt).toLocaleDateString('vi-VN')}
                     </span>
+                    <div className="flex shrink-0 gap-1.5">
+                      <CopyButton getText={() => vlogToText(vlog)} title="Copy song ngữ Việt – Anh" />
+                      <PinButton pinned={Boolean(vlog.pinnedAt)} onToggle={() => togglePin(vlog)} />
+                    </div>
                   </div>
                   <div className="border-t-[1.5px] border-dashed border-ink-800/20 pt-3">
                     <p className="truncate text-sm font-semibold text-ink-700">
@@ -543,7 +563,19 @@ function VlogReadModal({ vlog, close, edit, toggleLine }) {
           ))}
         </div>
 
-        <div className="flex justify-end gap-2 border-t-[1.5px] border-dashed border-ink-800/25 p-4">
+        <div className="flex flex-wrap justify-end gap-2 border-t-[1.5px] border-dashed border-ink-800/25 p-4">
+          <div className="mr-auto flex flex-wrap gap-2">
+            <CopyButton
+              label="Copy song ngữ"
+              title="Copy cả 2 cột Việt – Anh (dán vào Word/Excel thành bảng)"
+              getText={() => vlogToText(vlog)}
+            />
+            <CopyButton
+              label="Copy English"
+              title="Copy riêng cột English"
+              getText={() => vlog.lines.map((l) => l.en).join('\n')}
+            />
+          </div>
           <button type="button" onClick={close} className="btn btn-sm btn-outline">
             Đóng
           </button>
@@ -599,6 +631,11 @@ function VlogLine({ line, dictionary, speech, lookup, toggle }) {
           label="Nghe tiếng Anh"
           className="mt-0.5 h-7 w-7"
         />
+        <CopyButton
+          getText={() => line.en}
+          title="Copy câu tiếng Anh"
+          className="mt-0.5 !h-7 !w-7"
+        />
         <div
           className={`flex min-w-0 flex-1 flex-wrap items-start gap-x-1.5 gap-y-1.5 ${
             isStageDirection ? 'italic' : ''
@@ -631,11 +668,13 @@ function VlogLine({ line, dictionary, speech, lookup, toggle }) {
                 type="button"
                 onClick={(event) => {
                   event.stopPropagation();
+                  // Đang kéo bôi đen để copy thì không bật popup tra từ.
+                  if (!window.getSelection()?.isCollapsed) return;
                   lookup.open(word, event.currentTarget.getBoundingClientRect());
                 }}
                 title={`Nghe và xem nghĩa của "${word}"`}
                 aria-label={`Nghe từ ${word}`}
-                className={`-mx-0.5 inline-flex cursor-pointer flex-col rounded px-0.5 text-left transition-colors hover:bg-teal-100 ${
+                className={`-mx-0.5 inline-flex cursor-pointer select-text flex-col rounded px-0.5 text-left transition-colors hover:bg-teal-100 ${
                   speech.speakingKey === wordKey ? 'bg-teal-200' : ''
                 }`}
               >

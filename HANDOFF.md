@@ -28,7 +28,14 @@ Ghi lại bối cảnh phiên làm việc gần nhất để phiên sau (ngườ
 
 ## Các việc đã hoàn thành (các phiên gần đây, mới nhất ở trên)
 
-### Bấm từ tiếng Anh để nghe phát âm + xem nghĩa ở Notes/Documents/Daily Vlog/Speaking/Testing (mới nhất, 2026-12-10)
+### Ghim lên đầu + nút Copy cho Notes/Documents/Daily Vlog (mới nhất, 2026-12-17)
+- **`src/cardActions.jsx` (mới)**: `sortPinnedFirst` (mục ghim lên trước, ghim sau cùng nằm trên cùng, còn lại giữ thứ tự cũ), `PinButton`, `CopyButton` (icon hoặc có nhãn; hiện "Đã copy" 1.6s), `copyToClipboard(text, html)` (ghi cả `text/html` + `text/plain` để dán vào Word giữ định dạng; fallback `execCommand('copy')`), `htmlToCopyText`, `PINNED_CARD_CLASS` (viền vàng).
+- **Dữ liệu**: Notes lưu `task.notePinnedAt`, Documents và Daily Vlog lưu `pinnedAt` (ISO hoặc `null`) ngay trong JSON blob, không cần migrate. Ghim/bỏ ghim không đổi `updatedAt`/`noteUpdatedAt`.
+- **UI**: mỗi thẻ có nút Copy + Ghim ở góc phải trên; modal Xem của Note/Document có nút "Copy"; modal Luyện của Vlog có "Copy song ngữ" (Tab giữa 2 cột → dán vào Excel/Word thành bảng), "Copy English", và nút copy từng câu cạnh nút loa. Từ ở cột English giờ `select-text`, và đang bôi đen thì không bật popup tra từ.
+- **Verify**: `vite build` pass; ui-only 5174 với dữ liệu giả trong localStorage: ghim đưa thẻ lên đầu ở cả 3 trang, nội dung copy đúng (chặn `navigator.clipboard` để đọc). Chưa thử với dữ liệu thật.
+- `.claude/launch.json` có thay đổi sẵn (thêm `lyly-commerce-dev`) không thuộc việc này nên không commit.
+
+### Bấm từ tiếng Anh để nghe phát âm + xem nghĩa ở Notes/Documents/Daily Vlog/Speaking/Testing (2026-12-10)
 - **`src/wordLookup.jsx` (mới)**: `useWordLookup()` (trả `open`, `popup`, `clickProps`, `dblClickProps`) và `<WordLookup>` (bọc nội dung HTML chỉ đọc). Bấm từ → tự đọc (`speakOnce` trong `speech.jsx`) + popup gồm từ, nút loa nghe lại, nghĩa tiếng Việt. Nghĩa: `TESTING_GLOSSARY` trước, rồi Google Translate (cache trong module). Tìm từ dưới con trỏ bằng `caretRangeFromPoint`/`caretPositionFromPoint`; bỏ qua chữ có dấu tiếng Việt, số, `a/button/input/img`.
 - **Gắn vào**: 5 chỗ `study-note-preview` trong `App.jsx` (Notes, Tasks, NoteViewModal, Documents, DocumentViewModal) đổi `div` → `WordLookup`; Speaking: câu hỏi bấm 1 lần, ô trả lời (contentEditable) bấm ĐÚP; Testing: bỏ tooltip riêng, dùng hook chung; Daily Vlog: bấm từ giờ vừa đọc vừa hiện nghĩa.
 - **Highlight vàng**: popup kèm 1 overlay `fixed` (`z-[69]`, nền vàng 70% + `mix-blend-mode: multiply`, `pointer-events-none`) phủ đúng rect của từ vừa bấm, dùng được cho cả HTML innerHTML lẫn span/nút. Đã verify ở Testing.

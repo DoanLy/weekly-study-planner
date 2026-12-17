@@ -3,6 +3,13 @@ import TESTING_DATA from './testing-data.json';
 import { WordLookup, useWordLookup } from './wordLookup.jsx';
 import DailyVlogView from './DailyVlogView.jsx';
 import { SpeakButton, useSpeech } from './speech.jsx';
+import {
+  CopyButton,
+  PINNED_CARD_CLASS,
+  PinButton,
+  htmlToCopyText,
+  sortPinnedFirst,
+} from './cardActions.jsx';
 
 import {
   AArrowDown,
@@ -681,14 +688,19 @@ function App() {
       .sort((left, right) => left.date.localeCompare(right.date));
   }, [data.dailyTasks]);
   const allNotes = useMemo(() => {
-    return allStoredTasks
+    const sorted = allStoredTasks
       .filter((task) => task.note?.trim())
       .sort((left, right) => {
         const leftKey = left.noteUpdatedAt || left.date;
         const rightKey = right.noteUpdatedAt || right.date;
         return rightKey.localeCompare(leftKey);
       });
+    return sortPinnedFirst(sorted, (task) => task.notePinnedAt);
   }, [allStoredTasks]);
+  const sortedDocuments = useMemo(
+    () => sortPinnedFirst(data.documents),
+    [data.documents],
+  );
   const globalCompleted = allStoredTasks.filter((task) => task.completed).length;
   const incompleteSelected = selectedTasks.filter((task) => !task.completed).length;
   const weekStats = useMemo(() => {
@@ -966,6 +978,37 @@ function App() {
     showToast('Đã lưu ghi chú.');
   }
 
+  function toggleNotePin(task) {
+    const pinned = !task.notePinnedAt;
+    setData((current) => ({
+      ...current,
+      dailyTasks: {
+        ...current.dailyTasks,
+        [task.date]: (current.dailyTasks[task.date] || []).map((item) =>
+          item.id === task.id
+            ? { ...item, notePinnedAt: pinned ? new Date().toISOString() : null }
+            : item,
+        ),
+      },
+    }));
+    showToast(pinned ? 'Đã ghim ghi chú lên đầu.' : 'Đã bỏ ghim ghi chú.');
+  }
+
+  function toggleDocumentPin(docId) {
+    const doc = data.documents.find((item) => item.id === docId);
+    if (!doc) return;
+    const pinned = !doc.pinnedAt;
+    setData((current) => ({
+      ...current,
+      documents: current.documents.map((item) =>
+        item.id === docId
+          ? { ...item, pinnedAt: pinned ? new Date().toISOString() : null }
+          : item,
+      ),
+    }));
+    showToast(pinned ? 'Đã ghim tài liệu lên đầu.' : 'Đã bỏ ghim tài liệu.');
+  }
+
   function openViewNote(task) {
     setViewingNoteTask(task);
   }
@@ -1239,12 +1282,14 @@ function App() {
             selectDate={selectDate}
             openFullNote={openFullNote}
             openViewNote={openViewNote}
+            togglePin={toggleNotePin}
           />
         )}
 
         {activeView === 'documents' && (
           <DocumentsView
-            documents={data.documents}
+            documents={sortedDocuments}
+            togglePin={toggleDocumentPin}
             deleteDocument={deleteDocument}
             openEditDocument={openEditDocument}
             openViewDocument={openViewDocument}
@@ -1831,7 +1876,7 @@ function TaskCard({
   );
 }
 
-function NotesView({ notes, selectDate, openFullNote, openViewNote }) {
+function NotesView({ notes, selectDate, openFullNote, openViewNote, togglePin }) {
   return (
     <section className="flex flex-col gap-6">
       <div>
@@ -1863,16 +1908,29 @@ function NotesView({ notes, selectDate, openFullNote, openViewNote }) {
             return (
               <div
                 key={`${task.date}-${task.id}`}
-                className="card flex flex-col justify-between p-5 transition-transform hover:-translate-y-0.5"
+                className={`card flex flex-col justify-between p-5 transition-transform hover:-translate-y-0.5 ${
+                  task.notePinnedAt ? PINNED_CARD_CLASS : ''
+                }`}
               >
                 <div>
                   <div className="mb-3 flex items-center justify-between gap-3">
-                    <span className="rounded-full border-[1.5px] border-ink-800 bg-sun-100 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-ink-900">
+                    <span className="shrink-0 rounded-full border-[1.5px] border-ink-800 bg-sun-100 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-ink-900">
                       {task.date} ({VIETNAMESE_DAYS[date.getDay()]})
                     </span>
-                    <span className="truncate text-xs font-extrabold text-teal-600">
+                    <span className="min-w-0 flex-1 truncate text-right text-xs font-extrabold text-teal-600">
                       {task.title}
                     </span>
+                    <div className="flex shrink-0 gap-1.5">
+                      <CopyButton
+                        getText={() => htmlToCopyText(renderNoteHtml(task.note))}
+                        getHtml={() => renderNoteHtml(task.note)}
+                        title="Copy ghi chú"
+                      />
+                      <PinButton
+                        pinned={Boolean(task.notePinnedAt)}
+                        onToggle={() => togglePin(task)}
+                      />
+                    </div>
                   </div>
                   <WordLookup
                     className="study-note-preview max-h-48 overflow-y-auto border-t-[1.5px] border-dashed border-ink-800/20 pt-3 text-ink-600"
@@ -1944,6 +2002,13 @@ function NoteViewModal({ task, close, edit }) {
           />
         </div>
         <div className="flex justify-end gap-2 border-t-[1.5px] border-dashed border-ink-800/25 p-4">
+          <CopyButton
+            label="Copy"
+            title="Copy toàn bộ ghi chú"
+            getText={() => htmlToCopyText(renderNoteHtml(task.note))}
+            getHtml={() => renderNoteHtml(task.note)}
+            className="mr-auto"
+          />
           <button type="button" onClick={close} className="btn btn-sm btn-outline">
             Đóng
           </button>
@@ -1962,6 +2027,7 @@ function NoteViewModal({ task, close, edit }) {
 
 function DocumentsView({
   documents,
+  togglePin,
   deleteDocument,
   openEditDocument,
   openViewDocument,
@@ -2035,16 +2101,26 @@ function DocumentsView({
           {filteredDocuments.map((doc) => (
             <div
               key={doc.id}
-              className="card flex flex-col justify-between p-5 transition-transform hover:-translate-y-0.5"
+              className={`card flex flex-col justify-between p-5 transition-transform hover:-translate-y-0.5 ${
+                doc.pinnedAt ? PINNED_CARD_CLASS : ''
+              }`}
             >
               <div>
-                <div className="mb-3 flex items-start justify-between gap-3">
-                  <h3 className="truncate font-display text-base font-bold text-ink-900">
+                <div className="mb-3 flex items-center justify-between gap-3">
+                  <h3 className="min-w-0 flex-1 truncate font-display text-base font-bold text-ink-900">
                     {doc.title}
                   </h3>
                   <span className="shrink-0 rounded-full border-[1.5px] border-ink-800 bg-sky-100 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-ink-900">
                     {new Date(doc.updatedAt).toLocaleDateString('vi-VN')}
                   </span>
+                  <div className="flex shrink-0 gap-1.5">
+                    <CopyButton
+                      getText={() => htmlToCopyText(renderNoteHtml(doc.content))}
+                      getHtml={() => renderNoteHtml(doc.content)}
+                      title="Copy tài liệu"
+                    />
+                    <PinButton pinned={Boolean(doc.pinnedAt)} onToggle={() => togglePin(doc.id)} />
+                  </div>
                 </div>
                 <WordLookup
                   className="study-note-preview max-h-48 overflow-y-auto border-t-[1.5px] border-dashed border-ink-800/20 pt-3 text-ink-600"
@@ -4040,6 +4116,13 @@ function DocumentViewModal({ doc, close, edit }) {
           />
         </div>
         <div className="flex justify-end gap-2 border-t-[1.5px] border-dashed border-ink-800/25 p-4">
+          <CopyButton
+            label="Copy"
+            title="Copy toàn bộ tài liệu"
+            getText={() => htmlToCopyText(renderNoteHtml(doc.content))}
+            getHtml={() => renderNoteHtml(doc.content)}
+            className="mr-auto"
+          />
           <button type="button" onClick={close} className="btn btn-sm btn-outline">
             Đóng
           </button>
