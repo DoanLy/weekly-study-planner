@@ -10,6 +10,7 @@ import {
   htmlToCopyText,
   sortPinnedFirst,
 } from './cardActions.jsx';
+import { cleanPastedHtml, cleanPastedText, removeBlankLines } from './pasteCleanup.js';
 
 import {
   AArrowDown,
@@ -44,6 +45,7 @@ import {
   LayoutDashboard,
   Library,
   List,
+  ListCollapse,
   ListChecks,
   ListOrdered,
   Menu,
@@ -564,24 +566,6 @@ function noteToPlainText(text) {
     value = value.replace(/[*`>#]/g, '');
   }
   return value.replace(/\s+/g, ' ').trim();
-}
-
-const PASTE_UNSAFE_SELECTOR = 'script,style,link,meta,object,embed,iframe';
-
-function sanitizePastedHtml(html) {
-  const container = document.createElement('div');
-  container.innerHTML = html;
-  container.querySelectorAll(PASTE_UNSAFE_SELECTOR).forEach((el) => el.remove());
-  container.querySelectorAll('*').forEach((el) => {
-    Array.from(el.attributes).forEach((attr) => {
-      const name = attr.name.toLowerCase();
-      const isJsUrl = (name === 'href' || name === 'src') && /^\s*javascript:/i.test(attr.value);
-      if (name.startsWith('on') || isJsUrl) {
-        el.removeAttribute(attr.name);
-      }
-    });
-  });
-  return container.innerHTML;
 }
 
 function getCalendarCells(monthDate) {
@@ -3807,11 +3791,21 @@ function DocumentModal({ draft, isEditing, setDraft, close, save }) {
     event.preventDefault();
     const html = event.clipboardData.getData('text/html');
     if (html) {
-      document.execCommand('insertHTML', false, sanitizePastedHtml(html));
+      document.execCommand('insertHTML', false, cleanPastedHtml(html));
       return;
     }
     const text = event.clipboardData.getData('text/plain');
-    document.execCommand('insertText', false, text);
+    document.execCommand('insertText', false, cleanPastedText(text));
+  }
+
+  /* Dọn dòng trống thừa trong tài liệu đã lỡ dán trước đây. */
+  function tidyBlankLines() {
+    const el = editorRef.current;
+    if (!el) return;
+    const before = el.innerHTML;
+    removeBlankLines(el);
+    if (el.innerHTML === before) return;
+    setDraft((current) => ({ ...current, content: el.innerHTML }));
   }
 
   return (
@@ -3978,9 +3972,19 @@ function DocumentModal({ draft, isEditing, setDraft, close, save }) {
           <button
             type="button"
             onMouseDown={(event) => event.preventDefault()}
+            onClick={tidyBlankLines}
+            title="Dọn dòng trống thừa (giữ tối đa 1 dòng trống giữa các đoạn)"
+            aria-label="Dọn dòng trống thừa"
+            className="icon-btn ml-auto h-8 w-8"
+          >
+            <ListCollapse size={16} />
+          </button>
+          <button
+            type="button"
+            onMouseDown={(event) => event.preventDefault()}
             onClick={clearFormatting}
             title="Xóa định dạng"
-            className="icon-btn ml-auto h-8 w-8"
+            className="icon-btn h-8 w-8"
           >
             <Eraser size={16} />
           </button>
