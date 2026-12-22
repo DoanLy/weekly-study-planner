@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CSS Selector</title>
-    <meta name="claude:search" content="Bài học tiếng Việt về CSS selector trong Selenium: id, class, AND, OR, not, khớp một phần, anh em, nth-of-type và so sánh với XPath.">
+    <meta name="claude:search" content="Bài học tiếng Việt về CSS selector trong Selenium: nth-of-type, nth-child, giới hạn của CSS và so sánh với XPath.">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -195,120 +195,14 @@
 <section id="concept" class="scroll-mt-20 space-y-6">
 <h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">1. Khái niệm</h2>
 <section id="syntax" class="scroll-mt-20 space-y-4">
-<h3 class="text-xl font-bold text-white">1.1 Cú pháp chuẩn</h3>
+<h3 class="text-xl font-bold text-white">1.1 CSS selector là gì</h3>
 <p>CSS selector là cách chọn element mà CSS dùng để gán giao diện. Đã học XPath thì chủ yếu chỉ cần đổi cú pháp.</p>
-<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
-<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
-<span class="font-mono font-medium">CSS</span>
-<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
-</div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code>tagname[attribute=<span class="tok-str">'value'</span>]
-input[id=<span class="tok-str">'email'</span>]                  <span class="tok-com">/* XPath: //input[@id='email'] */</span>
-a[title=<span class="tok-str">'Create an Account'</span>]       <span class="tok-com">/* XPath: //a[@title='Create an Account'] */</span></code></pre>
-</div>
-<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
-<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
-<span class="font-mono font-medium">FindByCss.java</span>
-<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
-</div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code>driver.<span class="tok-fn">findElement</span>(<span class="tok-type">By</span>.<span class="tok-fn">xpath</span>(<span class="tok-str">"//a[@title='Create an Account']"</span>));
-driver.<span class="tok-fn">findElement</span>(<span class="tok-type">By</span>.<span class="tok-fn">cssSelector</span>(<span class="tok-str">"a[title='Create an Account']"</span>));</code></pre>
-</div>
-</section>
-<section id="child" class="scroll-mt-20 space-y-4">
-<h3 class="text-xl font-bold text-white">1.2 Con trực tiếp và con cháu</h3>
-<div class="overflow-x-auto">
-<table class="w-full text-left text-sm border-collapse">
-<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Ý nghĩa</th><th class="py-3 px-4 font-semibold">XPath</th><th class="py-3 px-4 font-semibold">CSS</th></tr></thead>
-<tbody class="divide-y divide-[#2b313a]">
-<tr><td class="py-3 px-4 align-top font-semibold text-white">Con trực tiếp</td><td class="py-3 px-4 align-top"><code class="inline-code">/</code></td><td class="py-3 px-4 align-top"><code class="inline-code">&gt;</code></td></tr>
-<tr><td class="py-3 px-4 align-top font-semibold text-white">Con cháu mọi cấp</td><td class="py-3 px-4 align-top"><code class="inline-code">//</code></td><td class="py-3 px-4 align-top">khoảng trắng</td></tr>
-</tbody>
-</table>
-</div>
-<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
-<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
-<span class="font-mono font-medium">CSS</span>
-<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
-</div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code>a &gt; span                   <span class="tok-com">/* span là con trực tiếp của a */</span>
-form#login-form a          <span class="tok-com">/* a nằm sâu bao nhiêu cấp trong form cũng được */</span></code></pre>
-</div>
 </section>
 </section>
 <section id="usage" class="scroll-mt-20 space-y-6">
 <h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">2. Cách dùng</h2>
-<section id="id" class="scroll-mt-20 space-y-4">
-<h3 class="text-xl font-bold text-white">2.1 id</h3>
-<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
-<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
-<span class="font-mono font-medium">CSS</span>
-<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
-</div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code>form[id=<span class="tok-str">'login-form'</span>]   <span class="tok-com">/* đầy đủ */</span>
-form#login-form         <span class="tok-com">/* viết tắt */</span>
-#login-form             <span class="tok-com">/* bỏ cả tên thẻ */</span></code></pre>
-</div>
-</section>
-<section id="class" class="scroll-mt-20 space-y-4">
-<h3 class="text-xl font-bold text-white">2.2 class</h3>
-<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
-<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
-<span class="font-mono font-medium">CSS</span>
-<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
-</div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code>div[class=<span class="tok-str">'account-login'</span>]   <span class="tok-com">/* class đúng bằng chuỗi này */</span>
-div.account-login              <span class="tok-com">/* có class này, dù còn class khác */</span>
-.account-login                 <span class="tok-com">/* như trên, không xét tên thẻ */</span></code></pre>
-</div>
-<p>Chỉ <code class="inline-code">id</code> và <code class="inline-code">class</code> có cách viết tắt. Khi <code class="inline-code">class</code> có <strong class="text-white">nhiều giá trị</strong> (ngăn nhau bằng khoảng trắng), mỗi giá trị là một dấu chấm.</p>
-<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
-<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
-<span class="font-mono font-medium">CSS</span>
-<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
-</div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">/* &lt;div class="col-1 new-users"&gt; */</span>
-div.col-1 new-users          <span class="tok-com">/* sai: tìm thẻ new-users nằm trong div.col-1 */</span>
-div.col-1.new-users          <span class="tok-com">/* đúng */</span>
-.new-users                   <span class="tok-com">/* đủ duy nhất thì một giá trị là được */</span>
-div[class=<span class="tok-str">'col-1 new-users'</span>] <span class="tok-com">/* khớp nguyên chuỗi, đúng thứ tự */</span></code></pre>
-</div>
-<p>Viết dạng dấu chấm thì thứ tự các class không quan trọng. Dấu gạch ngang là một phần của tên, giữ nguyên.</p>
-</section>
-<section id="and-or" class="scroll-mt-20 space-y-4">
-<h3 class="text-xl font-bold text-white">2.3 AND và OR</h3>
-<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
-<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
-<span class="font-mono font-medium">CSS</span>
-<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
-</div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code>input[id=<span class="tok-str">'email'</span>][name=<span class="tok-str">'login[username]'</span>]               <span class="tok-com">/* AND: nối các cặp [ ] */</span>
-input[id=<span class="tok-str">'email'</span>], input[name=<span class="tok-str">'login[password]'</span>]        <span class="tok-com">/* OR: ngăn bằng dấu phẩy */</span></code></pre>
-</div>
-<p>Mỗi vế của dấu phẩy phải là một selector đầy đủ.</p>
-</section>
-<section id="not" class="scroll-mt-20 space-y-4">
-<h3 class="text-xl font-bold text-white">2.4 Phủ định :not()</h3>
-<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
-<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
-<span class="font-mono font-medium">CSS</span>
-<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
-</div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code>input:<span class="tok-fn">not</span>([type=<span class="tok-str">'password'</span>])   <span class="tok-com">/* XPath: //input[not(@type='password')] */</span></code></pre>
-</div>
-</section>
 <section id="partial" class="scroll-mt-20 space-y-4">
-<h3 class="text-xl font-bold text-white">2.5 Khớp một phần giá trị</h3>
-<div class="overflow-x-auto">
-<table class="w-full text-left text-sm border-collapse">
-<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Kiểu</th><th class="py-3 px-4 font-semibold">CSS</th><th class="py-3 px-4 font-semibold">XPath</th></tr></thead>
-<tbody class="divide-y divide-[#2b313a]">
-<tr><td class="py-3 px-4 align-top font-semibold text-white">Chứa</td><td class="py-3 px-4 align-top"><code class="inline-code">[title*='Address']</code></td><td class="py-3 px-4 align-top"><code class="inline-code">contains(@title,'Address')</code></td></tr>
-<tr><td class="py-3 px-4 align-top font-semibold text-white">Bắt đầu bằng</td><td class="py-3 px-4 align-top"><code class="inline-code">[title^='Email']</code></td><td class="py-3 px-4 align-top"><code class="inline-code">starts-with(@title,'Email')</code></td></tr>
-<tr><td class="py-3 px-4 align-top font-semibold text-white">Kết thúc bằng</td><td class="py-3 px-4 align-top"><code class="inline-code">[title$='Address']</code></td><td class="py-3 px-4 align-top">không có hàm tương ứng</td></tr>
-</tbody>
-</table>
-</div>
+<h3 class="text-xl font-bold text-white">2.1 CSS không tìm theo chữ</h3>
 <div class="rounded-lg border border-[#5c4918] bg-[#2c2410] p-4 sm:p-5 flex gap-3.5">
 <div class="shrink-0 text-amber-400 mt-0.5"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg></div>
 <div class="min-w-0 text-sm text-[#f3e5ab] space-y-2"><p class="font-bold text-white">CSS không làm việc với text</p>
@@ -316,20 +210,11 @@ input[id=<span class="tok-str">'email'</span>], input[name=<span class="tok-str"
 </div>
 </section>
 <section id="sibling" class="scroll-mt-20 space-y-4">
-<h3 class="text-xl font-bold text-white">2.6 Anh em phía sau: + và ~</h3>
-<div class="overflow-x-auto">
-<table class="w-full text-left text-sm border-collapse">
-<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Cú pháp</th><th class="py-3 px-4 font-semibold">Lấy</th></tr></thead>
-<tbody class="divide-y divide-[#2b313a]">
-<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">h2 + div</code></td><td class="py-3 px-4 align-top"><code class="inline-code">div</code> đứng ngay sát sau <code class="inline-code">h2</code>; thẻ sát sau không phải <code class="inline-code">div</code> thì không lấy gì</td></tr>
-<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">h2 ~ div</code></td><td class="py-3 px-4 align-top"><strong class="text-white">mọi</strong> <code class="inline-code">div</code> là em phía sau <code class="inline-code">h2</code></td></tr>
-</tbody>
-</table>
-</div>
+<h3 class="text-xl font-bold text-white">2.2 CSS chỉ đi xuôi</h3>
 <p>CSS chỉ đi xuôi: không có cách viết thay cho <code class="inline-code">parent</code>, <code class="inline-code">ancestor</code>, <code class="inline-code">preceding-sibling</code>. Trình duyệt mới có <code class="inline-code">:has()</code>, ví dụ <code class="inline-code">div:has(&gt; a)</code>, nhưng trình duyệt cũ không hỗ trợ.</p>
 </section>
 <section id="nth" class="scroll-mt-20 space-y-4">
-<h3 class="text-xl font-bold text-white">2.7 Vị trí: nth-of-type và nth-child</h3>
+<h3 class="text-xl font-bold text-white">2.3 Vị trí: nth-of-type và nth-child</h3>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">HTML</span>
@@ -398,29 +283,8 @@ input[id=<span class="tok-str">'email'</span>], input[name=<span class="tok-str"
 <p>Một số phiên bản Firefox hiện gợi ý khi gõ <code class="inline-code">'</code> hoặc <code class="inline-code">]</code>, nhấn Enter sẽ thay mất selector. Thêm một khoảng trắng ở cuối trước khi Enter, hoặc dùng Chrome.</p></div>
 </div>
 </section>
-<section id="reference" class="scroll-mt-20 space-y-6">
-<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">5. Bảng tra cứu</h2>
-<div class="overflow-x-auto">
-<table class="w-full text-left text-sm border-collapse">
-<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Ký hiệu</th><th class="py-3 px-4 font-semibold">Ý nghĩa</th></tr></thead>
-<tbody class="divide-y divide-[#2b313a]">
-<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">#</code></td><td class="py-3 px-4 align-top">id</td></tr>
-<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">.</code></td><td class="py-3 px-4 align-top">class</td></tr>
-<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">&gt;</code></td><td class="py-3 px-4 align-top">con trực tiếp</td></tr>
-<tr><td class="py-3 px-4 align-top font-semibold text-white">khoảng trắng</td><td class="py-3 px-4 align-top">con cháu</td></tr>
-<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">+</code></td><td class="py-3 px-4 align-top">em liền kề</td></tr>
-<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">~</code></td><td class="py-3 px-4 align-top">mọi em phía sau</td></tr>
-<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">,</code></td><td class="py-3 px-4 align-top">hoặc</td></tr>
-<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">*=</code></td><td class="py-3 px-4 align-top">chứa</td></tr>
-<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">^=</code></td><td class="py-3 px-4 align-top">bắt đầu bằng</td></tr>
-<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">$=</code></td><td class="py-3 px-4 align-top">kết thúc bằng</td></tr>
-<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">:not()</code></td><td class="py-3 px-4 align-top">phủ định</td></tr>
-</tbody>
-</table>
-</div>
-</section>
 <section id="exercises" class="scroll-mt-20 space-y-6">
-<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">6. Bài tập</h2>
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">5. Bài tập</h2>
 <div id="exercise-1" class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7 space-y-3">
 <h3 class="text-lg font-bold text-white">Bài 1: Chuyển XPath sang CSS <span class="ml-1 text-sm font-normal text-slate-400">Dễ</span></h3>
 <p>Viết CSS selector tương đương: <code class="inline-code">//input[@id='email' and @name='login[username]']</code> và <code class="inline-code">//a[contains(@href,'advanced')]</code>.</p>

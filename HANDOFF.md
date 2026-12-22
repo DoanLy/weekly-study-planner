@@ -28,6 +28,10 @@ Ghi lại bối cảnh phiên làm việc gần nhất để phiên sau (ngườ
 
 ## Các việc đã hoàn thành (các phiên gần đây, mới nhất ở trên)
 
+### Automation: bỏ nội dung trùng với "Cách locator" ở 5 bài (2026-12-23)
+
+- `locator-basic`, `xpath-text`, `xpath-conditions`, `xpath-axes`, `css-selector`: bỏ mục và ví dụ cú pháp đã có trong `locator-syntax.html` (người dùng đã duyệt danh sách), giữ lưu ý, so sánh, ứng dụng, lỗi hay gặp, bài tập; đánh số lại.
+
 ### Automation: chỉnh bài "Cách locator" theo review (2026-12-22)
 
 - `locator-syntax.html`: thêm màu cho tiêu đề, đề mục con, code (khung code giữ màu xám như các bài khác); bỏ in đậm trong đoạn lý thuyết; bỏ mục "Cú pháp chung và trang mẫu" (cả HTML mẫu), còn 5 mục.

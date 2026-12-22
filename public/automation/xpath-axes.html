@@ -205,25 +205,8 @@
 <pre class="p-4 overflow-x-auto text-sm leading-6"><code>//tag[...]/axis::tag[...]</code></pre>
 </div>
 </section>
-<section id="axes" class="scroll-mt-20 space-y-4">
-<h3 class="text-xl font-bold text-white">1.2 Các axis hay dùng</h3>
-<div class="overflow-x-auto">
-<table class="w-full text-left text-sm border-collapse">
-<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Axis</th><th class="py-3 px-4 font-semibold">Hướng đi</th></tr></thead>
-<tbody class="divide-y divide-[#2b313a]">
-<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">parent::</code></td><td class="py-3 px-4 align-top">con lên cha (một cấp)</td></tr>
-<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">ancestor::</code></td><td class="py-3 px-4 align-top">lên mọi đời: cha, ông, cụ, đến <code class="inline-code">html</code></td></tr>
-<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">following-sibling::</code></td><td class="py-3 px-4 align-top">anh xuống em</td></tr>
-<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">preceding-sibling::</code></td><td class="py-3 px-4 align-top">em lên anh</td></tr>
-<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">child::</code></td><td class="py-3 px-4 align-top">cha xuống con, tương đương <code class="inline-code">/</code></td></tr>
-<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">descendant::</code></td><td class="py-3 px-4 align-top">mọi đời con cháu, gần tương đương <code class="inline-code">//</code></td></tr>
-</tbody>
-</table>
-</div>
-<p>Dùng nhiều nhất là <code class="inline-code">following-sibling</code>, <code class="inline-code">parent</code>, <code class="inline-code">ancestor</code>; thỉnh thoảng <code class="inline-code">preceding-sibling</code>. <code class="inline-code">..</code> là viết tắt của <code class="inline-code">parent::node()</code>.</p>
-</section>
 <section id="direction" class="scroll-mt-20 space-y-4">
-<h3 class="text-xl font-bold text-white">1.3 Đi xuôi và đi ngược</h3>
+<h3 class="text-xl font-bold text-white">1.2 Đi xuôi và đi ngược</h3>
 <p><strong class="text-white">Đi xuôi</strong> (cha xuống con, anh xuống em) thì XPath và CSS đều làm được. <strong class="text-white">Đi ngược</strong> (con lên cha, em lên anh) là thế mạnh của XPath, CSS selector thông thường không làm được.</p>
 <div class="rounded-lg border border-blue-900/60 bg-blue-950/30 p-4 flex gap-3.5">
 <div class="shrink-0 text-blue-400 mt-0.5"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
@@ -260,21 +243,9 @@
 </div>
 <p>Sau mỗi bước, node đang xét là node <strong class="text-white">vừa đến</strong>, không còn là node xuất phát.</p>
 </section>
-<section id="ancestor" class="scroll-mt-20 space-y-4">
-<h3 class="text-xl font-bold text-white">2.2 ancestor</h3>
-<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
-<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
-<span class="font-mono font-medium">XPath</span>
-<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
-</div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code>//input[@id=<span class="tok-str">'email'</span>]/ancestor::*                          <span class="tok-com">// mọi tổ tiên</span>
-//input[@id=<span class="tok-str">'email'</span>]/ancestor::div                        <span class="tok-com">// tổ tiên là div</span>
-//input[@id=<span class="tok-str">'email'</span>]/ancestor::div[@class=<span class="tok-str">'account-login'</span>]</code></pre>
-</div>
-</section>
 <section id="preceding" class="scroll-mt-20 space-y-4">
-<h3 class="text-xl font-bold text-white">2.3 preceding và following</h3>
-<p><code class="inline-code">preceding::</code> lấy <strong class="text-white">mọi</strong> node đứng trước trong tài liệu (trừ tổ tiên), <code class="inline-code">following::</code> lấy mọi node đứng sau (trừ con cháu). Phạm vi rộng nên dễ ra cả phần tử ở khối khác. Nên đi qua cha:</p>
+<h3 class="text-xl font-bold text-white">2.2 preceding và following</h3>
+<p><code class="inline-code">preceding::</code> và <code class="inline-code">following::</code> có phạm vi rộng nên dễ ra cả phần tử ở khối khác. Nên đi qua cha:</p>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">XPath</span>
@@ -411,23 +382,8 @@ driver.<span class="tok-fn">findElement</span>(<span class="tok-type">By</span>.
 </table>
 </div>
 </section>
-<section id="reference" class="scroll-mt-20 space-y-6">
-<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">5. Bảng tra cứu</h2>
-<div class="overflow-x-auto">
-<table class="w-full text-left text-sm border-collapse">
-<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Axis khác</th><th class="py-3 px-4 font-semibold">Ý nghĩa</th></tr></thead>
-<tbody class="divide-y divide-[#2b313a]">
-<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">preceding::</code></td><td class="py-3 px-4 align-top">mọi node đứng trước</td></tr>
-<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">following::</code></td><td class="py-3 px-4 align-top">mọi node đứng sau</td></tr>
-<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">self::</code></td><td class="py-3 px-4 align-top">chính node đang đứng</td></tr>
-<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">ancestor-or-self::</code></td><td class="py-3 px-4 align-top">tổ tiên và chính nó</td></tr>
-<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">descendant-or-self::</code></td><td class="py-3 px-4 align-top">con cháu và chính nó</td></tr>
-</tbody>
-</table>
-</div>
-</section>
 <section id="exercises" class="scroll-mt-20 space-y-6">
-<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">6. Bài tập</h2>
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">5. Bài tập</h2>
 <div id="exercise-1" class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7 space-y-3">
 <h3 class="text-lg font-bold text-white">Bài 1: Ô nhập theo nhãn <span class="ml-1 text-sm font-normal text-slate-400">Dễ</span></h3>
 <p>Với HTML ở mục 2.1, viết XPath đi từ chữ <strong class="text-white">Email Address</strong> đến ô nhập.</p>
