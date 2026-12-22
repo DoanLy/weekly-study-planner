@@ -28,7 +28,12 @@ Ghi lại bối cảnh phiên làm việc gần nhất để phiên sau (ngườ
 
 ## Các việc đã hoàn thành (các phiên gần đây, mới nhất ở trên)
 
-### Dán vào Documents giữ nguyên định dạng, không thêm dòng trống (mới nhất, 2026-12-17)
+### Menu chuyển từ sidebar sang thanh ngang phía trên (mới nhất, 2026-12-22)
+- **`src/App.jsx`**: thay `<aside>` bằng `<header>`; bỏ nút thu gọn sidebar, nút hamburger và state `mobileMenuOpen`/`sidebarCollapsed`. Khung ngoài là cột cao `100dvh`, `main` tự cuộn.
+- **Responsive**: ≥1280px một hàng (từ 1536px có thêm ngày + số mục hoàn thành); 768–1279px menu xuống dòng riêng, tự wrap; mobile cuộn ngang, mục đang chọn tự vào giữa, chỉ hiện số mục hoàn thành (ẩn ngày).
+- **Verify** (ui-only 5174): 375/768/1280/1440/1920, bấm đủ 9 mục ở 375px không tràn ngang; `vite build` pass. Chưa thử trên điện thoại thật.
+
+### Dán vào Documents giữ nguyên định dạng, không thêm dòng trống (2026-12-17)
 - **Nguyên nhân**: ô soạn (`.rich-note-cell`) và khung xem (`.study-note-preview`) dùng `white-space: pre-wrap`, nên ký tự xuống dòng "ẩn" giữa các thẻ trong HTML copy từ web/ChatGPT/Google Docs/Word (trình duyệt vốn bỏ qua) hiện thành dòng trống.
 - **`src/pasteCleanup.js`**: `cleanPastedHtml` chỉ (1) bỏ script/style/meta/comment, (2) bỏ attribute `on*` và URL `javascript:`, (3) gộp khoảng trắng/xuống dòng trong text node như `white-space: normal` và bỏ khoảng trắng sát ranh giới khối. Không đụng thẻ, style, cỡ chữ, màu hay đoạn trống thật (`<p><br></p>`); bỏ qua `pre`, `code`, `textarea` và phần tử có inline `white-space: pre*`. Thay `sanitizePastedHtml` cũ (đã xoá). Dán chữ thường vẫn `insertText` nguyên văn.
 - **Người dùng KHÔNG muốn** nút "Dọn dòng trống thừa" hay việc tự gộp/bỏ đoạn trống: bản đầu có làm (commit f125826) rồi đã gỡ. Đừng thêm lại.

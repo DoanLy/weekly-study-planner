@@ -47,7 +47,6 @@ import {
   List,
   ListChecks,
   ListOrdered,
-  Menu,
   Mic,
   NotebookPen,
   Plus,
@@ -625,8 +624,7 @@ function App() {
   const [activeView, setActiveView] = useState('dashboard');
   const [currentDate, setCurrentDate] = useState(INITIAL_DATE);
   const [selectedDate, setSelectedDate] = useState(INITIAL_DATE);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const navRef = useRef(null);
   const [addModalOpen, setAddModalOpen] = useState(false);
   const [fullNoteTaskId, setFullNoteTaskId] = useState(null);
   const [fullNoteTaskDate, setFullNoteTaskDate] = useState('');
@@ -782,6 +780,17 @@ function App() {
     };
   }, []);
 
+  // Trên mobile thanh menu cuộn ngang: đưa mục đang chọn vào giữa.
+  useEffect(() => {
+    const nav = navRef.current;
+    const current = nav?.querySelector('[aria-current="page"]');
+    if (!current) return;
+    nav.scrollTo({
+      left: current.offsetLeft - (nav.clientWidth - current.offsetWidth) / 2,
+      behavior: 'smooth',
+    });
+  }, [activeView]);
+
   function showToast(message) {
     setToast(message);
     window.clearTimeout(showToast.timeoutId);
@@ -933,7 +942,6 @@ function App() {
     setSelectedDate(date);
     setCurrentDate(new Date(date.getFullYear(), date.getMonth(), 1));
     setActiveView(view);
-    setMobileMenuOpen(false);
   }
 
   function changeMonth(direction) {
@@ -1106,57 +1114,33 @@ function App() {
   ];
 
   return (
-    <div className="min-h-screen bg-cream font-sans text-ink-800 md:flex">
-      <aside
-        className={`sticky top-0 z-30 flex w-full shrink-0 flex-col border-b-[1.5px] border-ink-800/15 bg-paper transition-[width] duration-200 md:h-screen md:border-b-0 md:border-r-[1.5px] ${
-          sidebarCollapsed ? 'md:w-20' : 'md:w-64'
-        }`}
-      >
-        <div
-          className={`flex items-center justify-between gap-2 border-b-[1.5px] border-dashed border-ink-800/20 p-6 ${
-            sidebarCollapsed ? 'md:flex-col md:justify-center md:p-4' : ''
-          }`}
-        >
-          <div
-            className={`flex items-center gap-3 ${sidebarCollapsed ? 'md:justify-center' : ''}`}
-          >
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-[1.5px] border-ink-800 bg-teal-500 font-display text-xl font-bold text-white shadow-chip">
-              S
-            </div>
-            {!sidebarCollapsed && (
-              <div>
-                <h1 className="font-display text-lg font-bold leading-tight text-ink-900">
-                  Study<span className="marker">Flow</span>
-                </h1>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-ink-400">
-                  Planned Progress
-                </p>
-              </div>
-            )}
+    <div className="flex h-screen flex-col bg-cream font-sans text-ink-800 supports-[height:100dvh]:h-[100dvh]">
+      <header className="z-30 flex shrink-0 flex-wrap items-center gap-x-4 border-b-[1.5px] border-ink-800/15 bg-paper px-3 md:px-6">
+        <div className="order-1 flex items-center gap-2.5 py-2.5">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-[1.5px] border-ink-800 bg-teal-500 font-display text-lg font-bold text-white shadow-chip md:h-10 md:w-10">
+            S
           </div>
-          <button
-            type="button"
-            onClick={() => setSidebarCollapsed((collapsed) => !collapsed)}
-            className={`icon-btn hidden h-8 w-8 md:flex ${
-              sidebarCollapsed ? 'md:ml-0' : 'md:ml-auto'
-            }`}
-            aria-label={sidebarCollapsed ? 'Mở rộng menu' : 'Thu hẹp menu'}
-            title={sidebarCollapsed ? 'Mở rộng menu' : 'Thu hẹp menu'}
-          >
-            {sidebarCollapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
-          </button>
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen((open) => !open)}
-            className="icon-btn icon-btn-coral ml-auto h-9 w-9 md:hidden"
-            aria-label="Mở menu"
-          >
-            {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
-          </button>
+          <div>
+            <h1 className="font-display text-lg font-bold leading-tight text-ink-900">
+              Study<span className="marker">Flow</span>
+            </h1>
+            <p className="hidden text-[10px] font-bold uppercase tracking-wider text-ink-400 sm:block xl:hidden">
+              Planned Progress
+            </p>
+          </div>
+        </div>
+
+        <div className="order-2 ml-auto flex items-center gap-2.5 xl:order-3 xl:hidden 2xl:flex">
+          <p className="hidden text-xs font-extrabold text-ink-800 sm:block">{todayLabel}</p>
+          <p className="rounded-full border-[1.5px] border-ink-800 bg-sun-200 px-2.5 py-0.5 text-[10px] font-extrabold text-ink-900">
+            {globalCompleted} mục đã hoàn thành
+          </p>
         </div>
 
         <nav
-          className={`flex-grow flex-col gap-1.5 overflow-y-auto p-4 ${mobileMenuOpen ? 'flex' : 'hidden md:flex'}`}
+          ref={navRef}
+          aria-label="Menu chính"
+          className="relative order-3 -mx-3 flex w-[calc(100%+1.5rem)] gap-1 overflow-x-auto px-3 pb-2.5 pt-0.5 [scrollbar-width:none] md:mx-0 md:w-full md:flex-wrap md:justify-center md:overflow-visible md:px-0 xl:order-2 xl:w-auto xl:flex-1 xl:py-2.5 [&::-webkit-scrollbar]:hidden"
         >
           {navItems.map((item) => {
             const Icon = item.icon;
@@ -1165,35 +1149,18 @@ function App() {
               <button
                 key={item.id}
                 type="button"
-                onClick={() => {
-                  setActiveView(item.id);
-                  setMobileMenuOpen(false);
-                }}
-                title={sidebarCollapsed ? item.label : undefined}
-                className={`relative flex items-center gap-3 rounded-full border-[1.5px] px-3.5 py-2.5 text-sm font-extrabold transition-all ${
-                  sidebarCollapsed ? 'md:justify-center md:px-0' : ''
-                } ${
+                onClick={() => setActiveView(item.id)}
+                aria-current={active ? 'page' : undefined}
+                className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border-[1.5px] px-3 py-2 text-sm font-extrabold transition-all ${
                   active
                     ? 'border-ink-800 bg-teal-500 text-white shadow-chip'
                     : 'border-transparent text-ink-500 hover:border-ink-800/20 hover:bg-ink-50 hover:text-ink-800'
                 }`}
               >
-                <span
-                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-colors ${
-                    active ? 'bg-sun-300 text-ink-900' : 'text-ink-400'
-                  }`}
-                >
-                  <Icon size={16} />
-                </span>
-                <span className={sidebarCollapsed ? 'md:hidden' : ''}>
-                  {item.label}
-                </span>
+                <Icon size={16} className={active ? '' : 'text-ink-400'} />
+                <span>{item.label}</span>
                 {item.badge > 0 && (
-                  <span
-                    className={`ml-auto rounded-full border-[1.5px] border-ink-800 bg-coral-200 px-2 py-0.5 text-[10px] font-extrabold text-ink-900 ${
-                      sidebarCollapsed ? 'md:hidden' : ''
-                    }`}
-                  >
+                  <span className="rounded-full border-[1.5px] border-ink-800 bg-coral-200 px-1.5 text-[10px] font-extrabold text-ink-900">
                     {item.badge}
                   </span>
                 )}
@@ -1201,23 +1168,9 @@ function App() {
             );
           })}
         </nav>
+      </header>
 
-        {!sidebarCollapsed && (
-          <div className="hidden p-4 md:block">
-            <div className="card-dashed p-3 text-center">
-              <p className="text-[10px] font-extrabold uppercase tracking-wider text-ink-400">
-                Hôm nay là
-              </p>
-              <p className="mt-1 text-xs font-extrabold text-ink-800">{todayLabel}</p>
-              <p className="mt-1.5 inline-flex rounded-full border-[1.5px] border-ink-800 bg-sun-200 px-2.5 py-0.5 text-[10px] font-extrabold text-ink-900">
-                {globalCompleted} mục đã hoàn thành
-              </p>
-            </div>
-          </div>
-        )}
-      </aside>
-
-      <main className="h-screen flex-grow overflow-y-auto p-4 md:p-8">
+      <main className="min-h-0 flex-1 overflow-y-auto p-4 md:p-8">
         {activeView === 'dashboard' && (
           <DashboardView
             calendarCells={calendarCells}
