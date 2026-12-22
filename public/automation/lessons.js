@@ -4,6 +4,7 @@
 // Menu chưa có bài: chỉ ghi { group }, khi có bài thì thay bằng dòng đủ title và file.
 window.AUTOMATION_LESSONS = [
     { group: 'HTML', title: 'HTML và Web Element', file: 'html-selenium.html' },
+    { group: 'Locator/ XPath/ Css Selector', title: 'WebDriver, Driver và findElement', file: 'webdriver-findelement.html' },
     { group: 'Locator/ XPath/ Css Selector', title: 'Locator và XPath cơ bản', file: 'locator-basic.html' },
     { group: 'Locator/ XPath/ Css Selector', title: 'XPath: Hàm và Text', file: 'xpath-text.html' },
     { group: 'Locator/ XPath/ Css Selector', title: 'XPath: Điều kiện và vị trí', file: 'xpath-conditions.html' },

@@ -28,6 +28,12 @@ Ghi lại bối cảnh phiên làm việc gần nhất để phiên sau (ngườ
 
 ## Các việc đã hoàn thành (các phiên gần đây, mới nhất ở trên)
 
+### Automation: bài "WebDriver, Driver và findElement" (2026-12-22)
+
+- File mới `public/automation/webdriver-findelement.html`, đứng đầu menu "Locator/ XPath/ Css Selector" trong `lessons.js`.
+- Nguồn: `D:\CODE\LY THUYET JAVA\WebDriver, Driver và findElement.html`. Giữ nguyên nội dung và sơ đồ vàng, dùng khung chung, màu theo nền tối; CSS của bài lồng trong `article{}`.
+- Verify (ui-only): menu, 1024px và 375px không tràn ngang, console sạch.
+
 ### Automation: 6 bài trong menu "Locator/ XPath/ Css Selector" (2026-12-22)
 
 - Nguồn: phụ đề 6 video YouTube người dùng dán vào. File trong `public/automation`: `locator-basic.html`, `xpath-text.html`, `xpath-conditions.html`, `xpath-axes.html`, `css-selector.html`, `locator-tips.html`; khung lấy từ các bài Java (cùng style bài String).
