@@ -320,6 +320,16 @@ driver.<span class="tok-fn">findElement</span>(<span class="tok-type">By</span>.
 <p>Nhãn <strong class="text-white">Customer ID</strong> cố định, còn mã khách hàng sinh mới mỗi lần.</p>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;table</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;tr</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span>Customer ID<span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span>53920<span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/tr</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;tr</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span>Customer Name<span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span>Nguyen Van A<span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/tr</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/table</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">CustomerIdTest.java</span>
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
@@ -329,6 +339,24 @@ driver.<span class="tok-fn">findElement</span>(<span class="tok-type">By</span>.
 <section id="auto-pricing" class="scroll-mt-20 space-y-4">
 <h3 class="text-xl font-bold text-white">3.3 Nút trong bảng giá</h3>
 <p>Các gói đều có nút giống nhau, và trang có hai tab (theo tháng, theo năm) nên phải giới hạn trong tab đang xem.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;div</span> data-w-tab=<span class="tok-str">"Monthly plan"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;h2</span><span class="tok-kw">&gt;</span>Basic<span class="tok-kw">&lt;/h2</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;a</span> href=<span class="tok-str">"#"</span><span class="tok-kw">&gt;</span>Get started<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span> data-w-tab=<span class="tok-str">"Annual plan"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;h2</span><span class="tok-kw">&gt;</span>Basic<span class="tok-kw">&lt;/h2</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;a</span> href=<span class="tok-str">"#"</span><span class="tok-kw">&gt;</span>Get started<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">XPath</span>
@@ -341,6 +369,20 @@ driver.<span class="tok-fn">findElement</span>(<span class="tok-type">By</span>.
 </section>
 <section id="auto-book" class="scroll-mt-20 space-y-4">
 <h3 class="text-xl font-bold text-white">3.4 Lên nhiều cấp bằng ancestor</h3>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;div</span> class=<span class="tok-str">"product"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;a</span> href=<span class="tok-str">"#"</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span>Tên sách<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;a</span> href=<span class="tok-str">"#"</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Add to Cart<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">XPath</span>
@@ -361,7 +403,7 @@ driver.<span class="tok-fn">findElement</span>(<span class="tok-type">By</span>.
 <table class="w-full text-left text-sm border-collapse">
 <thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Sai</th><th class="py-3 px-4 font-semibold">Đúng</th><th class="py-3 px-4 font-semibold">Lý do</th></tr></thead>
 <tbody class="divide-y divide-[#2b313a]">
-<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">//input//parent::div</code></td><td class="py-3 px-4 align-top"><code class="inline-code">//input/parent::div</code></td><td class="py-3 px-4 align-top">Trước axis chỉ cần một dấu <code class="inline-code">/</code></td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">//input//parent::div</code></td><td class="py-3 px-4 align-top"><code class="inline-code">//input/parent::div</code></td><td class="py-3 px-4 align-top">Không sai cú pháp, nhưng <code class="inline-code">//</code> xét cả <code class="inline-code">input</code> và mọi node con cháu của nó rồi mới lấy cha, dễ ra thừa node</td></tr>
 <tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">preceding::label</code></td><td class="py-3 px-4 align-top"><code class="inline-code">parent::div/preceding-sibling::label</code></td><td class="py-3 px-4 align-top"><code class="inline-code">preceding</code> quét quá rộng</td></tr>
 <tr><td class="py-3 px-4 align-top font-semibold text-white">Bắt nút theo index</td><td class="py-3 px-4 align-top">Đi từ tên sản phẩm</td><td class="py-3 px-4 align-top">Vị trí hay thay đổi</td></tr>
 <tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">following-sibling::div</code> ra nhiều node</td><td class="py-3 px-4 align-top">Thêm <code class="inline-code">[@class='actions']</code></td><td class="py-3 px-4 align-top">Lọc đúng người em cần tìm</td></tr>

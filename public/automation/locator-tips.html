@@ -237,11 +237,13 @@ $(<span class="tok-str">"input#newsletter"</span>).<span class="tok-fn">val</spa
 <span class="font-mono font-medium">Console</span>
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code>document.<span class="tok-fn">querySelector</span>(<span class="tok-str">"button[title='Subscribe']"</span>).<span class="tok-fn">click</span>()
-$<span class="tok-fn">x</span>(<span class="tok-str">"//button[@title='Subscribe']"</span>)[<span class="tok-num">0</span>].<span class="tok-fn">click</span>()
-$(<span class="tok-str">"button.button"</span>).<span class="tok-fn">click</span>()      <span class="tok-com">// jQuery</span></code></pre>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// nút Subscribe trong trang mẫu của bài Locator và XPath cơ bản</span>
+document.<span class="tok-fn">querySelector</span>(<span class="tok-str">"#newsletter-form button"</span>).<span class="tok-fn">click</span>()
+$<span class="tok-fn">x</span>(<span class="tok-str">"//form[@id='newsletter-form']//button"</span>)[<span class="tok-num">0</span>].<span class="tok-fn">click</span>()
+$(<span class="tok-str">"#newsletter-form button"</span>).<span class="tok-fn">click</span>()      <span class="tok-com">// jQuery</span></code></pre>
 </div>
 <p>Đây là câu hỏi phỏng vấn hay gặp: click một nút chỉ bằng DevTools.</p>
+<p><strong class="text-white">Lưu ý:</strong> click bằng JavaScript không giống người dùng click: nút đang bị che hay bị ẩn vẫn click được, nên test có thể pass dù giao diện lỗi.</p>
 </section>
 <section id="selectorshub" class="scroll-mt-20 space-y-4">
 <h3 class="text-xl font-bold text-white">2.4 Extension SelectorsHub</h3>
@@ -259,6 +261,7 @@ $(<span class="tok-str">"button.button"</span>).<span class="tok-fn">click</span
 <section id="freeze" class="scroll-mt-20 space-y-4">
 <h3 class="text-xl font-bold text-white">3.1 Đóng băng trang bằng F8</h3>
 <ol class="list-decimal pl-5 space-y-1.5"><li>Mở DevTools, chuyển sang tab <strong class="text-white">Sources</strong> và bấm vào đó để con trỏ bàn phím ở DevTools.</li><li>Đưa chuột lên trang cho tooltip hoặc menu hiện ra.</li><li>Nhấn <code class="inline-code">F8</code> để tạm dừng script.</li><li>Sang tab <strong class="text-white">Elements</strong>, viết và kiểm tra locator.</li><li>Quay lại Sources và cho chạy tiếp.</li></ol>
+<p>Menu hiện bằng CSS <code class="inline-code">:hover</code> còn một cách khác: ở tab <strong class="text-white">Elements</strong> chọn element đang nhận hover, trong tab <strong class="text-white">Styles</strong> bấm <code class="inline-code">:hov</code> rồi tích <code class="inline-code">:hover</code>. Cách này không dùng được cho menu hiện bằng JavaScript.</p>
 </section>
 <section id="throttle" class="scroll-mt-20 space-y-4">
 <h3 class="text-xl font-bold text-white">3.2 Giả lập mạng chậm</h3>

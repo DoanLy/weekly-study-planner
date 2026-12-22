@@ -239,6 +239,18 @@
 //a[<span class="tok-kw">not</span>(<span class="tok-fn">starts-with</span>(@href,<span class="tok-str">'http'</span>))]</code></pre>
 </div>
 <p>Ví dụ thực tế: trang có hai loading icon cùng <code class="inline-code">class</code>, một cái luôn ẩn (<code class="inline-code">display: none</code>), một cái đang hiển thị có <code class="inline-code">style</code> chứa tọa độ thay đổi theo màn hình. Đừng bắt cứng tọa độ, hãy <strong class="text-white">dùng cái cố định để loại cái không cần</strong>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;div</span> class=<span class="tok-str">"raDiv"</span> style=<span class="tok-str">"display: none;"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;img</span> src=<span class="tok-str">"loading.gif"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span> class=<span class="tok-str">"raDiv"</span> style=<span class="tok-str">"top: 120px; left: 340px;"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;img</span> src=<span class="tok-str">"loading.gif"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
 </section>
 <section id="index-use" class="scroll-mt-20 space-y-4">
 <h3 class="text-xl font-bold text-white">2.3 Index: cùng cha và khác cha</h3>
@@ -320,7 +332,11 @@
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
 <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">List</span>&lt;<span class="tok-type">WebElement</span>&gt; products = driver.<span class="tok-fn">findElements</span>(<span class="tok-type">By</span>.<span class="tok-fn">xpath</span>(<span class="tok-str">"//h2[@class='product-name']/a"</span>));
-<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(products.<span class="tok-fn">size</span>());</code></pre>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(products.<span class="tok-fn">size</span>());
+
+<span class="tok-kw">for</span> (<span class="tok-type">WebElement</span> product : products) {
+    <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(product.<span class="tok-fn">getText</span>());
+}</code></pre>
 </div>
 </section>
 <section id="auto-index" class="scroll-mt-20 space-y-4">
@@ -390,7 +406,7 @@
 </div>
 <div id="exercise-2" class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7 space-y-3">
 <h3 class="text-lg font-bold text-white">Bài 2: Loại phần tử ẩn <span class="ml-1 text-sm font-normal text-slate-400">Trung bình</span></h3>
-<p>Viết XPath lấy <code class="inline-code">div</code> có class <code class="inline-code">raDiv</code> đang hiển thị, không dùng giá trị tọa độ.</p>
+<p>Với HTML ở mục 2.2, viết XPath lấy <code class="inline-code">div</code> có class <code class="inline-code">raDiv</code> đang hiển thị, không dùng giá trị tọa độ.</p>
 <details class="pt-4 border-t border-[#2b313a]">
 <summary>Gợi ý</summary>
 <div class="mt-3 space-y-3">

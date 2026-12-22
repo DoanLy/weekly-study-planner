@@ -28,6 +28,12 @@ Ghi lại bối cảnh phiên làm việc gần nhất để phiên sau (ngườ
 
 ## Các việc đã hoàn thành (các phiên gần đây, mới nhất ở trên)
 
+### Automation: sửa 5 bài XPath Text, Điều kiện, Axes, CSS Selector, Mẹo DevTools (2026-12-22)
+
+- Thêm HTML mẫu (Text bài tập 2, loading icon, Customer ID, bảng giá, ancestor), sửa vài tiêu đề và diễn đạt, cảnh báo click bằng JavaScript, Force state `:hover`.
+- Verify: XPath trên HTML mới của Text, Điều kiện, Axes đúng kết quả. Chưa chạy code Java.
+- Chưa làm: chuyển bài tập XPath Diner sang bài XPath.
+
 ### Automation: sửa bài "Locator và XPath cơ bản" (2026-12-22)
 
 - Sửa: lý do không dùng `*` (ví dụ `label` khớp `@id` là sai), HTML trùng `id`, ghi chú Copy XPath / Copy full XPath, code 3.1 dùng `By.id`.

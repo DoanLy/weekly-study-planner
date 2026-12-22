@@ -257,9 +257,9 @@ form#login-form         <span class="tok-com">/* viết tắt */</span>
 <span class="font-mono font-medium">CSS</span>
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code>div[class=<span class="tok-str">'account-login'</span>]
-div.account-login
-.account-login</code></pre>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code>div[class=<span class="tok-str">'account-login'</span>]   <span class="tok-com">/* class đúng bằng chuỗi này */</span>
+div.account-login              <span class="tok-com">/* có class này, dù còn class khác */</span>
+.account-login                 <span class="tok-com">/* như trên, không xét tên thẻ */</span></code></pre>
 </div>
 <p>Chỉ <code class="inline-code">id</code> và <code class="inline-code">class</code> có cách viết tắt. Khi <code class="inline-code">class</code> có <strong class="text-white">nhiều giá trị</strong> (ngăn nhau bằng khoảng trắng), mỗi giá trị là một dấu chấm.</p>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
@@ -321,7 +321,7 @@ input[id=<span class="tok-str">'email'</span>], input[name=<span class="tok-str"
 <table class="w-full text-left text-sm border-collapse">
 <thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Cú pháp</th><th class="py-3 px-4 font-semibold">Lấy</th></tr></thead>
 <tbody class="divide-y divide-[#2b313a]">
-<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">h2 + div</code></td><td class="py-3 px-4 align-top">đúng <strong class="text-white">một</strong> <code class="inline-code">div</code> đứng ngay sát sau <code class="inline-code">h2</code></td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">h2 + div</code></td><td class="py-3 px-4 align-top"><code class="inline-code">div</code> đứng ngay sát sau <code class="inline-code">h2</code>; thẻ sát sau không phải <code class="inline-code">div</code> thì không lấy gì</td></tr>
 <tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">h2 ~ div</code></td><td class="py-3 px-4 align-top"><strong class="text-white">mọi</strong> <code class="inline-code">div</code> là em phía sau <code class="inline-code">h2</code></td></tr>
 </tbody>
 </table>
@@ -388,7 +388,7 @@ input[id=<span class="tok-str">'email'</span>], input[name=<span class="tok-str"
 <tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">input[@id='email']</code></td><td class="py-3 px-4 align-top"><code class="inline-code">input[id='email']</code></td><td class="py-3 px-4 align-top">CSS không dùng <code class="inline-code">@</code></td></tr>
 <tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">div.col-1 new-users</code></td><td class="py-3 px-4 align-top"><code class="inline-code">div.col-1.new-users</code></td><td class="py-3 px-4 align-top">Khoảng trắng nghĩa là đi xuống con</td></tr>
 <tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">input.not([type='password'])</code></td><td class="py-3 px-4 align-top"><code class="inline-code">input:not([type='password'])</code></td><td class="py-3 px-4 align-top"><code class="inline-code">not</code> dùng dấu hai chấm</td></tr>
-<tr><td class="py-3 px-4 align-top font-semibold text-white">Form <code class="inline-code">&gt;</code> cho thẻ nằm sâu</td><td class="py-3 px-4 align-top">Dùng khoảng trắng</td><td class="py-3 px-4 align-top"><code class="inline-code">&gt;</code> chỉ đi một cấp</td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">form &gt; input</code> khi input nằm sâu</td><td class="py-3 px-4 align-top"><code class="inline-code">form input</code></td><td class="py-3 px-4 align-top"><code class="inline-code">&gt;</code> chỉ đi một cấp</td></tr>
 </tbody>
 </table>
 </div>
