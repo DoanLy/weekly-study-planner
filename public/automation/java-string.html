@@ -74,6 +74,20 @@
         }
         .exercise summary:hover { color: #ffffff; }
         .exercise summary:focus-visible { outline: 2px solid #61afef; outline-offset: 4px; border-radius: 4px; }
+        /* Menu trái: nhóm bài học 2 cấp, thu gọn/mở rộng được */
+        html { color-scheme: dark; }
+        .course-group summary { cursor: pointer; list-style: none; }
+        .course-group summary::-webkit-details-marker { display: none; }
+        .course-group .chevron { transition: transform .15s; }
+        .course-group[open] .chevron { transform: rotate(90deg); }
+        @media (min-width: 1024px) {
+            #sidebar { width: 16rem; padding-right: 1rem; }
+            html.sidebar-collapsed #sidebar { width: 3rem; padding-right: 0.5rem; }
+            html.sidebar-collapsed #sidebar .sidebar-body { display: none; }
+            html.sidebar-collapsed #sidebar .sidebar-head { justify-content: center; }
+            html.sidebar-collapsed #sidebarToggle svg { transform: rotate(180deg); }
+            html.sidebar-collapsed main { margin-left: auto; margin-right: auto; }
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-amber-500/30 selection:text-white">
@@ -100,27 +114,26 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row">
         
         <!-- Sidebar TOC -->
-        <aside id="sidebar" class="hidden lg:block lg:w-64 lg:shrink-0 lg:sticky lg:top-14 lg:h-[calc(100vh-3.5rem)] lg:overflow-y-auto py-8 pr-6 border-r border-[#2b313a]">
-            <nav class="space-y-0.5 text-sm" aria-label="Mục lục">
-                <a href="#concept" class="sidebar-link block py-1.5 pr-3 border-l-2 border-transparent hover:text-white hover:bg-[#1c2026] rounded-r transition pl-3 mt-2 font-semibold text-slate-200">1. Khái niệm</a>
-                <a href="#java-intro" class="sidebar-link block py-1.5 pr-3 border-l-2 border-transparent hover:text-white hover:bg-[#1c2026] rounded-r transition pl-6 text-slate-400">1.1 Bản chất của String</a>
-                <a href="#java-indexing" class="sidebar-link block py-1.5 pr-3 border-l-2 border-transparent hover:text-white hover:bg-[#1c2026] rounded-r transition pl-6 text-slate-400">1.2 Chỉ mục ký tự (Indexing)</a>
-                <a href="#usage" class="sidebar-link block py-1.5 pr-3 border-l-2 border-transparent hover:text-white hover:bg-[#1c2026] rounded-r transition pl-3 mt-2 font-semibold text-slate-200">2. Cách dùng</a>
-                <a href="#java-compare" class="sidebar-link block py-1.5 pr-3 border-l-2 border-transparent hover:text-white hover:bg-[#1c2026] rounded-r transition pl-6 text-slate-400">2.1 So sánh</a>
-                <a href="#java-search" class="sidebar-link block py-1.5 pr-3 border-l-2 border-transparent hover:text-white hover:bg-[#1c2026] rounded-r transition pl-6 text-slate-400">2.2 Kiểm tra nội dung</a>
-                <a href="#java-clean" class="sidebar-link block py-1.5 pr-3 border-l-2 border-transparent hover:text-white hover:bg-[#1c2026] rounded-r transition pl-6 text-slate-400">2.3 Làm sạch & cắt chuỗi</a>
-                <a href="#java-info" class="sidebar-link block py-1.5 pr-3 border-l-2 border-transparent hover:text-white hover:bg-[#1c2026] rounded-r transition pl-6 text-slate-400">2.4 Thông tin & chuyển đổi</a>
-                <a href="#application" class="sidebar-link block py-1.5 pr-3 border-l-2 border-transparent hover:text-white hover:bg-[#1c2026] rounded-r transition pl-3 mt-2 font-semibold text-slate-200">3. Ứng dụng trong Automation</a>
-                <a href="#mistakes" class="sidebar-link block py-1.5 pr-3 border-l-2 border-transparent hover:text-white hover:bg-[#1c2026] rounded-r transition pl-3 mt-2 font-semibold text-slate-200">4. Lỗi hay gặp</a>
-                <a href="#reference" class="sidebar-link block py-1.5 pr-3 border-l-2 border-transparent hover:text-white hover:bg-[#1c2026] rounded-r transition pl-3 mt-2 font-semibold text-slate-200">5. Bảng tra cứu hàm</a>
-                <a href="#ref-info" class="sidebar-link block py-1.5 pr-3 border-l-2 border-transparent hover:text-white hover:bg-[#1c2026] rounded-r transition pl-6 text-slate-400">5.1 Lấy thông tin</a>
-                <a href="#ref-check" class="sidebar-link block py-1.5 pr-3 border-l-2 border-transparent hover:text-white hover:bg-[#1c2026] rounded-r transition pl-6 text-slate-400">5.2 Kiểm tra và so sánh</a>
-                <a href="#ref-transform" class="sidebar-link block py-1.5 pr-3 border-l-2 border-transparent hover:text-white hover:bg-[#1c2026] rounded-r transition pl-6 text-slate-400">5.3 Cắt và biến đổi</a>
-                <a href="#ref-convert" class="sidebar-link block py-1.5 pr-3 border-l-2 border-transparent hover:text-white hover:bg-[#1c2026] rounded-r transition pl-6 text-slate-400">5.4 Chuyển kiểu</a>
-                <a href="#practice" class="sidebar-link block py-1.5 pr-3 border-l-2 border-transparent hover:text-white hover:bg-[#1c2026] rounded-r transition pl-3 mt-2 font-semibold text-slate-200">6. Bài tập</a>
-                <a href="#exercise-1" class="sidebar-link block py-1.5 pr-3 border-l-2 border-transparent hover:text-white hover:bg-[#1c2026] rounded-r transition pl-6 text-slate-400">Bài 1: Đếm ký tự in hoa</a>
-                <a href="#exercise-2" class="sidebar-link block py-1.5 pr-3 border-l-2 border-transparent hover:text-white hover:bg-[#1c2026] rounded-r transition pl-6 text-slate-400">Bài 2: Thao tác với chuỗi</a>
-            </nav>
+        <aside id="sidebar" class="hidden lg:block lg:shrink-0 lg:sticky lg:top-14 lg:h-[calc(100vh-3.5rem)] lg:overflow-y-auto py-4 border-r border-[#2b313a]">
+            <div class="sidebar-head flex items-center justify-between gap-2 mb-3">
+                <span class="sidebar-body px-3 text-xs font-bold uppercase tracking-wider text-slate-500">Bài học</span>
+                <button id="sidebarToggle" type="button" class="p-1.5 rounded-md text-slate-400 hover:bg-[#21252b] hover:text-white" aria-expanded="true" aria-label="Thu hẹp menu" title="Thu hẹp menu">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/></svg>
+                </button>
+            </div>
+            <div class="sidebar-body">
+                <nav class="text-sm" aria-label="Menu bài học">
+                    <details class="course-group" open>
+                        <summary class="flex items-center justify-between gap-2 py-2 px-3 rounded-md font-semibold text-slate-200 hover:bg-[#1c2026] hover:text-white">
+                            <span>Java Basic</span>
+                            <svg class="chevron w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                        </summary>
+                        <div class="mt-1 space-y-0.5">
+                            <a href="#" class="sidebar-link active block py-1.5 pr-3 pl-6 border-l-2 border-transparent rounded-r" aria-current="page">String</a>
+                        </div>
+                    </details>
+                </nav>
+            </div>
         </aside>
 
         <!-- Mobile Drawer Overlay -->
@@ -131,25 +144,16 @@
                     <span class="font-bold text-white">Mục lục bài học</span>
                     <button id="closeDrawerBtn" class="p-1.5 rounded-md text-slate-400 hover:bg-[#21252b] hover:text-white">✕</button>
                 </div>
-                <nav class="space-y-0.5 text-sm" aria-label="Mục lục">
-                    <a href="#concept" class="drawer-link block py-1.5 pr-3 rounded-md hover:bg-[#21252b] hover:text-white pl-3 mt-2 font-semibold text-slate-200">1. Khái niệm</a>
-                    <a href="#java-intro" class="drawer-link block py-1.5 pr-3 rounded-md hover:bg-[#21252b] hover:text-white pl-6 text-slate-400">1.1 Bản chất của String</a>
-                    <a href="#java-indexing" class="drawer-link block py-1.5 pr-3 rounded-md hover:bg-[#21252b] hover:text-white pl-6 text-slate-400">1.2 Chỉ mục ký tự (Indexing)</a>
-                    <a href="#usage" class="drawer-link block py-1.5 pr-3 rounded-md hover:bg-[#21252b] hover:text-white pl-3 mt-2 font-semibold text-slate-200">2. Cách dùng</a>
-                    <a href="#java-compare" class="drawer-link block py-1.5 pr-3 rounded-md hover:bg-[#21252b] hover:text-white pl-6 text-slate-400">2.1 So sánh</a>
-                    <a href="#java-search" class="drawer-link block py-1.5 pr-3 rounded-md hover:bg-[#21252b] hover:text-white pl-6 text-slate-400">2.2 Kiểm tra nội dung</a>
-                    <a href="#java-clean" class="drawer-link block py-1.5 pr-3 rounded-md hover:bg-[#21252b] hover:text-white pl-6 text-slate-400">2.3 Làm sạch & cắt chuỗi</a>
-                    <a href="#java-info" class="drawer-link block py-1.5 pr-3 rounded-md hover:bg-[#21252b] hover:text-white pl-6 text-slate-400">2.4 Thông tin & chuyển đổi</a>
-                    <a href="#application" class="drawer-link block py-1.5 pr-3 rounded-md hover:bg-[#21252b] hover:text-white pl-3 mt-2 font-semibold text-slate-200">3. Ứng dụng trong Automation</a>
-                    <a href="#mistakes" class="drawer-link block py-1.5 pr-3 rounded-md hover:bg-[#21252b] hover:text-white pl-3 mt-2 font-semibold text-slate-200">4. Lỗi hay gặp</a>
-                    <a href="#reference" class="drawer-link block py-1.5 pr-3 rounded-md hover:bg-[#21252b] hover:text-white pl-3 mt-2 font-semibold text-slate-200">5. Bảng tra cứu hàm</a>
-                    <a href="#ref-info" class="drawer-link block py-1.5 pr-3 rounded-md hover:bg-[#21252b] hover:text-white pl-6 text-slate-400">5.1 Lấy thông tin</a>
-                    <a href="#ref-check" class="drawer-link block py-1.5 pr-3 rounded-md hover:bg-[#21252b] hover:text-white pl-6 text-slate-400">5.2 Kiểm tra và so sánh</a>
-                    <a href="#ref-transform" class="drawer-link block py-1.5 pr-3 rounded-md hover:bg-[#21252b] hover:text-white pl-6 text-slate-400">5.3 Cắt và biến đổi</a>
-                    <a href="#ref-convert" class="drawer-link block py-1.5 pr-3 rounded-md hover:bg-[#21252b] hover:text-white pl-6 text-slate-400">5.4 Chuyển kiểu</a>
-                    <a href="#practice" class="drawer-link block py-1.5 pr-3 rounded-md hover:bg-[#21252b] hover:text-white pl-3 mt-2 font-semibold text-slate-200">6. Bài tập</a>
-                    <a href="#exercise-1" class="drawer-link block py-1.5 pr-3 rounded-md hover:bg-[#21252b] hover:text-white pl-6 text-slate-400">Bài 1: Đếm ký tự in hoa</a>
-                    <a href="#exercise-2" class="drawer-link block py-1.5 pr-3 rounded-md hover:bg-[#21252b] hover:text-white pl-6 text-slate-400">Bài 2: Thao tác với chuỗi</a>
+                <nav class="text-sm" aria-label="Menu bài học">
+                    <details class="course-group" open>
+                        <summary class="flex items-center justify-between gap-2 py-2 px-3 rounded-md font-semibold text-slate-200 hover:bg-[#1c2026] hover:text-white">
+                            <span>Java Basic</span>
+                            <svg class="chevron w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                        </summary>
+                        <div class="mt-1 space-y-0.5">
+                            <a href="#" class="sidebar-link drawer-link active block py-1.5 pr-3 pl-6 border-l-2 border-transparent rounded-r" aria-current="page">String</a>
+                        </div>
+                    </details>
                 </nav>
             </div>
         </div>
@@ -1092,24 +1096,26 @@ Số ký tự in hoa: 4</pre>
             link.addEventListener('click', () => toggleDrawer(false));
         });
 
-        const sections = document.querySelectorAll('main section[id], main [data-spy]');
-        const navLinks = document.querySelectorAll('.sidebar-link');
-
-        window.addEventListener('scroll', () => {
-            let current = '';
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop - 120;
-                if (window.scrollY >= sectionTop) {
-                    current = section.getAttribute('id');
-                }
-            });
-            navLinks.forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('href') === `#${current}`) {
-                    link.classList.add('active');
-                }
+        document.querySelectorAll('.sidebar-link').forEach(link => {
+            link.addEventListener('click', (event) => {
+                event.preventDefault();
+                window.scrollTo({ top: 0 });
             });
         });
+
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        function setSidebarCollapsed(collapsed) {
+            document.documentElement.classList.toggle('sidebar-collapsed', collapsed);
+            const label = collapsed ? 'Mở rộng menu' : 'Thu hẹp menu';
+            sidebarToggle.setAttribute('aria-expanded', String(!collapsed));
+            sidebarToggle.setAttribute('aria-label', label);
+            sidebarToggle.title = label;
+            try { localStorage.setItem('automation-sidebar-collapsed', collapsed ? '1' : ''); } catch (e) {}
+        }
+        sidebarToggle.addEventListener('click', () => {
+            setSidebarCollapsed(!document.documentElement.classList.contains('sidebar-collapsed'));
+        });
+        try { setSidebarCollapsed(localStorage.getItem('automation-sidebar-collapsed') === '1'); } catch (e) {}
     </script>
 </body>
 </html>

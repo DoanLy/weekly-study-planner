@@ -28,7 +28,13 @@ Ghi lại bối cảnh phiên làm việc gần nhất để phiên sau (ngườ
 
 ## Các việc đã hoàn thành (các phiên gần đây, mới nhất ở trên)
 
-### Sửa menu bị rớt Settings xuống hàng riêng (mới nhất, 2026-12-22)
+### Automation: menu trái 2 cấp, thu gọn được (mới nhất, 2026-12-22)
+- Sửa `public/automation/java-string.html` (**không còn là bản sao nguyên văn**, chép đè file gốc ở `D:` sẽ mất phần này).
+- Menu trái và drawer mobile chỉ còn 2 cấp `Java Basic` → `String` (bỏ mục lục theo heading + scroll spy, người dùng yêu cầu). Thêm bài mới: thêm link trong `.course-group` ở cả 2 nơi.
+- Desktop có nút thu gọn/mở rộng (lưu `localStorage` key `automation-sidebar-collapsed`); nhóm Java Basic gập được. `color-scheme: dark` để hết thanh cuộn trắng.
+- **Verify** (ui-only 5174): 1280px thu/mở/nhớ trạng thái, 375px drawer đúng 2 cấp.
+
+### Sửa menu bị rớt Settings xuống hàng riêng (2026-12-22)
 - Thêm Automation thành 10 mục nên một hàng bị tràn. Bố cục mới: mobile cuộn ngang; 768–1023px lưới 5×2; 1024–1279px logo một hàng, menu một hàng; từ 1280px tất cả một hàng. Icon ẩn ở 1024–1439px; ngày + số mục hoàn thành ở header chỉ hiện dưới 1280px hoặc từ 1800px.
 - Thêm mục menu mới thì phải đo lại các mốc trên.
 - **Verify** (ui-only 5174, đo DOM): 375/768/1024/1280/1366/1440/1800/1920 đúng số hàng, không tràn.
