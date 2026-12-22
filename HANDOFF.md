@@ -28,6 +28,14 @@ Ghi lại bối cảnh phiên làm việc gần nhất để phiên sau (ngườ
 
 ## Các việc đã hoàn thành (các phiên gần đây, mới nhất ở trên)
 
+### Automation: 6 bài trong menu "Locator/ XPath/ Css Selector" (2026-12-22)
+
+- Nguồn: phụ đề 6 video YouTube người dùng dán vào. File trong `public/automation`: `locator-basic.html`, `xpath-text.html`, `xpath-conditions.html`, `xpath-axes.html`, `css-selector.html`, `locator-tips.html`; khung lấy từ các bài Java (cùng style bài String).
+- Mỗi bài: Khái niệm, Cách dùng, Ứng dụng trong Automation, Lỗi hay gặp, Bảng tra cứu, Bài tập.
+- Code ví dụ phần lớn dựng lại từ lời giảng (phụ đề không có mã trên màn hình); HTML, id, class là minh họa, chưa thử trên trang demo thật.
+- Chỗ giảng viên nói chưa đúng đã sửa trong bài (vd `findElement` luôn lấy node đầu, XPath vẫn click được bằng JS trong Console). Phần ngoài lề (sách, chứng chỉ, domain) đã bỏ.
+- Verify (ui-only): cú pháp XPath/CSS trong khung code hợp lệ, menu, tìm kiếm, 375px không tràn ngang, console sạch. Chưa thử nút Sao chép.
+
 ### Automation: menu trái thu gọn mặc định (2026-12-22)
 
 - Người dùng báo lỗi: vừa mở là mọi menu bung ra. Giờ chỉ nhóm chứa bài đang xem được mở (`lesson-nav.js`); mũi tên thêm `shrink-0` để không bị bóp ở tên dài.

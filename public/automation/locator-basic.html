@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Locator và XPath cơ bản</title>
+    <meta name="claude:search" content="Bài học tiếng Việt về locator trong Selenium: 8 loại locator, relative locator, XPath tuyệt đối và tương đối, 4 điều kiện chọn locator tối ưu, đi từ node cha.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #121417;
+            color: #d1d5db;
+        }
+        code, pre {
+            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        }
+        /* Highlighting tokens similar to One Dark / screenshot */
+        .tok-kw { color: #c678dd; font-weight: 500; } /* Keyword */
+        .tok-str { color: #98c379; } /* String */
+        .tok-com { color: #6e7681; font-style: italic; } /* Comment */
+        .tok-fn { color: #e5c07b; font-weight: 500; } /* Method/Function */
+        .tok-num { color: #d19a66; } /* Number */
+        .tok-type { color: #61afef; } /* Class/Type */
+        
+        .inline-code {
+            background-color: #21252b;
+            color: #e5e7eb;
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.875em;
+            border: 1px solid #30363d;
+        }
+        /* Style Codelearn inline badge - Dark Mode */
+        .inline-code-pink {
+            background-color: rgba(244, 63, 94, 0.15);
+            color: #fb7185;
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+            font-weight: 500;
+            border: 1px solid rgba(244, 63, 94, 0.3);
+        }
+        /* Dark theme code block */
+        .dark-code-block {
+            background-color: #16191d;
+            color: #e5e7eb;
+            border: 1px solid #2b313a;
+            border-radius: 8px;
+        }
+        .dk-kw { color: #c678dd; }
+        .dk-type { color: #61afef; }
+        .dk-fn { color: #e5c07b; }
+        .dk-str { color: #98c379; }
+        .dk-num { color: #d19a66; }
+        .dk-op { color: #56b6c2; }
+        .dk-com { color: #6e7681; font-style: italic; }
+        .sidebar-link.active {
+            color: #ff7b72;
+            font-weight: 600;
+            border-left-color: #ff7b72;
+            background-color: rgba(255, 123, 114, 0.1);
+        }
+        /* Thẻ bài tập: Gợi ý / Code mẫu bấm để mở */
+        .exercise summary {
+            cursor: pointer;
+            color: #f1f5f9;
+            font-weight: 500;
+            width: 100%;
+            padding: 0.25rem 0;
+        }
+        .exercise summary:hover { color: #ffffff; }
+        .exercise summary:focus-visible { outline: 2px solid #61afef; outline-offset: 4px; border-radius: 4px; }
+        /* Menu trái: nhóm bài học 2 cấp, thu gọn/mở rộng được */
+        html { color-scheme: dark; }
+        .course-group summary { cursor: pointer; list-style: none; }
+        .course-group summary::-webkit-details-marker { display: none; }
+        .course-group .chevron { transition: transform .15s; }
+        .course-group[open] .chevron { transform: rotate(90deg); }
+        @media (min-width: 1024px) {
+            #sidebar { width: 15rem; padding-left: 0.75rem; padding-right: 0.75rem; }
+            html.sidebar-collapsed #sidebar { width: 3rem; padding-left: 0.375rem; padding-right: 0.375rem; }
+            html.sidebar-collapsed #sidebar .sidebar-body { display: none; }
+            html.sidebar-collapsed #sidebar .sidebar-head { justify-content: center; }
+            html.sidebar-collapsed #sidebarToggle svg { transform: rotate(180deg); }
+        }
+        /* Tóm tắt lý thuyết của một phương thức: Trả về + Lưu ý */
+        .method-info {
+            display: grid;
+            grid-template-columns: 7.5rem minmax(0, 1fr);
+            gap: 0.5rem 0.75rem;
+            font-size: 0.9375rem;
+        }
+        @media (max-width: 639px) {
+            .method-info { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+            .method-info dd { margin-bottom: 0.5rem; overflow-wrap: anywhere; }
+        }
+        .method-info dt { color: #8b949e; font-weight: 600; }
+        .method-info ul { list-style: disc; padding-left: 1.1rem; }
+        .method-info li + li { margin-top: 0.35rem; }
+        :is(#java-compare, #java-search, #java-clean, #java-info) .inline-code { border-color: transparent; padding: 0.05rem 0.3rem; }
+        .method-info li::marker { color: #6e7681; }
+        /* Bảng lỗi hay gặp: code dài tự xuống dòng thay vì đẩy bảng tràn ngang */
+        #mistakes table { table-layout: fixed; }
+        #mistakes th, #mistakes td { overflow-wrap: anywhere; }
+        /* Thanh tìm chữ trong bài: góc phải (mobile nằm trong header) */
+        #searchBar { position: sticky; top: 0; z-index: 30; display: flex; justify-content: flex-end; align-items: center; height: 3.5rem; padding: 0 1rem; background: #121417; }
+        @media (max-width: 1023px) {
+            #searchBar { position: fixed; right: 0; left: 3.75rem; z-index: 45; padding: 0 0.75rem 0 0; background: transparent; }
+        }
+        #searchBox { display: flex; align-items: center; gap: 0.25rem; width: 22rem; max-width: 100%; padding: 0.25rem 0.375rem 0.25rem 0.75rem; border: 1px solid #2b313a; border-radius: 8px; background: #16191d; }
+        #searchBox:focus-within { border-color: #61afef; }
+        #searchInput { flex: 1; min-width: 0; background: transparent; outline: none; font-size: 0.875rem; color: #e5e7eb; }
+        #searchInput::-webkit-search-cancel-button { display: none; }
+        #searchCount { font-size: 0.75rem; color: #8b949e; white-space: nowrap; }
+        #searchBox button { display: flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border-radius: 6px; color: #94a3b8; }
+        #searchBox button:hover:not(:disabled) { background: #21252b; color: #fff; }
+        #searchBox button:disabled { opacity: 0.35; }
+        #searchResults { position: absolute; top: calc(100% - 0.25rem); right: 1rem; width: 30rem; max-width: calc(100% - 1rem); max-height: 70vh; overflow-y: auto; padding: 0.375rem; border: 1px solid #2b313a; border-radius: 8px; background: #16191d; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5); font-size: 0.8125rem; }
+        @media (max-width: 1023px) { #searchResults { right: 0.75rem; } }
+        .search-heading { padding: 0.5rem 0.75rem 0.25rem; font-weight: 600; color: #e5e7eb; }
+        .search-row { display: block; width: 100%; padding: 0.375rem 0.75rem; border-radius: 6px; text-align: left; color: #cbd5e1; }
+        .search-row:hover, .search-row:focus-visible { background: #21252b; }
+        .search-mark { background: #5c4a12; color: #fff; border-radius: 2px; }
+        ::highlight(search) { background-color: #5c4a12; color: #fff; }
+        ::highlight(search-current) { background-color: #fbbf24; color: #111; }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-500/30 selection:text-white">
+
+    <!-- Top Header -->
+    <header class="lg:hidden sticky top-0 z-40 bg-[#121417]/95 backdrop-blur border-b border-[#2b313a]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-md text-slate-400 hover:bg-[#21252b] hover:text-white" aria-label="Mở mục lục">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="px-4 sm:px-6 lg:px-0 flex flex-col lg:flex-row">
+        
+        <!-- Sidebar TOC -->
+        <aside id="sidebar" class="hidden lg:block lg:shrink-0 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto py-4 border-r border-[#2b313a]">
+            <div class="sidebar-head flex items-center justify-between gap-2 mb-3">
+                <span class="sidebar-body px-3 text-xs font-bold uppercase tracking-wider text-slate-500">Bài học</span>
+                <button id="sidebarToggle" type="button" class="p-1.5 rounded-md text-slate-400 hover:bg-[#21252b] hover:text-white" aria-expanded="true" aria-label="Thu hẹp menu" title="Thu hẹp menu">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/></svg>
+                </button>
+            </div>
+            <div class="sidebar-body">
+                <nav class="text-sm" aria-label="Menu bài học" data-lesson-menu="sidebar"></nav>
+            </div>
+        </aside>
+
+        <!-- Mobile Drawer Overlay -->
+        <div id="mobileDrawer" class="fixed inset-0 z-50 hidden lg:hidden">
+            <div class="fixed inset-0 bg-black/70 backdrop-blur-sm" id="drawerBackdrop"></div>
+            <div class="fixed inset-y-0 left-0 w-72 bg-[#16191d] border-r border-[#2b313a] shadow-xl p-6 overflow-y-auto">
+                <div class="flex items-center justify-between mb-6">
+                    <span class="font-bold text-white">Mục lục bài học</span>
+                    <button id="closeDrawerBtn" class="p-1.5 rounded-md text-slate-400 hover:bg-[#21252b] hover:text-white">✕</button>
+                </div>
+                <nav class="text-sm" aria-label="Menu bài học" data-lesson-menu="drawer"></nav>
+            </div>
+        </div>
+
+        <!-- Cột nội dung: thanh tìm kiếm + bài viết -->
+        <div class="flex-1 min-w-0">
+        <div id="searchBar" role="search">
+            <div id="searchBox">
+                <input id="searchInput" type="search" placeholder="Tìm trong bài..." aria-label="Tìm trong bài" autocomplete="off" spellcheck="false">
+                <span id="searchCount" aria-live="polite"></span>
+                <button id="searchPrev" type="button" aria-label="Kết quả trước" title="Kết quả trước (Shift+Enter)" disabled>&uarr;</button>
+                <button id="searchNext" type="button" aria-label="Kết quả sau" title="Kết quả sau (Enter)" disabled>&darr;</button>
+                <button id="searchClear" type="button" aria-label="Xóa tìm kiếm" title="Xóa (Esc)">&times;</button>
+            </div>
+            <div id="searchResults" hidden></div>
+        </div>
+
+        <!-- Article Content -->
+        <main class="min-w-0 py-8 lg:pt-2 lg:px-10 max-w-4xl lg:mx-auto">
+            <article class="space-y-12 text-[16px] leading-relaxed text-slate-300">
+<div>
+<h1 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Locator và XPath cơ bản</h1>
+</div>
+
+<section id="concept" class="scroll-mt-20 space-y-6">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">1. Khái niệm</h2>
+<section id="locator-what" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">1.1 Locator là gì</h3>
+<p><strong class="text-white">Locator</strong> là cách chỉ cho Selenium biết cần thao tác với element nào trên trang. Selenium có <strong class="text-white">8 loại locator</strong> cơ bản, tạo từ lớp <code class="inline-code">By</code>.</p>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Locator</th><th class="py-3 px-4 font-semibold">Tìm theo</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">By.id</code></td><td class="py-3 px-4 align-top">thuộc tính <code class="inline-code">id</code></td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">By.name</code></td><td class="py-3 px-4 align-top">thuộc tính <code class="inline-code">name</code></td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">By.className</code></td><td class="py-3 px-4 align-top">một giá trị trong thuộc tính <code class="inline-code">class</code></td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">By.tagName</code></td><td class="py-3 px-4 align-top">tên thẻ</td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">By.linkText</code></td><td class="py-3 px-4 align-top">toàn bộ chữ của đường link</td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">By.partialLinkText</code></td><td class="py-3 px-4 align-top">một phần chữ của đường link</td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">By.cssSelector</code></td><td class="py-3 px-4 align-top">CSS selector</td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">By.xpath</code></td><td class="py-3 px-4 align-top">đường dẫn XPath</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="element-parts" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">1.2 Cấu tạo một element</h3>
+<p>Một element gồm <strong class="text-white">thẻ</strong> (tag), <strong class="text-white">thuộc tính</strong> (attribute) và <strong class="text-white">giá trị</strong> thuộc tính (value).</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> name=<span class="tok-str">"email"</span> id=<span class="tok-str">"email"</span> class=<span class="tok-str">"input-text"</span> title=<span class="tok-str">"Email Address"</span> required autofocus<span class="tok-kw">&gt;</span></code></pre>
+</div>
+<p>Ở ví dụ trên, <code class="inline-code">input</code> là thẻ; <code class="inline-code">type</code>, <code class="inline-code">name</code>, <code class="inline-code">id</code>, <code class="inline-code">class</code>, <code class="inline-code">title</code> là thuộc tính. <code class="inline-code">required</code> và <code class="inline-code">autofocus</code> là thuộc tính không cần giá trị.</p>
+</section>
+<section id="xpath-types" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">1.3 XPath tuyệt đối và XPath tương đối</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Tiêu chí</th><th class="py-3 px-4 font-semibold">Tuyệt đối (absolute)</th><th class="py-3 px-4 font-semibold">Tương đối (relative)</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 align-top font-semibold text-white">Cách đi</td><td class="py-3 px-4 align-top">Từ node đầu tiên <code class="inline-code">html</code>, không bỏ node nào</td><td class="py-3 px-4 align-top">Bắt đầu từ bất kỳ vị trí nào trên trang</td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white">Bắt đầu bằng</td><td class="py-3 px-4 align-top"><code class="inline-code">/html/...</code></td><td class="py-3 px-4 align-top"><code class="inline-code">//</code></td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white">Độ dài</td><td class="py-3 px-4 align-top">Rất dài</td><td class="py-3 px-4 align-top">Ngắn</td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white">Khi giao diện đổi</td><td class="py-3 px-4 align-top">Rất dễ hỏng vì phụ thuộc vị trí</td><td class="py-3 px-4 align-top">Ít bị ảnh hưởng</td></tr>
+</tbody>
+</table>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">XPath</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code>/html/body/div/div/header/div/div[<span class="tok-num">3</span>]/nav/ol/li[<span class="tok-num">1</span>]/a   <span class="tok-com">// tuyệt đối</span>
+//input[@id=<span class="tok-str">'email'</span>]                                  <span class="tok-com">// tương đối</span></code></pre>
+</div>
+<ul class="list-disc pl-5 space-y-1.5"><li>Một dấu <code class="inline-code">/</code> đi xuống <strong class="text-white">đúng một cấp</strong> (con trực tiếp). Hai dấu <code class="inline-code">//</code> đi xuống <strong class="text-white">nhiều cấp</strong> bất kỳ.</li><li>Số trong <code class="inline-code">[ ]</code> là thứ tự trong các thẻ cùng tên, cùng cha. <code class="inline-code">div[3]</code> là thẻ <code class="inline-code">div</code> thứ ba.</li><li>Khi chỉ nói "XPath", người ta mặc định là XPath tương đối.</li></ul>
+<div class="rounded-lg border border-[#5c4918] bg-[#2c2410] p-4 sm:p-5 flex gap-3.5">
+<div class="shrink-0 text-amber-400 mt-0.5"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg></div>
+<div class="min-w-0 text-sm text-[#f3e5ab] space-y-2"><p class="font-bold text-white">Không dùng XPath tuyệt đối trong dự án</p>
+<p>XPath tuyệt đối chạy nhanh vì chỉ đường từng bước, nhưng chỉ cần đổi bố cục là sai. Ví dụ hai khối <strong class="text-white">Login</strong> và <strong class="text-white">New Customers</strong> đổi chỗ trái phải: chức năng vẫn y nguyên nhưng <code class="inline-code">div[1]</code>, <code class="inline-code">div[2]</code> đã trỏ nhầm.</p></div>
+</div>
+</section>
+</section>
+<section id="usage" class="scroll-mt-20 space-y-6">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">2. Cách dùng</h2>
+<section id="syntax" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.1 Cú pháp chuẩn</h3>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">XPath</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code>//tagname[@attribute=<span class="tok-str">'value'</span>]
+//input[@name=<span class="tok-str">'login[username]'</span>]
+//input[@id=<span class="tok-str">'email'</span>]
+//input[@title=<span class="tok-str">'Email Address'</span>]</code></pre>
+</div>
+<p>CSS selector tương ứng của dạng đơn giản này là bỏ <code class="inline-code">//</code> và <code class="inline-code">@</code>: <code class="inline-code">input[id='email']</code>. Chi tiết ở bài <strong class="text-white">CSS Selector</strong>.</p>
+</section>
+<section id="devtools" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.2 Lấy và kiểm tra XPath trong DevTools</h3>
+<ol class="list-decimal pl-5 space-y-1.5"><li>Bấm chuột phải vào element, chọn <strong class="text-white">Inspect</strong>.</li><li>Ở tab <strong class="text-white">Elements</strong>, nhấn <code class="inline-code">Ctrl + F</code> để mở ô tìm kiếm.</li><li>Gõ XPath và xem số kết quả. <code class="inline-code">1 of 1</code> nghĩa là locator chỉ trỏ đến một node.</li></ol>
+<p>Có thể chuột phải vào node và chọn <strong class="text-white">Copy &gt; Copy XPath</strong> hoặc <strong class="text-white">Copy full XPath</strong> (luôn là tuyệt đối). Đây chỉ là gợi ý cơ bản: element có <code class="inline-code">id</code> thì ra ngắn, không có gì riêng thì ra rất dài.</p>
+</section>
+<section id="priority" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.3 Bốn điều kiện chọn locator</h3>
+<p>Áp dụng cho cả XPath và CSS selector, xét lần lượt từ trên xuống.</p>
+<ol class="list-decimal pl-5 space-y-1.5"><li><strong class="text-white">Duy nhất</strong>: chỉ ra đúng một node (<code class="inline-code">1 of 1</code>).</li><li><strong class="text-white">Có ý nghĩa</strong>: giá trị liên quan đến chức năng của element. <code class="inline-code">name='email'</code> đạt, <code class="inline-code">class='input-text'</code> không đạt.</li><li><strong class="text-white">Ưu tiên <code class="inline-code">id</code>, <code class="inline-code">class</code>, <code class="inline-code">name</code></strong>: đây cũng là các loại locator trực tiếp của Selenium.</li><li>Không có hoặc bị trùng cả ba thì dùng <strong class="text-white">thuộc tính bất kỳ</strong> thỏa điều kiện 1 và 2, ví dụ <code class="inline-code">title</code>.</li></ol>
+<div class="rounded-lg border border-blue-900/60 bg-blue-950/30 p-4 flex gap-3.5">
+<div class="shrink-0 text-blue-400 mt-0.5"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+<div class="min-w-0 text-sm text-blue-200 space-y-2"><p class="font-bold text-white">Vì sao phải duy nhất</p>
+<p><code class="inline-code">findElement</code> luôn lấy element <strong class="text-white">khớp đầu tiên</strong>. Nếu element bạn cần không phải cái đầu tiên thì bước đó thao tác nhầm. Một test case gồm nhiều bước, chỉ một locator sai là cả test case fail.</p></div>
+</div>
+<p>Ví dụ với ô email đăng nhập có các thuộc tính <code class="inline-code">type</code>, <code class="inline-code">autocorrect</code>, <code class="inline-code">spellcheck</code>, <code class="inline-code">name</code>, <code class="inline-code">value</code>, <code class="inline-code">id</code>, <code class="inline-code">class</code>, <code class="inline-code">title</code>: sau điều kiện 1 và 2 còn <code class="inline-code">name</code>, <code class="inline-code">id</code>, <code class="inline-code">title</code>; sau điều kiện 3 còn <code class="inline-code">name</code> và <code class="inline-code">id</code>, dùng cái nào cũng được.</p>
+</section>
+<section id="notes" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.4 Ba lưu ý khi viết</h3>
+<p><strong class="text-white">Không lấy trọn giá trị <code class="inline-code">href</code>.</strong> Mỗi môi trường (dev, testing, staging, production) có domain khác nhau, gắn cứng domain thì đổi môi trường là fail.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">XPath</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code>//a[@href=<span class="tok-str">'http://live.techpanda.org/index.php/about-magento-demo-store'</span>]   <span class="tok-com">// không nên</span>
+//a[<span class="tok-fn">contains</span>(@href,<span class="tok-str">'about-magento-demo-store'</span>)]                            <span class="tok-com">// nên</span></code></pre>
+</div>
+<p><strong class="text-white">Ghi rõ tên thẻ, không dùng <code class="inline-code">*</code>.</strong> <code class="inline-code">//*[@id='email']</code> có thể khớp cả <code class="inline-code">label</code> lẫn <code class="inline-code">input</code>, chạy chậm hơn và người đọc không biết đó là loại element nào.</p>
+<p><strong class="text-white">Dùng nháy đơn bên trong XPath.</strong> Chuỗi Java đã bọc bằng nháy kép.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">LocatorQuote.java</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">By</span>.<span class="tok-fn">xpath</span>(<span class="tok-str">"//input[@id=\"confirmation\"]"</span>);   <span class="tok-com">// khó đọc</span>
+<span class="tok-type">By</span>.<span class="tok-fn">xpath</span>(<span class="tok-str">"//input[@id='confirmation']"</span>);     <span class="tok-com">// nên dùng</span></code></pre>
+</div>
+</section>
+<section id="parent" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.5 Đi từ node cha</h3>
+<p>Dùng khi element cần tìm <strong class="text-white">trùng hoàn toàn thuộc tính</strong> với element khác. Lần ngược lên cha, ông, cụ đến node phân biệt được, rồi đi xuống.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;form</span> id=<span class="tok-str">"login-form"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;ul</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> name=<span class="tok-str">"email"</span> id=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/ul</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/form</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;form</span> id=<span class="tok-str">"newsletter-form"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> name=<span class="tok-str">"email"</span> id=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/form</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">XPath</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code>//input[@name=<span class="tok-str">'email'</span>]                          <span class="tok-com">// 2 node</span>
+//form[@id=<span class="tok-str">'login-form'</span>]//input[@name=<span class="tok-str">'email'</span>]  <span class="tok-com">// 1 node</span></code></pre>
+</div>
+<p>Ví dụ lấy câu thông báo sau khi thêm hàng vào giỏ: thẻ <code class="inline-code">span</code> chứa chữ không có thuộc tính nào, nên đi từ thẻ <code class="inline-code">li</code> phía trên nó.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">XPath</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code>//li[@class=<span class="tok-str">'success-msg'</span>]//span        <span class="tok-com">// span nằm sâu bao nhiêu cấp cũng được</span>
+//li[@class=<span class="tok-str">'success-msg'</span>]/ul/li/span   <span class="tok-com">// dùng / thì phải ghi đủ từng cấp</span></code></pre>
+</div>
+</section>
+<section id="relative" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.6 Relative Locator (Selenium 4)</h3>
+<p><strong class="text-white">Relative locator</strong> (friendly locator) tìm element theo <strong class="text-white">vị trí hiển thị</strong> so với một element đã biết. Đừng nhầm với XPath tương đối.</p>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Hàm</th><th class="py-3 px-4 font-semibold">Ý nghĩa</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">above()</code></td><td class="py-3 px-4 align-top">nằm trên</td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">below()</code></td><td class="py-3 px-4 align-top">nằm dưới</td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">toLeftOf()</code></td><td class="py-3 px-4 align-top">bên trái</td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">toRightOf()</code></td><td class="py-3 px-4 align-top">bên phải</td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">near()</code></td><td class="py-3 px-4 align-top">ở gần (mặc định trong khoảng 50px)</td></tr>
+</tbody>
+</table>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">RelativeLocatorDemo.java</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">import</span> <span class="tok-kw">static</span> org.openqa.selenium.support.locators.<span class="tok-type">RelativeLocator</span>.with;
+
+<span class="tok-com">// Ô input nằm dưới ô "school" và bên trái ô "price-to"</span>
+<span class="tok-type">By</span> target = <span class="tok-fn">with</span>(<span class="tok-type">By</span>.<span class="tok-fn">tagName</span>(<span class="tok-str">"input"</span>))
+        .<span class="tok-fn">below</span>(<span class="tok-type">By</span>.<span class="tok-fn">id</span>(<span class="tok-str">"school"</span>))
+        .<span class="tok-fn">toLeftOf</span>(<span class="tok-type">By</span>.<span class="tok-fn">id</span>(<span class="tok-str">"price-to"</span>));
+
+<span class="tok-type">String</span> name = driver.<span class="tok-fn">findElement</span>(target).<span class="tok-fn">getDomAttribute</span>(<span class="tok-str">"name"</span>);
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(name);</code></pre>
+</div>
+<p>Mỗi hàm nhận một <code class="inline-code">By</code> hoặc một <code class="inline-code">WebElement</code>, và có thể nối nhiều điều kiện. Cách này <strong class="text-white">ít dùng</strong> trong thực tế: ưu tiên lấy trực tiếp element, không được thì dùng XPath hoặc CSS. Nó có ích khi kiểm tra bố cục giao diện.</p>
+</section>
+</section>
+<section id="automation" class="scroll-mt-20 space-y-6">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">3. Ứng dụng trong Automation</h2>
+<section id="auto-use" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">3.1 Dùng locator trong test script</h3>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">LoginTest.java</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code>driver.<span class="tok-fn">findElement</span>(<span class="tok-type">By</span>.<span class="tok-fn">xpath</span>(<span class="tok-str">"//input[@id='email']"</span>)).<span class="tok-fn">sendKeys</span>(<span class="tok-str">"test@example.com"</span>);
+driver.<span class="tok-fn">findElement</span>(<span class="tok-type">By</span>.<span class="tok-fn">xpath</span>(<span class="tok-str">"//form[@id='login-form']//input[@name='login[password]']"</span>)).<span class="tok-fn">sendKeys</span>(<span class="tok-str">"123456"</span>);</code></pre>
+</div>
+</section>
+<section id="auto-change" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">3.2 Khi developer đổi giao diện</h3>
+<p>Developer xây ứng dụng theo nghiệp vụ, không theo automation test, nên tester bám theo <strong class="text-white">yêu cầu</strong>, không bám theo developer. Trong Scrum, thay đổi thường thành ticket và được bàn ở buổi planning, nên cả team biết trước.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li>Hay đổi: vị trí element, thêm bớt element, <code class="inline-code">class</code> (vì CSS bám vào đó). Ít đổi: <code class="inline-code">id</code>, <code class="inline-code">name</code>.</li><li>Chỉ đổi giao diện: cập nhật lại locator.</li><li>Đổi cả nghiệp vụ: sửa lại test case và các bước trong script.</li></ul>
+<div class="rounded-lg border border-blue-900/60 bg-blue-950/30 p-4 flex gap-3.5">
+<div class="shrink-0 text-blue-400 mt-0.5"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+<div class="min-w-0 text-sm text-blue-200 space-y-2"><p class="font-bold text-white">Thuộc tính sinh động</p>
+<p>Một số framework sinh <code class="inline-code">id</code>, <code class="inline-code">class</code> thay đổi mỗi lần build hoặc tải trang, không dùng nguyên giá trị đó. Xem <code class="inline-code">starts-with()</code> ở bài <strong class="text-white">XPath: Hàm và Text</strong>.</p></div>
+</div>
+</section>
+</section>
+<section id="mistakes" class="scroll-mt-20 space-y-6">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">4. Lỗi hay gặp</h2>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Sai</th><th class="py-3 px-4 font-semibold">Đúng</th><th class="py-3 px-4 font-semibold">Lý do</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 align-top font-semibold text-white">Copy full XPath vào code</td><td class="py-3 px-4 align-top"><code class="inline-code">//input[@id='email']</code></td><td class="py-3 px-4 align-top">Phụ thuộc vị trí, rất dễ hỏng</td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white">Locator ra nhiều node</td><td class="py-3 px-4 align-top">Lọc đến <code class="inline-code">1 of 1</code></td><td class="py-3 px-4 align-top"><code class="inline-code">findElement</code> lấy node đầu tiên</td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">//*[@id='email']</code></td><td class="py-3 px-4 align-top"><code class="inline-code">//input[@id='email']</code></td><td class="py-3 px-4 align-top">Ghi rõ tên thẻ</td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">href</code> có cả domain</td><td class="py-3 px-4 align-top"><code class="inline-code">contains(@href,'...')</code></td><td class="py-3 px-4 align-top">Chạy được trên mọi môi trường</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="reference" class="scroll-mt-20 space-y-6">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">5. Bảng tra cứu</h2>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Cú pháp</th><th class="py-3 px-4 font-semibold">Ý nghĩa</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">//tag</code></td><td class="py-3 px-4 align-top">mọi thẻ <code class="inline-code">tag</code> trên trang</td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">//tag[@a='v']</code></td><td class="py-3 px-4 align-top">thẻ có thuộc tính <code class="inline-code">a</code> bằng <code class="inline-code">v</code></td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">//cha/con</code></td><td class="py-3 px-4 align-top">con trực tiếp</td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">//cha//chau</code></td><td class="py-3 px-4 align-top">con cháu ở mọi cấp</td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">//tag[2]</code></td><td class="py-3 px-4 align-top">thẻ thứ hai trong cùng một cha</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="exercises" class="scroll-mt-20 space-y-6">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">6. Bài tập</h2>
+<div id="exercise-1" class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7 space-y-3">
+<h3 class="text-lg font-bold text-white">Bài 1: Lọc locator cho ô email <span class="ml-1 text-sm font-normal text-slate-400">Dễ</span></h3>
+<p>Mở một trang đăng nhập bất kỳ, liệt kê mọi XPath một thuộc tính cho ô email, ghi số node của từng cái rồi chọn theo bốn điều kiện.</p>
+<details class="pt-4 border-t border-[#2b313a]">
+<summary>Gợi ý</summary>
+<div class="mt-3 space-y-3">
+<p>Dùng <code class="inline-code">Ctrl + F</code> trong tab Elements để đếm node.</p>
+</div>
+</details>
+<details class="pt-4 border-t border-[#2b313a]">
+<summary>Code mẫu</summary>
+<div class="mt-3 space-y-3">
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">XPath</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code>//input[@name=<span class="tok-str">'login[username]'</span>]
+//input[@id=<span class="tok-str">'email'</span>]</code></pre>
+</div>
+</div>
+</details>
+</div>
+<div id="exercise-2" class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7 space-y-3">
+<h3 class="text-lg font-bold text-white">Bài 2: Phân biệt hai ô email <span class="ml-1 text-sm font-normal text-slate-400">Trung bình</span></h3>
+<p>Với đoạn HTML ở mục 2.5, viết XPath chỉ trỏ đến ô email của form đăng ký nhận tin.</p>
+<details class="pt-4 border-t border-[#2b313a]">
+<summary>Gợi ý</summary>
+<div class="mt-3 space-y-3">
+<p>Đi từ thẻ <code class="inline-code">form</code> phía trên.</p>
+</div>
+</details>
+<details class="pt-4 border-t border-[#2b313a]">
+<summary>Code mẫu</summary>
+<div class="mt-3 space-y-3">
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">XPath</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code>//form[@id=<span class="tok-str">'newsletter-form'</span>]//input[@name=<span class="tok-str">'email'</span>]</code></pre>
+</div>
+</div>
+</details>
+</div>
+</section>
+</article>
+        </main>
+        </div>
+    </div>
+
+    <script src="lessons.js"></script>
+    <script src="lesson-nav.js"></script>
+    <script>
+        function copyCode(button) {
+            const pre = button.closest('.code-box').querySelector('pre');
+            const text = pre.innerText;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                const original = button.innerText;
+                button.innerText = 'Đã chép!';
+                button.classList.add('text-green-600', 'font-medium');
+                setTimeout(() => {
+                    button.innerText = original;
+                    button.classList.remove('text-green-600', 'font-medium');
+                }, 1500);
+            } catch (err) {
+                button.innerText = 'Lỗi copy';
+            }
+            document.body.removeChild(textarea);
+        }
+
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        const drawerBackdrop = document.getElementById('drawerBackdrop');
+        const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+
+        function toggleDrawer(show) {
+            mobileDrawer.classList.toggle('hidden', !show);
+        }
+        mobileMenuBtn.addEventListener('click', () => toggleDrawer(true));
+        drawerBackdrop.addEventListener('click', () => toggleDrawer(false));
+        closeDrawerBtn.addEventListener('click', () => toggleDrawer(false));
+        document.querySelectorAll('.drawer-link').forEach(link => {
+            link.addEventListener('click', () => toggleDrawer(false));
+        });
+
+        document.querySelectorAll('.sidebar-link').forEach(link => {
+            link.addEventListener('click', (event) => {
+                if (!link.classList.contains('active')) return;
+                event.preventDefault();
+                window.scrollTo({ top: 0 });
+            });
+        });
+
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        function setSidebarCollapsed(collapsed) {
+            document.documentElement.classList.toggle('sidebar-collapsed', collapsed);
+            const label = collapsed ? 'Mở rộng menu' : 'Thu hẹp menu';
+            sidebarToggle.setAttribute('aria-expanded', String(!collapsed));
+            sidebarToggle.setAttribute('aria-label', label);
+            sidebarToggle.title = label;
+            try { localStorage.setItem('automation-sidebar-collapsed', collapsed ? '1' : ''); } catch (e) {}
+        }
+        sidebarToggle.addEventListener('click', () => {
+            setSidebarCollapsed(!document.documentElement.classList.contains('sidebar-collapsed'));
+        });
+        try { setSidebarCollapsed(localStorage.getItem('automation-sidebar-collapsed') === '1'); } catch (e) {}
+    </script>
+</body>
+</html>
