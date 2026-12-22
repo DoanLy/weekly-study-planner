@@ -28,7 +28,12 @@ Ghi lại bối cảnh phiên làm việc gần nhất để phiên sau (ngườ
 
 ## Các việc đã hoàn thành (các phiên gần đây, mới nhất ở trên)
 
-### Menu mới "Automation" sau Tasks (mới nhất, 2026-12-22)
+### Sửa menu bị rớt Settings xuống hàng riêng (mới nhất, 2026-12-22)
+- Thêm Automation thành 10 mục nên một hàng bị tràn. Bố cục mới: mobile cuộn ngang; 768–1023px lưới 5×2; 1024–1279px logo một hàng, menu một hàng; từ 1280px tất cả một hàng. Icon ẩn ở 1024–1439px; ngày + số mục hoàn thành ở header chỉ hiện dưới 1280px hoặc từ 1800px.
+- Thêm mục menu mới thì phải đo lại các mốc trên.
+- **Verify** (ui-only 5174, đo DOM): 375/768/1024/1280/1366/1440/1800/1920 đúng số hàng, không tràn.
+
+### Menu mới "Automation" sau Tasks (2026-12-22)
 - **Nội dung**: `public/automation/java-string.html` là bản sao nguyên văn file `D:\CODE\LY THUYET JAVA\String trong Java & Selenium — Lộ trình từ gốc đến thực chiến.html`. Người dùng muốn giữ đúng UI của file, nên `App.jsx` nhúng bằng `<iframe>` (main bỏ padding ở view này), không viết lại thành React. Cập nhật bài = chép đè file.
 - File tải Tailwind CDN + Google Fonts nên cần mạng. Chuyển menu rồi quay lại thì bài về đầu trang. Chưa gắn tra từ.
 - Menu mobile đổi sang cuộn tức thời (`behavior: 'auto'`) vì cuộn mượt không chạy khi mở Automation.

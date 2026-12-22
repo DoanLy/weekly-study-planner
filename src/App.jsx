@@ -1131,7 +1131,7 @@ function App() {
           </div>
         </div>
 
-        <div className="order-2 ml-auto flex items-center gap-2.5 xl:order-3 xl:hidden 2xl:flex">
+        <div className="order-2 ml-auto flex items-center gap-2.5 xl:order-3 xl:hidden min-[1800px]:flex">
           <p className="hidden text-xs font-extrabold text-ink-800 sm:block">{todayLabel}</p>
           <p className="rounded-full border-[1.5px] border-ink-800 bg-sun-200 px-2.5 py-0.5 text-[10px] font-extrabold text-ink-900">
             {globalCompleted} mục đã hoàn thành
@@ -1141,7 +1141,7 @@ function App() {
         <nav
           ref={navRef}
           aria-label="Menu chính"
-          className="relative order-3 -mx-3 flex w-[calc(100%+1.5rem)] gap-1 overflow-x-auto px-3 pb-2.5 pt-0.5 [scrollbar-width:none] md:mx-0 md:w-full md:flex-wrap md:justify-center md:overflow-visible md:px-0 xl:order-2 xl:w-auto xl:flex-1 xl:py-2.5 [&::-webkit-scrollbar]:hidden"
+          className="relative order-3 -mx-3 flex w-[calc(100%+1.5rem)] gap-1 overflow-x-auto px-3 pb-2.5 pt-0.5 [scrollbar-width:none] md:mx-0 md:grid md:w-full md:grid-cols-5 md:overflow-visible md:px-0 lg:flex lg:overflow-x-auto lg:[justify-content:safe_center] xl:order-2 xl:w-auto xl:min-w-0 xl:flex-1 xl:py-2.5 [&::-webkit-scrollbar]:hidden"
         >
           {navItems.map((item) => {
             const Icon = item.icon;
@@ -1152,13 +1152,16 @@ function App() {
                 type="button"
                 onClick={() => setActiveView(item.id)}
                 aria-current={active ? 'page' : undefined}
-                className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border-[1.5px] px-3 py-2 text-sm font-extrabold transition-all ${
+                className={`flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border-[1.5px] px-3 py-2 text-sm font-extrabold transition-all ${
                   active
                     ? 'border-ink-800 bg-teal-500 text-white shadow-chip'
                     : 'border-transparent text-ink-500 hover:border-ink-800/20 hover:bg-ink-50 hover:text-ink-800'
                 }`}
               >
-                <Icon size={16} className={active ? '' : 'text-ink-400'} />
+                <Icon
+                  size={16}
+                  className={`shrink-0 lg:hidden min-[1440px]:block ${active ? '' : 'text-ink-400'}`}
+                />
                 <span>{item.label}</span>
                 {item.badge > 0 && (
                   <span className="rounded-full border-[1.5px] border-ink-800 bg-coral-200 px-1.5 text-[10px] font-extrabold text-ink-900">
