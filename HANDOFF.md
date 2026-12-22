@@ -28,6 +28,10 @@ Ghi lại bối cảnh phiên làm việc gần nhất để phiên sau (ngườ
 
 ## Các việc đã hoàn thành (các phiên gần đây, mới nhất ở trên)
 
+### Automation: chỉnh bài "Cách locator" theo review (2026-12-22)
+
+- `locator-syntax.html`: thêm màu cho tiêu đề, đề mục con, code (khung code giữ màu xám như các bài khác); bỏ in đậm trong đoạn lý thuyết; bỏ mục "Cú pháp chung và trang mẫu" (cả HTML mẫu), còn 5 mục.
+
 ### Automation: bài "Cách locator" (2026-12-22)
 
 - File mới `public/automation/locator-syntax.html`, đứng thứ hai trong menu "Locator/ XPath/ Css Selector" (`lessons.js`). Tổng hợp cú pháp By, CSS, XPath, Relative Locator, mỗi cách có ví dụ.
