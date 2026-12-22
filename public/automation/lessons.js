@@ -2,5 +2,7 @@
 // (chép từ java-string.html, đổi phần <article>) rồi thêm một dòng vào đây.
 // Menu bên trái và ô tìm kiếm đều đọc từ danh sách này.
 window.AUTOMATION_LESSONS = [
+    { group: 'Java Basic', title: 'Biến, Kiểu dữ liệu & Toán tử', file: 'java-variables.html' },
+    { group: 'Java Basic', title: 'Câu lệnh điều kiện', file: 'java-conditions.html' },
     { group: 'Java Basic', title: 'String', file: 'java-string.html' }
 ];

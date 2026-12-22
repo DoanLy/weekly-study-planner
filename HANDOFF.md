@@ -28,6 +28,17 @@ Ghi lại bối cảnh phiên làm việc gần nhất để phiên sau (ngườ
 
 ## Các việc đã hoàn thành (các phiên gần đây, mới nhất ở trên)
 
+### Automation: bài "Câu lệnh điều kiện" (2026-12-22)
+
+- File mới `public/automation/java-conditions.html`, thêm vào `lessons.js` giữa bài Biến và bài String.
+- Nội dung từ sub buổi "biểu thức điều kiện" cộng phần lý thuyết bổ sung (switch, so sánh `==`/`equals`). Ngưỡng điểm chữ A/B/C/D lấy theo sub nghe được, chờ người dùng xác nhận.
+- Người dùng đã preview và đồng ý push (cả bài Biến).
+
+### Automation: bài "Biến, Kiểu dữ liệu & Toán tử" (2026-12-22)
+- `public/automation/java-variables.html` (mới) dùng lại khung của `java-string.html`; thêm vào đầu nhóm Java Basic trong `lessons.js` (menu + tìm kiếm tự nhận). Nội dung biên tập từ sub YouTube người dùng gửi, có bổ sung lý thuyết.
+- Bài tập 5 chưa có code mẫu (sub không có). Bài 1 dùng 7.5 × 3.8 vì sub nghe không rõ, chờ người dùng xác nhận.
+- **Verify** (ui-only): desktop + 375px, menu, tìm kiếm cả 2 bài, console sạch. Chưa biên dịch thử code Java.
+
 ### Automation: tìm kiếm mọi bài (mới nhất, 2026-12-22)
 - Danh sách bài ở `public/automation/lessons.js`; menu trái và tìm kiếm ở `public/automation/lesson-nav.js` (thay cho script nằm trong HTML mô tả ở mục dưới).
 - **Thêm bài mới**: chép `java-string.html`, đổi `<title>` và `<article>`, thêm một dòng vào `lessons.js`. Tìm kiếm chỉ đọc chữ trong `<article>`.

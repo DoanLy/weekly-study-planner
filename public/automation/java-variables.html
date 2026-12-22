@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biến, Kiểu dữ liệu & Toán tử trong Java</title>
+    <meta name="claude:search" content="Bài học tiếng Việt về biến, kiểu dữ liệu, ép kiểu và toán tử trong Java, kèm ví dụ Selenium và bài tập.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #121417;
+            color: #d1d5db;
+        }
+        code, pre {
+            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        }
+        /* Highlighting tokens similar to One Dark / screenshot */
+        .tok-kw { color: #c678dd; font-weight: 500; } /* Keyword */
+        .tok-str { color: #98c379; } /* String */
+        .tok-com { color: #6e7681; font-style: italic; } /* Comment */
+        .tok-fn { color: #e5c07b; font-weight: 500; } /* Method/Function */
+        .tok-num { color: #d19a66; } /* Number */
+        .tok-type { color: #61afef; } /* Class/Type */
+        
+        .inline-code {
+            background-color: #21252b;
+            color: #e5e7eb;
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.875em;
+            border: 1px solid #30363d;
+        }
+        /* Style Codelearn inline badge - Dark Mode */
+        .inline-code-pink {
+            background-color: rgba(244, 63, 94, 0.15);
+            color: #fb7185;
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+            font-weight: 500;
+            border: 1px solid rgba(244, 63, 94, 0.3);
+        }
+        /* Dark theme code block */
+        .dark-code-block {
+            background-color: #16191d;
+            color: #e5e7eb;
+            border: 1px solid #2b313a;
+            border-radius: 8px;
+        }
+        .dk-kw { color: #c678dd; }
+        .dk-type { color: #61afef; }
+        .dk-fn { color: #e5c07b; }
+        .dk-str { color: #98c379; }
+        .dk-num { color: #d19a66; }
+        .dk-op { color: #56b6c2; }
+        .dk-com { color: #6e7681; font-style: italic; }
+        .sidebar-link.active {
+            color: #ff7b72;
+            font-weight: 600;
+            border-left-color: #ff7b72;
+            background-color: rgba(255, 123, 114, 0.1);
+        }
+        /* Thẻ bài tập: Gợi ý / Code mẫu bấm để mở */
+        .exercise summary {
+            cursor: pointer;
+            color: #f1f5f9;
+            font-weight: 500;
+            width: 100%;
+            padding: 0.25rem 0;
+        }
+        .exercise summary:hover { color: #ffffff; }
+        .exercise summary:focus-visible { outline: 2px solid #61afef; outline-offset: 4px; border-radius: 4px; }
+        /* Menu trái: nhóm bài học 2 cấp, thu gọn/mở rộng được */
+        html { color-scheme: dark; }
+        .course-group summary { cursor: pointer; list-style: none; }
+        .course-group summary::-webkit-details-marker { display: none; }
+        .course-group .chevron { transition: transform .15s; }
+        .course-group[open] .chevron { transform: rotate(90deg); }
+        @media (min-width: 1024px) {
+            #sidebar { width: 15rem; padding-left: 0.75rem; padding-right: 0.75rem; }
+            html.sidebar-collapsed #sidebar { width: 3rem; padding-left: 0.375rem; padding-right: 0.375rem; }
+            html.sidebar-collapsed #sidebar .sidebar-body { display: none; }
+            html.sidebar-collapsed #sidebar .sidebar-head { justify-content: center; }
+            html.sidebar-collapsed #sidebarToggle svg { transform: rotate(180deg); }
+        }
+        /* Tóm tắt lý thuyết của một phương thức: Trả về + Lưu ý */
+        .method-info {
+            display: grid;
+            grid-template-columns: 7.5rem minmax(0, 1fr);
+            gap: 0.5rem 0.75rem;
+            font-size: 0.9375rem;
+        }
+        @media (max-width: 639px) {
+            .method-info { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+            .method-info dd { margin-bottom: 0.5rem; overflow-wrap: anywhere; }
+        }
+        .method-info dt { color: #8b949e; font-weight: 600; }
+        .method-info ul { list-style: disc; padding-left: 1.1rem; }
+        .method-info li + li { margin-top: 0.35rem; }
+        :is(#java-compare, #java-search, #java-clean, #java-info) .inline-code { border-color: transparent; padding: 0.05rem 0.3rem; }
+        .method-info li::marker { color: #6e7681; }
+        /* Bảng lỗi hay gặp: code dài tự xuống dòng thay vì đẩy bảng tràn ngang */
+        #mistakes table { table-layout: fixed; }
+        #mistakes th, #mistakes td { overflow-wrap: anywhere; }
+        /* Thanh tìm chữ trong bài: góc phải (mobile nằm trong header) */
+        #searchBar { position: sticky; top: 0; z-index: 30; display: flex; justify-content: flex-end; align-items: center; height: 3.5rem; padding: 0 1rem; background: #121417; }
+        @media (max-width: 1023px) {
+            #searchBar { position: fixed; right: 0; left: 3.75rem; z-index: 45; padding: 0 0.75rem 0 0; background: transparent; }
+        }
+        #searchBox { display: flex; align-items: center; gap: 0.25rem; width: 22rem; max-width: 100%; padding: 0.25rem 0.375rem 0.25rem 0.75rem; border: 1px solid #2b313a; border-radius: 8px; background: #16191d; }
+        #searchBox:focus-within { border-color: #61afef; }
+        #searchInput { flex: 1; min-width: 0; background: transparent; outline: none; font-size: 0.875rem; color: #e5e7eb; }
+        #searchInput::-webkit-search-cancel-button { display: none; }
+        #searchCount { font-size: 0.75rem; color: #8b949e; white-space: nowrap; }
+        #searchBox button { display: flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border-radius: 6px; color: #94a3b8; }
+        #searchBox button:hover:not(:disabled) { background: #21252b; color: #fff; }
+        #searchBox button:disabled { opacity: 0.35; }
+        #searchResults { position: absolute; top: calc(100% - 0.25rem); right: 1rem; width: 30rem; max-width: calc(100% - 1rem); max-height: 70vh; overflow-y: auto; padding: 0.375rem; border: 1px solid #2b313a; border-radius: 8px; background: #16191d; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5); font-size: 0.8125rem; }
+        @media (max-width: 1023px) { #searchResults { right: 0.75rem; } }
+        .search-heading { padding: 0.5rem 0.75rem 0.25rem; font-weight: 600; color: #e5e7eb; }
+        .search-row { display: block; width: 100%; padding: 0.375rem 0.75rem; border-radius: 6px; text-align: left; color: #cbd5e1; }
+        .search-row:hover, .search-row:focus-visible { background: #21252b; }
+        .search-mark { background: #5c4a12; color: #fff; border-radius: 2px; }
+        ::highlight(search) { background-color: #5c4a12; color: #fff; }
+        ::highlight(search-current) { background-color: #fbbf24; color: #111; }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-500/30 selection:text-white">
+
+    <!-- Top Header -->
+    <header class="lg:hidden sticky top-0 z-40 bg-[#121417]/95 backdrop-blur border-b border-[#2b313a]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-md text-slate-400 hover:bg-[#21252b] hover:text-white" aria-label="Mở mục lục">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="px-4 sm:px-6 lg:px-0 flex flex-col lg:flex-row">
+        
+        <!-- Sidebar TOC -->
+        <aside id="sidebar" class="hidden lg:block lg:shrink-0 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto py-4 border-r border-[#2b313a]">
+            <div class="sidebar-head flex items-center justify-between gap-2 mb-3">
+                <span class="sidebar-body px-3 text-xs font-bold uppercase tracking-wider text-slate-500">Bài học</span>
+                <button id="sidebarToggle" type="button" class="p-1.5 rounded-md text-slate-400 hover:bg-[#21252b] hover:text-white" aria-expanded="true" aria-label="Thu hẹp menu" title="Thu hẹp menu">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/></svg>
+                </button>
+            </div>
+            <div class="sidebar-body">
+                <nav class="text-sm" aria-label="Menu bài học" data-lesson-menu="sidebar"></nav>
+            </div>
+        </aside>
+
+        <!-- Mobile Drawer Overlay -->
+        <div id="mobileDrawer" class="fixed inset-0 z-50 hidden lg:hidden">
+            <div class="fixed inset-0 bg-black/70 backdrop-blur-sm" id="drawerBackdrop"></div>
+            <div class="fixed inset-y-0 left-0 w-72 bg-[#16191d] border-r border-[#2b313a] shadow-xl p-6 overflow-y-auto">
+                <div class="flex items-center justify-between mb-6">
+                    <span class="font-bold text-white">Mục lục bài học</span>
+                    <button id="closeDrawerBtn" class="p-1.5 rounded-md text-slate-400 hover:bg-[#21252b] hover:text-white">✕</button>
+                </div>
+                <nav class="text-sm" aria-label="Menu bài học" data-lesson-menu="drawer"></nav>
+            </div>
+        </div>
+
+        <!-- Cột nội dung: thanh tìm kiếm + bài viết -->
+        <div class="flex-1 min-w-0">
+        <div id="searchBar" role="search">
+            <div id="searchBox">
+                <input id="searchInput" type="search" placeholder="Tìm trong bài..." aria-label="Tìm trong bài" autocomplete="off" spellcheck="false">
+                <span id="searchCount" aria-live="polite"></span>
+                <button id="searchPrev" type="button" aria-label="Kết quả trước" title="Kết quả trước (Shift+Enter)" disabled>&uarr;</button>
+                <button id="searchNext" type="button" aria-label="Kết quả sau" title="Kết quả sau (Enter)" disabled>&darr;</button>
+                <button id="searchClear" type="button" aria-label="Xóa tìm kiếm" title="Xóa (Esc)">&times;</button>
+            </div>
+            <div id="searchResults" hidden></div>
+        </div>
+
+        <!-- Article Content -->
+        <main class="min-w-0 py-8 lg:pt-2 lg:px-10 max-w-4xl lg:mx-auto">
+            <article class="space-y-12 text-[16px] leading-relaxed text-slate-300">
+<div>
+<h1 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Biến, Kiểu dữ liệu & Toán tử trong Java</h1>
+</div>
+
+<section id="concept" class="scroll-mt-20 space-y-10">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">1. Khái niệm</h2>
+<section id="var-declare" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">1.1 Biến và cách khai báo</h3>
+<p><strong class="text-white">Biến (variable)</strong> là một vùng nhớ được đặt tên, dùng để lưu giá trị trong lúc chương trình chạy. Muốn dùng biến, bạn khai báo <strong class="text-white">kiểu dữ liệu</strong>, <strong class="text-white">tên biến</strong> và (nếu cần) <strong class="text-white">giá trị khởi tạo</strong>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Ví dụ</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// kiểuDữLiệu tênBiến = giáTrị;</span>
+<span class="tok-kw">int</span> studentNumber = <span class="tok-num">10</span>;
+<span class="tok-type">String</span> studentName = <span class="tok-str">"Nguyễn Văn A"</span>;</code></pre>
+</div>
+<p>Đặt tên biến theo đúng ý nghĩa của dữ liệu (<code class="inline-code">studentName</code>, <code class="inline-code">studentNumber</code>), viết theo kiểu <strong class="text-white">camelCase</strong>: chữ đầu viết thường, các từ sau viết hoa chữ cái đầu.</p>
+</section>
+<section id="var-scope" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">1.2 Biến toàn cục, biến cục bộ và static</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Tiêu chí</th><th class="py-3 px-4 font-semibold">Biến toàn cục (instance)</th><th class="py-3 px-4 font-semibold">Biến cục bộ (local)</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 font-semibold text-white">Khai báo ở đâu</td><td class="py-3 px-4">Trong class, ngoài mọi phương thức</td><td class="py-3 px-4">Trong phương thức hoặc khối lệnh, ví dụ <code class="inline-code">main</code></td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">Phạm vi dùng</td><td class="py-3 px-4">Các phương thức trong class</td><td class="py-3 px-4">Chỉ trong phương thức hoặc khối lệnh đó</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">Giá trị mặc định</td><td class="py-3 px-4">Có, ví dụ <code class="inline-code">int</code> là <code class="inline-code">0</code></td><td class="py-3 px-4">Không có, phải gán trước khi dùng</td></tr>
+</tbody>
+</table>
+</div>
+<p><code class="inline-code">main</code> là phương thức <code class="inline-code">static</code> nên <strong class="text-white">không gọi trực tiếp được</strong> biến không <code class="inline-code">static</code>. Có hai cách: khai báo biến là <code class="inline-code">static</code>, hoặc tạo một đối tượng của class rồi truy cập qua đối tượng đó.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono">VariableDemo.java</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">public</span> <span class="tok-kw">class</span> <span class="tok-type">VariableDemo</span> {
+    <span class="tok-kw">int</span> studentNumber;                 <span class="tok-com">// biến toàn cục (instance)</span>
+    <span class="tok-kw">static</span> <span class="tok-type">String</span> school = <span class="tok-str">"Java"</span>;     <span class="tok-com">// biến static</span>
+
+    <span class="tok-kw">public</span> <span class="tok-kw">static</span> <span class="tok-kw">void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(school);                  <span class="tok-com">// Java</span>
+
+        <span class="tok-type">VariableDemo</span> demo = <span class="tok-kw">new</span> <span class="tok-type">VariableDemo</span>();
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(demo.studentNumber);      <span class="tok-com">// 0 (giá trị mặc định)</span>
+
+        <span class="tok-kw">int</span> age;                                     <span class="tok-com">// biến cục bộ</span>
+        <span class="tok-com">// System.out.println(age);                  // Lỗi biên dịch: age chưa được gán</span>
+        age = <span class="tok-num">20</span>;
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(age);                     <span class="tok-com">// 20</span>
+    }
+}</code></pre>
+</div>
+<div class="rounded-lg border border-[#5c4918] bg-[#2c2410] p-4 sm:p-5 flex gap-3.5">
+<div class="shrink-0 text-amber-400 mt-0.5"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg></div>
+<div class="text-sm text-[#f3e5ab] space-y-1"><p class="font-bold text-white">Lỗi "non-static variable cannot be referenced from a static context"</p><p>Lỗi này xuất hiện khi bạn gọi thẳng biến không <code class="inline-code">static</code> trong <code class="inline-code">main</code>. Hãy tạo đối tượng (<code class="inline-code">demo.studentNumber</code>) hoặc thêm <code class="inline-code">static</code> cho biến.</p></div>
+</div>
+</section>
+<section id="var-types" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">1.3 Hai nhóm kiểu dữ liệu</h3>
+<p>Kiểu dữ liệu quyết định biến lưu được <strong class="text-white">loại giá trị nào</strong> và chiếm <strong class="text-white">bao nhiêu bộ nhớ</strong>. Java chia làm hai nhóm:</p>
+<ul class="pl-6 space-y-2 list-disc"><li><strong class="text-white">Kiểu nguyên thủy (primitive):</strong> <code class="inline-code">byte</code>, <code class="inline-code">short</code>, <code class="inline-code">int</code>, <code class="inline-code">long</code>, <code class="inline-code">float</code>, <code class="inline-code">double</code>, <code class="inline-code">char</code>, <code class="inline-code">boolean</code>. Biến lưu trực tiếp giá trị.</li><li><strong class="text-white">Kiểu tham chiếu (reference):</strong> <code class="inline-code">class</code>, <code class="inline-code">interface</code>, mảng (array), <code class="inline-code">String</code> và các kiểu do bạn tự định nghĩa như <code class="inline-code">Student</code>. Biến lưu địa chỉ trỏ đến đối tượng.</li></ul>
+</section>
+</section>
+
+<section id="usage" class="scroll-mt-20 space-y-10">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">2. Cách dùng</h2>
+<section id="type-primitive" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.1 Kiểu dữ liệu nguyên thủy</h3>
+<p>Máy tính lưu dữ liệu bằng <strong class="text-white">bit</strong> (0 hoặc 1). Kiểu chiếm càng nhiều bit thì chứa được giá trị càng lớn.</p>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Đơn vị</th><th class="py-3 px-4 font-semibold">Quy đổi</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 font-semibold text-white">1 byte</td><td class="py-3 px-4">8 bit (biểu diễn được 256 giá trị)</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">1 KB</td><td class="py-3 px-4">1024 byte</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">1 MB</td><td class="py-3 px-4">1024 KB</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">1 GB</td><td class="py-3 px-4">1024 MB</td></tr>
+</tbody>
+</table>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h4 class="font-semibold text-[#ff7b72]">Số nguyên: byte, short, int, long</h4>
+<p>Dùng cho số không có phần thập phân. <code class="inline-code">int</code> là kiểu dùng nhiều nhất; <code class="inline-code">long</code> dùng khi số vượt quá phạm vi của <code class="inline-code">int</code> và cần hậu tố <code class="inline-code">L</code>.</p>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Kiểu</th><th class="py-3 px-4 font-semibold">Kích thước</th><th class="py-3 px-4 font-semibold">Phạm vi</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">byte</code></td><td class="py-3 px-4">1 byte (8 bit)</td><td class="py-3 px-4">-128 đến 127</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">short</code></td><td class="py-3 px-4">2 byte (16 bit)</td><td class="py-3 px-4">-32.768 đến 32.767</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">int</code></td><td class="py-3 px-4">4 byte (32 bit)</td><td class="py-3 px-4">khoảng -2,1 tỷ đến 2,1 tỷ</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">long</code></td><td class="py-3 px-4">8 byte (64 bit)</td><td class="py-3 px-4">khoảng -9,2 × 10^18 đến 9,2 × 10^18</td></tr>
+</tbody>
+</table>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Ví dụ</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">byte</span> small = <span class="tok-num">127</span>;
+<span class="tok-com">// byte wrong = 128;          // Lỗi biên dịch: vượt phạm vi của byte</span>
+<span class="tok-kw">int</span> price = <span class="tok-num">1500000</span>;
+<span class="tok-kw">long</span> population = <span class="tok-num">8000000000L</span>;</code></pre>
+</div>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h4 class="font-semibold text-[#ff7b72]">Số thực: float, double</h4>
+<p>Dùng cho số có phần thập phân. Số thập phân viết trong code mặc định là <code class="inline-code">double</code> (64 bit); muốn gán cho <code class="inline-code">float</code> (32 bit) phải thêm hậu tố <code class="inline-code">f</code>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Ví dụ</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">double</span> salary = <span class="tok-num">15.5</span>;
+<span class="tok-kw">float</span> rate = <span class="tok-num">7.5f</span>;
+<span class="tok-com">// float wrong = 7.5;         // Lỗi: 7.5 là double</span></code></pre>
+</div>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h4 class="font-semibold text-[#ff7b72]">Ký tự và đúng/sai: char, boolean</h4>
+<ul class="pl-6 space-y-2 list-disc"><li><code class="inline-code">char</code> chiếm 16 bit, lưu <strong class="text-white">một</strong> ký tự Unicode đặt trong dấu nháy đơn; có 65.536 giá trị (0 đến 65.535).</li><li><code class="inline-code">boolean</code> chỉ nhận <code class="inline-code">true</code> hoặc <code class="inline-code">false</code>, thường dùng làm điều kiện.</li></ul>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Ví dụ</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">char</span> grade = <span class="tok-str">'A'</span>;
+<span class="tok-kw">boolean</span> isPassed = <span class="tok-kw">true</span>;</code></pre>
+</div>
+</div>
+</section>
+<section id="type-reference" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.2 Kiểu dữ liệu tham chiếu</h3>
+<p>Biến kiểu tham chiếu không chứa đối tượng mà chứa <strong class="text-white">địa chỉ</strong> của đối tượng nằm trên vùng nhớ <strong class="text-white">Heap</strong>. Đối tượng được tạo bằng từ khóa <code class="inline-code">new</code> (riêng <code class="inline-code">String</code> có thể khai báo trực tiếp).</p>
+<p>Khi gán biến tham chiếu này cho biến khác, bạn chỉ sao chép địa chỉ: cả hai cùng trỏ vào <strong class="text-white">một đối tượng</strong>, sửa qua biến này thì biến kia cũng thấy.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono">Student.java</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">public</span> <span class="tok-kw">class</span> <span class="tok-type">Student</span> {
+    <span class="tok-type">String</span> name;
+
+    <span class="tok-kw">public</span> <span class="tok-kw">static</span> <span class="tok-kw">void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {
+        <span class="tok-type">Student</span> first = <span class="tok-kw">new</span> <span class="tok-type">Student</span>();
+        first.name = <span class="tok-str">"Nguyễn Văn A"</span>;
+
+        <span class="tok-type">Student</span> second = first;          <span class="tok-com">// chép địa chỉ, không tạo đối tượng mới</span>
+        second.name = <span class="tok-str">"Lê Văn Long"</span>;
+
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(first.name);  <span class="tok-com">// Lê Văn Long</span>
+    }
+}</code></pre>
+</div>
+<p>Với kiểu nguyên thủy thì khác: phép gán sao chép <strong class="text-white">giá trị</strong>, hai biến độc lập với nhau.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Ví dụ</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">int</span> x = <span class="tok-num">5</span>;
+<span class="tok-kw">int</span> y = x;
+y = <span class="tok-num">10</span>;
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(x); <span class="tok-com">// 5</span></code></pre>
+</div>
+</section>
+<section id="type-compare" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.3 So sánh nguyên thủy và tham chiếu</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Tiêu chí</th><th class="py-3 px-4 font-semibold">Nguyên thủy</th><th class="py-3 px-4 font-semibold">Tham chiếu</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 font-semibold text-white">Biến lưu gì</td><td class="py-3 px-4">Giá trị</td><td class="py-3 px-4">Địa chỉ của đối tượng</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">Khi gán cho biến khác</td><td class="py-3 px-4">Sao chép giá trị</td><td class="py-3 px-4">Sao chép địa chỉ, dùng chung đối tượng</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">Nhận <code class="inline-code">null</code></td><td class="py-3 px-4">Không</td><td class="py-3 px-4">Có</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">Có phương thức để gọi</td><td class="py-3 px-4">Không</td><td class="py-3 px-4">Có</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">Giá trị mặc định (biến toàn cục)</td><td class="py-3 px-4">Số: <code class="inline-code">0</code> / <code class="inline-code">0.0</code>, <code class="inline-code">char</code>: <code class="inline-code">'\u0000'</code>, <code class="inline-code">boolean</code>: <code class="inline-code">false</code></td><td class="py-3 px-4"><code class="inline-code">null</code></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="type-casting" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.4 Ép kiểu</h3>
+<p><strong class="text-white">Ép kiểu (casting)</strong> là chuyển một giá trị sang kiểu dữ liệu khác. Kiểu của biến gốc không đổi; Java tạo ra một giá trị mới theo kiểu đích.</p>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h4 class="font-semibold text-[#ff7b72]">Ép kiểu ngầm định (nhỏ sang lớn)</h4>
+<p>Java tự thực hiện và không cần viết gì thêm, theo chiều <code class="inline-code">byte</code> → <code class="inline-code">short</code> → <code class="inline-code">int</code> → <code class="inline-code">long</code> → <code class="inline-code">float</code> → <code class="inline-code">double</code> (<code class="inline-code">char</code> cũng tự lên được <code class="inline-code">int</code>).</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Ví dụ</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">byte</span> b = <span class="tok-num">126</span>;
+<span class="tok-kw">short</span> s = b;
+<span class="tok-kw">int</span> i = s;
+<span class="tok-kw">long</span> l = i;
+<span class="tok-kw">double</span> d = i;                  <span class="tok-com">// 126.0</span></code></pre>
+</div>
+<p>Phần lớn trường hợp không mất dữ liệu. Ngoại lệ: chuyển số <code class="inline-code">int</code>, <code class="inline-code">long</code> rất lớn sang <code class="inline-code">float</code>, <code class="inline-code">double</code> có thể mất độ chính xác.</p>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h4 class="font-semibold text-[#ff7b72]">Ép kiểu tường minh (lớn sang nhỏ)</h4>
+<p>Bạn phải ghi rõ kiểu đích trong ngoặc <code class="inline-code">(kiểu)</code>, và <strong class="text-white">có thể mất dữ liệu</strong>: phần thập phân bị cắt bỏ, số vượt phạm vi bị sai giá trị.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Ví dụ</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">double</span> average = <span class="tok-num">3.9</span>;
+<span class="tok-kw">int</span> rounded = (<span class="tok-kw">int</span>) average;
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(rounded);   <span class="tok-com">// 3 (cắt phần thập phân, không làm tròn)</span>
+
+<span class="tok-kw">int</span> number = <span class="tok-num">128</span>;
+<span class="tok-kw">byte</span> result = (<span class="tok-kw">byte</span>) number;
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(result);    <span class="tok-com">// -128 (vượt phạm vi của byte)</span></code></pre>
+</div>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h4 class="font-semibold text-[#ff7b72]">Ép kiểu tham chiếu</h4>
+<p>Kiểu tham chiếu cũng ép được khi hai kiểu có quan hệ với nhau, ví dụ biến <code class="inline-code">WebDriver</code> sang <code class="inline-code">JavascriptExecutor</code>. Ép sai kiểu thực của đối tượng sẽ gây lỗi <code class="inline-code">ClassCastException</code> lúc chạy.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Ví dụ</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">WebDriver</span> driver = <span class="tok-kw">new</span> <span class="tok-type">ChromeDriver</span>();   <span class="tok-com">// ngầm định: ChromeDriver -&gt; WebDriver</span>
+<span class="tok-type">JavascriptExecutor</span> js = (<span class="tok-type">JavascriptExecutor</span>) driver;   <span class="tok-com">// tường minh</span></code></pre>
+</div>
+</div>
+</section>
+<section id="operators" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.5 Toán tử</h3>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h4 class="font-semibold text-[#ff7b72]">Toán tử gán</h4>
+<p><code class="inline-code">=</code> gán giá trị bên phải cho biến bên trái. Các dạng viết tắt <code class="inline-code">+=</code>, <code class="inline-code">-=</code>, <code class="inline-code">*=</code>, <code class="inline-code">/=</code>, <code class="inline-code">%=</code> vừa tính vừa gán.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Ví dụ</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">int</span> number = <span class="tok-num">10</span>;
+number += <span class="tok-num">5</span>;   <span class="tok-com">// number = number + 5  -&gt; 15</span>
+number -= <span class="tok-num">3</span>;   <span class="tok-com">// 12</span>
+number *= <span class="tok-num">2</span>;   <span class="tok-com">// 24</span>
+number /= <span class="tok-num">4</span>;   <span class="tok-com">// 6</span>
+number %= <span class="tok-num">4</span>;   <span class="tok-com">// 2</span></code></pre>
+</div>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h4 class="font-semibold text-[#ff7b72]">Toán tử số học</h4>
+<p>Gồm <code class="inline-code">+</code>, <code class="inline-code">-</code>, <code class="inline-code">*</code>, <code class="inline-code">/</code>, <code class="inline-code">%</code>. <code class="inline-code">*</code>, <code class="inline-code">/</code>, <code class="inline-code">%</code> được tính trước <code class="inline-code">+</code>, <code class="inline-code">-</code>; dùng ngoặc để đổi thứ tự. Với hai số nguyên, <code class="inline-code">/</code> lấy phần nguyên còn <code class="inline-code">%</code> lấy phần dư. Nếu một bên là <code class="inline-code">String</code>, <code class="inline-code">+</code> sẽ nối chuỗi.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Ví dụ</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-num">15</span> / <span class="tok-num">6</span>);    <span class="tok-com">// 2</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-num">15</span> % <span class="tok-num">6</span>);    <span class="tok-com">// 3</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-num">15.0</span> / <span class="tok-num">6</span>);  <span class="tok-com">// 2.5</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">"Tổng: "</span> + <span class="tok-num">1</span> + <span class="tok-num">2</span>);    <span class="tok-com">// Tổng: 12</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">"Tổng: "</span> + (<span class="tok-num">1</span> + <span class="tok-num">2</span>));  <span class="tok-com">// Tổng: 3</span></code></pre>
+</div>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h4 class="font-semibold text-[#ff7b72]">Toán tử tăng, giảm: ++ và --</h4>
+<p><code class="inline-code">++</code> tăng 1, <code class="inline-code">--</code> giảm 1. <strong class="text-white">Hậu tố</strong> (<code class="inline-code">number++</code>) dùng giá trị cũ trong biểu thức rồi mới tăng; <strong class="text-white">tiền tố</strong> (<code class="inline-code">++number</code>) tăng trước rồi mới dùng. Hay gặp trong vòng lặp <code class="inline-code">for</code>, <code class="inline-code">while</code>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Ví dụ</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">int</span> number = <span class="tok-num">10</span>;
+<span class="tok-kw">int</span> total = number++ + <span class="tok-num">5</span>;
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(total);    <span class="tok-com">// 15</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(number);   <span class="tok-com">// 11</span>
+
+<span class="tok-kw">int</span> value = <span class="tok-num">10</span>;
+<span class="tok-kw">int</span> sum = ++value + <span class="tok-num">5</span>;
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(sum);      <span class="tok-com">// 16</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(value);    <span class="tok-com">// 11</span></code></pre>
+</div>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h4 class="font-semibold text-[#ff7b72]">Toán tử quan hệ (so sánh)</h4>
+<p>Gồm <code class="inline-code">==</code>, <code class="inline-code">!=</code>, <code class="inline-code">&gt;</code>, <code class="inline-code">&lt;</code>, <code class="inline-code">&gt;=</code>, <code class="inline-code">&lt;=</code>. Kết quả luôn là <code class="inline-code">boolean</code>, thường dùng làm điều kiện cho <code class="inline-code">if</code>. Phân biệt <code class="inline-code">=</code> (gán) với <code class="inline-code">==</code> (so sánh).</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Ví dụ</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">int</span> number = <span class="tok-num">5</span>;
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(number == <span class="tok-num">5</span>);  <span class="tok-com">// true</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(number != <span class="tok-num">5</span>);  <span class="tok-com">// false</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(number &lt; <span class="tok-num">6</span>);   <span class="tok-com">// true</span></code></pre>
+</div>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h4 class="font-semibold text-[#ff7b72]">Toán tử logic</h4>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Toán tử</th><th class="py-3 px-4 font-semibold">Ý nghĩa</th><th class="py-3 px-4 font-semibold">Đúng khi</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">&amp;&amp;</code></td><td class="py-3 px-4">Và</td><td class="py-3 px-4">Cả hai điều kiện đều đúng</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">||</code></td><td class="py-3 px-4">Hoặc</td><td class="py-3 px-4">Ít nhất một điều kiện đúng</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">!</code></td><td class="py-3 px-4">Phủ định</td><td class="py-3 px-4">Điều kiện phía sau đang sai</td></tr>
+</tbody>
+</table>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Ví dụ</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">int</span> age = <span class="tok-num">20</span>;
+<span class="tok-kw">boolean</span> hasTicket = <span class="tok-kw">false</span>;
+
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(age &gt;= <span class="tok-num">18</span> &amp;&amp; hasTicket);  <span class="tok-com">// false</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(age &gt;= <span class="tok-num">18</span> || hasTicket);  <span class="tok-com">// true</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(!hasTicket);              <span class="tok-com">// true</span></code></pre>
+</div>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h4 class="font-semibold text-[#ff7b72]">Toán tử ba ngôi</h4>
+<p>Cú pháp <code class="inline-code">điềuKiện ? giáTrịKhiĐúng : giáTrịKhiSai</code>. Đây là cách viết ngắn gọn của <code class="inline-code">if ... else</code> khi chỉ cần chọn một trong hai giá trị.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Ví dụ</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">int</span> score = <span class="tok-num">7</span>;
+<span class="tok-type">String</span> result = (score &gt;= <span class="tok-num">5</span>) ? <span class="tok-str">"Đạt"</span> : <span class="tok-str">"Chưa đạt"</span>;
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(result);  <span class="tok-com">// Đạt</span></code></pre>
+</div>
+</div>
+</section>
+</section>
+
+<section id="application" class="scroll-mt-20 space-y-4">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">3. Ứng dụng trong Automation</h2>
+<p>Trong Selenium, biến dùng để giữ dữ liệu lấy từ trang web, ép kiểu giúp gọi thêm chức năng của driver, còn toán tử dùng để viết điều kiện kiểm tra.</p>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h3 class="text-lg font-bold text-white">Ép kiểu driver để chạy JavaScript</h3>
+<div class="space-y-2"><p>Interface <code class="inline-code">WebDriver</code> không có <code class="inline-code">executeScript()</code>, nên cần ép <code class="inline-code">driver</code> sang <code class="inline-code">JavascriptExecutor</code>.</p>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Ví dụ</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">WebDriver</span> driver = <span class="tok-kw">new</span> <span class="tok-type">ChromeDriver</span>();
+<span class="tok-type">JavascriptExecutor</span> js = (<span class="tok-type">JavascriptExecutor</span>) driver;
+js.<span class="tok-fn">executeScript</span>(<span class="tok-str">"window.scrollBy(0, 500)"</span>);</code></pre>
+</div>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h3 class="text-lg font-bold text-white">Chỉ click checkbox khi chưa được chọn</h3>
+<div class="space-y-2"><p>Toán tử <code class="inline-code">!</code> phủ định kết quả của <code class="inline-code">isSelected()</code>. Nếu checkbox đã chọn rồi mà click tiếp thì sẽ thành bỏ chọn.</p>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Ví dụ</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">WebElement</span> checkbox = driver.<span class="tok-fn">findElement</span>(<span class="tok-type">By</span>.<span class="tok-fn">id</span>(<span class="tok-str">"agree"</span>));
+<span class="tok-kw">if</span> (!checkbox.<span class="tok-fn">isSelected</span>()) {
+    checkbox.<span class="tok-fn">click</span>();
+}</code></pre>
+</div>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h3 class="text-lg font-bold text-white">Kiểm tra kết quả bằng biểu thức quan hệ</h3>
+<div class="space-y-2"><p><code class="inline-code">Assert.assertTrue()</code> nhận vào một điều kiện; test pass khi điều kiện là <code class="inline-code">true</code>.</p>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Ví dụ</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">int</span> itemCount = driver.<span class="tok-fn">findElements</span>(<span class="tok-type">By</span>.<span class="tok-fn">cssSelector</span>(<span class="tok-str">".product-item"</span>)).<span class="tok-fn">size</span>();
+<span class="tok-type">Assert</span>.<span class="tok-fn">assertTrue</span>(itemCount &gt; <span class="tok-num">0</span>);</code></pre>
+</div>
+</div>
+</section>
+
+<section id="mistakes" class="scroll-mt-20 space-y-4">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">4. Lỗi hay gặp</h2>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead><tr class="border-b border-[#2b313a] text-slate-400"><th class="py-3 pr-4 font-semibold">Sai</th><th class="py-3 px-4 font-semibold">Đúng</th><th class="py-3 pl-4 font-semibold">Lý do</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a] text-slate-200">
+<tr><td class="py-3 pr-4 font-mono text-[#ff7b72]">int age; print(age);</td><td class="py-3 px-4 font-mono text-emerald-400">int age = 0; print(age);</td><td class="py-3 pl-4">Biến cục bộ phải được gán trước khi dùng</td></tr>
+<tr><td class="py-3 pr-4 font-mono text-[#ff7b72]">byte b = 128;</td><td class="py-3 px-4 font-mono text-emerald-400">short b = 128;</td><td class="py-3 pl-4"><code class="inline-code">byte</code> chỉ chứa đến 127</td></tr>
+<tr><td class="py-3 pr-4 font-mono text-[#ff7b72]">float f = 7.5;</td><td class="py-3 px-4 font-mono text-emerald-400">float f = 7.5f;</td><td class="py-3 pl-4">Số thập phân mặc định là <code class="inline-code">double</code></td></tr>
+<tr><td class="py-3 pr-4 font-mono text-[#ff7b72]">char c = "A";</td><td class="py-3 px-4 font-mono text-emerald-400">char c = 'A';</td><td class="py-3 pl-4">' ' dùng cho <code class="inline-code">char</code>, " " dùng cho <code class="inline-code">String</code></td></tr>
+<tr><td class="py-3 pr-4 font-mono text-[#ff7b72]">int n = 3.9;</td><td class="py-3 px-4 font-mono text-emerald-400">int n = (int) 3.9;</td><td class="py-3 pl-4">Lớn sang nhỏ phải ép kiểu tường minh, kết quả là 3</td></tr>
+<tr><td class="py-3 pr-4 font-mono text-[#ff7b72]">double d = 15 / 6;</td><td class="py-3 px-4 font-mono text-emerald-400">double d = 15.0 / 6;</td><td class="py-3 pl-4">Hai số nguyên chia nhau chỉ ra phần nguyên: 2.0</td></tr>
+<tr><td class="py-3 pr-4 font-mono text-[#ff7b72]">if (number = 5)</td><td class="py-3 px-4 font-mono text-emerald-400">if (number == 5)</td><td class="py-3 pl-4"><code class="inline-code">=</code> là gán, <code class="inline-code">==</code> là so sánh</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="reference" class="scroll-mt-20 space-y-8">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">5. Bảng tra cứu</h2>
+<div id="ref-types" data-spy class="scroll-mt-20 space-y-3">
+<h3 class="text-xl font-bold text-white">5.1 Kiểu dữ liệu nguyên thủy</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Kiểu</th><th class="py-3 px-4 font-semibold">Kích thước</th><th class="py-3 px-4 font-semibold">Mặc định</th><th class="py-3 px-4 font-semibold">Ví dụ</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">byte</code></td><td class="py-3 px-4">8 bit</td><td class="py-3 px-4"><code class="inline-code">0</code></td><td class="py-3 px-4"><code class="inline-code">byte b = 10;</code></td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">short</code></td><td class="py-3 px-4">16 bit</td><td class="py-3 px-4"><code class="inline-code">0</code></td><td class="py-3 px-4"><code class="inline-code">short s = 1000;</code></td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">int</code></td><td class="py-3 px-4">32 bit</td><td class="py-3 px-4"><code class="inline-code">0</code></td><td class="py-3 px-4"><code class="inline-code">int i = 100000;</code></td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">long</code></td><td class="py-3 px-4">64 bit</td><td class="py-3 px-4"><code class="inline-code">0L</code></td><td class="py-3 px-4"><code class="inline-code">long l = 100000L;</code></td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">float</code></td><td class="py-3 px-4">32 bit</td><td class="py-3 px-4"><code class="inline-code">0.0f</code></td><td class="py-3 px-4"><code class="inline-code">float f = 3.5f;</code></td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">double</code></td><td class="py-3 px-4">64 bit</td><td class="py-3 px-4"><code class="inline-code">0.0</code></td><td class="py-3 px-4"><code class="inline-code">double d = 3.5;</code></td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">char</code></td><td class="py-3 px-4">16 bit</td><td class="py-3 px-4"><code class="inline-code">'\u0000'</code></td><td class="py-3 px-4"><code class="inline-code">char c = 'A';</code></td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">boolean</code></td><td class="py-3 px-4">Không quy định cố định</td><td class="py-3 px-4"><code class="inline-code">false</code></td><td class="py-3 px-4"><code class="inline-code">boolean ok = true;</code></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="ref-ops" data-spy class="scroll-mt-20 space-y-3">
+<h3 class="text-xl font-bold text-white">5.2 Toán tử</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Nhóm</th><th class="py-3 px-4 font-semibold">Toán tử</th><th class="py-3 px-4 font-semibold">Kết quả</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 font-semibold text-white">Gán</td><td class="py-3 px-4"><code class="inline-code">=</code> <code class="inline-code">+=</code> <code class="inline-code">-=</code> <code class="inline-code">*=</code> <code class="inline-code">/=</code> <code class="inline-code">%=</code></td><td class="py-3 px-4">Lưu giá trị vào biến</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">Số học</td><td class="py-3 px-4"><code class="inline-code">+</code> <code class="inline-code">-</code> <code class="inline-code">*</code> <code class="inline-code">/</code> <code class="inline-code">%</code></td><td class="py-3 px-4">Một số (hoặc chuỗi khi nối bằng <code class="inline-code">+</code>)</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">Tăng, giảm</td><td class="py-3 px-4"><code class="inline-code">++</code> <code class="inline-code">--</code></td><td class="py-3 px-4">Biến tăng hoặc giảm 1</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">Quan hệ</td><td class="py-3 px-4"><code class="inline-code">==</code> <code class="inline-code">!=</code> <code class="inline-code">&gt;</code> <code class="inline-code">&lt;</code> <code class="inline-code">&gt;=</code> <code class="inline-code">&lt;=</code></td><td class="py-3 px-4"><code class="inline-code">boolean</code></td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">Logic</td><td class="py-3 px-4"><code class="inline-code">&amp;&amp;</code> <code class="inline-code">||</code> <code class="inline-code">!</code></td><td class="py-3 px-4"><code class="inline-code">boolean</code></td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">Ba ngôi</td><td class="py-3 px-4"><code class="inline-code">? :</code></td><td class="py-3 px-4">Một trong hai giá trị</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="practice" class="scroll-mt-20 space-y-6">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">6. Bài tập</h2>
+<div id="exercise-1" data-spy class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7">
+<h3 class="text-lg font-bold text-white">Bài 1: Chu vi và diện tích hình chữ nhật <span class="ml-1 text-sm font-normal text-slate-400">Dễ</span></h3>
+<p class="mt-3">Cho hình chữ nhật có chiều rộng <code class="inline-code">7.5</code> và chiều dài <code class="inline-code">3.8</code>. In ra chu vi và diện tích.</p>
+<pre class="mt-3 rounded-lg bg-[#2b2d31] text-slate-100 px-5 py-4 overflow-x-auto text-sm leading-7">Chu vi: 22.6
+Diện tích: 28.5</pre>
+<details class="mt-5 pt-4 border-t border-[#2b313a]">
+<summary>Gợi ý</summary>
+<ul class="mt-3 pl-9 space-y-2 list-disc"><li>Chọn kiểu số thực (<code class="inline-code">float</code> hoặc <code class="inline-code">double</code>) vì dữ liệu có phần thập phân.</li><li>Chu vi = (rộng + dài) × 2, diện tích = rộng × dài.</li></ul>
+</details>
+<details class="mt-4 pt-4 border-t border-[#2b313a]">
+<summary>Code mẫu</summary>
+<div class="mt-5"><div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono">Bai1.java</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">public</span> <span class="tok-kw">class</span> <span class="tok-type">Bai1</span> {
+    <span class="tok-kw">public</span> <span class="tok-kw">static</span> <span class="tok-kw">void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {
+        <span class="tok-kw">double</span> width = <span class="tok-num">7.5</span>;
+        <span class="tok-kw">double</span> length = <span class="tok-num">3.8</span>;
+
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">"Chu vi: "</span> + (width + length) * <span class="tok-num">2</span>);   <span class="tok-com">// 22.6</span>
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">"Diện tích: "</span> + width * length);      <span class="tok-com">// 28.5</span>
+    }
+}</code></pre>
+</div>
+</div>
+</details>
+</div>
+<div id="exercise-2" data-spy class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7">
+<h3 class="text-lg font-bold text-white">Bài 2: Tổng, hiệu, tích, thương <span class="ml-1 text-sm font-normal text-slate-400">Dễ</span></h3>
+<p class="mt-3">Cho <code class="inline-code">a = 6</code> và <code class="inline-code">b = 2</code>. In ra tổng, hiệu, tích và thương của hai số.</p>
+<pre class="mt-3 rounded-lg bg-[#2b2d31] text-slate-100 px-5 py-4 overflow-x-auto text-sm leading-7">Tổng: 8
+Hiệu: 4
+Tích: 12
+Thương: 3</pre>
+<details class="mt-5 pt-4 border-t border-[#2b313a]">
+<summary>Gợi ý</summary>
+<ul class="mt-3 pl-9 space-y-2 list-disc"><li>Dùng các toán tử <code class="inline-code">+</code>, <code class="inline-code">-</code>, <code class="inline-code">*</code>, <code class="inline-code">/</code>.</li><li>Đặt phép tính trong ngoặc khi nối với chuỗi.</li></ul>
+</details>
+<details class="mt-4 pt-4 border-t border-[#2b313a]">
+<summary>Code mẫu</summary>
+<div class="mt-5"><div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono">Bai2.java</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">public</span> <span class="tok-kw">class</span> <span class="tok-type">Bai2</span> {
+    <span class="tok-kw">public</span> <span class="tok-kw">static</span> <span class="tok-kw">void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {
+        <span class="tok-kw">int</span> a = <span class="tok-num">6</span>;
+        <span class="tok-kw">int</span> b = <span class="tok-num">2</span>;
+
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">"Tổng: "</span> + (a + b));
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">"Hiệu: "</span> + (a - b));
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">"Tích: "</span> + (a * b));
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">"Thương: "</span> + (a / b));
+    }
+}</code></pre>
+</div>
+</div>
+</details>
+</div>
+<div id="exercise-3" data-spy class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7">
+<h3 class="text-lg font-bold text-white">Bài 3: Tuổi sau 15 năm <span class="ml-1 text-sm font-normal text-slate-400">Dễ</span></h3>
+<p class="mt-3">Nhập tên và tuổi của một người, in ra tuổi của người đó sau 15 năm.</p>
+<pre class="mt-3 rounded-lg bg-[#2b2d31] text-slate-100 px-5 py-4 overflow-x-auto text-sm leading-7">Nhập tên: An
+Nhập tuổi: 25
+Sau 15 năm, An sẽ 40 tuổi</pre>
+<details class="mt-5 pt-4 border-t border-[#2b313a]">
+<summary>Gợi ý</summary>
+<ul class="mt-3 pl-9 space-y-2 list-disc"><li>Dùng <code class="inline-code">Scanner</code>: <code class="inline-code">nextLine()</code> đọc tên, <code class="inline-code">nextInt()</code> đọc tuổi.</li><li>Lấy tuổi hiện tại cộng thêm <code class="inline-code">15</code>.</li></ul>
+</details>
+<details class="mt-4 pt-4 border-t border-[#2b313a]">
+<summary>Code mẫu</summary>
+<div class="mt-5"><div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono">Bai3.java</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">import</span> java.util.<span class="tok-type">Scanner</span>;
+
+<span class="tok-kw">public</span> <span class="tok-kw">class</span> <span class="tok-type">Bai3</span> {
+    <span class="tok-kw">public</span> <span class="tok-kw">static</span> <span class="tok-kw">void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {
+        <span class="tok-type">Scanner</span> scanner = <span class="tok-kw">new</span> <span class="tok-type">Scanner</span>(<span class="tok-type">System</span>.in);
+        <span class="tok-type">System</span>.out.<span class="tok-fn">print</span>(<span class="tok-str">"Nhập tên: "</span>);
+        <span class="tok-type">String</span> name = scanner.<span class="tok-fn">nextLine</span>();
+        <span class="tok-type">System</span>.out.<span class="tok-fn">print</span>(<span class="tok-str">"Nhập tuổi: "</span>);
+        <span class="tok-kw">int</span> age = scanner.<span class="tok-fn">nextInt</span>();
+
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">"Sau 15 năm, "</span> + name + <span class="tok-str">" sẽ "</span> + (age + <span class="tok-num">15</span>) + <span class="tok-str">" tuổi"</span>);
+        scanner.<span class="tok-fn">close</span>();
+    }
+}</code></pre>
+</div>
+</div>
+</details>
+</div>
+<div id="exercise-4" data-spy class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7">
+<h3 class="text-lg font-bold text-white">Bài 4: Hoán đổi giá trị hai biến <span class="ml-1 text-sm font-normal text-slate-400">Trung bình</span></h3>
+<p class="mt-3">Cho <code class="inline-code">a = 5</code> và <code class="inline-code">b = 6</code>. Hoán đổi để <code class="inline-code">a = 6</code>, <code class="inline-code">b = 5</code>. Làm bằng hai cách: có và không dùng biến thứ ba.</p>
+<pre class="mt-3 rounded-lg bg-[#2b2d31] text-slate-100 px-5 py-4 overflow-x-auto text-sm leading-7">a = 6, b = 5</pre>
+<details class="mt-5 pt-4 border-t border-[#2b313a]">
+<summary>Gợi ý</summary>
+<ul class="mt-3 pl-9 space-y-2 list-disc"><li>Cách 1: cất tạm giá trị của <code class="inline-code">a</code> vào biến <code class="inline-code">c</code>.</li><li>Cách 2: cộng hai số lại rồi trừ dần: <code class="inline-code">a = a + b</code>, <code class="inline-code">b = a - b</code>, <code class="inline-code">a = a - b</code>.</li></ul>
+</details>
+<details class="mt-4 pt-4 border-t border-[#2b313a]">
+<summary>Code mẫu</summary>
+<div class="mt-5"><div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono">Bai4.java</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">public</span> <span class="tok-kw">class</span> <span class="tok-type">Bai4</span> {
+    <span class="tok-kw">public</span> <span class="tok-kw">static</span> <span class="tok-kw">void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {
+        <span class="tok-com">// Cách 1: dùng biến tạm</span>
+        <span class="tok-kw">int</span> a = <span class="tok-num">5</span>;
+        <span class="tok-kw">int</span> b = <span class="tok-num">6</span>;
+        <span class="tok-kw">int</span> c = a;
+        a = b;
+        b = c;
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">"a = "</span> + a + <span class="tok-str">", b = "</span> + b);  <span class="tok-com">// a = 6, b = 5</span>
+
+        <span class="tok-com">// Cách 2: không dùng biến tạm</span>
+        <span class="tok-kw">int</span> x = <span class="tok-num">5</span>;
+        <span class="tok-kw">int</span> y = <span class="tok-num">6</span>;
+        x = x + y;  <span class="tok-com">// 11</span>
+        y = x - y;  <span class="tok-com">// 5</span>
+        x = x - y;  <span class="tok-com">// 6</span>
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">"a = "</span> + x + <span class="tok-str">", b = "</span> + y);  <span class="tok-com">// a = 6, b = 5</span>
+    }
+}</code></pre>
+</div>
+</div>
+</details>
+</div>
+<div id="exercise-5" data-spy class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7">
+<h3 class="text-lg font-bold text-white">Bài 5: Luyện ép kiểu <span class="ml-1 text-sm font-normal text-slate-400">Trung bình</span></h3>
+<p class="mt-3">Khai báo các biến thuộc nhiều kiểu dữ liệu khác nhau, ép kiểu qua lại rồi in kết quả. Ghi nhận trường hợp nào mất dữ liệu.</p>
+<details class="mt-5 pt-4 border-t border-[#2b313a]">
+<summary>Gợi ý</summary>
+<ul class="mt-3 pl-9 space-y-2 list-disc"><li>Nhỏ sang lớn: gán trực tiếp.</li><li>Lớn sang nhỏ: ghi rõ <code class="inline-code">(kiểu)</code> phía trước, thử với số vượt phạm vi của kiểu đích.</li></ul>
+</details>
+<details class="mt-4 pt-4 border-t border-[#2b313a]">
+<summary>Code mẫu</summary>
+<div class="mt-5"><p class="mt-3 text-slate-500">(Chưa có code mẫu, sẽ bổ sung sau.)</p>
+</div>
+</details>
+</div>
+</section>
+
+<footer class="pt-8 border-t border-[#2b313a] text-sm text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">
+<p>Java Basic: Biến &rarr; Kiểu dữ liệu &rarr; Toán tử</p>
+<p>Chúc bạn ôn tập hiệu quả!</p>
+</footer>
+</article>
+        </main>
+        </div>
+    </div>
+
+    <script src="lessons.js"></script>
+    <script src="lesson-nav.js"></script>
+    <script>
+        function copyCode(button) {
+            const pre = button.closest('.code-box').querySelector('pre');
+            const text = pre.innerText;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                const original = button.innerText;
+                button.innerText = 'Đã chép!';
+                button.classList.add('text-green-600', 'font-medium');
+                setTimeout(() => {
+                    button.innerText = original;
+                    button.classList.remove('text-green-600', 'font-medium');
+                }, 1500);
+            } catch (err) {
+                button.innerText = 'Lỗi copy';
+            }
+            document.body.removeChild(textarea);
+        }
+
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        const drawerBackdrop = document.getElementById('drawerBackdrop');
+        const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+
+        function toggleDrawer(show) {
+            mobileDrawer.classList.toggle('hidden', !show);
+        }
+        mobileMenuBtn.addEventListener('click', () => toggleDrawer(true));
+        drawerBackdrop.addEventListener('click', () => toggleDrawer(false));
+        closeDrawerBtn.addEventListener('click', () => toggleDrawer(false));
+        document.querySelectorAll('.drawer-link').forEach(link => {
+            link.addEventListener('click', () => toggleDrawer(false));
+        });
+
+        document.querySelectorAll('.sidebar-link').forEach(link => {
+            link.addEventListener('click', (event) => {
+                if (!link.classList.contains('active')) return;
+                event.preventDefault();
+                window.scrollTo({ top: 0 });
+            });
+        });
+
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        function setSidebarCollapsed(collapsed) {
+            document.documentElement.classList.toggle('sidebar-collapsed', collapsed);
+            const label = collapsed ? 'Mở rộng menu' : 'Thu hẹp menu';
+            sidebarToggle.setAttribute('aria-expanded', String(!collapsed));
+            sidebarToggle.setAttribute('aria-label', label);
+            sidebarToggle.title = label;
+            try { localStorage.setItem('automation-sidebar-collapsed', collapsed ? '1' : ''); } catch (e) {}
+        }
+        sidebarToggle.addEventListener('click', () => {
+            setSidebarCollapsed(!document.documentElement.classList.contains('sidebar-collapsed'));
+        });
+        try { setSidebarCollapsed(localStorage.getItem('automation-sidebar-collapsed') === '1'); } catch (e) {}
+    </script>
+</body>
+</html>
