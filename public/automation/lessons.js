@@ -4,5 +4,6 @@
 window.AUTOMATION_LESSONS = [
     { group: 'Java Basic', title: 'Biến, Kiểu dữ liệu & Toán tử', file: 'java-variables.html' },
     { group: 'Java Basic', title: 'Câu lệnh điều kiện', file: 'java-conditions.html' },
+    { group: 'Java Basic', title: 'Vòng lặp', file: 'java-loops.html' },
     { group: 'Java Basic', title: 'String', file: 'java-string.html' }
 ];

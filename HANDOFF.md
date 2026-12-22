@@ -28,6 +28,13 @@ Ghi lại bối cảnh phiên làm việc gần nhất để phiên sau (ngườ
 
 ## Các việc đã hoàn thành (các phiên gần đây, mới nhất ở trên)
 
+### Automation: bài "Vòng lặp" (2026-12-22)
+
+- File mới `public/automation/java-loops.html`, thêm vào `lessons.js` giữa bài Câu lệnh điều kiện và String.
+- Nội dung từ sub buổi "vòng lặp"; `while`/`do-while`, `continue`, bảng lỗi và bảng tra cứu là phần bổ sung (bài tập 5 cũng vậy).
+- Phần đầu sub (chữa bài tập switch, `nextInt()`/`nextLine()`) thuộc bài Câu lệnh điều kiện, chưa thêm.
+- Verify: 5 code mẫu biên dịch và chạy đúng; ví dụ Selenium chưa biên dịch. Desktop, 375px, menu, tìm kiếm, console ổn.
+
 ### Automation: bài "Câu lệnh điều kiện" (2026-12-22)
 
 - File mới `public/automation/java-conditions.html`, thêm vào `lessons.js` giữa bài Biến và bài String.
