@@ -81,12 +81,11 @@
         .course-group .chevron { transition: transform .15s; }
         .course-group[open] .chevron { transform: rotate(90deg); }
         @media (min-width: 1024px) {
-            #sidebar { width: 16rem; padding-right: 1rem; }
-            html.sidebar-collapsed #sidebar { width: 3rem; padding-right: 0.5rem; }
+            #sidebar { width: 15rem; padding-left: 0.75rem; padding-right: 0.75rem; }
+            html.sidebar-collapsed #sidebar { width: 3rem; padding-left: 0.375rem; padding-right: 0.375rem; }
             html.sidebar-collapsed #sidebar .sidebar-body { display: none; }
             html.sidebar-collapsed #sidebar .sidebar-head { justify-content: center; }
             html.sidebar-collapsed #sidebarToggle svg { transform: rotate(180deg); }
-            html.sidebar-collapsed main { margin-left: auto; margin-right: auto; }
         }
     </style>
 </head>
@@ -106,7 +105,7 @@
     </header>
 
     <!-- Main Layout -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row">
+    <div class="px-4 sm:px-6 lg:px-0 flex flex-col lg:flex-row">
         
         <!-- Sidebar TOC -->
         <aside id="sidebar" class="hidden lg:block lg:shrink-0 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto py-4 border-r border-[#2b313a]">
@@ -154,7 +153,7 @@
         </div>
 
         <!-- Article Content -->
-        <main class="flex-1 min-w-0 py-8 lg:pl-12 max-w-3xl">
+        <main class="flex-1 min-w-0 py-8 lg:px-10 max-w-4xl lg:mx-auto">
             <article class="space-y-12 text-[16px] leading-relaxed text-slate-300">
                 
                 <!-- Title -->

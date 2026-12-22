@@ -28,7 +28,10 @@ Ghi lại bối cảnh phiên làm việc gần nhất để phiên sau (ngườ
 
 ## Các việc đã hoàn thành (các phiên gần đây, mới nhất ở trên)
 
-### Automation: bỏ header "Selenium.info" (mới nhất, 2026-12-22)
+### Automation: menu bài học sát mép trái (mới nhất, 2026-12-22)
+- `public/automation/java-string.html`: bỏ `max-w-7xl mx-auto` của khung ngoài (nguyên nhân chừa trống bên trái menu trên màn rộng). Sidebar rộng 15rem; bài viết `max-w-4xl`, căn giữa phần còn lại.
+
+### Automation: bỏ header "Selenium.info" (2026-12-22)
 - `public/automation/java-string.html`: bỏ logo + nhãn "Java → Selenium". Header chỉ còn nút ☰ cho mobile (`lg:hidden`); sidebar desktop dính `top-0`, cao `h-screen`.
 
 ### Automation: menu trái 2 cấp, thu gọn được (2026-12-22)
