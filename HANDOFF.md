@@ -28,7 +28,11 @@ Ghi lại bối cảnh phiên làm việc gần nhất để phiên sau (ngườ
 
 ## Các việc đã hoàn thành (các phiên gần đây, mới nhất ở trên)
 
-### Automation: menu bài học sát mép trái (mới nhất, 2026-12-22)
+### Automation: trình bày lại lý thuyết các phương thức (mới nhất, 2026-12-22)
+- 18 phương thức ở mục 2.1–2.4: câu giới thiệu + `<dl class="method-info">` (Trả về / Lưu ý / Cách hoạt động / Dùng khi / Cách gọi / Tham số) + ví dụ.
+- Người dùng muốn **giữ nguyên nội dung, chỉ đổi cách trình bày**; không thích khung viền quanh lý thuyết và không thích kiểu thẻ có thanh tiêu đề.
+
+### Automation: menu bài học sát mép trái (2026-12-22)
 - `public/automation/java-string.html`: bỏ `max-w-7xl mx-auto` của khung ngoài (nguyên nhân chừa trống bên trái menu trên màn rộng). Sidebar rộng 15rem; bài viết `max-w-4xl`, căn giữa phần còn lại.
 
 ### Automation: bỏ header "Selenium.info" (2026-12-22)

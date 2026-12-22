@@ -87,6 +87,22 @@
             html.sidebar-collapsed #sidebar .sidebar-head { justify-content: center; }
             html.sidebar-collapsed #sidebarToggle svg { transform: rotate(180deg); }
         }
+        /* Tóm tắt lý thuyết của một phương thức: Trả về + Lưu ý */
+        .method-info {
+            display: grid;
+            grid-template-columns: 7.5rem minmax(0, 1fr);
+            gap: 0.5rem 0.75rem;
+            font-size: 0.9375rem;
+        }
+        @media (max-width: 639px) {
+            .method-info { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+            .method-info dd { margin-bottom: 0.5rem; overflow-wrap: anywhere; }
+        }
+        .method-info dt { color: #8b949e; font-weight: 600; }
+        .method-info ul { list-style: disc; padding-left: 1.1rem; }
+        .method-info li + li { margin-top: 0.35rem; }
+        :is(#java-compare, #java-search, #java-clean, #java-info) .inline-code { border-color: transparent; padding: 0.05rem 0.3rem; }
+        .method-info li::marker { color: #6e7681; }
     </style>
 </head>
 <body class="antialiased selection:bg-amber-500/30 selection:text-white">
@@ -258,12 +274,16 @@ text = text.<span class="tok-fn">trim</span>();     <span class="tok-com">// Đ�
 
                     <div class="space-y-3 pt-5 border-t border-[#2b313a]">
                         <h4 class="font-mono font-semibold text-[#ff7b72]">equals()</h4>
-                        <div class="space-y-2">
                         <p>Phương thức <code class="inline-code">equals()</code> của lớp <code class="inline-code">String</code> dùng để so sánh nội dung của hai chuỗi.</p>
-                        <p>Java so sánh lần lượt từng ký tự. Kết quả là <code class="inline-code">true</code> khi hai chuỗi có cùng độ dài và mọi ký tự đều giống nhau, ngược lại là <code class="inline-code">false</code>.</p>
-                        <p>Phương thức này phân biệt hoa thường và tính cả khoảng trắng: <code class="inline-code">"Java"</code> khác <code class="inline-code">"java"</code> và khác <code class="inline-code">"Java "</code>.</p>
-                        <p>Nếu biến gọi hàm là <code class="inline-code">null</code> thì sẽ gặp lỗi <code class="inline-code">NullPointerException</code>. Viết <code class="inline-code">"Java".equals(text)</code> sẽ an toàn hơn <code class="inline-code">text.equals("Java")</code>, vì khi <code class="inline-code">text</code> là <code class="inline-code">null</code> thì kết quả chỉ là <code class="inline-code">false</code>.</p>
-                        </div>
+                        <dl class="method-info">
+                            <dt>Trả về</dt>
+                            <dd>Java so sánh lần lượt từng ký tự. Kết quả là <code class="inline-code">true</code> khi hai chuỗi có cùng độ dài và mọi ký tự đều giống nhau, ngược lại là <code class="inline-code">false</code>.</dd>
+                            <dt>Lưu ý</dt>
+                            <dd><ul>
+                                    <li>Phương thức này phân biệt hoa thường và tính cả khoảng trắng: <code class="inline-code">"Java"</code> khác <code class="inline-code">"java"</code> và khác <code class="inline-code">"Java "</code>.</li>
+                                    <li>Nếu biến gọi hàm là <code class="inline-code">null</code> thì sẽ gặp lỗi <code class="inline-code">NullPointerException</code>. Viết <code class="inline-code">"Java".equals(text)</code> sẽ an toàn hơn <code class="inline-code">text.equals("Java")</code>, vì khi <code class="inline-code">text</code> là <code class="inline-code">null</code> thì kết quả chỉ là <code class="inline-code">false</code>.</li>
+                                </ul></dd>
+                        </dl>
                         <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
                             <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
                                 <span>Ví dụ</span>
@@ -279,12 +299,18 @@ text = text.<span class="tok-fn">trim</span>();     <span class="tok-com">// Đ�
 
                     <div class="space-y-3 pt-5 border-t border-[#2b313a]">
                         <h4 class="font-mono font-semibold text-[#ff7b72]">equalsIgnoreCase()</h4>
-                        <div class="space-y-2">
-                        <p>Phương thức <code class="inline-code">equalsIgnoreCase()</code> so sánh nội dung hai chuỗi giống <code class="inline-code">equals()</code>, nhưng coi chữ hoa và chữ thường là như nhau. Kết quả cũng là <code class="inline-code">true</code> hoặc <code class="inline-code">false</code>.</p>
-                        <p>Phương thức này phù hợp khi bạn chỉ quan tâm đến nội dung mà không quan tâm cách viết hoa, ví dụ nhãn nút hiển thị là <code class="inline-code">"LOGIN"</code> hay <code class="inline-code">"Login"</code> đều chấp nhận được.</p>
-                        <p>Phương thức này chỉ bỏ qua hoa thường, không bỏ qua khoảng trắng: <code class="inline-code">"Java"</code> và <code class="inline-code">" java"</code> vẫn khác nhau. Hãy gọi <code class="inline-code">trim()</code> trước nếu chuỗi có thể thừa khoảng trắng.</p>
-                        <p>Nếu yêu cầu kiểm thử là đúng cả cách viết hoa, hãy dùng <code class="inline-code">equals()</code> để không bỏ sót lỗi.</p>
-                        </div>
+                        <p>Phương thức <code class="inline-code">equalsIgnoreCase()</code> so sánh nội dung hai chuỗi giống <code class="inline-code">equals()</code>, nhưng coi chữ hoa và chữ thường là như nhau.</p>
+                        <dl class="method-info">
+                            <dt>Trả về</dt>
+                            <dd>Kết quả cũng là <code class="inline-code">true</code> hoặc <code class="inline-code">false</code>.</dd>
+                            <dt>Dùng khi</dt>
+                            <dd>Phương thức này phù hợp khi bạn chỉ quan tâm đến nội dung mà không quan tâm cách viết hoa, ví dụ nhãn nút hiển thị là <code class="inline-code">"LOGIN"</code> hay <code class="inline-code">"Login"</code> đều chấp nhận được.</dd>
+                            <dt>Lưu ý</dt>
+                            <dd><ul>
+                                    <li>Phương thức này chỉ bỏ qua hoa thường, không bỏ qua khoảng trắng: <code class="inline-code">"Java"</code> và <code class="inline-code">" java"</code> vẫn khác nhau. Hãy gọi <code class="inline-code">trim()</code> trước nếu chuỗi có thể thừa khoảng trắng.</li>
+                                    <li>Nếu yêu cầu kiểm thử là đúng cả cách viết hoa, hãy dùng <code class="inline-code">equals()</code> để không bỏ sót lỗi.</li>
+                                </ul></dd>
+                        </dl>
                         <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
                             <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
                                 <span>Ví dụ</span>
@@ -303,12 +329,16 @@ text = text.<span class="tok-fn">trim</span>();     <span class="tok-com">// Đ�
 
                     <div class="space-y-3 pt-5 border-t border-[#2b313a]">
                         <h4 class="font-mono font-semibold text-[#ff7b72]">contains()</h4>
-                        <div class="space-y-2">
                         <p>Phương thức <code class="inline-code">contains()</code> dùng để kiểm tra một chuỗi có chứa chuỗi con hay không.</p>
-                        <p>Chuỗi con có thể nằm ở bất kỳ vị trí nào, nhưng các ký tự phải liền nhau và đúng thứ tự. Kết quả là <code class="inline-code">true</code> nếu tìm thấy, ngược lại là <code class="inline-code">false</code>.</p>
-                        <p>Phương thức này phân biệt hoa thường. Muốn bỏ qua hoa thường, đổi chuỗi về chữ thường trước: <code class="inline-code">url.toLowerCase().contains("selenium")</code>.</p>
-                        <p>Chuỗi rỗng <code class="inline-code">""</code> luôn được coi là có trong mọi chuỗi, nên <code class="inline-code">url.contains("")</code> luôn là <code class="inline-code">true</code>. Nếu dữ liệu mong đợi bị rỗng, test sẽ pass sai.</p>
-                        </div>
+                        <dl class="method-info">
+                            <dt>Trả về</dt>
+                            <dd>Chuỗi con có thể nằm ở bất kỳ vị trí nào, nhưng các ký tự phải liền nhau và đúng thứ tự. Kết quả là <code class="inline-code">true</code> nếu tìm thấy, ngược lại là <code class="inline-code">false</code>.</dd>
+                            <dt>Lưu ý</dt>
+                            <dd><ul>
+                                    <li>Phương thức này phân biệt hoa thường. Muốn bỏ qua hoa thường, đổi chuỗi về chữ thường trước: <code class="inline-code">url.toLowerCase().contains("selenium")</code>.</li>
+                                    <li>Chuỗi rỗng <code class="inline-code">""</code> luôn được coi là có trong mọi chuỗi, nên <code class="inline-code">url.contains("")</code> luôn là <code class="inline-code">true</code>. Nếu dữ liệu mong đợi bị rỗng, test sẽ pass sai.</li>
+                                </ul></dd>
+                        </dl>
                         <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
                             <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
                                 <span>Ví dụ</span>
@@ -323,12 +353,16 @@ text = text.<span class="tok-fn">trim</span>();     <span class="tok-com">// Đ�
 
                     <div class="space-y-3 pt-5 border-t border-[#2b313a]">
                         <h4 class="font-mono font-semibold text-[#ff7b72]">startsWith()</h4>
-                        <div class="space-y-2">
                         <p>Phương thức <code class="inline-code">startsWith()</code> dùng để kiểm tra chuỗi có bắt đầu bằng một chuỗi cho trước (gọi là tiền tố) hay không.</p>
-                        <p>Java so sánh từ ký tự đầu tiên, tức vị trí <code class="inline-code">0</code>. Kết quả là <code class="inline-code">true</code> nếu phần đầu của chuỗi khớp hoàn toàn với tiền tố.</p>
-                        <p>Phương thức này phân biệt hoa thường.</p>
-                        <p>Khoảng trắng ở đầu chuỗi cũng được tính: <code class="inline-code">" https://"</code> không bắt đầu bằng <code class="inline-code">"https://"</code>. Hãy gọi <code class="inline-code">trim()</code> trước nếu cần.</p>
-                        </div>
+                        <dl class="method-info">
+                            <dt>Trả về</dt>
+                            <dd>Java so sánh từ ký tự đầu tiên, tức vị trí <code class="inline-code">0</code>. Kết quả là <code class="inline-code">true</code> nếu phần đầu của chuỗi khớp hoàn toàn với tiền tố.</dd>
+                            <dt>Lưu ý</dt>
+                            <dd><ul>
+                                    <li>Phương thức này phân biệt hoa thường.</li>
+                                    <li>Khoảng trắng ở đầu chuỗi cũng được tính: <code class="inline-code">" https://"</code> không bắt đầu bằng <code class="inline-code">"https://"</code>. Hãy gọi <code class="inline-code">trim()</code> trước nếu cần.</li>
+                                </ul></dd>
+                        </dl>
                         <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
                             <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
                                 <span>Ví dụ</span>
@@ -342,12 +376,18 @@ text = text.<span class="tok-fn">trim</span>();     <span class="tok-com">// Đ�
 
                     <div class="space-y-3 pt-5 border-t border-[#2b313a]">
                         <h4 class="font-mono font-semibold text-[#ff7b72]">endsWith()</h4>
-                        <div class="space-y-2">
-                        <p>Phương thức <code class="inline-code">endsWith()</code> dùng để kiểm tra chuỗi có kết thúc bằng một chuỗi cho trước (gọi là hậu tố) hay không. Kết quả là <code class="inline-code">true</code> nếu phần cuối của chuỗi khớp hoàn toàn với hậu tố, ngược lại là <code class="inline-code">false</code>.</p>
-                        <p>Phương thức này hay dùng để kiểm tra phần cuối của URL hoặc đuôi file, ví dụ <code class="inline-code">".pdf"</code>.</p>
-                        <p>Phương thức này phân biệt hoa thường: <code class="inline-code">"report.PDF"</code> không kết thúc bằng <code class="inline-code">".pdf"</code>.</p>
-                        <p>Khi kiểm tra URL, chú ý dấu <code class="inline-code">/</code> ở cuối: <code class="inline-code">"https://selenium.dev/docs/"</code> không kết thúc bằng <code class="inline-code">"/docs"</code>.</p>
-                        </div>
+                        <p>Phương thức <code class="inline-code">endsWith()</code> dùng để kiểm tra chuỗi có kết thúc bằng một chuỗi cho trước (gọi là hậu tố) hay không.</p>
+                        <dl class="method-info">
+                            <dt>Trả về</dt>
+                            <dd>Kết quả là <code class="inline-code">true</code> nếu phần cuối của chuỗi khớp hoàn toàn với hậu tố, ngược lại là <code class="inline-code">false</code>.</dd>
+                            <dt>Dùng khi</dt>
+                            <dd>Phương thức này hay dùng để kiểm tra phần cuối của URL hoặc đuôi file, ví dụ <code class="inline-code">".pdf"</code>.</dd>
+                            <dt>Lưu ý</dt>
+                            <dd><ul>
+                                    <li>Phương thức này phân biệt hoa thường: <code class="inline-code">"report.PDF"</code> không kết thúc bằng <code class="inline-code">".pdf"</code>.</li>
+                                    <li>Khi kiểm tra URL, chú ý dấu <code class="inline-code">/</code> ở cuối: <code class="inline-code">"https://selenium.dev/docs/"</code> không kết thúc bằng <code class="inline-code">"/docs"</code>.</li>
+                                </ul></dd>
+                        </dl>
                         <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
                             <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
                                 <span>Ví dụ</span>
@@ -361,12 +401,16 @@ text = text.<span class="tok-fn">trim</span>();     <span class="tok-com">// Đ�
 
                     <div class="space-y-3 pt-5 border-t border-[#2b313a]">
                         <h4 class="font-mono font-semibold text-[#ff7b72]">isEmpty()</h4>
-                        <div class="space-y-2">
                         <p>Phương thức <code class="inline-code">isEmpty()</code> dùng để kiểm tra chuỗi có rỗng hay không.</p>
-                        <p>Chuỗi rỗng là chuỗi không có ký tự nào, tức <code class="inline-code">length()</code> bằng <code class="inline-code">0</code>. Kết quả là <code class="inline-code">true</code> nếu chuỗi rỗng, ngược lại là <code class="inline-code">false</code>.</p>
-                        <p>Khoảng trắng cũng là ký tự, nên <code class="inline-code">" ".isEmpty()</code> là <code class="inline-code">false</code>. Muốn coi chuỗi toàn khoảng trắng là rỗng, dùng <code class="inline-code">isBlank()</code>.</p>
-                        <p>Chuỗi rỗng <code class="inline-code">""</code> khác với <code class="inline-code">null</code>. Gọi <code class="inline-code">isEmpty()</code> trên biến <code class="inline-code">null</code> sẽ gây lỗi <code class="inline-code">NullPointerException</code>.</p>
-                        </div>
+                        <dl class="method-info">
+                            <dt>Trả về</dt>
+                            <dd>Chuỗi rỗng là chuỗi không có ký tự nào, tức <code class="inline-code">length()</code> bằng <code class="inline-code">0</code>. Kết quả là <code class="inline-code">true</code> nếu chuỗi rỗng, ngược lại là <code class="inline-code">false</code>.</dd>
+                            <dt>Lưu ý</dt>
+                            <dd><ul>
+                                    <li>Khoảng trắng cũng là ký tự, nên <code class="inline-code">" ".isEmpty()</code> là <code class="inline-code">false</code>. Muốn coi chuỗi toàn khoảng trắng là rỗng, dùng <code class="inline-code">isBlank()</code>.</li>
+                                    <li>Chuỗi rỗng <code class="inline-code">""</code> khác với <code class="inline-code">null</code>. Gọi <code class="inline-code">isEmpty()</code> trên biến <code class="inline-code">null</code> sẽ gây lỗi <code class="inline-code">NullPointerException</code>.</li>
+                                </ul></dd>
+                        </dl>
                         <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
                             <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
                                 <span>Ví dụ</span>
@@ -379,12 +423,16 @@ text = text.<span class="tok-fn">trim</span>();     <span class="tok-com">// Đ�
 
                     <div class="space-y-3 pt-5 border-t border-[#2b313a]">
                         <h4 class="font-mono font-semibold text-[#ff7b72]">isBlank()</h4>
-                        <div class="space-y-2">
                         <p>Phương thức <code class="inline-code">isBlank()</code> dùng để kiểm tra chuỗi có trống hay không.</p>
-                        <p>Kết quả là <code class="inline-code">true</code> nếu chuỗi rỗng hoặc chỉ chứa khoảng trắng, gồm dấu cách, tab <code class="inline-code">\t</code> và xuống dòng <code class="inline-code">\n</code>. Chỉ cần có một ký tự khác là kết quả thành <code class="inline-code">false</code>.</p>
-                        <p>Phương thức này chỉ có từ Java 11. Với bản Java cũ hơn, dùng <code class="inline-code">text.trim().isEmpty()</code> để thay thế.</p>
-                        <p>Gọi <code class="inline-code">isBlank()</code> trên biến <code class="inline-code">null</code> sẽ gây lỗi <code class="inline-code">NullPointerException</code>.</p>
-                        </div>
+                        <dl class="method-info">
+                            <dt>Trả về</dt>
+                            <dd>Kết quả là <code class="inline-code">true</code> nếu chuỗi rỗng hoặc chỉ chứa khoảng trắng, gồm dấu cách, tab <code class="inline-code">\t</code> và xuống dòng <code class="inline-code">\n</code>. Chỉ cần có một ký tự khác là kết quả thành <code class="inline-code">false</code>.</dd>
+                            <dt>Lưu ý</dt>
+                            <dd><ul>
+                                    <li>Phương thức này chỉ có từ Java 11. Với bản Java cũ hơn, dùng <code class="inline-code">text.trim().isEmpty()</code> để thay thế.</li>
+                                    <li>Gọi <code class="inline-code">isBlank()</code> trên biến <code class="inline-code">null</code> sẽ gây lỗi <code class="inline-code">NullPointerException</code>.</li>
+                                </ul></dd>
+                        </dl>
                         <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
                             <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
                                 <span>Ví dụ</span>
@@ -401,13 +449,18 @@ text = text.<span class="tok-fn">trim</span>();     <span class="tok-com">// Đ�
 
                     <div class="space-y-3 pt-5 border-t border-[#2b313a]">
                         <h4 class="font-mono font-semibold text-[#ff7b72]">trim()</h4>
-                        <div class="space-y-2">
                         <p>Phương thức <code class="inline-code">trim()</code> của lớp <code class="inline-code">String</code> dùng để xóa toàn bộ khoảng trắng ở đầu và cuối chuỗi.</p>
-                        <p>Cụ thể, nó loại bỏ các ký tự có mã Unicode nhỏ hơn hoặc bằng <code class="inline-code">\u0020</code> nằm ở hai đầu chuỗi, như dấu cách, tab <code class="inline-code">\t</code>, xuống dòng <code class="inline-code">\n</code> và <code class="inline-code">\r</code>.</p>
-                        <p><code class="inline-code">trim()</code> không làm thay đổi chuỗi gốc mà trả về một chuỗi mới, nên phải gán lại: <code class="inline-code">s = s.trim();</code>.</p>
-                        <p>Khoảng trắng ở giữa chuỗi được giữ nguyên.</p>
-                        <p><code class="inline-code">trim()</code> cũng không xóa được khoảng trắng đặc biệt <code class="inline-code">\u00A0</code>, tức <code class="inline-code">&amp;nbsp;</code> trong HTML. Nếu gặp, đổi nó thành dấu cách trước: <code class="inline-code">s.replace("\u00A0", " ").trim()</code>.</p>
-                        </div>
+                        <dl class="method-info">
+                            <dt>Cách hoạt động</dt>
+                            <dd>Cụ thể, nó loại bỏ các ký tự có mã Unicode nhỏ hơn hoặc bằng <code class="inline-code">\u0020</code> nằm ở hai đầu chuỗi, như dấu cách, tab <code class="inline-code">\t</code>, xuống dòng <code class="inline-code">\n</code> và <code class="inline-code">\r</code>.</dd>
+                            <dt>Trả về</dt>
+                            <dd><code class="inline-code">trim()</code> không làm thay đổi chuỗi gốc mà trả về một chuỗi mới, nên phải gán lại: <code class="inline-code">s = s.trim();</code>.</dd>
+                            <dt>Lưu ý</dt>
+                            <dd><ul>
+                                    <li>Khoảng trắng ở giữa chuỗi được giữ nguyên.</li>
+                                    <li><code class="inline-code">trim()</code> cũng không xóa được khoảng trắng đặc biệt <code class="inline-code">\u00A0</code>, tức <code class="inline-code">&amp;nbsp;</code> trong HTML. Nếu gặp, đổi nó thành dấu cách trước: <code class="inline-code">s.replace("\u00A0", " ").trim()</code>.</li>
+                                </ul></dd>
+                        </dl>
                         <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
                             <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
                                 <span>Ví dụ</span>
@@ -422,13 +475,18 @@ text = text.<span class="tok-fn">trim</span>();     <span class="tok-com">// Đ�
 
                     <div class="space-y-3 pt-5 border-t border-[#2b313a]">
                         <h4 class="font-mono font-semibold text-[#ff7b72]">replace()</h4>
-                        <div class="space-y-2">
                         <p>Phương thức <code class="inline-code">replace()</code> dùng để thay thế một đoạn trong chuỗi bằng đoạn khác. Bạn truyền vào hai tham số theo thứ tự: chuỗi cũ cần tìm, rồi đến chuỗi mới để thay vào.</p>
-                        <p>Java thay tất cả vị trí khớp với chuỗi cũ, không chỉ vị trí đầu tiên. Truyền chuỗi mới là <code class="inline-code">""</code> nghĩa là xóa đoạn đó.</p>
-                        <p><code class="inline-code">replace()</code> không làm thay đổi chuỗi gốc mà trả về một chuỗi mới, nên phải gán lại vào biến.</p>
-                        <p>Phương thức này phân biệt hoa thường. Nếu không tìm thấy chuỗi cũ, kết quả vẫn giữ nguyên nội dung cũ và Java không báo lỗi.</p>
-                        <p>Đừng nhầm với <code class="inline-code">replaceAll()</code>: phương thức đó hiểu tham số đầu tiên là biểu thức chính quy (regex), nên các ký tự như dấu chấm có ý nghĩa đặc biệt.</p>
-                        </div>
+                        <dl class="method-info">
+                            <dt>Cách hoạt động</dt>
+                            <dd>Java thay tất cả vị trí khớp với chuỗi cũ, không chỉ vị trí đầu tiên. Truyền chuỗi mới là <code class="inline-code">""</code> nghĩa là xóa đoạn đó.</dd>
+                            <dt>Trả về</dt>
+                            <dd><code class="inline-code">replace()</code> không làm thay đổi chuỗi gốc mà trả về một chuỗi mới, nên phải gán lại vào biến.</dd>
+                            <dt>Lưu ý</dt>
+                            <dd><ul>
+                                    <li>Phương thức này phân biệt hoa thường. Nếu không tìm thấy chuỗi cũ, kết quả vẫn giữ nguyên nội dung cũ và Java không báo lỗi.</li>
+                                    <li>Đừng nhầm với <code class="inline-code">replaceAll()</code>: phương thức đó hiểu tham số đầu tiên là biểu thức chính quy (regex), nên các ký tự như dấu chấm có ý nghĩa đặc biệt.</li>
+                                </ul></dd>
+                        </dl>
                         <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
                             <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
                                 <span>Ví dụ</span>
@@ -442,13 +500,18 @@ text = text.<span class="tok-fn">trim</span>();     <span class="tok-com">// Đ�
 
                     <div class="space-y-3 pt-5 border-t border-[#2b313a]">
                         <h4 class="font-mono font-semibold text-[#ff7b72]">split()</h4>
-                        <div class="space-y-2">
                         <p>Phương thức <code class="inline-code">split()</code> dùng để tách một chuỗi thành nhiều phần và trả về mảng <code class="inline-code">String[]</code>.</p>
-                        <p>Chuỗi được cắt tại mỗi vị trí gặp ký tự phân cách, và ký tự phân cách không nằm trong kết quả. Phần đầu tiên có index <code class="inline-code">0</code>, phần thứ hai có index <code class="inline-code">1</code>.</p>
-                        <p>Tham số truyền vào là ký tự phân cách, được Java hiểu theo biểu thức chính quy (regex). Các ký tự đặc biệt như <code class="inline-code">.</code> hay <code class="inline-code">|</code> phải thêm <code class="inline-code">\\</code> phía trước: <code class="inline-code">split("\\.")</code>, <code class="inline-code">split("\\|")</code>.</p>
-                        <p>Nếu không tìm thấy ký tự phân cách, mảng chỉ có một phần tử là chuỗi ban đầu. Khi đó lấy <code class="inline-code">parts[1]</code> sẽ gây lỗi <code class="inline-code">ArrayIndexOutOfBoundsException</code>.</p>
-                        <p>Các phần rỗng ở cuối bị bỏ đi: <code class="inline-code">"a,b,,".split(",")</code> chỉ có 2 phần tử.</p>
-                        </div>
+                        <dl class="method-info">
+                            <dt>Cách hoạt động</dt>
+                            <dd>Chuỗi được cắt tại mỗi vị trí gặp ký tự phân cách, và ký tự phân cách không nằm trong kết quả. Phần đầu tiên có index <code class="inline-code">0</code>, phần thứ hai có index <code class="inline-code">1</code>.</dd>
+                            <dt>Tham số</dt>
+                            <dd>Tham số truyền vào là ký tự phân cách, được Java hiểu theo biểu thức chính quy (regex). Các ký tự đặc biệt như <code class="inline-code">.</code> hay <code class="inline-code">|</code> phải thêm <code class="inline-code">\\</code> phía trước: <code class="inline-code">split("\\.")</code>, <code class="inline-code">split("\\|")</code>.</dd>
+                            <dt>Lưu ý</dt>
+                            <dd><ul>
+                                    <li>Nếu không tìm thấy ký tự phân cách, mảng chỉ có một phần tử là chuỗi ban đầu. Khi đó lấy <code class="inline-code">parts[1]</code> sẽ gây lỗi <code class="inline-code">ArrayIndexOutOfBoundsException</code>.</li>
+                                    <li>Các phần rỗng ở cuối bị bỏ đi: <code class="inline-code">"a,b,,".split(",")</code> chỉ có 2 phần tử.</li>
+                                </ul></dd>
+                        </dl>
                         <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
                             <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
                                 <span>Ví dụ</span>
@@ -463,13 +526,18 @@ text = text.<span class="tok-fn">trim</span>();     <span class="tok-com">// Đ�
 
                     <div class="space-y-3 pt-5 border-t border-[#2b313a]">
                         <h4 class="font-mono font-semibold text-[#ff7b72]">substring()</h4>
-                        <div class="space-y-2">
                         <p>Phương thức <code class="inline-code">substring()</code> dùng để cắt lấy một phần của chuỗi dựa theo vị trí ký tự.</p>
-                        <p>Có hai cách gọi. <code class="inline-code">substring(start)</code> lấy từ <code class="inline-code">start</code> đến hết chuỗi. <code class="inline-code">substring(start, end)</code> lấy từ <code class="inline-code">start</code> đến <code class="inline-code">end - 1</code>, nên số ký tự nhận được bằng <code class="inline-code">end - start</code>.</p>
-                        <p>Ký tự tại <code class="inline-code">start</code> được lấy, ký tự tại <code class="inline-code">end</code> thì không.</p>
-                        <p>Nếu <code class="inline-code">start</code> âm, <code class="inline-code">end</code> lớn hơn độ dài chuỗi hoặc <code class="inline-code">start</code> lớn hơn <code class="inline-code">end</code>, Java báo lỗi <code class="inline-code">StringIndexOutOfBoundsException</code>.</p>
-                        <p><code class="inline-code">substring()</code> không làm thay đổi chuỗi gốc mà trả về một chuỗi mới.</p>
-                        </div>
+                        <dl class="method-info">
+                            <dt>Cách gọi</dt>
+                            <dd>Có hai cách gọi. <code class="inline-code">substring(start)</code> lấy từ <code class="inline-code">start</code> đến hết chuỗi. <code class="inline-code">substring(start, end)</code> lấy từ <code class="inline-code">start</code> đến <code class="inline-code">end - 1</code>, nên số ký tự nhận được bằng <code class="inline-code">end - start</code>.</dd>
+                            <dt>Lưu ý</dt>
+                            <dd><ul>
+                                    <li>Ký tự tại <code class="inline-code">start</code> được lấy, ký tự tại <code class="inline-code">end</code> thì không.</li>
+                                    <li>Nếu <code class="inline-code">start</code> âm, <code class="inline-code">end</code> lớn hơn độ dài chuỗi hoặc <code class="inline-code">start</code> lớn hơn <code class="inline-code">end</code>, Java báo lỗi <code class="inline-code">StringIndexOutOfBoundsException</code>.</li>
+                                </ul></dd>
+                            <dt>Trả về</dt>
+                            <dd><code class="inline-code">substring()</code> không làm thay đổi chuỗi gốc mà trả về một chuỗi mới.</dd>
+                        </dl>
                         <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
                             <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
                                 <span>Ví dụ</span>
@@ -488,13 +556,17 @@ text = text.<span class="tok-fn">trim</span>();     <span class="tok-com">// Đ�
 
                     <div class="space-y-3 pt-5 border-t border-[#2b313a]">
                         <h4 class="font-mono font-semibold text-[#ff7b72]">length()</h4>
-                        <div class="space-y-2">
                         <p>Phương thức <code class="inline-code">length()</code> trả về độ dài của chuỗi, tức số ký tự trong chuỗi, với kiểu <code class="inline-code">int</code>.</p>
-                        <p>Mọi ký tự đều được tính, gồm chữ, số, dấu câu và khoảng trắng. Chuỗi rỗng có độ dài bằng <code class="inline-code">0</code>.</p>
-                        <p>Index bắt đầu từ <code class="inline-code">0</code>, nên ký tự cuối nằm ở vị trí <code class="inline-code">length() - 1</code>, không phải <code class="inline-code">length()</code>.</p>
-                        <p>Với chuỗi phải có dấu ngoặc: <code class="inline-code">text.length()</code>. Với mảng thì không có: <code class="inline-code">parts.length</code>.</p>
-                        <p>Emoji thường được tính là 2 trở lên, ví dụ <code class="inline-code">"😀".length()</code> là <code class="inline-code">2</code>. Cần nhớ khi kiểm thử giới hạn ký tự của ô nhập.</p>
-                        </div>
+                        <dl class="method-info">
+                            <dt>Cách hoạt động</dt>
+                            <dd>Mọi ký tự đều được tính, gồm chữ, số, dấu câu và khoảng trắng. Chuỗi rỗng có độ dài bằng <code class="inline-code">0</code>.</dd>
+                            <dt>Lưu ý</dt>
+                            <dd><ul>
+                                    <li>Index bắt đầu từ <code class="inline-code">0</code>, nên ký tự cuối nằm ở vị trí <code class="inline-code">length() - 1</code>, không phải <code class="inline-code">length()</code>.</li>
+                                    <li>Với chuỗi phải có dấu ngoặc: <code class="inline-code">text.length()</code>. Với mảng thì không có: <code class="inline-code">parts.length</code>.</li>
+                                    <li>Emoji thường được tính là 2 trở lên, ví dụ <code class="inline-code">"😀".length()</code> là <code class="inline-code">2</code>. Cần nhớ khi kiểm thử giới hạn ký tự của ô nhập.</li>
+                                </ul></dd>
+                        </dl>
                         <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
                             <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
                                 <span>Ví dụ</span>
@@ -508,12 +580,16 @@ text = text.<span class="tok-fn">trim</span>();     <span class="tok-com">// Đ�
 
                     <div class="space-y-3 pt-5 border-t border-[#2b313a]">
                         <h4 class="font-mono font-semibold text-[#ff7b72]">charAt()</h4>
-                        <div class="space-y-2">
                         <p>Phương thức <code class="inline-code">charAt()</code> dùng để lấy một ký tự tại vị trí <code class="inline-code">index</code> trong chuỗi.</p>
-                        <p>Kết quả có kiểu <code class="inline-code">char</code>, không phải <code class="inline-code">String</code>. Phương thức này hay đi cùng vòng lặp <code class="inline-code">for</code> để duyệt từng ký tự.</p>
-                        <p><code class="inline-code">index</code> hợp lệ từ <code class="inline-code">0</code> đến <code class="inline-code">length() - 1</code>. Ngoài khoảng này, Java báo lỗi <code class="inline-code">StringIndexOutOfBoundsException</code>.</p>
-                        <p>Vì <code class="inline-code">char</code> là kiểu nguyên thủy, bạn so sánh bằng <code class="inline-code">==</code> và dùng dấu nháy đơn: <code class="inline-code">code.charAt(0) == 'V'</code>.</p>
-                        </div>
+                        <dl class="method-info">
+                            <dt>Trả về</dt>
+                            <dd>Kết quả có kiểu <code class="inline-code">char</code>, không phải <code class="inline-code">String</code>. Phương thức này hay đi cùng vòng lặp <code class="inline-code">for</code> để duyệt từng ký tự.</dd>
+                            <dt>Lưu ý</dt>
+                            <dd><ul>
+                                    <li><code class="inline-code">index</code> hợp lệ từ <code class="inline-code">0</code> đến <code class="inline-code">length() - 1</code>. Ngoài khoảng này, Java báo lỗi <code class="inline-code">StringIndexOutOfBoundsException</code>.</li>
+                                    <li>Vì <code class="inline-code">char</code> là kiểu nguyên thủy, bạn so sánh bằng <code class="inline-code">==</code> và dùng dấu nháy đơn: <code class="inline-code">code.charAt(0) == 'V'</code>.</li>
+                                </ul></dd>
+                        </dl>
                         <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
                             <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
                                 <span>Ví dụ</span>
@@ -528,13 +604,17 @@ text = text.<span class="tok-fn">trim</span>();     <span class="tok-com">// Đ�
 
                     <div class="space-y-3 pt-5 border-t border-[#2b313a]">
                         <h4 class="font-mono font-semibold text-[#ff7b72]">indexOf()</h4>
-                        <div class="space-y-2">
                         <p>Phương thức <code class="inline-code">indexOf()</code> dùng để tìm vị trí của một chuỗi con trong chuỗi.</p>
-                        <p>Java tìm từ trái sang phải và trả về một số <code class="inline-code">int</code>, là index của ký tự đầu tiên ở lần xuất hiện đầu tiên. Nếu không tìm thấy, kết quả là <code class="inline-code">-1</code>.</p>
-                        <p>Phương thức này phân biệt hoa thường: <code class="inline-code">"Hello Java".indexOf("java")</code> là <code class="inline-code">-1</code>.</p>
-                        <p>Kiểm tra kết quả khác <code class="inline-code">-1</code> trước khi đưa vào <code class="inline-code">substring()</code>, nếu không có thể gặp lỗi hoặc cắt sai chỗ.</p>
-                        <p>Muốn tìm lần xuất hiện cuối cùng, dùng <code class="inline-code">lastIndexOf()</code>.</p>
-                        </div>
+                        <dl class="method-info">
+                            <dt>Trả về</dt>
+                            <dd>Java tìm từ trái sang phải và trả về một số <code class="inline-code">int</code>, là index của ký tự đầu tiên ở lần xuất hiện đầu tiên. Nếu không tìm thấy, kết quả là <code class="inline-code">-1</code>.</dd>
+                            <dt>Lưu ý</dt>
+                            <dd><ul>
+                                    <li>Phương thức này phân biệt hoa thường: <code class="inline-code">"Hello Java".indexOf("java")</code> là <code class="inline-code">-1</code>.</li>
+                                    <li>Kiểm tra kết quả khác <code class="inline-code">-1</code> trước khi đưa vào <code class="inline-code">substring()</code>, nếu không có thể gặp lỗi hoặc cắt sai chỗ.</li>
+                                    <li>Muốn tìm lần xuất hiện cuối cùng, dùng <code class="inline-code">lastIndexOf()</code>.</li>
+                                </ul></dd>
+                        </dl>
                         <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
                             <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
                                 <span>Ví dụ</span>
@@ -549,12 +629,15 @@ text = text.<span class="tok-fn">trim</span>();     <span class="tok-com">// Đ�
 
                     <div class="space-y-3 pt-5 border-t border-[#2b313a]">
                         <h4 class="font-mono font-semibold text-[#ff7b72]">toLowerCase()</h4>
-                        <div class="space-y-2">
                         <p>Phương thức <code class="inline-code">toLowerCase()</code> dùng để chuyển tất cả chữ cái trong chuỗi thành chữ thường.</p>
-                        <p>Chữ số, khoảng trắng và ký tự đặc biệt được giữ nguyên. Chữ tiếng Việt có dấu cũng được chuyển đúng, ví dụ <code class="inline-code">"ĐƠN HÀNG"</code> thành <code class="inline-code">"đơn hàng"</code>.</p>
-                        <p><code class="inline-code">toLowerCase()</code> không làm thay đổi chuỗi gốc mà trả về một chuỗi mới, nên phải gán lại vào biến.</p>
-                        <p>Khi so sánh không phân biệt hoa thường với <code class="inline-code">contains()</code> hay <code class="inline-code">startsWith()</code>, chuỗi cần tìm cũng phải viết bằng chữ thường.</p>
-                        </div>
+                        <dl class="method-info">
+                            <dt>Cách hoạt động</dt>
+                            <dd>Chữ số, khoảng trắng và ký tự đặc biệt được giữ nguyên. Chữ tiếng Việt có dấu cũng được chuyển đúng, ví dụ <code class="inline-code">"ĐƠN HÀNG"</code> thành <code class="inline-code">"đơn hàng"</code>.</dd>
+                            <dt>Trả về</dt>
+                            <dd><code class="inline-code">toLowerCase()</code> không làm thay đổi chuỗi gốc mà trả về một chuỗi mới, nên phải gán lại vào biến.</dd>
+                            <dt>Lưu ý</dt>
+                            <dd>Khi so sánh không phân biệt hoa thường với <code class="inline-code">contains()</code> hay <code class="inline-code">startsWith()</code>, chuỗi cần tìm cũng phải viết bằng chữ thường.</dd>
+                        </dl>
                         <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
                             <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
                                 <span>Ví dụ</span>
@@ -568,11 +651,13 @@ text = text.<span class="tok-fn">trim</span>();     <span class="tok-com">// Đ�
 
                     <div class="space-y-3 pt-5 border-t border-[#2b313a]">
                         <h4 class="font-mono font-semibold text-[#ff7b72]">toUpperCase()</h4>
-                        <div class="space-y-2">
                         <p>Phương thức <code class="inline-code">toUpperCase()</code> dùng để chuyển tất cả chữ cái trong chuỗi thành chữ hoa.</p>
-                        <p>Chữ số, khoảng trắng và ký tự đặc biệt được giữ nguyên. Chữ tiếng Việt có dấu cũng được chuyển đúng, ví dụ <code class="inline-code">"đơn hàng"</code> thành <code class="inline-code">"ĐƠN HÀNG"</code>.</p>
-                        <p><code class="inline-code">toUpperCase()</code> không làm thay đổi chuỗi gốc mà trả về một chuỗi mới, nên phải gán lại vào biến.</p>
-                        </div>
+                        <dl class="method-info">
+                            <dt>Cách hoạt động</dt>
+                            <dd>Chữ số, khoảng trắng và ký tự đặc biệt được giữ nguyên. Chữ tiếng Việt có dấu cũng được chuyển đúng, ví dụ <code class="inline-code">"đơn hàng"</code> thành <code class="inline-code">"ĐƠN HÀNG"</code>.</dd>
+                            <dt>Trả về</dt>
+                            <dd><code class="inline-code">toUpperCase()</code> không làm thay đổi chuỗi gốc mà trả về một chuỗi mới, nên phải gán lại vào biến.</dd>
+                        </dl>
                         <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
                             <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
                                 <span>Ví dụ</span>
@@ -586,13 +671,17 @@ text = text.<span class="tok-fn">trim</span>();     <span class="tok-com">// Đ�
 
                     <div class="space-y-3 pt-5 border-t border-[#2b313a]">
                         <h4 class="font-mono font-semibold text-[#ff7b72]">Integer.parseInt()</h4>
-                        <div class="space-y-2">
                         <p>Phương thức <code class="inline-code">parseInt()</code> dùng để chuyển một chuỗi chứa số nguyên thành giá trị kiểu <code class="inline-code">int</code>, để có thể tính toán hoặc so sánh lớn nhỏ.</p>
-                        <p>Đây là phương thức <code class="inline-code">static</code> của lớp <code class="inline-code">Integer</code>, không phải của <code class="inline-code">String</code>, nên bạn gọi qua tên lớp: <code class="inline-code">Integer.parseInt(...)</code>.</p>
-                        <p>Chuỗi chỉ được chứa chữ số, có thể có dấu <code class="inline-code">-</code> hoặc <code class="inline-code">+</code> ở đầu. Các chuỗi như <code class="inline-code">""</code>, <code class="inline-code">" 25"</code>, <code class="inline-code">"1,500"</code> hay <code class="inline-code">"25.5"</code> đều gây lỗi <code class="inline-code">NumberFormatException</code>.</p>
-                        <p>Với giá tiền lấy từ web, hãy xóa dấu phân cách, ký hiệu tiền tệ và khoảng trắng trước khi chuyển.</p>
-                        <p>Kiểu <code class="inline-code">int</code> chỉ chứa được đến khoảng 2,1 tỷ. Số lớn hơn thì dùng <code class="inline-code">Long.parseLong()</code>.</p>
-                        </div>
+                        <dl class="method-info">
+                            <dt>Cách gọi</dt>
+                            <dd>Đây là phương thức <code class="inline-code">static</code> của lớp <code class="inline-code">Integer</code>, không phải của <code class="inline-code">String</code>, nên bạn gọi qua tên lớp: <code class="inline-code">Integer.parseInt(...)</code>.</dd>
+                            <dt>Lưu ý</dt>
+                            <dd><ul>
+                                    <li>Chuỗi chỉ được chứa chữ số, có thể có dấu <code class="inline-code">-</code> hoặc <code class="inline-code">+</code> ở đầu. Các chuỗi như <code class="inline-code">""</code>, <code class="inline-code">" 25"</code>, <code class="inline-code">"1,500"</code> hay <code class="inline-code">"25.5"</code> đều gây lỗi <code class="inline-code">NumberFormatException</code>.</li>
+                                    <li>Với giá tiền lấy từ web, hãy xóa dấu phân cách, ký hiệu tiền tệ và khoảng trắng trước khi chuyển.</li>
+                                    <li>Kiểu <code class="inline-code">int</code> chỉ chứa được đến khoảng 2,1 tỷ. Số lớn hơn thì dùng <code class="inline-code">Long.parseLong()</code>.</li>
+                                </ul></dd>
+                        </dl>
                         <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
                             <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
                                 <span>Ví dụ</span>
@@ -606,12 +695,16 @@ text = text.<span class="tok-fn">trim</span>();     <span class="tok-com">// Đ�
 
                     <div class="space-y-3 pt-5 border-t border-[#2b313a]">
                         <h4 class="font-mono font-semibold text-[#ff7b72]">String.valueOf()</h4>
-                        <div class="space-y-2">
                         <p>Phương thức <code class="inline-code">String.valueOf()</code> dùng để chuyển một giá trị kiểu khác thành chuỗi.</p>
-                        <p>Tham số có thể là <code class="inline-code">int</code>, <code class="inline-code">double</code>, <code class="inline-code">boolean</code>, <code class="inline-code">char</code> và nhiều kiểu khác. Đây là phương thức <code class="inline-code">static</code>, nên bạn gọi trực tiếp qua tên lớp <code class="inline-code">String</code>.</p>
-                        <p>Sau khi chuyển, dấu <code class="inline-code">+</code> là nối chuỗi chứ không còn là phép cộng: <code class="inline-code">"25" + 5</code> cho ra <code class="inline-code">"255"</code>.</p>
-                        <p>Nếu truyền vào một biến đối tượng đang là <code class="inline-code">null</code>, kết quả là chuỗi <code class="inline-code">"null"</code> gồm 4 ký tự, không phải lỗi.</p>
-                        </div>
+                        <dl class="method-info">
+                            <dt>Tham số</dt>
+                            <dd>Tham số có thể là <code class="inline-code">int</code>, <code class="inline-code">double</code>, <code class="inline-code">boolean</code>, <code class="inline-code">char</code> và nhiều kiểu khác. Đây là phương thức <code class="inline-code">static</code>, nên bạn gọi trực tiếp qua tên lớp <code class="inline-code">String</code>.</dd>
+                            <dt>Lưu ý</dt>
+                            <dd><ul>
+                                    <li>Sau khi chuyển, dấu <code class="inline-code">+</code> là nối chuỗi chứ không còn là phép cộng: <code class="inline-code">"25" + 5</code> cho ra <code class="inline-code">"255"</code>.</li>
+                                    <li>Nếu truyền vào một biến đối tượng đang là <code class="inline-code">null</code>, kết quả là chuỗi <code class="inline-code">"null"</code> gồm 4 ký tự, không phải lỗi.</li>
+                                </ul></dd>
+                        </dl>
                         <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
                             <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
                                 <span>Ví dụ</span>
