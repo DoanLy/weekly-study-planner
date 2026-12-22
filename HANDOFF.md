@@ -28,6 +28,15 @@ Ghi lại bối cảnh phiên làm việc gần nhất để phiên sau (ngườ
 
 ## Các việc đã hoàn thành (các phiên gần đây, mới nhất ở trên)
 
+### Automation: thêm bài "While - Do-While", "Array" và dọn nội dung theo menu (2026-12-22)
+
+- Menu Java Basic: Biến → Câu lệnh điều kiện → Vòng lặp For → Vòng lặp While - Do-While → Array (Mảng) → String.
+- File mới `java-while.html`, `java-array.html` (trong `public/automation`). Phần String của sub bỏ qua theo yêu cầu.
+- Mục "3. Ứng dụng trong Automation" của hai bài mới để trống vì sub không có nội dung này.
+- Chuyển chỗ: `while`/`do-while` và "Mảng và List" rời bài For (bài For thêm "Vòng lặp lồng nhau"); ví dụ click checkbox bằng `if` bỏ khỏi bài Biến (bài Câu lệnh điều kiện đã có). Bài String giữ nguyên.
+- Số liệu ví dụ/bài tập do sub nhận dạng không rõ nên đã tự chọn. Class `Student` chỉ 2 sinh viên mẫu.
+- Verify: 11 code mẫu bài tập biên dịch và chạy đúng; 6 bài không tràn ngang ở 375px, menu đúng, console sạch.
+
 ### Automation: bài "Vòng lặp" (2026-12-22)
 
 - File mới `public/automation/java-loops.html`, thêm vào `lessons.js` giữa bài Câu lệnh điều kiện và String.

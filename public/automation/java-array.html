@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array (Mảng) trong Java</title>
+    <meta name="claude:search" content="Bài học tiếng Việt về mảng trong Java: khai báo, index, length, duyệt mảng, mảng hai chiều, lớp Arrays, mảng đối tượng và bài tập.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #121417;
+            color: #d1d5db;
+        }
+        code, pre {
+            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        }
+        /* Highlighting tokens similar to One Dark / screenshot */
+        .tok-kw { color: #c678dd; font-weight: 500; } /* Keyword */
+        .tok-str { color: #98c379; } /* String */
+        .tok-com { color: #6e7681; font-style: italic; } /* Comment */
+        .tok-fn { color: #e5c07b; font-weight: 500; } /* Method/Function */
+        .tok-num { color: #d19a66; } /* Number */
+        .tok-type { color: #61afef; } /* Class/Type */
+        
+        .inline-code {
+            background-color: #21252b;
+            color: #e5e7eb;
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.875em;
+            border: 1px solid #30363d;
+        }
+        /* Style Codelearn inline badge - Dark Mode */
+        .inline-code-pink {
+            background-color: rgba(244, 63, 94, 0.15);
+            color: #fb7185;
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+            font-weight: 500;
+            border: 1px solid rgba(244, 63, 94, 0.3);
+        }
+        /* Dark theme code block */
+        .dark-code-block {
+            background-color: #16191d;
+            color: #e5e7eb;
+            border: 1px solid #2b313a;
+            border-radius: 8px;
+        }
+        .dk-kw { color: #c678dd; }
+        .dk-type { color: #61afef; }
+        .dk-fn { color: #e5c07b; }
+        .dk-str { color: #98c379; }
+        .dk-num { color: #d19a66; }
+        .dk-op { color: #56b6c2; }
+        .dk-com { color: #6e7681; font-style: italic; }
+        .sidebar-link.active {
+            color: #ff7b72;
+            font-weight: 600;
+            border-left-color: #ff7b72;
+            background-color: rgba(255, 123, 114, 0.1);
+        }
+        /* Thẻ bài tập: Gợi ý / Code mẫu bấm để mở */
+        .exercise summary {
+            cursor: pointer;
+            color: #f1f5f9;
+            font-weight: 500;
+            width: 100%;
+            padding: 0.25rem 0;
+        }
+        .exercise summary:hover { color: #ffffff; }
+        .exercise summary:focus-visible { outline: 2px solid #61afef; outline-offset: 4px; border-radius: 4px; }
+        /* Menu trái: nhóm bài học 2 cấp, thu gọn/mở rộng được */
+        html { color-scheme: dark; }
+        .course-group summary { cursor: pointer; list-style: none; }
+        .course-group summary::-webkit-details-marker { display: none; }
+        .course-group .chevron { transition: transform .15s; }
+        .course-group[open] .chevron { transform: rotate(90deg); }
+        @media (min-width: 1024px) {
+            #sidebar { width: 15rem; padding-left: 0.75rem; padding-right: 0.75rem; }
+            html.sidebar-collapsed #sidebar { width: 3rem; padding-left: 0.375rem; padding-right: 0.375rem; }
+            html.sidebar-collapsed #sidebar .sidebar-body { display: none; }
+            html.sidebar-collapsed #sidebar .sidebar-head { justify-content: center; }
+            html.sidebar-collapsed #sidebarToggle svg { transform: rotate(180deg); }
+        }
+        /* Tóm tắt lý thuyết của một phương thức: Trả về + Lưu ý */
+        .method-info {
+            display: grid;
+            grid-template-columns: 7.5rem minmax(0, 1fr);
+            gap: 0.5rem 0.75rem;
+            font-size: 0.9375rem;
+        }
+        @media (max-width: 639px) {
+            .method-info { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+            .method-info dd { margin-bottom: 0.5rem; overflow-wrap: anywhere; }
+        }
+        .method-info dt { color: #8b949e; font-weight: 600; }
+        .method-info ul { list-style: disc; padding-left: 1.1rem; }
+        .method-info li + li { margin-top: 0.35rem; }
+        :is(#java-compare, #java-search, #java-clean, #java-info) .inline-code { border-color: transparent; padding: 0.05rem 0.3rem; }
+        .method-info li::marker { color: #6e7681; }
+        /* Bảng lỗi hay gặp: code dài tự xuống dòng thay vì đẩy bảng tràn ngang */
+        #mistakes table { table-layout: fixed; }
+        #mistakes th, #mistakes td { overflow-wrap: anywhere; }
+        /* Thanh tìm chữ trong bài: góc phải (mobile nằm trong header) */
+        #searchBar { position: sticky; top: 0; z-index: 30; display: flex; justify-content: flex-end; align-items: center; height: 3.5rem; padding: 0 1rem; background: #121417; }
+        @media (max-width: 1023px) {
+            #searchBar { position: fixed; right: 0; left: 3.75rem; z-index: 45; padding: 0 0.75rem 0 0; background: transparent; }
+        }
+        #searchBox { display: flex; align-items: center; gap: 0.25rem; width: 22rem; max-width: 100%; padding: 0.25rem 0.375rem 0.25rem 0.75rem; border: 1px solid #2b313a; border-radius: 8px; background: #16191d; }
+        #searchBox:focus-within { border-color: #61afef; }
+        #searchInput { flex: 1; min-width: 0; background: transparent; outline: none; font-size: 0.875rem; color: #e5e7eb; }
+        #searchInput::-webkit-search-cancel-button { display: none; }
+        #searchCount { font-size: 0.75rem; color: #8b949e; white-space: nowrap; }
+        #searchBox button { display: flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border-radius: 6px; color: #94a3b8; }
+        #searchBox button:hover:not(:disabled) { background: #21252b; color: #fff; }
+        #searchBox button:disabled { opacity: 0.35; }
+        #searchResults { position: absolute; top: calc(100% - 0.25rem); right: 1rem; width: 30rem; max-width: calc(100% - 1rem); max-height: 70vh; overflow-y: auto; padding: 0.375rem; border: 1px solid #2b313a; border-radius: 8px; background: #16191d; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5); font-size: 0.8125rem; }
+        @media (max-width: 1023px) { #searchResults { right: 0.75rem; } }
+        .search-heading { padding: 0.5rem 0.75rem 0.25rem; font-weight: 600; color: #e5e7eb; }
+        .search-row { display: block; width: 100%; padding: 0.375rem 0.75rem; border-radius: 6px; text-align: left; color: #cbd5e1; }
+        .search-row:hover, .search-row:focus-visible { background: #21252b; }
+        .search-mark { background: #5c4a12; color: #fff; border-radius: 2px; }
+        ::highlight(search) { background-color: #5c4a12; color: #fff; }
+        ::highlight(search-current) { background-color: #fbbf24; color: #111; }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-500/30 selection:text-white">
+
+    <!-- Top Header -->
+    <header class="lg:hidden sticky top-0 z-40 bg-[#121417]/95 backdrop-blur border-b border-[#2b313a]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-md text-slate-400 hover:bg-[#21252b] hover:text-white" aria-label="Mở mục lục">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="px-4 sm:px-6 lg:px-0 flex flex-col lg:flex-row">
+        
+        <!-- Sidebar TOC -->
+        <aside id="sidebar" class="hidden lg:block lg:shrink-0 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto py-4 border-r border-[#2b313a]">
+            <div class="sidebar-head flex items-center justify-between gap-2 mb-3">
+                <span class="sidebar-body px-3 text-xs font-bold uppercase tracking-wider text-slate-500">Bài học</span>
+                <button id="sidebarToggle" type="button" class="p-1.5 rounded-md text-slate-400 hover:bg-[#21252b] hover:text-white" aria-expanded="true" aria-label="Thu hẹp menu" title="Thu hẹp menu">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/></svg>
+                </button>
+            </div>
+            <div class="sidebar-body">
+                <nav class="text-sm" aria-label="Menu bài học" data-lesson-menu="sidebar"></nav>
+            </div>
+        </aside>
+
+        <!-- Mobile Drawer Overlay -->
+        <div id="mobileDrawer" class="fixed inset-0 z-50 hidden lg:hidden">
+            <div class="fixed inset-0 bg-black/70 backdrop-blur-sm" id="drawerBackdrop"></div>
+            <div class="fixed inset-y-0 left-0 w-72 bg-[#16191d] border-r border-[#2b313a] shadow-xl p-6 overflow-y-auto">
+                <div class="flex items-center justify-between mb-6">
+                    <span class="font-bold text-white">Mục lục bài học</span>
+                    <button id="closeDrawerBtn" class="p-1.5 rounded-md text-slate-400 hover:bg-[#21252b] hover:text-white">✕</button>
+                </div>
+                <nav class="text-sm" aria-label="Menu bài học" data-lesson-menu="drawer"></nav>
+            </div>
+        </div>
+
+        <!-- Cột nội dung: thanh tìm kiếm + bài viết -->
+        <div class="flex-1 min-w-0">
+        <div id="searchBar" role="search">
+            <div id="searchBox">
+                <input id="searchInput" type="search" placeholder="Tìm trong bài..." aria-label="Tìm trong bài" autocomplete="off" spellcheck="false">
+                <span id="searchCount" aria-live="polite"></span>
+                <button id="searchPrev" type="button" aria-label="Kết quả trước" title="Kết quả trước (Shift+Enter)" disabled>&uarr;</button>
+                <button id="searchNext" type="button" aria-label="Kết quả sau" title="Kết quả sau (Enter)" disabled>&darr;</button>
+                <button id="searchClear" type="button" aria-label="Xóa tìm kiếm" title="Xóa (Esc)">&times;</button>
+            </div>
+            <div id="searchResults" hidden></div>
+        </div>
+
+        <!-- Article Content -->
+        <main class="min-w-0 py-8 lg:pt-2 lg:px-10 max-w-4xl lg:mx-auto">
+            <article class="space-y-12 text-[16px] leading-relaxed text-slate-300">
+<div>
+<h1 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Array (Mảng) trong Java</h1>
+</div>
+
+<section id="concept" class="scroll-mt-20 space-y-10">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">1. Khái niệm</h2>
+<section id="array-what" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">1.1 Mảng là gì</h3>
+<p><strong class="text-white">Mảng (array)</strong> lưu nhiều giá trị <strong class="text-white">cùng một kiểu dữ liệu</strong> dưới một tên biến. Thay vì khai báo 100 biến cho 100 số, bạn khai báo một mảng 100 phần tử rồi dùng vòng lặp để xử lý.</p>
+<p>Mảng là <strong class="text-white">kiểu dữ liệu tham chiếu</strong>. Phần tử có thể là kiểu nguyên thủy (<code class="inline-code">int</code>, <code class="inline-code">double</code>) hoặc kiểu đối tượng (<code class="inline-code">String</code>, <code class="inline-code">Student</code>).</p>
+</section>
+<section id="array-index" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">1.2 Chỉ số (index)</h3>
+<p>Mỗi phần tử có một chỉ số, <strong class="text-white">bắt đầu từ 0</strong>. Mảng có <code class="inline-code">n</code> phần tử thì chỉ số cuối là <code class="inline-code">n - 1</code>.</p>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Chỉ số</th><th class="py-3 px-4 font-semibold">0</th><th class="py-3 px-4 font-semibold">1</th><th class="py-3 px-4 font-semibold">2</th><th class="py-3 px-4 font-semibold">3</th><th class="py-3 px-4 font-semibold">4</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 font-semibold text-white">Giá trị</td><td class="py-3 px-4">2</td><td class="py-3 px-4">6</td><td class="py-3 px-4">7</td><td class="py-3 px-4">9</td><td class="py-3 px-4">11</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="array-fixed" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">1.3 Kích thước cố định</h3>
+<p>Số phần tử được chốt khi tạo mảng và <strong class="text-white">không thể thêm, xóa</strong> trong lúc chạy. Bù lại, truy cập theo chỉ số rất nhanh.</p>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Trường hợp</th><th class="py-3 px-4 font-semibold">Nên dùng</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 font-semibold text-white">Biết chính xác số lượng, không đổi trong suốt chương trình</td><td class="py-3 px-4">Mảng</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">Số lượng có thể tăng, giảm khi chạy</td><td class="py-3 px-4"><code class="inline-code">ArrayList</code></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+
+<section id="usage" class="scroll-mt-20 space-y-10">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">2. Cách dùng</h2>
+<section id="array-declare" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.1 Khai báo và khởi tạo</h3>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Ví dụ</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// Cách 1: gán sẵn giá trị (dùng nhiều nhất)</span>
+<span class="tok-kw">int</span>[] numbers = {<span class="tok-num">5</span>, <span class="tok-num">10</span>, <span class="tok-num">12</span>, <span class="tok-num">56</span>, <span class="tok-num">15</span>};
+
+<span class="tok-com">// Cũng hợp lệ: đặt [] sau tên biến</span>
+<span class="tok-kw">int</span> prices[] = {<span class="tok-num">100</span>, <span class="tok-num">200</span>};
+
+<span class="tok-com">// Cách 2: chốt số phần tử trước, gán giá trị sau</span>
+<span class="tok-kw">int</span>[] scores = <span class="tok-kw">new</span> <span class="tok-kw">int</span>[<span class="tok-num">5</span>];
+scores[<span class="tok-num">0</span>] = <span class="tok-num">1</span>;
+scores[<span class="tok-num">1</span>] = <span class="tok-num">10</span>;
+
+<span class="tok-type">String</span>[] names = {<span class="tok-str">"Nam"</span>, <span class="tok-str">"Long"</span>, <span class="tok-str">"An"</span>};</code></pre>
+</div>
+<div class="rounded-lg border border-blue-900/60 bg-blue-950/30 p-4 flex gap-3.5">
+<div class="shrink-0 text-blue-400 mt-0.5"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+<div class="text-sm text-blue-200 space-y-1"><p class="font-bold text-white">Giá trị mặc định</p><p>Phần tử chưa gán của <code class="inline-code">new int[5]</code> là <code class="inline-code">0</code>, của <code class="inline-code">new boolean[5]</code> là <code class="inline-code">false</code>, của <code class="inline-code">new String[5]</code> là <code class="inline-code">null</code>.</p></div>
+</div>
+</section>
+<section id="array-access" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.2 Truy cập phần tử và length</h3>
+<p>Lấy hoặc gán phần tử bằng <code class="inline-code">tênMảng[chỉSố]</code>. Thuộc tính <code class="inline-code">length</code> cho biết số phần tử (không có dấu ngoặc).</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Ví dụ</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">int</span>[] numbers = {<span class="tok-num">5</span>, <span class="tok-num">10</span>, <span class="tok-num">12</span>, <span class="tok-num">56</span>, <span class="tok-num">15</span>};
+
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(numbers[<span class="tok-num">0</span>]);                   <span class="tok-com">// 5  (phần tử đầu)</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(numbers[numbers.length - <span class="tok-num">1</span>]);  <span class="tok-com">// 15 (phần tử cuối)</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(numbers.length);               <span class="tok-com">// 5</span>
+
+numbers[<span class="tok-num">1</span>] = <span class="tok-num">99</span>;                                  <span class="tok-com">// ghi đè giá trị cũ</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(numbers[<span class="tok-num">1</span>]);                   <span class="tok-com">// 99</span></code></pre>
+</div>
+<div class="rounded-lg border border-[#5c4918] bg-[#2c2410] p-4 sm:p-5 flex gap-3.5">
+<div class="shrink-0 text-amber-400 mt-0.5"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg></div>
+<div class="text-sm text-[#f3e5ab] space-y-1"><p class="font-bold text-white">ArrayIndexOutOfBoundsException</p><p>Mảng 5 phần tử chỉ có chỉ số <code class="inline-code">0</code> đến <code class="inline-code">4</code>. Gọi <code class="inline-code">numbers[6]</code> hoặc <code class="inline-code">numbers[5]</code> thì chương trình dừng với lỗi này.</p></div>
+</div>
+</section>
+<section id="array-loop" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.3 Duyệt mảng</h3>
+<p>Dùng <code class="inline-code">for</code> khi cần chỉ số, dùng <code class="inline-code">for-each</code> khi chỉ cần giá trị.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Ví dụ</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">int</span>[] numbers = {<span class="tok-num">5</span>, <span class="tok-num">10</span>, <span class="tok-num">12</span>};
+
+<span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">0</span>; i &lt; numbers.length; i++) {
+    <span class="tok-kw">if</span> (i == <span class="tok-num">2</span>) {                       <span class="tok-com">// có chỉ số để kiểm tra</span>
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(numbers[i]); <span class="tok-com">// 12</span>
+    }
+}
+
+<span class="tok-kw">for</span> (<span class="tok-kw">int</span> number : numbers) {
+    <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(number);         <span class="tok-com">// 5 10 12</span>
+}</code></pre>
+</div>
+<p><code class="inline-code">for-each</code> gọn hơn nhưng <strong class="text-white">không có chỉ số</strong>. Muốn dừng ở vị trí thứ mấy thì phải tự đếm thêm một biến và <code class="inline-code">break</code>, nên trường hợp đó dùng <code class="inline-code">for</code> rõ ràng hơn.</p>
+</section>
+<section id="array-2d" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.4 Mảng hai chiều</h3>
+<p>Mảng nhiều chiều là mảng chứa các mảng. Mảng hai chiều giống một bảng: <code class="inline-code">bang[hàng][cột]</code>, cả hai chỉ số đều bắt đầu từ 0. Loại này ít dùng hơn mảng một chiều.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Ví dụ</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">int</span>[][] table = {
+    {<span class="tok-num">1</span>, <span class="tok-num">2</span>, <span class="tok-num">3</span>},
+    {<span class="tok-num">4</span>, <span class="tok-num">5</span>, <span class="tok-num">6</span>}
+};
+
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(table[<span class="tok-num">0</span>][<span class="tok-num">1</span>]);       <span class="tok-com">// 2 (hàng 0, cột 1)</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(table.length);      <span class="tok-com">// 2 hàng</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(table[<span class="tok-num">0</span>].length);   <span class="tok-com">// 3 cột</span>
+
+<span class="tok-kw">for</span> (<span class="tok-kw">int</span> row = <span class="tok-num">0</span>; row &lt; table.length; row++) {
+    <span class="tok-kw">for</span> (<span class="tok-kw">int</span> col = <span class="tok-num">0</span>; col &lt; table[row].length; col++) {
+        <span class="tok-type">System</span>.out.<span class="tok-fn">print</span>(table[row][col] + <span class="tok-str">" "</span>);
+    }
+    <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>();
+}</code></pre>
+</div>
+</section>
+<section id="array-utils" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.5 Lớp Arrays</h3>
+<p><code class="inline-code">java.util.Arrays</code> có sẵn các hàm in, sắp xếp, điền giá trị và so sánh mảng, không cần tự viết vòng lặp.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Ví dụ</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// Cần import java.util.Arrays;</span>
+<span class="tok-kw">int</span>[] numbers = {<span class="tok-num">9</span>, <span class="tok-num">2</span>, <span class="tok-num">6</span>, <span class="tok-num">2</span>};
+
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-type">Arrays</span>.<span class="tok-fn">toString</span>(numbers));   <span class="tok-com">// [9, 2, 6, 2]</span>
+
+<span class="tok-type">Arrays</span>.<span class="tok-fn">sort</span>(numbers);                           <span class="tok-com">// sắp xếp tăng dần</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-type">Arrays</span>.<span class="tok-fn">toString</span>(numbers));   <span class="tok-com">// [2, 2, 6, 9]</span>
+
+<span class="tok-kw">int</span>[] unique = <span class="tok-type">Arrays</span>.<span class="tok-fn">stream</span>(numbers).<span class="tok-fn">distinct</span>().<span class="tok-fn">toArray</span>();
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-type">Arrays</span>.<span class="tok-fn">toString</span>(unique));    <span class="tok-com">// [2, 6, 9]  (bỏ trùng)</span>
+
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-type">Arrays</span>.<span class="tok-fn">equals</span>(numbers, unique));   <span class="tok-com">// false</span>
+
+<span class="tok-kw">int</span>[] fees = <span class="tok-kw">new</span> <span class="tok-kw">int</span>[<span class="tok-num">5</span>];
+<span class="tok-type">Arrays</span>.<span class="tok-fn">fill</span>(fees, <span class="tok-num">100</span>);                         <span class="tok-com">// gán 100 cho mọi phần tử</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-type">Arrays</span>.<span class="tok-fn">toString</span>(fees));      <span class="tok-com">// [100, 100, 100, 100, 100]</span></code></pre>
+</div>
+</section>
+<section id="array-list" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.6 Mảng và List</h3>
+<p>Khi cần thêm, xóa phần tử thì dùng <strong class="text-white">List</strong>. <code class="inline-code">List</code> là một interface, thường khởi tạo bằng <code class="inline-code">ArrayList</code>. Có thể chuyển mảng sang <code class="inline-code">List</code>:</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Ví dụ</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// Cần import java.util.ArrayList; java.util.Arrays; java.util.List;</span>
+<span class="tok-type">String</span>[] cityArray = {<span class="tok-str">"Hà Nội"</span>, <span class="tok-str">"Đà Nẵng"</span>};
+
+<span class="tok-type">List</span>&lt;<span class="tok-type">String</span>&gt; cities = <span class="tok-kw">new</span> <span class="tok-type">ArrayList</span>&lt;&gt;(<span class="tok-type">Arrays</span>.<span class="tok-fn">asList</span>(cityArray));
+cities.<span class="tok-fn">add</span>(<span class="tok-str">"Huế"</span>);
+cities.<span class="tok-fn">remove</span>(<span class="tok-str">"Đà Nẵng"</span>);
+
+<span class="tok-kw">for</span> (<span class="tok-type">String</span> city : cities) {
+    <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(city);       <span class="tok-com">// Hà Nội, Huế</span>
+}
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(cities.<span class="tok-fn">size</span>());  <span class="tok-com">// 2</span></code></pre>
+</div>
+<div class="rounded-lg border border-[#5c4918] bg-[#2c2410] p-4 sm:p-5 flex gap-3.5">
+<div class="shrink-0 text-amber-400 mt-0.5"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg></div>
+<div class="text-sm text-[#f3e5ab] space-y-1"><p class="font-bold text-white">Không thêm, xóa trong khi đang for-each</p><p>Gọi <code class="inline-code">cities.add()</code> hoặc <code class="inline-code">cities.remove()</code> ngay trong <code class="inline-code">for-each</code> trên chính <code class="inline-code">cities</code> có thể ném <code class="inline-code">ConcurrentModificationException</code>.</p></div>
+</div>
+</section>
+<section id="array-object" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.7 Mảng đối tượng</h3>
+<p>Phần tử của mảng có thể là đối tượng. Cách này dùng để quản lý một danh sách nhỏ có nhiều thông tin, ví dụ danh sách sinh viên. Class và constructor sẽ học kỹ ở phần hướng đối tượng.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Ví dụ</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">class</span> <span class="tok-type">Student</span> {
+    <span class="tok-type">String</span> name;
+    <span class="tok-kw">int</span> age;
+
+    <span class="tok-type">Student</span>(<span class="tok-type">String</span> name, <span class="tok-kw">int</span> age) {   <span class="tok-com">// hàm khởi tạo (constructor)</span>
+        <span class="tok-kw">this</span>.name = name;
+        <span class="tok-kw">this</span>.age = age;
+    }
+}
+
+<span class="tok-type">Student</span>[] students = {
+    <span class="tok-kw">new</span> <span class="tok-type">Student</span>(<span class="tok-str">"Nam"</span>, <span class="tok-num">20</span>),
+    <span class="tok-kw">new</span> <span class="tok-type">Student</span>(<span class="tok-str">"An"</span>, <span class="tok-num">22</span>)
+};
+
+<span class="tok-kw">for</span> (<span class="tok-type">Student</span> student : students) {
+    <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(student.name + <span class="tok-str">" - "</span> + student.age);
+}</code></pre>
+</div>
+</section>
+</section>
+
+<section id="application" class="scroll-mt-20 space-y-4">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">3. Ứng dụng trong Automation</h2>
+<p class="text-slate-500">(Chưa có nội dung, sẽ bổ sung sau.)</p>
+</section>
+
+<section id="mistakes" class="scroll-mt-20 space-y-4">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">4. Lỗi hay gặp</h2>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead><tr class="border-b border-[#2b313a] text-slate-400"><th class="py-3 pr-4 font-semibold">Sai</th><th class="py-3 px-4 font-semibold">Đúng</th><th class="py-3 pl-4 font-semibold">Lý do</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a] text-slate-200">
+<tr><td class="py-3 pr-4 font-mono text-[#ff7b72]">numbers[numbers.length]</td><td class="py-3 px-4 font-mono text-emerald-400">numbers[numbers.length - 1]</td><td class="py-3 pl-4">Chỉ số cuối là <code class="inline-code">length - 1</code></td></tr>
+<tr><td class="py-3 pr-4 font-mono text-[#ff7b72]">i &lt;= numbers.length</td><td class="py-3 px-4 font-mono text-emerald-400">i &lt; numbers.length</td><td class="py-3 pl-4">Dùng <code class="inline-code">&lt;=</code> sẽ vượt khỏi mảng</td></tr>
+<tr><td class="py-3 pr-4 font-mono text-[#ff7b72]">numbers.length()</td><td class="py-3 px-4 font-mono text-emerald-400">numbers.length</td><td class="py-3 pl-4">Mảng dùng thuộc tính <code class="inline-code">length</code>; <code class="inline-code">length()</code> là của <code class="inline-code">String</code></td></tr>
+<tr><td class="py-3 pr-4 font-mono text-[#ff7b72]">System.out.println(numbers);</td><td class="py-3 px-4 font-mono text-emerald-400">System.out.println(Arrays.toString(numbers));</td><td class="py-3 pl-4">In trực tiếp chỉ ra mã địa chỉ như <code class="inline-code">[I@1b6d3586</code></td></tr>
+<tr><td class="py-3 pr-4 font-mono text-[#ff7b72]">Arrays.asList(cityArray).add("Huế")</td><td class="py-3 px-4 font-mono text-emerald-400">new ArrayList&lt;&gt;(Arrays.asList(cityArray)).add("Huế")</td><td class="py-3 pl-4">List trả về từ <code class="inline-code">asList</code> có kích thước cố định</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="reference" class="scroll-mt-20 space-y-8">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">5. Bảng tra cứu</h2>
+<div id="ref-syntax" data-spy class="scroll-mt-20 space-y-3">
+<h3 class="text-xl font-bold text-white">5.1 Cú pháp</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Việc cần làm</th><th class="py-3 px-4 font-semibold">Cú pháp</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 font-semibold text-white">Tạo mảng có giá trị</td><td class="py-3 px-4"><code class="inline-code">int[] a = {1, 2, 3};</code></td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">Tạo mảng theo số phần tử</td><td class="py-3 px-4"><code class="inline-code">int[] a = new int[5];</code></td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">Lấy phần tử</td><td class="py-3 px-4"><code class="inline-code">a[i]</code></td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">Số phần tử</td><td class="py-3 px-4"><code class="inline-code">a.length</code></td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">Mảng hai chiều</td><td class="py-3 px-4"><code class="inline-code">int[][] b = new int[2][3];</code></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="ref-keywords" data-spy class="scroll-mt-20 space-y-3">
+<h3 class="text-xl font-bold text-white">5.2 Phương thức thường dùng</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Phương thức</th><th class="py-3 px-4 font-semibold">Ý nghĩa</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">Arrays.toString(a)</code></td><td class="py-3 px-4">Chuyển mảng thành chuỗi để in</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">Arrays.sort(a)</code></td><td class="py-3 px-4">Sắp xếp tăng dần</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">Arrays.fill(a, x)</code></td><td class="py-3 px-4">Gán <code class="inline-code">x</code> cho mọi phần tử</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">Arrays.equals(a, b)</code></td><td class="py-3 px-4">So sánh hai mảng</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">Arrays.asList(a)</code></td><td class="py-3 px-4">Xem mảng đối tượng dưới dạng List</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">list.size()</code></td><td class="py-3 px-4">Số phần tử của List</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">list.get(i)</code></td><td class="py-3 px-4">Lấy phần tử ở vị trí <code class="inline-code">i</code> của List</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="practice" class="scroll-mt-20 space-y-6">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">6. Bài tập</h2>
+<div id="exercise-1" data-spy class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7">
+<h3 class="text-lg font-bold text-white">Bài 1: Tìm số lớn nhất <span class="ml-1 text-sm font-normal text-slate-400">Dễ</span></h3>
+<p class="mt-3">Cho mảng <code class="inline-code">{2, 6, 8, 5, 9, 3}</code>. Tìm và in số lớn nhất.</p>
+<pre class="mt-3 rounded-lg bg-[#2b2d31] text-slate-100 px-5 py-4 overflow-x-auto text-sm leading-7">Số lớn nhất: 9</pre>
+<details class="mt-5 pt-4 border-t border-[#2b313a]">
+<summary>Gợi ý</summary>
+<ul class="mt-3 pl-9 space-y-2 list-disc"><li>Gán <code class="inline-code">max</code> bằng phần tử đầu tiên, không gán bằng <code class="inline-code">0</code> (mảng toàn số âm sẽ sai).</li><li>Gặp phần tử lớn hơn <code class="inline-code">max</code> thì gán lại.</li></ul>
+</details>
+<details class="mt-4 pt-4 border-t border-[#2b313a]">
+<summary>Code mẫu</summary>
+<div class="mt-5"><div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono">Bai1.java</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">public</span> <span class="tok-kw">class</span> <span class="tok-type">Bai1</span> {
+    <span class="tok-kw">public</span> <span class="tok-kw">static</span> <span class="tok-kw">void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {
+        <span class="tok-kw">int</span>[] numbers = {<span class="tok-num">2</span>, <span class="tok-num">6</span>, <span class="tok-num">8</span>, <span class="tok-num">5</span>, <span class="tok-num">9</span>, <span class="tok-num">3</span>};
+
+        <span class="tok-kw">int</span> max = numbers[<span class="tok-num">0</span>];
+        <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">1</span>; i &lt; numbers.length; i++) {
+            <span class="tok-kw">if</span> (numbers[i] &gt; max) {
+                max = numbers[i];
+            }
+        }
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">"Số lớn nhất: "</span> + max);
+    }
+}</code></pre>
+</div>
+</div>
+</details>
+</div>
+<div id="exercise-2" data-spy class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7">
+<h3 class="text-lg font-bold text-white">Bài 2: Tổng phần tử đầu và cuối <span class="ml-1 text-sm font-normal text-slate-400">Dễ</span></h3>
+<p class="mt-3">Cho mảng <code class="inline-code">{5, 2, 7, 60, 10}</code>. Tính tổng phần tử đầu tiên và phần tử cuối cùng.</p>
+<pre class="mt-3 rounded-lg bg-[#2b2d31] text-slate-100 px-5 py-4 overflow-x-auto text-sm leading-7">Tổng: 15</pre>
+<details class="mt-5 pt-4 border-t border-[#2b313a]">
+<summary>Gợi ý</summary>
+<ul class="mt-3 pl-9 space-y-2 list-disc"><li>Phần tử đầu là <code class="inline-code">numbers[0]</code>.</li><li>Phần tử cuối là <code class="inline-code">numbers[numbers.length - 1]</code>. Không cần vòng lặp.</li></ul>
+</details>
+<details class="mt-4 pt-4 border-t border-[#2b313a]">
+<summary>Code mẫu</summary>
+<div class="mt-5"><div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono">Bai2.java</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">public</span> <span class="tok-kw">class</span> <span class="tok-type">Bai2</span> {
+    <span class="tok-kw">public</span> <span class="tok-kw">static</span> <span class="tok-kw">void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {
+        <span class="tok-kw">int</span>[] numbers = {<span class="tok-num">5</span>, <span class="tok-num">2</span>, <span class="tok-num">7</span>, <span class="tok-num">60</span>, <span class="tok-num">10</span>};
+
+        <span class="tok-kw">int</span> sum = numbers[<span class="tok-num">0</span>] + numbers[numbers.length - <span class="tok-num">1</span>];
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">"Tổng: "</span> + sum);
+    }
+}</code></pre>
+</div>
+</div>
+</details>
+</div>
+<div id="exercise-3" data-spy class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7">
+<h3 class="text-lg font-bold text-white">Bài 3: In các số chẵn trong mảng <span class="ml-1 text-sm font-normal text-slate-400">Dễ</span></h3>
+<p class="mt-3">Cho mảng <code class="inline-code">{5, 8, 15, 60, 7, 10}</code>. In các số chẵn.</p>
+<pre class="mt-3 rounded-lg bg-[#2b2d31] text-slate-100 px-5 py-4 overflow-x-auto text-sm leading-7">8 60 10</pre>
+<details class="mt-5 pt-4 border-t border-[#2b313a]">
+<summary>Gợi ý</summary>
+<ul class="mt-3 pl-9 space-y-2 list-disc"><li>Duyệt từng phần tử, kiểm tra <code class="inline-code">number % 2 == 0</code>.</li></ul>
+</details>
+<details class="mt-4 pt-4 border-t border-[#2b313a]">
+<summary>Code mẫu</summary>
+<div class="mt-5"><div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono">Bai3.java</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">public</span> <span class="tok-kw">class</span> <span class="tok-type">Bai3</span> {
+    <span class="tok-kw">public</span> <span class="tok-kw">static</span> <span class="tok-kw">void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {
+        <span class="tok-kw">int</span>[] numbers = {<span class="tok-num">5</span>, <span class="tok-num">8</span>, <span class="tok-num">15</span>, <span class="tok-num">60</span>, <span class="tok-num">7</span>, <span class="tok-num">10</span>};
+
+        <span class="tok-kw">for</span> (<span class="tok-kw">int</span> number : numbers) {
+            <span class="tok-kw">if</span> (number % <span class="tok-num">2</span> == <span class="tok-num">0</span>) {
+                <span class="tok-type">System</span>.out.<span class="tok-fn">print</span>(number + <span class="tok-str">" "</span>);
+            }
+        }
+    }
+}</code></pre>
+</div>
+</div>
+</details>
+</div>
+<div id="exercise-4" data-spy class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7">
+<h3 class="text-lg font-bold text-white">Bài 4: In các số trong khoảng 0 đến 10 <span class="ml-1 text-sm font-normal text-slate-400">Dễ</span></h3>
+<p class="mt-3">Cho mảng <code class="inline-code">{-7, 5, 12, 10, 0, 3}</code>. In các số <strong class="text-white">lớn hơn 0</strong> và <strong class="text-white">nhỏ hơn hoặc bằng 10</strong>.</p>
+<pre class="mt-3 rounded-lg bg-[#2b2d31] text-slate-100 px-5 py-4 overflow-x-auto text-sm leading-7">5 10 3</pre>
+<details class="mt-5 pt-4 border-t border-[#2b313a]">
+<summary>Gợi ý</summary>
+<ul class="mt-3 pl-9 space-y-2 list-disc"><li>Hai điều kiện nối bằng <code class="inline-code">&amp;&amp;</code>.</li></ul>
+</details>
+<details class="mt-4 pt-4 border-t border-[#2b313a]">
+<summary>Code mẫu</summary>
+<div class="mt-5"><div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono">Bai4.java</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">public</span> <span class="tok-kw">class</span> <span class="tok-type">Bai4</span> {
+    <span class="tok-kw">public</span> <span class="tok-kw">static</span> <span class="tok-kw">void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {
+        <span class="tok-kw">int</span>[] numbers = {-<span class="tok-num">7</span>, <span class="tok-num">5</span>, <span class="tok-num">12</span>, <span class="tok-num">10</span>, <span class="tok-num">0</span>, <span class="tok-num">3</span>};
+
+        <span class="tok-kw">for</span> (<span class="tok-kw">int</span> number : numbers) {
+            <span class="tok-kw">if</span> (number &gt; <span class="tok-num">0</span> &amp;&amp; number &lt;= <span class="tok-num">10</span>) {
+                <span class="tok-type">System</span>.out.<span class="tok-fn">print</span>(number + <span class="tok-str">" "</span>);
+            }
+        }
+    }
+}</code></pre>
+</div>
+</div>
+</details>
+</div>
+<div id="exercise-5" data-spy class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7">
+<h3 class="text-lg font-bold text-white">Bài 5: Tổng và trung bình cộng <span class="ml-1 text-sm font-normal text-slate-400">Trung bình</span></h3>
+<p class="mt-3">Cho mảng <code class="inline-code">{3, 4, 5, 8, 10}</code>. Tính tổng và trung bình cộng các phần tử.</p>
+<pre class="mt-3 rounded-lg bg-[#2b2d31] text-slate-100 px-5 py-4 overflow-x-auto text-sm leading-7">Tổng: 30
+Trung bình: 6.0</pre>
+<details class="mt-5 pt-4 border-t border-[#2b313a]">
+<summary>Gợi ý</summary>
+<ul class="mt-3 pl-9 space-y-2 list-disc"><li>Cộng dồn vào biến <code class="inline-code">sum</code> trong vòng lặp.</li><li>Ép <code class="inline-code">(double) sum</code> trước khi chia, nếu không phép chia số nguyên sẽ mất phần thập phân.</li></ul>
+</details>
+<details class="mt-4 pt-4 border-t border-[#2b313a]">
+<summary>Code mẫu</summary>
+<div class="mt-5"><div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono">Bai5.java</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">public</span> <span class="tok-kw">class</span> <span class="tok-type">Bai5</span> {
+    <span class="tok-kw">public</span> <span class="tok-kw">static</span> <span class="tok-kw">void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {
+        <span class="tok-kw">int</span>[] numbers = {<span class="tok-num">3</span>, <span class="tok-num">4</span>, <span class="tok-num">5</span>, <span class="tok-num">8</span>, <span class="tok-num">10</span>};
+
+        <span class="tok-kw">int</span> sum = <span class="tok-num">0</span>;
+        <span class="tok-kw">for</span> (<span class="tok-kw">int</span> number : numbers) {
+            sum += number;
+        }
+        <span class="tok-kw">double</span> average = (<span class="tok-kw">double</span>) sum / numbers.length;
+
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">"Tổng: "</span> + sum);
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">"Trung bình: "</span> + average);
+    }
+}</code></pre>
+</div>
+</div>
+</details>
+</div>
+<div id="exercise-6" data-spy class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7">
+<h3 class="text-lg font-bold text-white">Bài 6: Danh sách sinh viên <span class="ml-1 text-sm font-normal text-slate-400">Trung bình</span></h3>
+<p class="mt-3">Tạo class <code class="inline-code">Student</code> gồm <code class="inline-code">id</code>, <code class="inline-code">name</code>, <code class="inline-code">age</code>, <code class="inline-code">score</code>, có hàm khởi tạo và phương thức <code class="inline-code">display()</code>. Tạo mảng 2 sinh viên rồi hiển thị thông tin.</p>
+<pre class="mt-3 rounded-lg bg-[#2b2d31] text-slate-100 px-5 py-4 overflow-x-auto text-sm leading-7">1 - Nam - 20 - 8.5
+2 - An - 22 - 7.0</pre>
+<details class="mt-5 pt-4 border-t border-[#2b313a]">
+<summary>Gợi ý</summary>
+<ul class="mt-3 pl-9 space-y-2 list-disc"><li>Constructor gán giá trị bằng <code class="inline-code">this.tênThuộcTính = thamSố</code>.</li><li>Duyệt mảng và gọi <code class="inline-code">display()</code> cho từng sinh viên.</li></ul>
+</details>
+<details class="mt-4 pt-4 border-t border-[#2b313a]">
+<summary>Code mẫu</summary>
+<div class="mt-5"><div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono">Bai6.java</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">class</span> <span class="tok-type">Student</span> {
+    <span class="tok-kw">int</span> id;
+    <span class="tok-type">String</span> name;
+    <span class="tok-kw">int</span> age;
+    <span class="tok-kw">double</span> score;
+
+    <span class="tok-type">Student</span>(<span class="tok-kw">int</span> id, <span class="tok-type">String</span> name, <span class="tok-kw">int</span> age, <span class="tok-kw">double</span> score) {
+        <span class="tok-kw">this</span>.id = id;
+        <span class="tok-kw">this</span>.name = name;
+        <span class="tok-kw">this</span>.age = age;
+        <span class="tok-kw">this</span>.score = score;
+    }
+
+    <span class="tok-kw">void</span> <span class="tok-fn">display</span>() {
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(id + <span class="tok-str">" - "</span> + name + <span class="tok-str">" - "</span> + age + <span class="tok-str">" - "</span> + score);
+    }
+}
+
+<span class="tok-kw">public</span> <span class="tok-kw">class</span> <span class="tok-type">Bai6</span> {
+    <span class="tok-kw">public</span> <span class="tok-kw">static</span> <span class="tok-kw">void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {
+        <span class="tok-type">Student</span>[] students = {
+            <span class="tok-kw">new</span> <span class="tok-type">Student</span>(<span class="tok-num">1</span>, <span class="tok-str">"Nam"</span>, <span class="tok-num">20</span>, <span class="tok-num">8.5</span>),
+            <span class="tok-kw">new</span> <span class="tok-type">Student</span>(<span class="tok-num">2</span>, <span class="tok-str">"An"</span>, <span class="tok-num">22</span>, <span class="tok-num">7.0</span>)
+        };
+
+        <span class="tok-kw">for</span> (<span class="tok-type">Student</span> student : students) {
+            student.<span class="tok-fn">display</span>();
+        }
+    }
+}</code></pre>
+</div>
+</div>
+</details>
+</div>
+</section>
+
+<footer class="pt-8 border-t border-[#2b313a] text-sm text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">
+<p>Java Basic: Array &rarr; ArrayList</p>
+<p>Chúc bạn ôn tập hiệu quả!</p>
+</footer>
+</article>
+        </main>
+        </div>
+    </div>
+
+    <script src="lessons.js"></script>
+    <script src="lesson-nav.js"></script>
+    <script>
+        function copyCode(button) {
+            const pre = button.closest('.code-box').querySelector('pre');
+            const text = pre.innerText;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                const original = button.innerText;
+                button.innerText = 'Đã chép!';
+                button.classList.add('text-green-600', 'font-medium');
+                setTimeout(() => {
+                    button.innerText = original;
+                    button.classList.remove('text-green-600', 'font-medium');
+                }, 1500);
+            } catch (err) {
+                button.innerText = 'Lỗi copy';
+            }
+            document.body.removeChild(textarea);
+        }
+
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        const drawerBackdrop = document.getElementById('drawerBackdrop');
+        const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+
+        function toggleDrawer(show) {
+            mobileDrawer.classList.toggle('hidden', !show);
+        }
+        mobileMenuBtn.addEventListener('click', () => toggleDrawer(true));
+        drawerBackdrop.addEventListener('click', () => toggleDrawer(false));
+        closeDrawerBtn.addEventListener('click', () => toggleDrawer(false));
+        document.querySelectorAll('.drawer-link').forEach(link => {
+            link.addEventListener('click', () => toggleDrawer(false));
+        });
+
+        document.querySelectorAll('.sidebar-link').forEach(link => {
+            link.addEventListener('click', (event) => {
+                if (!link.classList.contains('active')) return;
+                event.preventDefault();
+                window.scrollTo({ top: 0 });
+            });
+        });
+
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        function setSidebarCollapsed(collapsed) {
+            document.documentElement.classList.toggle('sidebar-collapsed', collapsed);
+            const label = collapsed ? 'Mở rộng menu' : 'Thu hẹp menu';
+            sidebarToggle.setAttribute('aria-expanded', String(!collapsed));
+            sidebarToggle.setAttribute('aria-label', label);
+            sidebarToggle.title = label;
+            try { localStorage.setItem('automation-sidebar-collapsed', collapsed ? '1' : ''); } catch (e) {}
+        }
+        sidebarToggle.addEventListener('click', () => {
+            setSidebarCollapsed(!document.documentElement.classList.contains('sidebar-collapsed'));
+        });
+        try { setSidebarCollapsed(localStorage.getItem('automation-sidebar-collapsed') === '1'); } catch (e) {}
+    </script>
+</body>
+</html>

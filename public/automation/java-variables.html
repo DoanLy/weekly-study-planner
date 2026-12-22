@@ -546,21 +546,6 @@ js.<span class="tok-fn">executeScript</span>(<span class="tok-str">"window.scrol
 </div>
 </div>
 <div class="space-y-3 pt-5 border-t border-[#2b313a]">
-<h3 class="text-lg font-bold text-white">Chỉ click checkbox khi chưa được chọn</h3>
-<div class="space-y-2"><p>Toán tử <code class="inline-code">!</code> phủ định kết quả của <code class="inline-code">isSelected()</code>. Nếu checkbox đã chọn rồi mà click tiếp thì sẽ thành bỏ chọn.</p>
-</div>
-<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
-<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
-<span>Ví dụ</span>
-<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
-</div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">WebElement</span> checkbox = driver.<span class="tok-fn">findElement</span>(<span class="tok-type">By</span>.<span class="tok-fn">id</span>(<span class="tok-str">"agree"</span>));
-<span class="tok-kw">if</span> (!checkbox.<span class="tok-fn">isSelected</span>()) {
-    checkbox.<span class="tok-fn">click</span>();
-}</code></pre>
-</div>
-</div>
-<div class="space-y-3 pt-5 border-t border-[#2b313a]">
 <h3 class="text-lg font-bold text-white">Kiểm tra kết quả bằng biểu thức quan hệ</h3>
 <div class="space-y-2"><p><code class="inline-code">Assert.assertTrue()</code> nhận vào một điều kiện; test pass khi điều kiện là <code class="inline-code">true</code>.</p>
 </div>

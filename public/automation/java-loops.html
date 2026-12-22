@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vòng lặp trong Java</title>
-    <meta name="claude:search" content="Bài học tiếng Việt về vòng lặp for, for-each, while, do-while, break và continue trong Java, kèm ví dụ Selenium và bài tập.">
+    <title>Vòng lặp For trong Java</title>
+    <meta name="claude:search" content="Bài học tiếng Việt về vòng lặp for và for-each trong Java: break, continue, vòng lặp lồng nhau, ví dụ Selenium và bài tập.">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -189,7 +189,7 @@
         <main class="min-w-0 py-8 lg:pt-2 lg:px-10 max-w-4xl lg:mx-auto">
             <article class="space-y-12 text-[16px] leading-relaxed text-slate-300">
 <div>
-<h1 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Vòng lặp trong Java (for, for-each, while)</h1>
+<h1 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Vòng lặp For trong Java (for, for-each)</h1>
 </div>
 
 <section id="concept" class="scroll-mt-20 space-y-10">
@@ -227,6 +227,7 @@
 </tbody>
 </table>
 </div>
+<p>Bài này nói về <code class="inline-code">for</code> và <code class="inline-code">for-each</code>. <code class="inline-code">while</code> và <code class="inline-code">do ... while</code> có bài riêng ở menu <strong class="text-white">Vòng lặp While - Do-While</strong>.</p>
 </section>
 </section>
 
@@ -287,7 +288,7 @@
 </section>
 <section id="for-array" class="scroll-mt-20 space-y-4">
 <h3 class="text-xl font-bold text-white">2.3 Duyệt mảng bằng for</h3>
-<p>Mảng đánh số vị trí (index) <strong class="text-white">từ 0</strong>. Dùng <code class="inline-code">length</code> làm điểm dừng thay vì ghi cứng số phần tử: thêm phần tử vào mảng thì vòng lặp không phải sửa. Với <code class="inline-code">List</code>, thay <code class="inline-code">length</code> bằng <code class="inline-code">size()</code>.</p>
+<p>Mảng đánh số vị trí (index) <strong class="text-white">từ 0</strong>. Dùng <code class="inline-code">length</code> làm điểm dừng thay vì ghi cứng số phần tử: thêm phần tử vào mảng thì vòng lặp không phải sửa. Cách khai báo và các thao tác với mảng xem ở bài <strong class="text-white">Array</strong>. Với <code class="inline-code">List</code>, thay <code class="inline-code">length</code> bằng <code class="inline-code">size()</code>.</p>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span>Ví dụ</span>
@@ -412,48 +413,35 @@
 }</code></pre>
 </div>
 </section>
-<section id="while" class="scroll-mt-20 space-y-4">
-<h3 class="text-xl font-bold text-white">2.8 Vòng lặp while và do ... while</h3>
-<p><code class="inline-code">while</code> kiểm tra điều kiện <strong class="text-white">trước</strong>; <code class="inline-code">do ... while</code> chạy thân vòng lặp một lần rồi mới kiểm tra. Nhớ thay đổi biến điều kiện trong thân, nếu không vòng lặp không dừng.</p>
+<section id="for-nested" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.8 Vòng lặp lồng nhau</h3>
+<p>Đặt một vòng lặp bên trong vòng lặp khác. <strong class="text-white">Mỗi lần</strong> vòng ngoài chạy, vòng trong chạy <strong class="text-white">trọn vẹn từ đầu</strong>. Khi đọc, hãy phân tích từ trong ra ngoài.</p>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span>Ví dụ</span>
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">int</span> i = <span class="tok-num">1</span>;
-<span class="tok-kw">while</span> (i &lt;= <span class="tok-num">3</span>) {
-    <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(i);   <span class="tok-com">// 1 2 3</span>
-    i++;
-}
-
-<span class="tok-kw">int</span> j = <span class="tok-num">10</span>;
-<span class="tok-kw">do</span> {
-    <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(j);   <span class="tok-com">// vẫn in 10 một lần</span>
-    j++;
-} <span class="tok-kw">while</span> (j &lt; <span class="tok-num">5</span>);             <span class="tok-com">// nhớ dấu ; ở cuối</span></code></pre>
-</div>
-</section>
-<section id="array-list" class="scroll-mt-20 space-y-4">
-<h3 class="text-xl font-bold text-white">2.9 Mảng và List</h3>
-<p><strong class="text-white">Mảng (array)</strong> có kích thước <strong class="text-white">cố định</strong> sau khi tạo. Khi cần thêm, xóa phần tử thì dùng <strong class="text-white">List</strong>. <code class="inline-code">List</code> là một interface, thường khởi tạo bằng <code class="inline-code">ArrayList</code>.</p>
-<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
-<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
-<span>Ví dụ</span>
-<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
-</div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// Cần import java.util.ArrayList; và java.util.List;</span>
-<span class="tok-type">List</span>&lt;<span class="tok-type">String</span>&gt; cities = <span class="tok-kw">new</span> <span class="tok-type">ArrayList</span>&lt;&gt;();
-cities.<span class="tok-fn">add</span>(<span class="tok-str">"Hà Nội"</span>);
-cities.<span class="tok-fn">add</span>(<span class="tok-str">"Huế"</span>);
-cities.<span class="tok-fn">remove</span>(<span class="tok-str">"Huế"</span>);
-
-<span class="tok-kw">for</span> (<span class="tok-type">String</span> city : cities) {
-    <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(city);   <span class="tok-com">// Hà Nội</span>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">1</span>; i &lt;= <span class="tok-num">2</span>; i++) {
+    <span class="tok-kw">for</span> (<span class="tok-kw">int</span> j = <span class="tok-num">1</span>; j &lt;= <span class="tok-num">3</span>; j++) {
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">"i = "</span> + i + <span class="tok-str">", j = "</span> + j);   <span class="tok-com">// 2 x 3 = 6 dòng</span>
+    }
 }</code></pre>
 </div>
-<div class="rounded-lg border border-[#5c4918] bg-[#2c2410] p-4 sm:p-5 flex gap-3.5">
-<div class="shrink-0 text-amber-400 mt-0.5"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg></div>
-<div class="text-sm text-[#f3e5ab] space-y-1"><p class="font-bold text-white">Không thêm, xóa trong khi đang for-each</p><p>Gọi <code class="inline-code">cities.add()</code> hoặc <code class="inline-code">cities.remove()</code> ngay trong <code class="inline-code">for-each</code> trên chính <code class="inline-code">cities</code> có thể ném <code class="inline-code">ConcurrentModificationException</code>.</p></div>
+<p><code class="inline-code">break</code> và <code class="inline-code">continue</code> chỉ tác động lên <strong class="text-white">vòng lặp trực tiếp chứa nó</strong>:</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Ví dụ</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">1</span>; i &lt;= <span class="tok-num">2</span>; i++) {
+    <span class="tok-kw">for</span> (<span class="tok-kw">int</span> j = <span class="tok-num">1</span>; j &lt;= <span class="tok-num">5</span>; j++) {
+        <span class="tok-kw">if</span> (j == <span class="tok-num">4</span>) {
+            <span class="tok-kw">continue</span>;                    <span class="tok-com">// chỉ bỏ qua j = 4</span>
+        }
+        <span class="tok-type">System</span>.out.<span class="tok-fn">print</span>(j + <span class="tok-str">" "</span>);       <span class="tok-com">// 1 2 3 5</span>
+    }
+    <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>();                <span class="tok-com">// in đủ 2 hàng</span>
+}</code></pre>
 </div>
 </section>
 </section>
@@ -528,7 +516,6 @@ cities.<span class="tok-fn">remove</span>(<span class="tok-str">"Huế"</span>);
 <tr><td class="py-3 pr-4 font-mono text-[#ff7b72]">i &lt;= array.length</td><td class="py-3 px-4 font-mono text-emerald-400">i &lt; array.length</td><td class="py-3 pl-4">Index cuối là <code class="inline-code">length - 1</code></td></tr>
 <tr><td class="py-3 pr-4 font-mono text-[#ff7b72]">for (int i = 0; i &lt; 5; i++);</td><td class="py-3 px-4 font-mono text-emerald-400">for (int i = 0; i &lt; 5; i++) { ... }</td><td class="py-3 pl-4">Dấu <code class="inline-code">;</code> làm vòng lặp rỗng, khối phía sau chỉ chạy một lần</td></tr>
 <tr><td class="py-3 pr-4 font-mono text-[#ff7b72]">for (int i = 0; i &lt; 5; i--)</td><td class="py-3 px-4 font-mono text-emerald-400">for (int i = 0; i &lt; 5; i++)</td><td class="py-3 pl-4">Bước nhảy đi ngược điều kiện: lặp gần như không dừng</td></tr>
-<tr><td class="py-3 pr-4 font-mono text-[#ff7b72]">while (i &lt; 5) { print(i); }</td><td class="py-3 px-4 font-mono text-emerald-400">while (i &lt; 5) { print(i); i++; }</td><td class="py-3 pl-4">Không đổi biến điều kiện thì lặp vô hạn</td></tr>
 <tr><td class="py-3 pr-4 font-mono text-[#ff7b72]">city == "Đà Nẵng"</td><td class="py-3 px-4 font-mono text-emerald-400">city.equals("Đà Nẵng")</td><td class="py-3 pl-4">So sánh nội dung chuỗi phải dùng <code class="inline-code">equals()</code></td></tr>
 <tr><td class="py-3 pr-4 font-mono text-[#ff7b72]">for (int city : cityNames)</td><td class="py-3 px-4 font-mono text-emerald-400">for (String city : cityNames)</td><td class="py-3 pl-4">Biến tạm phải phù hợp kiểu phần tử</td></tr>
 </tbody>
@@ -546,8 +533,6 @@ cities.<span class="tok-fn">remove</span>(<span class="tok-str">"Huế"</span>);
 <tbody class="divide-y divide-[#2b313a]">
 <tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">for</code></td><td class="py-3 px-4"><code class="inline-code">for (init; dk; step) { }</code></td></tr>
 <tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">for-each</code></td><td class="py-3 px-4"><code class="inline-code">for (Type x : list) { }</code></td></tr>
-<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">while</code></td><td class="py-3 px-4"><code class="inline-code">while (dk) { }</code></td></tr>
-<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">do ... while</code></td><td class="py-3 px-4"><code class="inline-code">do { } while (dk);</code></td></tr>
 </tbody>
 </table>
 </div>
@@ -561,8 +546,6 @@ cities.<span class="tok-fn">remove</span>(<span class="tok-str">"Huế"</span>);
 <tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">break</code></td><td class="py-3 px-4">Thoát hẳn vòng lặp</td></tr>
 <tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">continue</code></td><td class="py-3 px-4">Bỏ qua lần lặp hiện tại</td></tr>
 <tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">array.length</code></td><td class="py-3 px-4">Số phần tử của mảng</td></tr>
-<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">list.size()</code></td><td class="py-3 px-4">Số phần tử của List</td></tr>
-<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">list.get(i)</code></td><td class="py-3 px-4">Lấy phần tử ở vị trí <code class="inline-code">i</code></td></tr>
 </tbody>
 </table>
 </div>
@@ -707,7 +690,7 @@ Có trong danh sách</pre>
 5 x 10 = 50</pre>
 <details class="mt-5 pt-4 border-t border-[#2b313a]">
 <summary>Gợi ý</summary>
-<ul class="mt-3 pl-9 space-y-2 list-disc"><li>Vòng lặp chạy <code class="inline-code">i</code> từ 1 đến 10.</li><li>Dùng <code class="inline-code">while</code> để yêu cầu nhập lại nếu số ngoài khoảng.</li></ul>
+<ul class="mt-3 pl-9 space-y-2 list-disc"><li>Vòng lặp chạy <code class="inline-code">i</code> từ 1 đến 10.</li><li>Mỗi lần lặp in một dòng <code class="inline-code">number x i</code>.</li></ul>
 </details>
 <details class="mt-4 pt-4 border-t border-[#2b313a]">
 <summary>Code mẫu</summary>
@@ -721,12 +704,9 @@ Có trong danh sách</pre>
 <span class="tok-kw">public</span> <span class="tok-kw">class</span> <span class="tok-type">Bai5</span> {
     <span class="tok-kw">public</span> <span class="tok-kw">static</span> <span class="tok-kw">void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {
         <span class="tok-type">Scanner</span> scanner = <span class="tok-kw">new</span> <span class="tok-type">Scanner</span>(<span class="tok-type">System</span>.in);
-        <span class="tok-kw">int</span> number;
 
-        <span class="tok-kw">do</span> {
-            <span class="tok-type">System</span>.out.<span class="tok-fn">print</span>(<span class="tok-str">"Nhập số: "</span>);
-            number = scanner.<span class="tok-fn">nextInt</span>();
-        } <span class="tok-kw">while</span> (number &lt; <span class="tok-num">2</span> || number &gt; <span class="tok-num">9</span>);
+        <span class="tok-type">System</span>.out.<span class="tok-fn">print</span>(<span class="tok-str">"Nhập số: "</span>);
+        <span class="tok-kw">int</span> number = scanner.<span class="tok-fn">nextInt</span>();
 
         <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">1</span>; i &lt;= <span class="tok-num">10</span>; i++) {
             <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(number + <span class="tok-str">" x "</span> + i + <span class="tok-str">" = "</span> + (number * i));
@@ -741,7 +721,7 @@ Có trong danh sách</pre>
 </section>
 
 <footer class="pt-8 border-t border-[#2b313a] text-sm text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">
-<p>Java Basic: for &rarr; for-each &rarr; while</p>
+<p>Java Basic: for &rarr; for-each</p>
 <p>Chúc bạn ôn tập hiệu quả!</p>
 </footer>
 </article>
