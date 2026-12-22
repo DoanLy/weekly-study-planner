@@ -28,6 +28,10 @@ Ghi lại bối cảnh phiên làm việc gần nhất để phiên sau (ngườ
 
 ## Các việc đã hoàn thành (các phiên gần đây, mới nhất ở trên)
 
+### Automation: menu trái thu gọn mặc định (2026-12-22)
+
+- Người dùng báo lỗi: vừa mở là mọi menu bung ra. Giờ chỉ nhóm chứa bài đang xem được mở (`lesson-nav.js`); mũi tên thêm `shrink-0` để không bị bóp ở tên dài.
+
 ### Automation: thứ tự menu và 3 menu chờ bài (2026-12-22)
 
 - Thứ tự: HTML → Locator/ XPath/ Css Selector → Selenium WebDriver version 4.x → TestNG testing framework → Java Basic (theo thứ tự dòng trong `lessons.js`).

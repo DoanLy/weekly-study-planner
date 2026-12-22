@@ -11,8 +11,9 @@
             if (!groups.has(lesson.group)) {
                 const details = document.createElement('details');
                 details.className = 'course-group';
-                details.open = true;
-                details.innerHTML = '<summary class="flex items-center justify-between gap-2 py-2 px-3 rounded-md font-semibold text-slate-200 hover:bg-[#1c2026] hover:text-white"><span></span><svg class="chevron w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></summary><div class="mt-1 space-y-0.5"></div>';
+                // Chỉ mở sẵn nhóm chứa bài đang xem, các nhóm khác thu gọn
+                details.open = lessons.some((item) => item.group === lesson.group && item.file === currentFile);
+                details.innerHTML = '<summary class="flex items-center justify-between gap-2 py-2 px-3 rounded-md font-semibold text-slate-200 hover:bg-[#1c2026] hover:text-white"><span></span><svg class="chevron w-4 h-4 shrink-0 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></summary><div class="mt-1 space-y-0.5"></div>';
                 details.querySelector('span').textContent = lesson.group;
                 nav.appendChild(details);
                 groups.set(lesson.group, details.lastElementChild);
