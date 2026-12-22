@@ -7,5 +7,6 @@ window.AUTOMATION_LESSONS = [
     { group: 'Java Basic', title: 'Vòng lặp For', file: 'java-loops.html' },
     { group: 'Java Basic', title: 'Vòng lặp While - Do-While', file: 'java-while.html' },
     { group: 'Java Basic', title: 'Array (Mảng)', file: 'java-array.html' },
-    { group: 'Java Basic', title: 'String', file: 'java-string.html' }
+    { group: 'Java Basic', title: 'String', file: 'java-string.html' },
+    { group: 'HTML', title: 'HTML và Web Element', file: 'html-selenium.html' }
 ];

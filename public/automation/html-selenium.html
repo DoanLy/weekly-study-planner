@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML và Web Element trong Selenium</title>
+    <meta name="claude:search" content="Bài học tiếng Việt về vòng lặp while và do-while trong Java: cú pháp, so sánh với for, vòng lặp vô hạn, break, continue và bài tập.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #121417;
+            color: #d1d5db;
+        }
+        code, pre {
+            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        }
+        /* Highlighting tokens similar to One Dark / screenshot */
+        .tok-kw { color: #c678dd; font-weight: 500; } /* Keyword */
+        .tok-str { color: #98c379; } /* String */
+        .tok-com { color: #6e7681; font-style: italic; } /* Comment */
+        .tok-fn { color: #e5c07b; font-weight: 500; } /* Method/Function */
+        .tok-num { color: #d19a66; } /* Number */
+        .tok-type { color: #61afef; } /* Class/Type */
+        
+        .inline-code {
+            background-color: #21252b;
+            color: #e5e7eb;
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.875em;
+            border: 1px solid #30363d;
+        }
+        /* Style Codelearn inline badge - Dark Mode */
+        .inline-code-pink {
+            background-color: rgba(244, 63, 94, 0.15);
+            color: #fb7185;
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+            font-weight: 500;
+            border: 1px solid rgba(244, 63, 94, 0.3);
+        }
+        /* Dark theme code block */
+        .dark-code-block {
+            background-color: #16191d;
+            color: #e5e7eb;
+            border: 1px solid #2b313a;
+            border-radius: 8px;
+        }
+        .dk-kw { color: #c678dd; }
+        .dk-type { color: #61afef; }
+        .dk-fn { color: #e5c07b; }
+        .dk-str { color: #98c379; }
+        .dk-num { color: #d19a66; }
+        .dk-op { color: #56b6c2; }
+        .dk-com { color: #6e7681; font-style: italic; }
+        .sidebar-link.active {
+            color: #ff7b72;
+            font-weight: 600;
+            border-left-color: #ff7b72;
+            background-color: rgba(255, 123, 114, 0.1);
+        }
+        /* Thẻ bài tập: Gợi ý / Code mẫu bấm để mở */
+        .exercise summary {
+            cursor: pointer;
+            color: #f1f5f9;
+            font-weight: 500;
+            width: 100%;
+            padding: 0.25rem 0;
+        }
+        .exercise summary:hover { color: #ffffff; }
+        .exercise summary:focus-visible { outline: 2px solid #61afef; outline-offset: 4px; border-radius: 4px; }
+        /* Menu trái: nhóm bài học 2 cấp, thu gọn/mở rộng được */
+        html { color-scheme: dark; }
+        .course-group summary { cursor: pointer; list-style: none; }
+        .course-group summary::-webkit-details-marker { display: none; }
+        .course-group .chevron { transition: transform .15s; }
+        .course-group[open] .chevron { transform: rotate(90deg); }
+        @media (min-width: 1024px) {
+            #sidebar { width: 15rem; padding-left: 0.75rem; padding-right: 0.75rem; }
+            html.sidebar-collapsed #sidebar { width: 3rem; padding-left: 0.375rem; padding-right: 0.375rem; }
+            html.sidebar-collapsed #sidebar .sidebar-body { display: none; }
+            html.sidebar-collapsed #sidebar .sidebar-head { justify-content: center; }
+            html.sidebar-collapsed #sidebarToggle svg { transform: rotate(180deg); }
+        }
+        /* Tóm tắt lý thuyết của một phương thức: Trả về + Lưu ý */
+        .method-info {
+            display: grid;
+            grid-template-columns: 7.5rem minmax(0, 1fr);
+            gap: 0.5rem 0.75rem;
+            font-size: 0.9375rem;
+        }
+        @media (max-width: 639px) {
+            .method-info { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+            .method-info dd { margin-bottom: 0.5rem; overflow-wrap: anywhere; }
+        }
+        .method-info dt { color: #8b949e; font-weight: 600; }
+        .method-info ul { list-style: disc; padding-left: 1.1rem; }
+        .method-info li + li { margin-top: 0.35rem; }
+        :is(#java-compare, #java-search, #java-clean, #java-info) .inline-code { border-color: transparent; padding: 0.05rem 0.3rem; }
+        .method-info li::marker { color: #6e7681; }
+        /* Bảng lỗi hay gặp: code dài tự xuống dòng thay vì đẩy bảng tràn ngang */
+        #mistakes table { table-layout: fixed; }
+        #mistakes th, #mistakes td { overflow-wrap: anywhere; }
+        /* Thanh tìm chữ trong bài: góc phải (mobile nằm trong header) */
+        #searchBar { position: sticky; top: 0; z-index: 30; display: flex; justify-content: flex-end; align-items: center; height: 3.5rem; padding: 0 1rem; background: #121417; }
+        @media (max-width: 1023px) {
+            #searchBar { position: fixed; right: 0; left: 3.75rem; z-index: 45; padding: 0 0.75rem 0 0; background: transparent; }
+        }
+        #searchBox { display: flex; align-items: center; gap: 0.25rem; width: 22rem; max-width: 100%; padding: 0.25rem 0.375rem 0.25rem 0.75rem; border: 1px solid #2b313a; border-radius: 8px; background: #16191d; }
+        #searchBox:focus-within { border-color: #61afef; }
+        #searchInput { flex: 1; min-width: 0; background: transparent; outline: none; font-size: 0.875rem; color: #e5e7eb; }
+        #searchInput::-webkit-search-cancel-button { display: none; }
+        #searchCount { font-size: 0.75rem; color: #8b949e; white-space: nowrap; }
+        #searchBox button { display: flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border-radius: 6px; color: #94a3b8; }
+        #searchBox button:hover:not(:disabled) { background: #21252b; color: #fff; }
+        #searchBox button:disabled { opacity: 0.35; }
+        #searchResults { position: absolute; top: calc(100% - 0.25rem); right: 1rem; width: 30rem; max-width: calc(100% - 1rem); max-height: 70vh; overflow-y: auto; padding: 0.375rem; border: 1px solid #2b313a; border-radius: 8px; background: #16191d; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5); font-size: 0.8125rem; }
+        @media (max-width: 1023px) { #searchResults { right: 0.75rem; } }
+        .search-heading { padding: 0.5rem 0.75rem 0.25rem; font-weight: 600; color: #e5e7eb; }
+        .search-row { display: block; width: 100%; padding: 0.375rem 0.75rem; border-radius: 6px; text-align: left; color: #cbd5e1; }
+        .search-row:hover, .search-row:focus-visible { background: #21252b; }
+        .search-mark { background: #5c4a12; color: #fff; border-radius: 2px; }
+        ::highlight(search) { background-color: #5c4a12; color: #fff; }
+        ::highlight(search-current) { background-color: #fbbf24; color: #111; }
+        /* CSS riêng của bài, chỉ áp dụng trong <article> */
+:root{color-scheme:dark;--bg:#121417;--panel:#16191d;--bar:#1c2026;--line:#2b313a;--ink:#d1d5db;--mute:#9aa4b2;--red:#ff7b72}
+article{
+code,pre,.m{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+a{color:#7cb8f5}strong,h1,h2,h3{color:#fff}
+:focus-visible{outline:2px solid #61afef;outline-offset:2px}
+h1{font-size:36px;line-height:1.15;margin:0 0 40px}
+h2{font-size:24px;margin:56px 0 24px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font-size:20px;margin:0 0 14px}
+h4{font:600 16px/1.5 'JetBrains Mono',monospace;color:var(--red);margin:0 0 10px}
+.sub{margin-top:40px}.item{border-top:1px solid var(--line);padding-top:20px;margin-top:24px}
+p{margin:0 0 12px}li{margin:6px 0}
+.err{background:#2c2410;border:1px solid #5c4918;border-radius:8px;padding:12px 16px;color:#f3e5ab}ol,ul{padding-left:24px}
+p code,li code,td code{background:#21252b;border:1px solid #30363d;border-radius:4px;padding:1px 5px;font-size:.875em;color:#e5e7eb;overflow-wrap:anywhere}
+.code-box{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:16px 0}
+.bar{display:flex;justify-content:space-between;align-items:center;min-height:40px;padding:0 16px;background:var(--bar);border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}
+.res{border-top:1px solid var(--line)}
+.copy{background:none;border:0;color:#cbd5e1;font:500 14px Inter,sans-serif;padding:10px 0;cursor:pointer}.copy:hover{color:#fff}
+pre{margin:0;padding:16px;overflow-x:auto;font-size:14px;line-height:1.7;color:#e5e7eb}
+.nt,.k,.kd,.kr,.kc,.kt,.kn{color:#c678dd}.na,.nf,.fm{color:#e5c07b}.s,.s1,.s2,.sb{color:#98c379}.c,.c1,.cm,.cp,.ch{color:#8b949e;font-style:italic}.mi,.mh,.m .mi,.nb{color:#d19a66}.nc{color:#61afef}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 20px}
+th{text-align:left;color:var(--mute);font-weight:600}
+th,td{padding:11px 14px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td.m{color:var(--red);font-size:14px}
+.anat{display:flex;flex-wrap:wrap;gap:16px 4px;justify-content:center;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:28px 16px;margin:16px 0 20px}
+.anat span{display:grid;justify-items:center;gap:8px}.anat b{font:500 18px 'JetBrains Mono',monospace;padding:0 3px 6px;border-bottom:2px solid}
+.anat i{font-style:normal;font-size:13px}.a1{color:#c678dd}.a2{color:#e5c07b}.a3{color:#98c379}.a4{color:#fff}
+.tabs{justify-content:flex-start;gap:8px;padding:8px 12px}
+.tabs button{min-height:44px;padding:0 16px;border-radius:6px;border:1px solid #3d4550;background:none;color:#cbd5e1;font:500 15px Inter,sans-serif;cursor:pointer}
+.tabs [aria-pressed=true]{background:var(--red);border-color:var(--red);color:#121417}
+#stageNote{padding:14px 16px 0}
+#stage pre{display:none}#stage pre.on{display:block}
+.ex{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:24px;margin-top:28px}
+.ex .code-box{background:#1c2025}.ex small{font-size:14px;font-weight:400;color:var(--mute);margin-left:6px}
+details{border-top:1px solid var(--line);padding-top:12px;margin-top:16px}
+summary{cursor:pointer;color:#f1f5f9;font-weight:500;padding:8px 0}
+@media(max-width:600px){h1{font-size:32px}.ex{padding:16px}.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;display:grid;grid-template-columns:7.5em 1fr;align-items:start}.stack td>*{justify-self:start}.stack td::before{content:attr(data-l);color:var(--mute);font:14px/1.7 Inter,sans-serif}}
+ol{list-style:decimal}ul{list-style:disc}h2,h3{font-weight:700}h1{font-weight:700}section,.ex{scroll-margin-top:5rem}
+}
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-500/30 selection:text-white">
+
+    <!-- Top Header -->
+    <header class="lg:hidden sticky top-0 z-40 bg-[#121417]/95 backdrop-blur border-b border-[#2b313a]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-md text-slate-400 hover:bg-[#21252b] hover:text-white" aria-label="Mở mục lục">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="px-4 sm:px-6 lg:px-0 flex flex-col lg:flex-row">
+        
+        <!-- Sidebar TOC -->
+        <aside id="sidebar" class="hidden lg:block lg:shrink-0 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto py-4 border-r border-[#2b313a]">
+            <div class="sidebar-head flex items-center justify-between gap-2 mb-3">
+                <span class="sidebar-body px-3 text-xs font-bold uppercase tracking-wider text-slate-500">Bài học</span>
+                <button id="sidebarToggle" type="button" class="p-1.5 rounded-md text-slate-400 hover:bg-[#21252b] hover:text-white" aria-expanded="true" aria-label="Thu hẹp menu" title="Thu hẹp menu">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/></svg>
+                </button>
+            </div>
+            <div class="sidebar-body">
+                <nav class="text-sm" aria-label="Menu bài học" data-lesson-menu="sidebar"></nav>
+            </div>
+        </aside>
+
+        <!-- Mobile Drawer Overlay -->
+        <div id="mobileDrawer" class="fixed inset-0 z-50 hidden lg:hidden">
+            <div class="fixed inset-0 bg-black/70 backdrop-blur-sm" id="drawerBackdrop"></div>
+            <div class="fixed inset-y-0 left-0 w-72 bg-[#16191d] border-r border-[#2b313a] shadow-xl p-6 overflow-y-auto">
+                <div class="flex items-center justify-between mb-6">
+                    <span class="font-bold text-white">Mục lục bài học</span>
+                    <button id="closeDrawerBtn" class="p-1.5 rounded-md text-slate-400 hover:bg-[#21252b] hover:text-white">✕</button>
+                </div>
+                <nav class="text-sm" aria-label="Menu bài học" data-lesson-menu="drawer"></nav>
+            </div>
+        </div>
+
+        <!-- Cột nội dung: thanh tìm kiếm + bài viết -->
+        <div class="flex-1 min-w-0">
+        <div id="searchBar" role="search">
+            <div id="searchBox">
+                <input id="searchInput" type="search" placeholder="Tìm trong bài..." aria-label="Tìm trong bài" autocomplete="off" spellcheck="false">
+                <span id="searchCount" aria-live="polite"></span>
+                <button id="searchPrev" type="button" aria-label="Kết quả trước" title="Kết quả trước (Shift+Enter)" disabled>&uarr;</button>
+                <button id="searchNext" type="button" aria-label="Kết quả sau" title="Kết quả sau (Enter)" disabled>&darr;</button>
+                <button id="searchClear" type="button" aria-label="Xóa tìm kiếm" title="Xóa (Esc)">&times;</button>
+            </div>
+            <div id="searchResults" hidden></div>
+        </div>
+
+        <!-- Article Content -->
+        <main class="min-w-0 py-8 lg:pt-2 lg:px-10 max-w-4xl lg:mx-auto">
+            <article class="text-[16px] leading-relaxed text-slate-300">
+<h1>HTML và Web Element</h1>
+<section id="web" data-spy><h2>1. Trang web được tạo từ gì</h2><section id="html-css-js" data-spy class="sub"><h3>1.1 HTML, CSS và JavaScript</h3><p>Một trang web gồm ba phần. Có thể hình dung như xây một ngôi nhà:</p><table class="stack"><thead><tr><th>Phần</th><th>Vai trò</th><th>Trong ngôi nhà</th><th>Đuôi file</th></tr></thead><tbody><tr><td data-l="Phần" class=m><div>HTML</div></td><td data-l="Vai trò"><div>Tạo <strong>cấu trúc</strong>: trang có những element nào</div></td><td data-l="Trong ngôi nhà"><div>Khung, xương nhà</div></td><td data-l="Đuôi file"><div><code>.html</code></div></td></tr><tr><td data-l="Phần" class=m><div>CSS</div></td><td data-l="Vai trò"><div>Tạo <strong>giao diện</strong>: màu sắc, kích thước, vị trí</div></td><td data-l="Trong ngôi nhà"><div>Sơn nước, trang trí bên ngoài</div></td><td data-l="Đuôi file"><div><code>.css</code></div></td></tr><tr><td data-l="Phần" class=m><div>JavaScript</div></td><td data-l="Vai trò"><div>Tạo <strong>chức năng</strong>: bấm vào thì chuyện gì xảy ra</div></td><td data-l="Trong ngôi nhà"><div>Cửa sổ mở ra đóng vào được</div></td><td data-l="Đuôi file"><div><code>.js</code></div></td></tr></tbody></table><p>Bấm lần lượt ba nút dưới đây để thấy từng phần thêm được gì vào cùng một ô tìm kiếm.</p><div class="code-box" id="stage"><div class="bar tabs" role="group" aria-label="Chọn phần được bật">
+<button type="button" data-s="1" aria-pressed="true">HTML</button><button type="button" data-s="2" aria-pressed="false">+ CSS</button><button type="button" data-s="3" aria-pressed="false">+ JavaScript</button></div>
+<div id="stageView"></div><p id="stageNote" aria-live="polite">Chỉ có khung: ô nhập và nút hiện ra, nhưng xấu và bấm không có gì xảy ra.</p>
+<pre class="on" data-c="1"><code><span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"text"</span> <span class="na">id</span><span class="o">=</span><span class="s">"keyword"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"Nhập từ khóa"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">button</span> <span class="na">id</span><span class="o">=</span><span class="s">"search"</span><span class="p">&gt;</span>Tìm kiếm<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span> <span class="na">id</span><span class="o">=</span><span class="s">"result"</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span></code></pre>
+<pre data-c="2"><code><span class="p">#</span><span class="nn">search</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">height</span><span class="p">:</span><span class="w"> </span><span class="mi">38</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">  </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">16</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">  </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">white</span><span class="p">;</span>
+<span class="w">  </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#1d4ed8</span><span class="p">;</span>
+<span class="w">  </span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span>
+<span class="w">  </span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="kt">px</span><span class="p">;</span>
+<span class="p">}</span></code></pre>
+<pre data-c="3"><code><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">"search"</span><span class="p">).</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"click"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">keyword</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">"keyword"</span><span class="p">).</span><span class="nx">value</span><span class="p">;</span>
+<span class="w">  </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">"result"</span><span class="p">).</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Đang tìm: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">keyword</span><span class="p">;</span>
+<span class="p">});</span></code></pre></div></section><section id="why" data-spy class="sub"><h3>1.2 Tester cần biết đến mức nào</h3><p>Automation test thao tác lên các element trên giao diện: nhập vào ô, bấm nút, chọn dropdown. Muốn thao tác thì phải tìm được element đó, và muốn tìm được thì phải đọc được HTML của nó.</p><p>Vì vậy bạn chỉ cần <strong>nhìn HTML và biết đó là loại element gì</strong>. Tự làm một trang web đẹp và đủ chức năng là việc của front-end developer.</p></section></section>
+<section id="read" data-spy><h2>2. Đọc HTML của một element</h2><section id="inspect" data-spy class="sub"><h3>2.1 Inspect để xem HTML</h3><ol><li>Bấm chuột phải vào element, chọn <strong>Inspect</strong> (Kiểm tra).</li><li>DevTools mở ra ở tab <strong>Elements</strong>, dòng HTML của element được tô sáng.</li><li>Đọc tên thẻ và các thuộc tính như <code>id</code>, <code>name</code>, <code>type</code>.</li><li>Nhìn sang tab <strong>Styles</strong> để xem CSS. Bỏ tick một dòng để tắt CSS đó và thấy giao diện thay đổi.</li></ol><p>Bạn có thể sửa thử ngay trong DevTools. Thay đổi chỉ có trên trình duyệt của bạn và mất khi tải lại trang.</p></section><section id="element" data-spy class="sub"><h3>2.2 Các phần của một element</h3><div class="anat" role="img" aria-label="Một element gồm thẻ mở có tên thẻ, thuộc tính, giá trị, sau đó là nội dung và thẻ đóng">
+<span class="a1"><b>&lt;button</b><i>tên thẻ</i></span><span class="a2"><b>id</b><i>thuộc tính</i></span><span class="a3"><b>="login"&gt;</b><i>giá trị</i></span><span class="a4"><b>Đăng nhập</b><i>nội dung (text)</i></span><span class="a1"><b>&lt;/button&gt;</b><i>thẻ đóng</i></span></div><p><strong>Tên thẻ</strong> cho biết loại element. <strong>Thuộc tính</strong> và <strong>giá trị</strong> mô tả thêm về nó. <strong>Nội dung</strong> là chữ hoặc các element khác nằm bên trong.</p><p>Phần lớn các thẻ có thẻ mở và thẻ đóng. <code>&lt;input&gt;</code>, <code>&lt;img&gt;</code> và <code>&lt;br&gt;</code> (xuống dòng) <strong>không có thẻ đóng</strong> vì không chứa nội dung bên trong.</p></section><section id="page" data-spy class="sub"><h3>2.3 Vị trí của element trong trang</h3><p>Các thẻ lồng vào nhau. <code>&lt;head&gt;</code> chứa thông tin về trang, <code>&lt;body&gt;</code> chứa những gì người dùng nhìn thấy. Element bạn cần test nằm trong <code>&lt;body&gt;</code>.</p><div class="code-box"><div class="bar"><span>index.html</span><button class="copy" type="button">Sao chép</button></div><pre id="c1"><code><span class="cp">&lt;!DOCTYPE html&gt;</span>
+<span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>Automation Testing<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span> <span class="na">href</span><span class="o">=</span><span class="s">"style.css"</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Xin chào<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">"script.js"</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span></code></pre></div><p><code>&lt;title&gt;</code> là chữ trên tab của trình duyệt, cũng là giá trị mà <code>driver.getTitle()</code> trả về. <code>&lt;link&gt;</code> nối tới file CSS, <code>&lt;script&gt;</code> nối tới file JavaScript.</p></section></section>
+<section id="locator" data-spy><h2>3. Từ HTML sang locator</h2><p>Locator là cách chỉ cho Selenium biết cần tìm element nào. Lấy ngay thông tin vừa đọc được khi Inspect:</p><div class="code-box"><div class="bar"><span>HTML</span><button class="copy" type="button">Sao chép</button></div><pre id="c2"><code><span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"text"</span> <span class="na">id</span><span class="o">=</span><span class="s">"firstname"</span> <span class="na">name</span><span class="o">=</span><span class="s">"firstname"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"First name"</span><span class="p">&gt;</span></code></pre></div><div class="code-box"><div class="bar"><span>Selenium</span><button class="copy" type="button">Sao chép</button></div><pre id="c3"><code><span class="n">driver</span><span class="p">.</span><span class="na">findElement</span><span class="p">(</span><span class="n">By</span><span class="p">.</span><span class="na">id</span><span class="p">(</span><span class="s">"firstname"</span><span class="p">));</span>
+<span class="n">driver</span><span class="p">.</span><span class="na">findElement</span><span class="p">(</span><span class="n">By</span><span class="p">.</span><span class="na">name</span><span class="p">(</span><span class="s">"firstname"</span><span class="p">));</span>
+<span class="n">driver</span><span class="p">.</span><span class="na">findElement</span><span class="p">(</span><span class="n">By</span><span class="p">.</span><span class="na">cssSelector</span><span class="p">(</span><span class="s">"input[placeholder='First name']"</span><span class="p">));</span>
+<span class="n">driver</span><span class="p">.</span><span class="na">findElement</span><span class="p">(</span><span class="n">By</span><span class="p">.</span><span class="na">xpath</span><span class="p">(</span><span class="s">"//input[@id='firstname']"</span><span class="p">));</span></code></pre></div><p>Cả bốn cách đều tìm ra cùng một ô. Ưu tiên <code>id</code> nếu có và không thay đổi, sau đó đến <code>name</code>, rồi mới dùng CSS hoặc XPath.</p></section>
+<section id="elements" data-spy><h2>4. Các element hay gặp</h2><p>Bảng này giúp đoán nhanh thẻ từ giao diện. Inspect để biết chắc.</p><table class="stack"><thead><tr><th>Bạn nhìn thấy</th><th>Thường là thẻ</th><th>Xem ở</th></tr></thead><tbody><tr><td data-l="Nhìn thấy"><div>Ô nhập một dòng</div></td><td data-l="Thẻ" class=m><div>&lt;input type=&quot;text&quot;&gt;</div></td><td data-l="Xem ở"><div><a href="#textbox">4.1</a></div></td></tr><tr><td data-l="Nhìn thấy"><div>Ô nhập nhiều dòng</div></td><td data-l="Thẻ" class=m><div>&lt;textarea&gt;</div></td><td data-l="Xem ở"><div><a href="#textarea">4.2</a></div></td></tr><tr><td data-l="Nhìn thấy"><div>Nút bấm</div></td><td data-l="Thẻ" class=m><div>&lt;button&gt;</div></td><td data-l="Xem ở"><div><a href="#button">4.3</a></div></td></tr><tr><td data-l="Nhìn thấy"><div>Ô vuông chọn nhiều</div></td><td data-l="Thẻ" class=m><div>&lt;input type=&quot;checkbox&quot;&gt;</div></td><td data-l="Xem ở"><div><a href="#choose">4.4</a></div></td></tr><tr><td data-l="Nhìn thấy"><div>Ô tròn chọn một</div></td><td data-l="Thẻ" class=m><div>&lt;input type=&quot;radio&quot;&gt;</div></td><td data-l="Xem ở"><div><a href="#choose">4.4</a></div></td></tr><tr><td data-l="Nhìn thấy"><div>Danh sách xổ xuống</div></td><td data-l="Thẻ" class=m><div>&lt;select&gt;</div></td><td data-l="Xem ở"><div><a href="#dropdown">4.5</a></div></td></tr><tr><td data-l="Nhìn thấy"><div>Link</div></td><td data-l="Thẻ" class=m><div>&lt;a&gt;</div></td><td data-l="Xem ở"><div><a href="#link">4.6</a></div></td></tr><tr><td data-l="Nhìn thấy"><div>Hình ảnh</div></td><td data-l="Thẻ" class=m><div>&lt;img&gt;</div></td><td data-l="Xem ở"><div><a href="#image">4.7</a></div></td></tr><tr><td data-l="Nhìn thấy"><div>Chữ, tiêu đề, tên field</div></td><td data-l="Thẻ" class=m><div>&lt;h1&gt;, &lt;span&gt;, &lt;label&gt;</div></td><td data-l="Xem ở"><div><a href="#text">4.8</a></div></td></tr><tr><td data-l="Nhìn thấy"><div>Bảng</div></td><td data-l="Thẻ" class=m><div>&lt;table&gt;</div></td><td data-l="Xem ở"><div><a href="#table">4.9</a></div></td></tr><tr><td data-l="Nhìn thấy"><div>Chọn file</div></td><td data-l="Thẻ" class=m><div>&lt;input type=&quot;file&quot;&gt;</div></td><td data-l="Xem ở"><div><a href="#upload">4.10</a></div></td></tr></tbody></table><section id="textbox" data-spy class="sub"><h3>4.1 Textbox</h3><p>Dùng thẻ <code>&lt;input&gt;</code>. Thuộc tính <code>type</code> quyết định ô nhận loại dữ liệu nào. <code>placeholder</code> là chữ mờ gợi ý, tự mất khi bắt đầu nhập.</p><div class="code-box"><div class="bar"><span>Ví dụ</span><button class="copy" type="button">Sao chép</button></div><pre id="c4"><code><span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"text"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"Họ tên"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"password"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"Mật khẩu"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"email"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"Email"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"number"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"Tuổi"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"tel"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"Số điện thoại"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"search"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"Từ khóa"</span><span class="p">&gt;</span></code></pre><div class="bar res">Kết quả trên trình duyệt</div><div class="view" data-from="c4"></div></div><p>Trình duyệt kiểm tra <code>email</code> khi submit form nhưng khá lỏng: <code>a@b</code> vẫn được chấp nhận. <code>tel</code> không tự kiểm tra định dạng số điện thoại. Hai chỗ này đáng để viết test case.</p><div class="code-box"><div class="bar"><span>Thao tác bằng Selenium</span><button class="copy" type="button">Sao chép</button></div><pre id="c5"><code><span class="n">WebElement</span><span class="w"> </span><span class="n">firstName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">driver</span><span class="p">.</span><span class="na">findElement</span><span class="p">(</span><span class="n">By</span><span class="p">.</span><span class="na">id</span><span class="p">(</span><span class="s">"firstname"</span><span class="p">));</span>
+<span class="n">firstName</span><span class="p">.</span><span class="na">sendKeys</span><span class="p">(</span><span class="s">"An"</span><span class="p">);</span>
+
+<span class="n">firstName</span><span class="p">.</span><span class="na">getDomProperty</span><span class="p">(</span><span class="s">"value"</span><span class="p">);</span><span class="w">        </span><span class="c1">// "An"</span>
+<span class="n">firstName</span><span class="p">.</span><span class="na">getDomAttribute</span><span class="p">(</span><span class="s">"placeholder"</span><span class="p">);</span><span class="w"> </span><span class="c1">// "First name"</span>
+<span class="n">firstName</span><span class="p">.</span><span class="na">getText</span><span class="p">();</span><span class="w">                      </span><span class="c1">// ""</span></code></pre></div><p class="err"><strong>Lỗi hay gặp:</strong> dùng <code>getText()</code> để đọc chữ vừa nhập và nhận về chuỗi rỗng. Chữ đó không nằm giữa hai thẻ, phải lấy từ <code>value</code>.</p></section><section id="textarea" data-spy class="sub"><h3>4.2 Textarea</h3><p>Ô nhập nhiều dòng, hay dùng cho địa chỉ, ghi chú. Khác với <code>&lt;input&gt;</code>, thẻ này có thẻ đóng. Selenium nhập và đọc giống textbox.</p><div class="code-box"><div class="bar"><span>Ví dụ</span><button class="copy" type="button">Sao chép</button></div><pre id="c6"><code><span class="p">&lt;</span><span class="nt">textarea</span> <span class="na">id</span><span class="o">=</span><span class="s">"address"</span> <span class="na">rows</span><span class="o">=</span><span class="s">"3"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"Địa chỉ"</span><span class="p">&gt;&lt;/</span><span class="nt">textarea</span><span class="p">&gt;</span></code></pre><div class="bar res">Kết quả trên trình duyệt</div><div class="view" data-from="c6"></div></div></section><section id="button" data-spy class="sub"><h3>4.3 Button</h3><p>Nút có thể viết bằng <code>&lt;button&gt;</code> hoặc <code>&lt;input&gt;</code>. Với <code>&lt;button&gt;</code>, chữ nằm giữa hai thẻ. Với <code>&lt;input&gt;</code>, chữ nằm trong <code>value</code>.</p><p><code>submit</code> gửi form, <code>reset</code> đưa form về giá trị ban đầu, <code>button</code> không làm gì cho đến khi có JavaScript.</p><div class="code-box"><div class="bar"><span>Ví dụ</span><button class="copy" type="button">Sao chép</button></div><pre id="c7"><code><span class="p">&lt;</span><span class="nt">form</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"text"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"Nhập rồi bấm Reset"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"submit"</span><span class="p">&gt;</span>Đăng nhập<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"reset"</span> <span class="na">value</span><span class="o">=</span><span class="s">"Reset"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">value</span><span class="o">=</span><span class="s">"Button"</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span></code></pre><div class="bar res">Kết quả trên trình duyệt</div><div class="view" data-from="c7"></div></div><div class="code-box"><div class="bar"><span>Thao tác bằng Selenium</span><button class="copy" type="button">Sao chép</button></div><pre id="c8"><code><span class="n">driver</span><span class="p">.</span><span class="na">findElement</span><span class="p">(</span><span class="n">By</span><span class="p">.</span><span class="na">id</span><span class="p">(</span><span class="s">"submit"</span><span class="p">)).</span><span class="na">click</span><span class="p">();</span></code></pre></div><p class="err"><strong>Lỗi hay gặp:</strong> nhìn giống nút nên đoán là <code>&lt;button&gt;</code>. Nhiều nút thật ra là thẻ <code>&lt;a&gt;</code> hoặc <code>&lt;div&gt;</code> được làm đẹp bằng CSS. Luôn Inspect trước khi viết locator.</p></section><section id="choose" data-spy class="sub"><h3>4.4 Checkbox và radio</h3><p>Checkbox cho chọn nhiều, bấm lần nữa để bỏ chọn. Radio chỉ cho chọn một trong nhóm.</p><div class="code-box"><div class="bar"><span>Ví dụ</span><button class="copy" type="button">Sao chép</button></div><pre id="c9"><code><span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"checkbox"</span> <span class="na">name</span><span class="o">=</span><span class="s">"skill"</span> <span class="na">value</span><span class="o">=</span><span class="s">"java"</span> <span class="na">checked</span><span class="p">&gt;</span> Java<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"checkbox"</span> <span class="na">name</span><span class="o">=</span><span class="s">"skill"</span> <span class="na">value</span><span class="o">=</span><span class="s">"sql"</span><span class="p">&gt;</span> SQL<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"radio"</span> <span class="na">name</span><span class="o">=</span><span class="s">"gender"</span> <span class="na">value</span><span class="o">=</span><span class="s">"female"</span><span class="p">&gt;</span> Female<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"radio"</span> <span class="na">name</span><span class="o">=</span><span class="s">"gender"</span> <span class="na">value</span><span class="o">=</span><span class="s">"male"</span><span class="p">&gt;</span> Male<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span></code></pre><div class="bar res">Kết quả trên trình duyệt</div><div class="view" data-from="c9"></div></div><p>Với checkbox, kiểm tra <code>isSelected()</code> trước, vì bấm vào ô đang chọn sẽ thành bỏ chọn. Các radio có cùng <code>name</code> nên cần thêm <code>value</code> để phân biệt.</p><div class="code-box"><div class="bar"><span>Thao tác bằng Selenium</span><button class="copy" type="button">Sao chép</button></div><pre id="c10"><code><span class="n">WebElement</span><span class="w"> </span><span class="n">agree</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">driver</span><span class="p">.</span><span class="na">findElement</span><span class="p">(</span><span class="n">By</span><span class="p">.</span><span class="na">id</span><span class="p">(</span><span class="s">"agree"</span><span class="p">));</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">agree</span><span class="p">.</span><span class="na">isSelected</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">agree</span><span class="p">.</span><span class="na">click</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="n">driver</span><span class="p">.</span><span class="na">findElement</span><span class="p">(</span><span class="n">By</span><span class="p">.</span><span class="na">cssSelector</span><span class="p">(</span><span class="s">"input[name='gender'][value='male']"</span><span class="p">)).</span><span class="na">click</span><span class="p">();</span></code></pre></div><p class="err"><strong>Lỗi hay gặp:</strong> chọn được cả Male và Female. Nguyên nhân là hai radio không có cùng <code>name</code>, nên trình duyệt coi là hai nhóm riêng.</p></section><section id="dropdown" data-spy class="sub"><h3>4.5 Dropdown</h3><p><code>&lt;select&gt;</code> là khung bên ngoài, mỗi <code>&lt;option&gt;</code> là một lựa chọn. Người dùng thấy chữ bên trong <code>&lt;option&gt;</code>, còn <code>value</code> là giá trị gửi về server.</p><div class="code-box"><div class="bar"><span>Ví dụ</span><button class="copy" type="button">Sao chép</button></div><pre id="c11"><code><span class="p">&lt;</span><span class="nt">select</span> <span class="na">id</span><span class="o">=</span><span class="s">"month"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"1"</span><span class="p">&gt;</span>January<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"2"</span><span class="p">&gt;</span>February<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"3"</span><span class="p">&gt;</span>March<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">select</span><span class="p">&gt;</span></code></pre><div class="bar res">Kết quả trên trình duyệt</div><div class="view" data-from="c11"></div></div><div class="code-box"><div class="bar"><span>Thao tác bằng Selenium</span><button class="copy" type="button">Sao chép</button></div><pre id="c12"><code><span class="n">Select</span><span class="w"> </span><span class="n">month</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Select</span><span class="p">(</span><span class="n">driver</span><span class="p">.</span><span class="na">findElement</span><span class="p">(</span><span class="n">By</span><span class="p">.</span><span class="na">id</span><span class="p">(</span><span class="s">"month"</span><span class="p">)));</span>
+<span class="n">month</span><span class="p">.</span><span class="na">selectByVisibleText</span><span class="p">(</span><span class="s">"March"</span><span class="p">);</span><span class="w">  </span><span class="c1">// theo chữ người dùng thấy</span>
+<span class="n">month</span><span class="p">.</span><span class="na">selectByValue</span><span class="p">(</span><span class="s">"3"</span><span class="p">);</span><span class="w">            </span><span class="c1">// theo value của option</span>
+
+<span class="n">month</span><span class="p">.</span><span class="na">getFirstSelectedOption</span><span class="p">().</span><span class="na">getText</span><span class="p">();</span><span class="w">  </span><span class="c1">// "March"</span></code></pre></div><p class="err"><strong>Lỗi hay gặp:</strong> dùng <code>Select</code> cho dropdown làm từ <code>&lt;div&gt;</code> hoặc <code>&lt;ul&gt;</code>, Selenium báo <code>UnexpectedTagNameException</code>. Với loại này, bấm mở dropdown rồi bấm vào lựa chọn.</p></section><section id="link" data-spy class="sub"><h3>4.6 Link</h3><p>Thuộc tính <code>href</code> là địa chỉ sẽ mở khi bấm. Bên trong <code>&lt;a&gt;</code> có thể là chữ, hình hoặc icon.</p><div class="code-box"><div class="bar"><span>Ví dụ</span><button class="copy" type="button">Sao chép</button></div><pre id="c13"><code><span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">"login.html"</span><span class="p">&gt;</span>Already have an account?<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span></code></pre><div class="bar res">Kết quả trên trình duyệt</div><div class="view" data-from="c13"></div></div><div class="code-box"><div class="bar"><span>Thao tác bằng Selenium</span><button class="copy" type="button">Sao chép</button></div><pre id="c14"><code><span class="n">driver</span><span class="p">.</span><span class="na">findElement</span><span class="p">(</span><span class="n">By</span><span class="p">.</span><span class="na">linkText</span><span class="p">(</span><span class="s">"Already have an account?"</span><span class="p">)).</span><span class="na">click</span><span class="p">();</span></code></pre></div></section><section id="image" data-spy class="sub"><h3>4.7 Hình ảnh</h3><p><code>src</code> là địa chỉ của hình: tên file nếu hình nằm trong project, hoặc đường link nếu hình nằm trên trang khác. <code>width</code> và <code>height</code> tính bằng pixel, chỉ ghi một trong hai thì hình tự co đúng tỉ lệ.</p><p><code>alt</code> là chữ thay thế, hiện ra khi hình không tải được. Muốn hiện chữ khi di chuột vào thì dùng <code>title</code>.</p><div class="code-box"><div class="bar"><span>Ví dụ</span><button class="copy" type="button">Sao chép</button></div><pre id="c15"><code><span class="p">&lt;</span><span class="nt">img</span> <span class="na">src</span><span class="o">=</span><span class="s">"logo.png"</span> <span class="na">alt</span><span class="o">=</span><span class="s">"Logo công ty"</span> <span class="na">title</span><span class="o">=</span><span class="s">"Trang chủ"</span> <span class="na">height</span><span class="o">=</span><span class="s">"80"</span><span class="p">&gt;</span></code></pre><div class="bar res">Kết quả trên trình duyệt</div><div class="view" data-from="c15"></div></div><p class="err"><strong>Lỗi hay gặp:</strong> hình không hiện vì <code>src</code> sai tên file, sai thư mục hoặc sai đuôi file.</p></section><section id="text" data-spy class="sub"><h3>4.8 Tiêu đề, text và label</h3><p><code>&lt;h1&gt;</code> đến <code>&lt;h6&gt;</code> là tiêu đề, số càng nhỏ thì chữ càng lớn. <code>&lt;div&gt;</code> và <code>&lt;p&gt;</code> chiếm nguyên một dòng, <code>&lt;span&gt;</code> nằm chung dòng với nội dung bên cạnh.</p><p><code>&lt;label&gt;</code> là tên của một field. Khi <code>for</code> của label trùng với <code>id</code> của field, bấm vào chữ cũng chọn được field.</p><div class="code-box"><div class="bar"><span>Ví dụ</span><button class="copy" type="button">Sao chép</button></div><pre id="c16"><code><span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Tiêu đề h1<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">h4</span><span class="p">&gt;</span>Tiêu đề h4<span class="p">&lt;/</span><span class="nt">h4</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Text trong p<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">span</span><span class="p">&gt;</span>Span 1<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">span</span><span class="p">&gt;</span>Span 2<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">br</span><span class="p">&gt;&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"city"</span><span class="p">&gt;</span>Thành phố<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"text"</span> <span class="na">id</span><span class="o">=</span><span class="s">"city"</span><span class="p">&gt;</span></code></pre><div class="bar res">Kết quả trên trình duyệt</div><div class="view" data-from="c16"></div></div><div class="code-box"><div class="bar"><span>Thao tác bằng Selenium</span><button class="copy" type="button">Sao chép</button></div><pre id="c17"><code><span class="n">driver</span><span class="p">.</span><span class="na">findElement</span><span class="p">(</span><span class="n">By</span><span class="p">.</span><span class="na">tagName</span><span class="p">(</span><span class="s">"h2"</span><span class="p">)).</span><span class="na">getText</span><span class="p">();</span><span class="w">  </span><span class="c1">// "Create a new account"</span></code></pre></div><p class="err"><strong>Lỗi hay gặp:</strong> nhầm heading với <code>&lt;head&gt;</code>. <code>&lt;head&gt;</code> chứa thông tin của trang và không hiển thị, còn heading là <code>&lt;h1&gt;</code> đến <code>&lt;h6&gt;</code>.</p></section><section id="table" data-spy class="sub"><h3>4.9 Bảng</h3><p><code>&lt;tr&gt;</code> là một <strong>hàng</strong>. Trong mỗi hàng, <code>&lt;th&gt;</code> là ô tiêu đề và <code>&lt;td&gt;</code> là một <strong>ô</strong> dữ liệu. Không có thẻ riêng cho cột: cột thứ 2 chính là <code>&lt;td&gt;</code> thứ 2 của mỗi hàng.</p><div class="code-box"><div class="bar"><span>Ví dụ</span><button class="copy" type="button">Sao chép</button></div><pre id="c18"><code><span class="p">&lt;</span><span class="nt">table</span> <span class="na">id</span><span class="o">=</span><span class="s">"users"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">thead</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Name<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Address<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Phone<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">thead</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">tbody</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>Nguyễn Văn A<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>Hồ Chí Minh<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>0900000001<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>Trần Thị B<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>Hà Nội<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>0900000002<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">tbody</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">table</span><span class="p">&gt;</span></code></pre><div class="bar res">Kết quả trên trình duyệt</div><div class="view" data-from="c18"></div></div><p>Muốn đọc một ô, tìm hàng theo giá trị đã biết rồi lấy ô ở cột cần đọc. XPath đếm từ 1.</p><div class="code-box"><div class="bar"><span>Thao tác bằng Selenium</span><button class="copy" type="button">Sao chép</button></div><pre id="c19"><code><span class="n">String</span><span class="w"> </span><span class="n">address</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">driver</span><span class="p">.</span><span class="na">findElement</span><span class="p">(</span><span class="n">By</span><span class="p">.</span><span class="na">xpath</span><span class="p">(</span>
+<span class="w">        </span><span class="s">"//table[@id='users']//tr[td[text()='Nguyễn Văn A']]/td[2]"</span><span class="p">)).</span><span class="na">getText</span><span class="p">();</span>
+<span class="c1">// "Hồ Chí Minh"</span></code></pre></div><p class="err"><strong>Lỗi hay gặp:</strong> XPath <code>//table/tr</code> không tìm thấy hàng nào. Trình duyệt tự thêm <code>&lt;tbody&gt;</code> nên <code>&lt;tr&gt;</code> không nằm ngay dưới <code>&lt;table&gt;</code>. Dùng <code>//table//tr</code>.</p></section><section id="upload" data-spy class="sub"><h3>4.10 Upload file và các loại khác</h3><div class="code-box"><div class="bar"><span>Ví dụ</span><button class="copy" type="button">Sao chép</button></div><pre id="c20"><code><span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"file"</span> <span class="na">id</span><span class="o">=</span><span class="s">"avatar"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"date"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"time"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"color"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"range"</span> <span class="na">min</span><span class="o">=</span><span class="s">"0"</span> <span class="na">max</span><span class="o">=</span><span class="s">"100"</span><span class="p">&gt;</span></code></pre><div class="bar res">Kết quả trên trình duyệt</div><div class="view" data-from="c20"></div></div><p><code>date</code> chọn ngày, <code>time</code> chỉ chọn giờ phút, muốn cả hai thì dùng <code>datetime-local</code>. <code>color</code> chọn màu, <code>range</code> là thanh kéo (slider).</p><p>Để upload, truyền thẳng đường dẫn file bằng <code>sendKeys()</code>:</p><div class="code-box"><div class="bar"><span>Thao tác bằng Selenium</span><button class="copy" type="button">Sao chép</button></div><pre id="c21"><code><span class="n">driver</span><span class="p">.</span><span class="na">findElement</span><span class="p">(</span><span class="n">By</span><span class="p">.</span><span class="na">id</span><span class="p">(</span><span class="s">"avatar"</span><span class="p">)).</span><span class="na">sendKeys</span><span class="p">(</span><span class="s">"C:\\data\\avatar.png"</span><span class="p">);</span></code></pre></div><p class="err"><strong>Lỗi hay gặp:</strong> bấm vào nút chọn file. Cửa sổ hiện ra là của hệ điều hành nên Selenium không điều khiển được.</p></section></section>
+<section id="dynamic" data-spy><h2>5. Khi CSS và JavaScript tác động lên element</h2><section id="css" data-spy class="sub"><h3>5.1 CSS đổi giao diện</h3><p>CSS chọn element rồi gán giao diện cho nó: <code>h2</code> chọn theo tên thẻ, <code>#signup</code> theo id, <code>.error</code> theo class. Đây cũng chính là cú pháp dùng trong <code>By.cssSelector()</code>.</p><div class="code-box"><div class="bar"><span>Ví dụ</span><button class="copy" type="button">Sao chép</button></div><pre id="c22"><code><span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="nt">h2</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#1d4ed8</span><span class="p">;</span><span class="w"> </span><span class="k">text-align</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">#</span><span class="nn">signup</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">white</span><span class="p">;</span><span class="w"> </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="kc">green</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
+
+<span class="p">&lt;</span><span class="nt">h2</span><span class="p">&gt;</span>Create a new account<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">button</span> <span class="na">id</span><span class="o">=</span><span class="s">"signup"</span><span class="p">&gt;</span>Sign Up<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span></code></pre><div class="bar res">Kết quả trên trình duyệt</div><div class="view" data-from="c22"></div></div></section><section id="js" data-spy class="sub"><h3>5.2 JavaScript ẩn và hiện element</h3><p>Bấm Start: nút ẩn đi, chữ Loading hiện ra, 2 giây sau mới thấy Hello World!</p><div class="code-box"><div class="bar"><span>Ví dụ</span><button class="copy" type="button">Sao chép</button></div><pre id="c23"><code><span class="p">&lt;</span><span class="nt">button</span> <span class="na">id</span><span class="o">=</span><span class="s">"start"</span><span class="p">&gt;</span>Start<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">id</span><span class="o">=</span><span class="s">"loading"</span> <span class="na">hidden</span><span class="p">&gt;</span>Loading...<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">id</span><span class="o">=</span><span class="s">"finish"</span> <span class="na">hidden</span><span class="p">&gt;</span>Hello World!<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+
+<span class="p">&lt;</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">"start"</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">loading</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">"loading"</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">finish</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">"finish"</span><span class="p">);</span>
+
+<span class="w">  </span><span class="nx">start</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"click"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">start</span><span class="p">.</span><span class="nx">hidden</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span><span class="w">        </span><span class="c1">// ẩn nút Start</span>
+<span class="w">    </span><span class="nx">loading</span><span class="p">.</span><span class="nx">hidden</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span><span class="w">     </span><span class="c1">// hiện Loading</span>
+<span class="w">    </span><span class="nx">setTimeout</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nx">loading</span><span class="p">.</span><span class="nx">hidden</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span><span class="w">    </span><span class="c1">// 2 giây sau ẩn Loading</span>
+<span class="w">      </span><span class="nx">finish</span><span class="p">.</span><span class="nx">hidden</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span><span class="w">    </span><span class="c1">// hiện Hello World!</span>
+<span class="w">    </span><span class="p">},</span><span class="w"> </span><span class="mf">2000</span><span class="p">);</span>
+<span class="w">  </span><span class="p">});</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span></code></pre><div class="bar res">Kết quả trên trình duyệt</div><div class="view" data-from="c23"></div></div><p>Selenium chạy nhanh hơn trang web, nên đọc chữ ngay sau khi bấm sẽ chưa có gì. Hãy chờ element hiển thị rồi mới đọc:</p><div class="code-box"><div class="bar"><span>Thao tác bằng Selenium</span><button class="copy" type="button">Sao chép</button></div><pre id="c24"><code><span class="n">driver</span><span class="p">.</span><span class="na">findElement</span><span class="p">(</span><span class="n">By</span><span class="p">.</span><span class="na">id</span><span class="p">(</span><span class="s">"start"</span><span class="p">)).</span><span class="na">click</span><span class="p">();</span>
+
+<span class="n">WebDriverWait</span><span class="w"> </span><span class="n">wait</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">WebDriverWait</span><span class="p">(</span><span class="n">driver</span><span class="p">,</span><span class="w"> </span><span class="n">Duration</span><span class="p">.</span><span class="na">ofSeconds</span><span class="p">(</span><span class="mi">10</span><span class="p">));</span>
+<span class="n">WebElement</span><span class="w"> </span><span class="n">finish</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wait</span><span class="p">.</span><span class="na">until</span><span class="p">(</span>
+<span class="w">        </span><span class="n">ExpectedConditions</span><span class="p">.</span><span class="na">visibilityOfElementLocated</span><span class="p">(</span><span class="n">By</span><span class="p">.</span><span class="na">id</span><span class="p">(</span><span class="s">"finish"</span><span class="p">)));</span>
+<span class="n">finish</span><span class="p">.</span><span class="na">getText</span><span class="p">();</span><span class="w">  </span><span class="c1">// "Hello World!"</span></code></pre></div></section></section>
+<section id="practice" data-spy><h2>6. Bài tập</h2><div id="exercise-1" data-spy class="ex"><h3>Bài 1: Tạo các element cơ bản <small>Dễ</small></h3><p>Viết một trang HTML có đủ: tiêu đề, textbox, textarea, dropdown, checkbox, radio, button, link và bảng. Chỉ cần đúng cấu trúc, không cần CSS.</p><p>Kết quả cần đạt:</p><div class="code-box"><div class="view" data-from="c25"></div></div><details><summary>Gợi ý</summary><ul><li>Tạo file <code>index.html</code> trên máy rồi mở bằng trình duyệt. Hoặc dùng <strong>W3Schools Spaces</strong> như trong bài: tạo Space mới, viết vào <code>index.html</code>, bấm Save rồi Run.</li><li>Dùng <code>&lt;br&gt;</code> để xuống dòng.</li><li>Hai radio phải có cùng <code>name</code>.</li><li>Xong bài, Inspect từng element và đọc to tên thẻ của nó.</li></ul></details><details><summary>Code mẫu</summary><div class="code-box"><div class="bar"><span>Bai1.html</span><button class="copy" type="button">Sao chép</button></div><pre id="c25"><code><span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Bài tập HTML<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+
+<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"name"</span><span class="p">&gt;</span>Tên<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"text"</span> <span class="na">id</span><span class="o">=</span><span class="s">"name"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"Nhập tên"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">br</span><span class="p">&gt;&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+
+<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"note"</span><span class="p">&gt;</span>Ghi chú<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">textarea</span> <span class="na">id</span><span class="o">=</span><span class="s">"note"</span><span class="p">&gt;&lt;/</span><span class="nt">textarea</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">br</span><span class="p">&gt;&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+
+<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"language"</span><span class="p">&gt;</span>Ngôn ngữ<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">select</span> <span class="na">id</span><span class="o">=</span><span class="s">"language"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"java"</span><span class="p">&gt;</span>Java<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"js"</span><span class="p">&gt;</span>JavaScript<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"py"</span><span class="p">&gt;</span>Python<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">select</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">br</span><span class="p">&gt;&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+
+<span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"checkbox"</span> <span class="na">name</span><span class="o">=</span><span class="s">"skill"</span><span class="p">&gt;</span> Selenium<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"radio"</span> <span class="na">name</span><span class="o">=</span><span class="s">"level"</span> <span class="na">value</span><span class="o">=</span><span class="s">"junior"</span><span class="p">&gt;</span> Junior<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"radio"</span> <span class="na">name</span><span class="o">=</span><span class="s">"level"</span> <span class="na">value</span><span class="o">=</span><span class="s">"senior"</span><span class="p">&gt;</span> Senior<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">br</span><span class="p">&gt;&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+
+<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span><span class="p">&gt;</span>Lưu<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">"https://www.w3schools.com"</span><span class="p">&gt;</span>W3Schools<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">br</span><span class="p">&gt;&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+
+<span class="p">&lt;</span><span class="nt">table</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Name<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Phone<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>Nguyễn Văn A<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>0900000001<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">table</span><span class="p">&gt;</span></code></pre></div></details></div><div id="exercise-2" data-spy class="ex"><h3>Bài 2: Form đăng ký tài khoản <small>Trung bình</small></h3><p>Mở trang đăng ký của Facebook, Inspect từng element rồi viết lại phần HTML của form. Form cần có logo, tiêu đề, First name, Last name, ngày tháng năm sinh, giới tính, địa chỉ, email, mật khẩu, xác nhận mật khẩu, checkbox đồng ý điều khoản, nút Sign Up và link đăng nhập.</p><p>Form xếp từ trên xuống, không cần canh giữa và chưa cần chức năng. Danh sách ngày tháng năm chỉ cần vài giá trị.</p><p>Kết quả cần đạt:</p><div class="code-box"><div class="view" data-from="c26"></div></div><details><summary>Gợi ý</summary><ul><li>Chữ mờ trong ô nhập là <code>placeholder</code>.</li><li>Ngày sinh gồm ba <code>&lt;select&gt;</code> riêng: ngày, tháng, năm.</li><li>Đặt <code>&lt;input type=&quot;radio&quot;&gt;</code> bên trong <code>&lt;label&gt;</code>, dùng chung <code>name=&quot;gender&quot;</code>.</li><li>Dùng <code>height</code> để thu nhỏ logo.</li><li>Đặt <code>id</code> cho từng field. Phần lớn ví dụ Selenium trong bài chạy được trên form này.</li></ul></details><details><summary>Code mẫu</summary><div class="code-box"><div class="bar"><span>Bai2.html</span><button class="copy" type="button">Sao chép</button></div><pre id="c26"><code><span class="p">&lt;</span><span class="nt">img</span> <span class="na">src</span><span class="o">=</span><span class="s">"logo.png"</span> <span class="na">alt</span><span class="o">=</span><span class="s">"Logo"</span> <span class="na">height</span><span class="o">=</span><span class="s">"60"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">h2</span><span class="p">&gt;</span>Create a new account<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>It's quick and easy.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+
+<span class="p">&lt;</span><span class="nt">form</span> <span class="na">id</span><span class="o">=</span><span class="s">"signup"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"text"</span> <span class="na">id</span><span class="o">=</span><span class="s">"firstname"</span> <span class="na">name</span><span class="o">=</span><span class="s">"firstname"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"First name"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"text"</span> <span class="na">id</span><span class="o">=</span><span class="s">"lastname"</span> <span class="na">name</span><span class="o">=</span><span class="s">"lastname"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"Last name"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">br</span><span class="p">&gt;&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+
+  <span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;</span>Date of birth<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">select</span> <span class="na">id</span><span class="o">=</span><span class="s">"day"</span> <span class="na">name</span><span class="o">=</span><span class="s">"day"</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"1"</span><span class="p">&gt;</span>1<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"2"</span><span class="p">&gt;</span>2<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"3"</span><span class="p">&gt;</span>3<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">select</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">select</span> <span class="na">id</span><span class="o">=</span><span class="s">"month"</span> <span class="na">name</span><span class="o">=</span><span class="s">"month"</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"1"</span><span class="p">&gt;</span>January<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"2"</span><span class="p">&gt;</span>February<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"3"</span><span class="p">&gt;</span>March<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">select</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">select</span> <span class="na">id</span><span class="o">=</span><span class="s">"year"</span> <span class="na">name</span><span class="o">=</span><span class="s">"year"</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"1999"</span><span class="p">&gt;</span>1999<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"2000"</span><span class="p">&gt;</span>2000<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"2010"</span><span class="p">&gt;</span>2010<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">select</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">br</span><span class="p">&gt;&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+
+  <span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;</span>Gender<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"radio"</span> <span class="na">name</span><span class="o">=</span><span class="s">"gender"</span> <span class="na">value</span><span class="o">=</span><span class="s">"female"</span><span class="p">&gt;</span> Female<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"radio"</span> <span class="na">name</span><span class="o">=</span><span class="s">"gender"</span> <span class="na">value</span><span class="o">=</span><span class="s">"male"</span><span class="p">&gt;</span> Male<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">br</span><span class="p">&gt;&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+
+  <span class="p">&lt;</span><span class="nt">textarea</span> <span class="na">id</span><span class="o">=</span><span class="s">"address"</span> <span class="na">name</span><span class="o">=</span><span class="s">"address"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"Address"</span><span class="p">&gt;&lt;/</span><span class="nt">textarea</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">br</span><span class="p">&gt;&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"email"</span> <span class="na">id</span><span class="o">=</span><span class="s">"email"</span> <span class="na">name</span><span class="o">=</span><span class="s">"email"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"Email"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">br</span><span class="p">&gt;&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"password"</span> <span class="na">id</span><span class="o">=</span><span class="s">"password"</span> <span class="na">name</span><span class="o">=</span><span class="s">"password"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"Password"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"password"</span> <span class="na">id</span><span class="o">=</span><span class="s">"confirm"</span> <span class="na">name</span><span class="o">=</span><span class="s">"confirm"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"Confirm password"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">br</span><span class="p">&gt;&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+
+  <span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"checkbox"</span> <span class="na">id</span><span class="o">=</span><span class="s">"agree"</span> <span class="na">name</span><span class="o">=</span><span class="s">"agree"</span><span class="p">&gt;</span> I agree to the Terms<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">br</span><span class="p">&gt;&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"submit"</span> <span class="na">id</span><span class="o">=</span><span class="s">"submit"</span><span class="p">&gt;</span>Sign Up<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
+
+<span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">"login.html"</span><span class="p">&gt;</span>Already have an account?<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span></code></pre></div></details></div></section>
+<section id="reference" data-spy><h2>7. Tra cứu nhanh</h2><section id="ref-type" data-spy class="sub"><h3>7.1 Các type của input</h3><table class="stack"><thead><tr><th>type</th><th>Element</th></tr></thead><tbody><tr><td data-l="type" class=m><div>text</div></td><td data-l="Element"><div>Ô nhập thông thường</div></td></tr><tr><td data-l="type" class=m><div>password</div></td><td data-l="Element"><div>Ô mật khẩu, ký tự bị che</div></td></tr><tr><td data-l="type" class=m><div>email</div></td><td data-l="Element"><div>Ô nhập email</div></td></tr><tr><td data-l="type" class=m><div>number</div></td><td data-l="Element"><div>Ô nhập số</div></td></tr><tr><td data-l="type" class=m><div>tel</div></td><td data-l="Element"><div>Ô số điện thoại</div></td></tr><tr><td data-l="type" class=m><div>search</div></td><td data-l="Element"><div>Ô tìm kiếm</div></td></tr><tr><td data-l="type" class=m><div>checkbox</div></td><td data-l="Element"><div>Chọn nhiều</div></td></tr><tr><td data-l="type" class=m><div>radio</div></td><td data-l="Element"><div>Chọn một trong nhóm</div></td></tr><tr><td data-l="type" class=m><div>submit</div></td><td data-l="Element"><div>Nút gửi form</div></td></tr><tr><td data-l="type" class=m><div>reset</div></td><td data-l="Element"><div>Nút đưa form về ban đầu</div></td></tr><tr><td data-l="type" class=m><div>button</div></td><td data-l="Element"><div>Nút thường, cần JavaScript</div></td></tr><tr><td data-l="type" class=m><div>file</div></td><td data-l="Element"><div>Upload file</div></td></tr><tr><td data-l="type" class=m><div>date</div></td><td data-l="Element"><div>Chọn ngày</div></td></tr><tr><td data-l="type" class=m><div>time</div></td><td data-l="Element"><div>Chọn giờ phút</div></td></tr><tr><td data-l="type" class=m><div>color</div></td><td data-l="Element"><div>Chọn màu</div></td></tr><tr><td data-l="type" class=m><div>range</div></td><td data-l="Element"><div>Thanh kéo (slider)</div></td></tr></tbody></table></section><section id="ref-attr" data-spy class="sub"><h3>7.2 Thuộc tính hay gặp</h3><table class="stack"><thead><tr><th>Thuộc tính</th><th>Ý nghĩa</th><th>Hay gặp ở</th></tr></thead><tbody><tr><td data-l="Thuộc tính" class=m><div>id</div></td><td data-l="Ý nghĩa"><div>Mã định danh, không nên trùng trong một trang</div></td><td data-l="Hay gặp ở"><div>Mọi thẻ</div></td></tr><tr><td data-l="Thuộc tính" class=m><div>class</div></td><td data-l="Ý nghĩa"><div>Tên nhóm để áp dụng CSS, nhiều thẻ dùng chung được</div></td><td data-l="Hay gặp ở"><div>Mọi thẻ</div></td></tr><tr><td data-l="Thuộc tính" class=m><div>name</div></td><td data-l="Ý nghĩa"><div>Tên của field khi gửi form, dùng để nhóm radio</div></td><td data-l="Hay gặp ở"><div><code>input</code>, <code>select</code>, <code>textarea</code></div></td></tr><tr><td data-l="Thuộc tính" class=m><div>type</div></td><td data-l="Ý nghĩa"><div>Loại element</div></td><td data-l="Hay gặp ở"><div><code>input</code>, <code>button</code></div></td></tr><tr><td data-l="Thuộc tính" class=m><div>value</div></td><td data-l="Ý nghĩa"><div>Giá trị của field</div></td><td data-l="Hay gặp ở"><div><code>input</code>, <code>option</code></div></td></tr><tr><td data-l="Thuộc tính" class=m><div>placeholder</div></td><td data-l="Ý nghĩa"><div>Chữ gợi ý trong ô</div></td><td data-l="Hay gặp ở"><div><code>input</code>, <code>textarea</code></div></td></tr><tr><td data-l="Thuộc tính" class=m><div>for</div></td><td data-l="Ý nghĩa"><div>Gắn label với <code>id</code> của field</div></td><td data-l="Hay gặp ở"><div><code>label</code></div></td></tr><tr><td data-l="Thuộc tính" class=m><div>href</div></td><td data-l="Ý nghĩa"><div>Địa chỉ sẽ mở</div></td><td data-l="Hay gặp ở"><div><code>a</code></div></td></tr><tr><td data-l="Thuộc tính" class=m><div>src</div></td><td data-l="Ý nghĩa"><div>Địa chỉ của hình hoặc file</div></td><td data-l="Hay gặp ở"><div><code>img</code>, <code>script</code></div></td></tr><tr><td data-l="Thuộc tính" class=m><div>alt</div></td><td data-l="Ý nghĩa"><div>Chữ thay thế khi hình không tải được</div></td><td data-l="Hay gặp ở"><div><code>img</code></div></td></tr><tr><td data-l="Thuộc tính" class=m><div>checked</div></td><td data-l="Ý nghĩa"><div>Đang được chọn</div></td><td data-l="Hay gặp ở"><div>checkbox, radio</div></td></tr><tr><td data-l="Thuộc tính" class=m><div>selected</div></td><td data-l="Ý nghĩa"><div>Lựa chọn mặc định</div></td><td data-l="Hay gặp ở"><div><code>option</code></div></td></tr><tr><td data-l="Thuộc tính" class=m><div>disabled</div></td><td data-l="Ý nghĩa"><div>Bị khóa, không thao tác được</div></td><td data-l="Hay gặp ở"><div>Field, <code>button</code></div></td></tr><tr><td data-l="Thuộc tính" class=m><div>required</div></td><td data-l="Ý nghĩa"><div>Bắt buộc nhập khi submit</div></td><td data-l="Hay gặp ở"><div>Field</div></td></tr></tbody></table></section></section>
+
+<footer class="mt-12 pt-8 border-t border-[#2b313a] text-sm text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">
+<p>HTML: Web Element &rarr; Locator</p>
+<p>Chúc bạn ôn tập hiệu quả!</p>
+</footer>
+</article>
+        </main>
+        </div>
+    </div>
+
+    <script src="lessons.js"></script>
+    <script src="lesson-nav.js"></script>
+    <script>
+        function copyCode(button) {
+            const pre = button.closest('.code-box').querySelector('pre');
+            const text = pre.innerText;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                const original = button.innerText;
+                button.innerText = 'Đã chép!';
+                button.classList.add('text-green-600', 'font-medium');
+                setTimeout(() => {
+                    button.innerText = original;
+                    button.classList.remove('text-green-600', 'font-medium');
+                }, 1500);
+            } catch (err) {
+                button.innerText = 'Lỗi copy';
+            }
+            document.body.removeChild(textarea);
+        }
+
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        const drawerBackdrop = document.getElementById('drawerBackdrop');
+        const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+
+        function toggleDrawer(show) {
+            mobileDrawer.classList.toggle('hidden', !show);
+        }
+        mobileMenuBtn.addEventListener('click', () => toggleDrawer(true));
+        drawerBackdrop.addEventListener('click', () => toggleDrawer(false));
+        closeDrawerBtn.addEventListener('click', () => toggleDrawer(false));
+        document.querySelectorAll('.drawer-link').forEach(link => {
+            link.addEventListener('click', () => toggleDrawer(false));
+        });
+
+        document.querySelectorAll('.sidebar-link').forEach(link => {
+            link.addEventListener('click', (event) => {
+                if (!link.classList.contains('active')) return;
+                event.preventDefault();
+                window.scrollTo({ top: 0 });
+            });
+        });
+
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        function setSidebarCollapsed(collapsed) {
+            document.documentElement.classList.toggle('sidebar-collapsed', collapsed);
+            const label = collapsed ? 'Mở rộng menu' : 'Thu hẹp menu';
+            sidebarToggle.setAttribute('aria-expanded', String(!collapsed));
+            sidebarToggle.setAttribute('aria-label', label);
+            sidebarToggle.title = label;
+            try { localStorage.setItem('automation-sidebar-collapsed', collapsed ? '1' : ''); } catch (e) {}
+        }
+        sidebarToggle.addEventListener('click', () => {
+            setSidebarCollapsed(!document.documentElement.classList.contains('sidebar-collapsed'));
+        });
+        try { setSidebarCollapsed(localStorage.getItem('automation-sidebar-collapsed') === '1'); } catch (e) {}
+    </script>
+    <script>
+
+{
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const IMG = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80" width="200" height="80"><rect width="200" height="80" rx="8" fill="#0f766e"/><circle cx="42" cy="40" r="20" fill="#fbbf24"/><text x="76" y="50" font-family="sans-serif" font-size="30" font-weight="700" fill="#fff">LOGO</text></svg>');
+
+  // Khung kết quả: shadow DOM giữ nguyên giao diện mặc định của trình duyệt
+  const BASE = '<style>:host{all:initial;display:block;color-scheme:light;background:#fff;color:#000;padding:16px;overflow-x:auto}input,select,button,textarea{max-width:100%;margin-block:3px}</style>';
+  function render(host, code) {
+    const root = host.shadowRoot || host.attachShadow({ mode: "open" });
+    root.innerHTML = BASE + code.replaceAll('src="logo.png"', 'src="' + IMG + '"');
+    return root;
+  }
+  $$(".view").forEach(v => {
+    const root = render(v, document.getElementById(v.dataset.from).textContent);
+    root.addEventListener("submit", e => e.preventDefault());
+    root.addEventListener("click", e => { if (e.target.closest("a")) e.preventDefault(); });
+    const start = root.getElementById("start");
+    if (start) start.addEventListener("click", () => {
+      const loading = root.getElementById("loading"), finish = root.getElementById("finish");
+      start.hidden = true; loading.hidden = false;
+      setTimeout(() => { loading.hidden = true; finish.hidden = false; }, 2000);
+    });
+  });
+
+  // Demo HTML / CSS / JavaScript
+  const NOTE = {
+    1: "Chỉ có khung: ô nhập và nút hiện ra, nhưng xấu và bấm không có gì xảy ra.",
+    2: "Nút đã có màu, to và dễ bấm hơn. Bấm vào vẫn chưa có gì xảy ra.",
+    3: "Nhập từ khóa rồi bấm Tìm kiếm: bây giờ nút đã có chức năng."
+  };
+  const stage = render($("#stageView"), '<input type="text" id="keyword" placeholder="Nhập từ khóa"> <button id="search">Tìm kiếm</button><p id="result"></p>');
+  const css = document.createElement("style");
+  css.textContent = "#search{height:38px;padding:0 16px;color:#fff;background-color:#1d4ed8;border:none;border-radius:6px}";
+  let level = 1;
+  stage.getElementById("search").addEventListener("click", () => {
+    if (level === 3) stage.getElementById("result").textContent = "Đang tìm: " + stage.getElementById("keyword").value;
+  });
+  $$("#stage [data-s]").forEach(b => b.addEventListener("click", () => {
+    level = +b.dataset.s;
+    $$("#stage [data-s]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    $$("#stage pre").forEach(x => x.classList.toggle("on", +x.dataset.c === level));
+    $("#stageNote").textContent = NOTE[level];
+    if (level > 1) stage.append(css); else css.remove();
+    if (level < 3) stage.getElementById("result").textContent = "";
+  }));
+
+  // Sao chép code
+  $$(".copy").forEach(b => b.addEventListener("click", async () => {
+    const pre = b.closest(".code-box").querySelector("pre");
+    try { await navigator.clipboard.writeText(pre.textContent); b.textContent = "Đã chép!"; }
+    catch { getSelection().selectAllChildren(pre); b.textContent = "Nhấn Ctrl+C"; }
+    setTimeout(() => b.textContent = "Sao chép", 1500);
+  }));
+}
+    </script>
+</body>
+</html>

@@ -28,6 +28,12 @@ Ghi lại bối cảnh phiên làm việc gần nhất để phiên sau (ngườ
 
 ## Các việc đã hoàn thành (các phiên gần đây, mới nhất ở trên)
 
+### Automation: menu mới "HTML" (2026-12-22)
+
+- Nhóm `HTML` ngang cấp `Java Basic` trong `lessons.js`, bài `public/automation/html-selenium.html`.
+- Nguồn: `D:\CODE\LY THUYET JAVA\HTML và Web Element trong Selenium.html`. Giữ nguyên bài viết và demo, bỏ header + mục lục riêng, dùng khung chung; CSS của bài được lồng trong `article{}`.
+- Verify (ui-only): menu, demo CSS/JS, 14 khung kết quả, tìm kiếm, 375px không tràn ngang, console sạch. Chưa thử nút Sao chép.
+
 ### Automation: thêm bài "While - Do-While", "Array" và dọn nội dung theo menu (2026-12-22)
 
 - Menu Java Basic: Biến → Câu lệnh điều kiện → Vòng lặp For → Vòng lặp While - Do-While → Array (Mảng) → String.
