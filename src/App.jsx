@@ -787,7 +787,7 @@ function App() {
     if (!current) return;
     nav.scrollTo({
       left: current.offsetLeft - (nav.clientWidth - current.offsetWidth) / 2,
-      behavior: 'smooth',
+      behavior: 'auto',
     });
   }, [activeView]);
 
@@ -1105,6 +1105,7 @@ function App() {
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
     { id: 'calendar', label: 'Calendar', icon: CalendarDays },
     { id: 'tasks', label: 'Tasks', icon: ListChecks, badge: incompleteSelected },
+    { id: 'automation', label: 'Automation', icon: Bot },
     { id: 'notes', label: 'Notes', icon: StickyNote },
     { id: 'documents', label: 'Documents', icon: Library },
     { id: 'daily-vlog', label: 'Daily Vlog', icon: Video },
@@ -1170,7 +1171,18 @@ function App() {
         </nav>
       </header>
 
-      <main className="min-h-0 flex-1 overflow-y-auto p-4 md:p-8">
+      <main
+        className={`min-h-0 flex-1 overflow-y-auto ${activeView === 'automation' ? '' : 'p-4 md:p-8'}`}
+      >
+        {activeView === 'automation' && (
+          // Bài học là trang HTML độc lập (public/automation), nhúng nguyên để giữ đúng giao diện.
+          <iframe
+            src="/automation/java-string.html"
+            title="Automation: String trong Java & Selenium"
+            className="block h-full w-full border-0 bg-[#121417]"
+          />
+        )}
+
         {activeView === 'dashboard' && (
           <DashboardView
             calendarCells={calendarCells}

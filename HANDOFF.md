@@ -28,7 +28,13 @@ Ghi lại bối cảnh phiên làm việc gần nhất để phiên sau (ngườ
 
 ## Các việc đã hoàn thành (các phiên gần đây, mới nhất ở trên)
 
-### Menu chuyển từ sidebar sang thanh ngang phía trên (mới nhất, 2026-12-22)
+### Menu mới "Automation" sau Tasks (mới nhất, 2026-12-22)
+- **Nội dung**: `public/automation/java-string.html` là bản sao nguyên văn file `D:\CODE\LY THUYET JAVA\String trong Java & Selenium — Lộ trình từ gốc đến thực chiến.html`. Người dùng muốn giữ đúng UI của file, nên `App.jsx` nhúng bằng `<iframe>` (main bỏ padding ở view này), không viết lại thành React. Cập nhật bài = chép đè file.
+- File tải Tailwind CDN + Google Fonts nên cần mạng. Chuyển menu rồi quay lại thì bài về đầu trang. Chưa gắn tra từ.
+- Menu mobile đổi sang cuộn tức thời (`behavior: 'auto'`) vì cuộn mượt không chạy khi mở Automation.
+- **Verify** (ui-only 5174): 1440px và 375px, mục lục/drawer trong bài chạy, không tràn ngang; `vite build` pass.
+
+### Menu chuyển từ sidebar sang thanh ngang phía trên (2026-12-22)
 - **`src/App.jsx`**: thay `<aside>` bằng `<header>`; bỏ nút thu gọn sidebar, nút hamburger và state `mobileMenuOpen`/`sidebarCollapsed`. Khung ngoài là cột cao `100dvh`, `main` tự cuộn.
 - **Responsive**: ≥1280px một hàng (từ 1536px có thêm ngày + số mục hoàn thành); 768–1279px menu xuống dòng riêng, tự wrap; mobile cuộn ngang, mục đang chọn tự vào giữa, chỉ hiện số mục hoàn thành (ẩn ngày).
 - **Verify** (ui-only 5174): 375/768/1280/1440/1920, bấm đủ 9 mục ở 375px không tràn ngang; `vite build` pass. Chưa thử trên điện thoại thật.
