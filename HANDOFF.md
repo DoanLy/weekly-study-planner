@@ -28,7 +28,10 @@ Ghi lại bối cảnh phiên làm việc gần nhất để phiên sau (ngườ
 
 ## Các việc đã hoàn thành (các phiên gần đây, mới nhất ở trên)
 
-### Automation: menu trái 2 cấp, thu gọn được (mới nhất, 2026-12-22)
+### Automation: bỏ header "Selenium.info" (mới nhất, 2026-12-22)
+- `public/automation/java-string.html`: bỏ logo + nhãn "Java → Selenium". Header chỉ còn nút ☰ cho mobile (`lg:hidden`); sidebar desktop dính `top-0`, cao `h-screen`.
+
+### Automation: menu trái 2 cấp, thu gọn được (2026-12-22)
 - Sửa `public/automation/java-string.html` (**không còn là bản sao nguyên văn**, chép đè file gốc ở `D:` sẽ mất phần này).
 - Menu trái và drawer mobile chỉ còn 2 cấp `Java Basic` → `String` (bỏ mục lục theo heading + scroll spy, người dùng yêu cầu). Thêm bài mới: thêm link trong `.course-group` ở cả 2 nơi.
 - Desktop có nút thu gọn/mở rộng (lưu `localStorage` key `automation-sidebar-collapsed`); nhóm Java Basic gập được. `color-scheme: dark` để hết thanh cuộn trắng.
