@@ -106,6 +106,27 @@
         /* Bảng lỗi hay gặp: code dài tự xuống dòng thay vì đẩy bảng tràn ngang */
         #mistakes table { table-layout: fixed; }
         #mistakes th, #mistakes td { overflow-wrap: anywhere; }
+        /* Thanh tìm chữ trong bài: góc phải (mobile nằm trong header) */
+        #searchBar { position: sticky; top: 0; z-index: 30; display: flex; justify-content: flex-end; align-items: center; height: 3.5rem; padding: 0 1rem; background: #121417; }
+        @media (max-width: 1023px) {
+            #searchBar { position: fixed; right: 0; left: 3.75rem; z-index: 45; padding: 0 0.75rem 0 0; background: transparent; }
+        }
+        #searchBox { display: flex; align-items: center; gap: 0.25rem; width: 22rem; max-width: 100%; padding: 0.25rem 0.375rem 0.25rem 0.75rem; border: 1px solid #2b313a; border-radius: 8px; background: #16191d; }
+        #searchBox:focus-within { border-color: #61afef; }
+        #searchInput { flex: 1; min-width: 0; background: transparent; outline: none; font-size: 0.875rem; color: #e5e7eb; }
+        #searchInput::-webkit-search-cancel-button { display: none; }
+        #searchCount { font-size: 0.75rem; color: #8b949e; white-space: nowrap; }
+        #searchBox button { display: flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border-radius: 6px; color: #94a3b8; }
+        #searchBox button:hover:not(:disabled) { background: #21252b; color: #fff; }
+        #searchBox button:disabled { opacity: 0.35; }
+        #searchResults { position: absolute; top: calc(100% - 0.25rem); right: 1rem; width: 30rem; max-width: calc(100% - 1rem); max-height: 70vh; overflow-y: auto; padding: 0.375rem; border: 1px solid #2b313a; border-radius: 8px; background: #16191d; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5); font-size: 0.8125rem; }
+        @media (max-width: 1023px) { #searchResults { right: 0.75rem; } }
+        .search-heading { padding: 0.5rem 0.75rem 0.25rem; font-weight: 600; color: #e5e7eb; }
+        .search-row { display: block; width: 100%; padding: 0.375rem 0.75rem; border-radius: 6px; text-align: left; color: #cbd5e1; }
+        .search-row:hover, .search-row:focus-visible { background: #21252b; }
+        .search-mark { background: #5c4a12; color: #fff; border-radius: 2px; }
+        ::highlight(search) { background-color: #5c4a12; color: #fff; }
+        ::highlight(search-current) { background-color: #fbbf24; color: #111; }
     </style>
 </head>
 <body class="antialiased selection:bg-amber-500/30 selection:text-white">
@@ -135,17 +156,7 @@
                 </button>
             </div>
             <div class="sidebar-body">
-                <nav class="text-sm" aria-label="Menu bài học">
-                    <details class="course-group" open>
-                        <summary class="flex items-center justify-between gap-2 py-2 px-3 rounded-md font-semibold text-slate-200 hover:bg-[#1c2026] hover:text-white">
-                            <span>Java Basic</span>
-                            <svg class="chevron w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                        </summary>
-                        <div class="mt-1 space-y-0.5">
-                            <a href="#" class="sidebar-link active block py-1.5 pr-3 pl-6 border-l-2 border-transparent rounded-r" aria-current="page">String</a>
-                        </div>
-                    </details>
-                </nav>
+                <nav class="text-sm" aria-label="Menu bài học" data-lesson-menu="sidebar"></nav>
             </div>
         </aside>
 
@@ -157,22 +168,25 @@
                     <span class="font-bold text-white">Mục lục bài học</span>
                     <button id="closeDrawerBtn" class="p-1.5 rounded-md text-slate-400 hover:bg-[#21252b] hover:text-white">✕</button>
                 </div>
-                <nav class="text-sm" aria-label="Menu bài học">
-                    <details class="course-group" open>
-                        <summary class="flex items-center justify-between gap-2 py-2 px-3 rounded-md font-semibold text-slate-200 hover:bg-[#1c2026] hover:text-white">
-                            <span>Java Basic</span>
-                            <svg class="chevron w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                        </summary>
-                        <div class="mt-1 space-y-0.5">
-                            <a href="#" class="sidebar-link drawer-link active block py-1.5 pr-3 pl-6 border-l-2 border-transparent rounded-r" aria-current="page">String</a>
-                        </div>
-                    </details>
-                </nav>
+                <nav class="text-sm" aria-label="Menu bài học" data-lesson-menu="drawer"></nav>
             </div>
         </div>
 
+        <!-- Cột nội dung: thanh tìm kiếm + bài viết -->
+        <div class="flex-1 min-w-0">
+        <div id="searchBar" role="search">
+            <div id="searchBox">
+                <input id="searchInput" type="search" placeholder="Tìm trong bài..." aria-label="Tìm trong bài" autocomplete="off" spellcheck="false">
+                <span id="searchCount" aria-live="polite"></span>
+                <button id="searchPrev" type="button" aria-label="Kết quả trước" title="Kết quả trước (Shift+Enter)" disabled>&uarr;</button>
+                <button id="searchNext" type="button" aria-label="Kết quả sau" title="Kết quả sau (Enter)" disabled>&darr;</button>
+                <button id="searchClear" type="button" aria-label="Xóa tìm kiếm" title="Xóa (Esc)">&times;</button>
+            </div>
+            <div id="searchResults" hidden></div>
+        </div>
+
         <!-- Article Content -->
-        <main class="flex-1 min-w-0 py-8 lg:px-10 max-w-4xl lg:mx-auto">
+        <main class="min-w-0 py-8 lg:pt-2 lg:px-10 max-w-4xl lg:mx-auto">
             <article class="space-y-12 text-[16px] leading-relaxed text-slate-300">
                 
                 <!-- Title -->
@@ -1504,8 +1518,11 @@ Xuất: "gnitseT"</pre>
                 </footer>
             </article>
         </main>
+        </div>
     </div>
 
+    <script src="lessons.js"></script>
+    <script src="lesson-nav.js"></script>
     <script>
         function copyCode(button) {
             const pre = button.closest('.code-box').querySelector('pre');
@@ -1548,6 +1565,7 @@ Xuất: "gnitseT"</pre>
 
         document.querySelectorAll('.sidebar-link').forEach(link => {
             link.addEventListener('click', (event) => {
+                if (!link.classList.contains('active')) return;
                 event.preventDefault();
                 window.scrollTo({ top: 0 });
             });

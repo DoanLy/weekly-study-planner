@@ -28,7 +28,15 @@ Ghi lại bối cảnh phiên làm việc gần nhất để phiên sau (ngườ
 
 ## Các việc đã hoàn thành (các phiên gần đây, mới nhất ở trên)
 
-### Automation: bổ sung bài String (mới nhất, 2026-12-22)
+### Automation: tìm kiếm mọi bài (mới nhất, 2026-12-22)
+- Danh sách bài ở `public/automation/lessons.js`; menu trái và tìm kiếm ở `public/automation/lesson-nav.js` (thay cho script nằm trong HTML mô tả ở mục dưới).
+- **Thêm bài mới**: chép `java-string.html`, đổi `<title>` và `<article>`, thêm một dòng vào `lessons.js`. Tìm kiếm chỉ đọc chữ trong `<article>`.
+- Bấm kết quả ở bài khác mở `file.html?q=...&hit=n`. App vẫn nhúng iframe vào `java-string.html`.
+
+### Automation: ô tìm chữ trong bài (2026-12-22)
+- `#searchBar` trong `java-string.html`: góc phải, dính trên cùng (mobile nằm trong header). Tô sáng bằng CSS Custom Highlight API nên không sửa DOM bài viết; gõ không dấu khớp cả chữ có dấu; tự mở `<details>` chứa kết quả. Enter / Shift+Enter / Esc.
+
+### Automation: bổ sung bài String (2026-12-22)
 - Thêm vào `public/automation/java-string.html`: mục 1.2 String Pool/Heap (mục chỉ mục thành 1.3); `concat()`, `toCharArray()`, `parseFloat/parseDouble`, `String.format()`; 7 ứng dụng automation; thêm dòng ở "Lỗi hay gặp" và bảng tra cứu; Bài tập 3 và 4.
 - Người dùng đã yêu cầu **bỏ** đoạn định nghĩa "chuỗi ký tự nối tiếp nhau" ở 1.1 và mọi ghi chú về XPath `ends-with` — đừng thêm lại.
 - Bảng `#mistakes` dùng `table-layout: fixed` để code dài không làm tràn ngang.
