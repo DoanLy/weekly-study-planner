@@ -17,6 +17,13 @@
                 nav.appendChild(details);
                 groups.set(lesson.group, details.lastElementChild);
             }
+            if (!lesson.file) {
+                const empty = document.createElement('span');
+                empty.className = 'block py-1.5 pr-3 pl-6 text-slate-500 italic';
+                empty.textContent = 'Chưa có bài';
+                groups.get(lesson.group).appendChild(empty);
+                return;
+            }
             const link = document.createElement('a');
             const active = lesson.file === currentFile;
             link.href = lesson.file;
@@ -161,7 +168,7 @@
         const ticket = ++latest;
         if (!query) { panel.hidden = true; return; }
         // Bài đang mở đứng đầu
-        const ordered = [...lessons].sort((a, b) => (b.file === currentFile) - (a.file === currentFile));
+        const ordered = lessons.filter((lesson) => lesson.file).sort((a, b) => (b.file === currentFile) - (a.file === currentFile));
         const results = await Promise.all(ordered.map(async (lesson) => {
             try {
                 const text = lesson.file === currentFile ? collect(article).text : await textOf(lesson);

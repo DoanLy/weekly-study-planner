@@ -28,6 +28,12 @@ Ghi lại bối cảnh phiên làm việc gần nhất để phiên sau (ngườ
 
 ## Các việc đã hoàn thành (các phiên gần đây, mới nhất ở trên)
 
+### Automation: thứ tự menu và 3 menu chờ bài (2026-12-22)
+
+- Thứ tự: HTML → Locator/ XPath/ Css Selector → Selenium WebDriver version 4.x → TestNG testing framework → Java Basic (theo thứ tự dòng trong `lessons.js`).
+- Ba menu giữa chưa có bài: dòng chỉ có `{ group }`, `lesson-nav.js` hiện "Chưa có bài" và bỏ qua khi tìm kiếm. Thêm bài thì thay dòng đó bằng dòng đủ `title`, `file`.
+- App vẫn mở mặc định bài String.
+
 ### Automation: menu mới "HTML" (2026-12-22)
 
 - Nhóm `HTML` ngang cấp `Java Basic` trong `lessons.js`, bài `public/automation/html-selenium.html`.
