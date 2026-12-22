@@ -103,6 +103,9 @@
         .method-info li + li { margin-top: 0.35rem; }
         :is(#java-compare, #java-search, #java-clean, #java-info) .inline-code { border-color: transparent; padding: 0.05rem 0.3rem; }
         .method-info li::marker { color: #6e7681; }
+        /* Bảng lỗi hay gặp: code dài tự xuống dòng thay vì đẩy bảng tràn ngang */
+        #mistakes table { table-layout: fixed; }
+        #mistakes th, #mistakes td { overflow-wrap: anywhere; }
     </style>
 </head>
 <body class="antialiased selection:bg-amber-500/30 selection:text-white">
@@ -211,8 +214,43 @@ text = text.<span class="tok-fn">trim</span>();     <span class="tok-com">// Đ�
                     </div>
                 </section>
 
+                <section id="java-memory" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">1.2 Vùng nhớ: String Pool và Heap</h3>
+<p>Có hai cách khai báo String, và mỗi cách lưu ở một nơi khác nhau. Đây là lý do <code class="inline-code">==</code> và <code class="inline-code">.equals()</code> cho kết quả khác nhau.</p>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Tiêu chí</th><th class="py-3 px-4 font-semibold">Khai báo trực tiếp</th><th class="py-3 px-4 font-semibold">Dùng <code class="inline-code">new</code></th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 font-semibold text-white">Cú pháp</td><td class="py-3 px-4"><code class="inline-code">String s1 = "Cat";</code></td><td class="py-3 px-4"><code class="inline-code">String s3 = new String("Cat");</code></td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">Nơi lưu</td><td class="py-3 px-4">String Pool</td><td class="py-3 px-4">Vùng nhớ mới, độc lập trên Heap</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">Khi trùng giá trị</td><td class="py-3 px-4">Dùng chung một vùng nhớ</td><td class="py-3 px-4">Luôn tạo vùng nhớ mới</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">Thói quen dùng</td><td class="py-3 px-4">Phổ biến nhất: ngắn gọn, tiết kiệm bộ nhớ</td><td class="py-3 px-4">Ít dùng</td></tr>
+</tbody>
+</table>
+</div>
+<pre class="rounded-lg border border-[#2b313a] bg-[#16191d] p-4 overflow-x-auto text-sm leading-6 text-slate-200">s1 ──┐
+     ├──&gt; "Cat"  (String Pool)
+s2 ──┘
+
+s3 ─────&gt; "Cat"  (Heap, vùng nhớ riêng)</pre>
+<p class="text-xs text-slate-400">Từ Java 7, String Pool cũng nằm trong Heap, nhưng là một khu vực riêng để dùng chung chuỗi.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+    <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+        <span>Ví dụ</span>
+        <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+    </div>
+    <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">String</span> s1 = <span class="tok-str">"Cat"</span>;
+<span class="tok-type">String</span> s2 = <span class="tok-str">"Cat"</span>;
+<span class="tok-type">String</span> s3 = <span class="tok-kw">new</span> <span class="tok-type">String</span>(<span class="tok-str">"Cat"</span>);
+
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(s1 == s2);      <span class="tok-com">// true</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(s1 == s3);      <span class="tok-com">// false</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(s1.<span class="tok-fn">equals</span>(s3)); <span class="tok-com">// true</span></code></pre>
+</div>
+</section>
+
                 <section id="java-indexing" class="scroll-mt-20 space-y-4">
-                    <h3 class="text-xl font-bold text-white">1.2 Chỉ mục ký tự (Indexing)</h3>
+                    <h3 class="text-xl font-bold text-white">1.3 Chỉ mục ký tự (Indexing)</h3>
                     <p>
                         Mỗi ký tự trong một <code class="inline-code">String</code> có một vị trí (index) được đánh số bắt đầu từ <code class="inline-code">0</code>. Hãy xem minh họa trực quan với chuỗi <code class="inline-code">"Selenium"</code>:
                     </p>
@@ -249,6 +287,7 @@ text = text.<span class="tok-fn">trim</span>();     <span class="tok-com">// Đ�
                         <p class="text-xs text-slate-400 mt-2">
                             Vùng tô màu xanh là kết quả của <code class="inline-code">"Selenium".substring(0, 4)</code> &rarr; <code class="inline-code">"Sele"</code> (lấy từ index 0 đến 4 - 1).
                         </p>
+<p class="mt-3">Index chạy từ <code class="inline-code">0</code> đến <code class="inline-code">length() - 1</code>: <code class="inline-code">"Selenium"</code> có <code class="inline-code">length()</code> bằng 8, nhưng index cuối cùng là 7.</p>
                     </div>
                 </section>
                 </section>
@@ -549,7 +588,46 @@ text = text.<span class="tok-fn">trim</span>();     <span class="tok-com">// Đ�
 <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(s.<span class="tok-fn">substring</span>(<span class="tok-num">4</span>));     <span class="tok-com">// nium</span></code></pre>
                         </div>
                     </div>
-                </section>
+                <div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h4 class="font-mono font-semibold text-[#ff7b72]">concat()</h4>
+<p>Phương thức <code class="inline-code">concat()</code> dùng để nối hai chuỗi lại với nhau.</p>
+<dl class="method-info">
+<dt>Trả về</dt>
+<dd>Một chuỗi mới kiểu <code class="inline-code">String</code>.</dd>
+<dt>Lưu ý</dt>
+<dd><ul><li>Không tự thêm khoảng trắng ở giữa.</li><li>Thực tế thường dùng dấu <code class="inline-code">+</code> cho nhanh.</li></ul></dd>
+</dl>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+    <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+        <span>Ví dụ</span>
+        <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+    </div>
+    <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">"Selenium"</span>.<span class="tok-fn">concat</span>(<span class="tok-str">"Java"</span>)); <span class="tok-com">// SeleniumJava</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">"Selenium"</span> + <span class="tok-str">" "</span> + <span class="tok-str">"Java"</span>); <span class="tok-com">// Selenium Java</span></code></pre>
+</div>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h4 class="font-mono font-semibold text-[#ff7b72]">toCharArray()</h4>
+<p>Phương thức <code class="inline-code">toCharArray()</code> dùng để tách chuỗi thành mảng các ký tự.</p>
+<dl class="method-info">
+<dt>Trả về</dt>
+<dd>Mảng <code class="inline-code">char[]</code>.</dd>
+<dt>Dùng khi</dt>
+<dd>Cần duyệt và so sánh từng ký tự, ví dụ <code class="inline-code">c &gt;= 'A' &amp;&amp; c &lt;= 'Z'</code>.</dd>
+<dt>Lưu ý</dt>
+<dd><code class="inline-code">split("")</code> trả về <code class="inline-code">String[]</code> nên không so sánh khoảng ký tự kiểu này được.</dd>
+</dl>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+    <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+        <span>Ví dụ</span>
+        <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+    </div>
+    <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">char</span>[] chars = <span class="tok-str">"Java"</span>.<span class="tok-fn">toCharArray</span>();
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(chars[<span class="tok-num">0</span>]);     <span class="tok-com">// J</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(chars.length); <span class="tok-com">// 4</span></code></pre>
+</div>
+</div>
+</section>
 
                 <section id="java-info" class="scroll-mt-20 space-y-4">
                     <h3 class="text-xl font-bold text-white">2.4 Phương thức lấy thông tin & chuyển đổi</h3>
@@ -694,6 +772,44 @@ text = text.<span class="tok-fn">trim</span>();     <span class="tok-com">// Đ�
                     </div>
 
                     <div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h4 class="font-mono font-semibold text-[#ff7b72]">Float.parseFloat(), Double.parseDouble()</h4>
+<p>Hai phương thức này dùng để chuyển chuỗi dạng số thập phân sang kiểu số, để tính toán hoặc sắp xếp.</p>
+<dl class="method-info">
+<dt>Trả về</dt>
+<dd>Lần lượt là <code class="inline-code">float</code> và <code class="inline-code">double</code>.</dd>
+<dt>Lưu ý</dt>
+<dd>Chuỗi còn ký tự lạ như <code class="inline-code">$</code> hoặc <code class="inline-code">,</code> sẽ báo lỗi <code class="inline-code">NumberFormatException</code>, nên phải làm sạch trước.</dd>
+</dl>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+    <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+        <span>Ví dụ</span>
+        <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+    </div>
+    <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-type">Float</span>.<span class="tok-fn">parseFloat</span>(<span class="tok-str">"99.50"</span>));     <span class="tok-com">// 99.5</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-type">Double</span>.<span class="tok-fn">parseDouble</span>(<span class="tok-str">"1299.00"</span>)); <span class="tok-com">// 1299.0</span></code></pre>
+</div>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h4 class="font-mono font-semibold text-[#ff7b72]">String.format()</h4>
+<p>Phương thức <code class="inline-code">String.format()</code> dùng để chèn tham số vào một chuỗi mẫu.</p>
+<dl class="method-info">
+<dt>Tham số</dt>
+<dd><code class="inline-code">%s</code> cho chuỗi, <code class="inline-code">%d</code> cho số nguyên.</dd>
+<dt>Trả về</dt>
+<dd>Một chuỗi mới kiểu <code class="inline-code">String</code>.</dd>
+<dt>Dùng khi</dt>
+<dd>Tạo locator động.</dd>
+</dl>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+    <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+        <span>Ví dụ</span>
+        <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+    </div>
+    <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-type">String</span>.<span class="tok-fn">format</span>(<span class="tok-str">"//button[@id='%s']"</span>, <span class="tok-str">"login"</span>)); <span class="tok-com">// //button[@id='login']</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-type">String</span>.<span class="tok-fn">format</span>(<span class="tok-str">"Trang %d"</span>, <span class="tok-num">3</span>));                 <span class="tok-com">// Trang 3</span></code></pre>
+</div>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
                         <h4 class="font-mono font-semibold text-[#ff7b72]">String.valueOf()</h4>
                         <p>Phương thức <code class="inline-code">String.valueOf()</code> dùng để chuyển một giá trị kiểu khác thành chuỗi.</p>
                         <dl class="method-info">
@@ -771,7 +887,126 @@ text = text.<span class="tok-fn">trim</span>();     <span class="tok-com">// Đ�
 <span class="tok-kw">int</span> price = <span class="tok-type">Integer</span>.<span class="tok-fn">parseInt</span>(priceStr.<span class="tok-fn">replace</span>(<span class="tok-str">","</span>, <span class="tok-str">""</span>).<span class="tok-fn">replace</span>(<span class="tok-str">"đ"</span>, <span class="tok-str">""</span>).<span class="tok-fn">trim</span>());</code></pre>
                         </div>
                     </div>
-                </section>
+                <div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h3 class="text-lg font-bold text-white">Bóc tách con số từ thông báo</h3>
+<div class="space-y-2"><p>Dùng để lấy riêng số lượng sản phẩm từ câu như <code class="inline-code">"48 of 132 results"</code>. Kết quả của <code class="inline-code">split()</code> vẫn là String, muốn so sánh với số thì phải đổi kiểu.</p></div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+    <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+        <span>Ví dụ</span>
+        <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+    </div>
+    <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">String</span> text = driver.<span class="tok-fn">findElement</span>(<span class="tok-type">By</span>.<span class="tok-fn">id</span>(<span class="tok-str">"result-count"</span>)).<span class="tok-fn">getText</span>(); <span class="tok-com">// "48 of 132 results"</span>
+<span class="tok-kw">int</span> expectedCount = <span class="tok-type">Integer</span>.<span class="tok-fn">parseInt</span>(text.<span class="tok-fn">split</span>(<span class="tok-str">" "</span>)[<span class="tok-num">0</span>]);          <span class="tok-com">// 48</span>
+
+<span class="tok-kw">int</span> actualCount = driver.<span class="tok-fn">findElements</span>(<span class="tok-type">By</span>.<span class="tok-fn">cssSelector</span>(<span class="tok-str">".product-item"</span>)).<span class="tok-fn">size</span>();
+<span class="tok-type">Assert</span>.<span class="tok-fn">assertEquals</span>(actualCount, expectedCount);</code></pre>
+</div>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h3 class="text-lg font-bold text-white">Xử lý Authentication Alert</h3>
+<div class="space-y-2"><p>Dùng để nhúng username và password vào URL khi trang bật hộp thoại đăng nhập của trình duyệt. Tách URL bằng <code class="inline-code">split("//")</code> rồi ghép lại theo dạng <code class="inline-code">https://username:password@domain</code>.</p></div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+    <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+        <span>Ví dụ</span>
+        <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+    </div>
+    <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">String</span> url = <span class="tok-str">"https://the-internet.herokuapp.com/basic_auth"</span>;
+<span class="tok-type">String</span>[] parts = url.<span class="tok-fn">split</span>(<span class="tok-str">"//"</span>); <span class="tok-com">// "https:" và "the-internet.herokuapp.com/basic_auth"</span>
+
+driver.<span class="tok-fn">get</span>(parts[<span class="tok-num">0</span>] + <span class="tok-str">"//"</span> + <span class="tok-str">"admin"</span> + <span class="tok-str">":"</span> + <span class="tok-str">"admin"</span> + <span class="tok-str">"@"</span> + parts[<span class="tok-num">1</span>]);
+
+<span class="tok-type">String</span> message = driver.<span class="tok-fn">findElement</span>(<span class="tok-type">By</span>.<span class="tok-fn">cssSelector</span>(<span class="tok-str">".example p"</span>)).<span class="tok-fn">getText</span>();
+<span class="tok-type">Assert</span>.<span class="tok-fn">assertTrue</span>(message.<span class="tok-fn">contains</span>(<span class="tok-str">"Congratulations"</span>));</code></pre>
+</div>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h3 class="text-lg font-bold text-white">Kiểm tra sắp xếp giá tăng dần</h3>
+<div class="space-y-2"><p>Dùng để kiểm tra chức năng Sort theo giá. Phải đổi giá sang số trước khi so sánh, vì sắp xếp theo String thì <code class="inline-code">"$100"</code> lại đứng trước <code class="inline-code">"$99"</code>.</p></div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+    <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+        <span>Ví dụ</span>
+        <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+    </div>
+    <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">List</span>&lt;<span class="tok-type">Float</span>&gt; actualPrices = <span class="tok-kw">new</span> <span class="tok-type">ArrayList</span>&lt;&gt;();
+<span class="tok-kw">for</span> (<span class="tok-type">WebElement</span> item : driver.<span class="tok-fn">findElements</span>(<span class="tok-type">By</span>.<span class="tok-fn">cssSelector</span>(<span class="tok-str">".price"</span>))) {
+    <span class="tok-type">String</span> price = item.<span class="tok-fn">getText</span>().<span class="tok-fn">replace</span>(<span class="tok-str">"$"</span>, <span class="tok-str">""</span>).<span class="tok-fn">replace</span>(<span class="tok-str">","</span>, <span class="tok-str">""</span>); <span class="tok-com">// "$1,299.00" -&gt; "1299.00"</span>
+    actualPrices.<span class="tok-fn">add</span>(<span class="tok-type">Float</span>.<span class="tok-fn">parseFloat</span>(price));
+}
+
+<span class="tok-type">List</span>&lt;<span class="tok-type">Float</span>&gt; expectedPrices = <span class="tok-kw">new</span> <span class="tok-type">ArrayList</span>&lt;&gt;(actualPrices);
+<span class="tok-type">Collections</span>.<span class="tok-fn">sort</span>(expectedPrices);
+<span class="tok-type">Assert</span>.<span class="tok-fn">assertEquals</span>(actualPrices, expectedPrices);</code></pre>
+</div>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h3 class="text-lg font-bold text-white">Làm sạch text lấy từ HTML</h3>
+<div class="space-y-2"><p>Dùng để bỏ xuống dòng, tab và khoảng trắng thừa ở hai đầu trước khi so sánh. Hay gặp nhất khi lấy text bằng <code class="inline-code">getAttribute("textContent")</code>, vì <code class="inline-code">getText()</code> thường đã tự cắt khoảng trắng hai đầu.</p></div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+    <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+        <span>Ví dụ</span>
+        <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+    </div>
+    <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">String</span> rawText = driver.<span class="tok-fn">findElement</span>(<span class="tok-type">By</span>.<span class="tok-fn">tagName</span>(<span class="tok-str">"h1"</span>)).<span class="tok-fn">getAttribute</span>(<span class="tok-str">"textContent"</span>); <span class="tok-com">// "\n   My Account  "</span>
+<span class="tok-type">Assert</span>.<span class="tok-fn">assertEquals</span>(rawText.<span class="tok-fn">trim</span>(), <span class="tok-str">"My Account"</span>);</code></pre>
+</div>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h3 class="text-lg font-bold text-white">Chạy trên nhiều hệ điều hành</h3>
+<div class="space-y-2"><p>Dùng để tự chọn phím <code class="inline-code">CONTROL</code> trên Windows hoặc <code class="inline-code">COMMAND</code> trên macOS. Đổi về chữ thường trước khi gọi <code class="inline-code">contains()</code>.</p></div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+    <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+        <span>Ví dụ</span>
+        <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+    </div>
+    <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">String</span> osName = <span class="tok-type">System</span>.<span class="tok-fn">getProperty</span>(<span class="tok-str">"os.name"</span>).<span class="tok-fn">toLowerCase</span>();
+<span class="tok-type">Keys</span> key = osName.<span class="tok-fn">contains</span>(<span class="tok-str">"mac"</span>) ? <span class="tok-type">Keys</span>.<span class="tok-type">COMMAND</span> : <span class="tok-type">Keys</span>.<span class="tok-type">CONTROL</span>;
+
+<span class="tok-type">WebElement</span> searchBox = driver.<span class="tok-fn">findElement</span>(<span class="tok-type">By</span>.<span class="tok-fn">id</span>(<span class="tok-str">"search"</span>));
+searchBox.<span class="tok-fn">sendKeys</span>(<span class="tok-str">"Selenium"</span>);
+searchBox.<span class="tok-fn">sendKeys</span>(<span class="tok-type">Keys</span>.<span class="tok-fn">chord</span>(key, <span class="tok-str">"a"</span>), <span class="tok-type">Keys</span>.<span class="tok-type">DELETE</span>); <span class="tok-com">// chọn hết rồi xóa</span>
+<span class="tok-type">Assert</span>.<span class="tok-fn">assertTrue</span>(searchBox.<span class="tok-fn">getAttribute</span>(<span class="tok-str">"value"</span>).<span class="tok-fn">isEmpty</span>());</code></pre>
+</div>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h3 class="text-lg font-bold text-white">Chạy trên nhiều trình duyệt</h3>
+<div class="space-y-2"><p>Dùng để chuẩn hóa tên trình duyệt truyền vào, hoặc nhận diện trình duyệt đang chạy để xử lý riêng (thêm thời gian chờ, tắt tiến trình driver chạy ngầm). Người chạy test có thể truyền <code class="inline-code">"Chrome"</code>, <code class="inline-code">"CHROME"</code> hay <code class="inline-code">"chrome"</code>, nên dùng <code class="inline-code">equalsIgnoreCase()</code>.</p></div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+    <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+        <span>Ví dụ</span>
+        <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+    </div>
+    <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">String</span> browserName = <span class="tok-str">"CHROME"</span>;
+<span class="tok-type">WebDriver</span> driver;
+<span class="tok-kw">if</span> (browserName.<span class="tok-fn">equalsIgnoreCase</span>(<span class="tok-str">"chrome"</span>)) {
+    driver = <span class="tok-kw">new</span> <span class="tok-type">ChromeDriver</span>();
+} <span class="tok-kw">else</span> <span class="tok-kw">if</span> (browserName.<span class="tok-fn">equalsIgnoreCase</span>(<span class="tok-str">"firefox"</span>)) {
+    driver = <span class="tok-kw">new</span> <span class="tok-type">FirefoxDriver</span>();
+} <span class="tok-kw">else</span> {
+    <span class="tok-kw">throw</span> <span class="tok-kw">new</span> <span class="tok-type">IllegalArgumentException</span>(<span class="tok-str">"Trình duyệt không hỗ trợ: "</span> + browserName);
+}
+
+<span class="tok-type">String</span> driverInfo = driver.<span class="tok-fn">toString</span>().<span class="tok-fn">toLowerCase</span>(); <span class="tok-com">// "chromedriver: chrome on ..."</span>
+<span class="tok-type">Assert</span>.<span class="tok-fn">assertTrue</span>(driverInfo.<span class="tok-fn">contains</span>(<span class="tok-str">"chrome"</span>));</code></pre>
+</div>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h3 class="text-lg font-bold text-white">Dynamic Locator</h3>
+<div class="space-y-2"><p>Dùng để thay hàng chục XPath giống nhau bằng một mẫu duy nhất rồi truyền tham số vào. Số lượng tham số truyền vào phải đủ cho số <code class="inline-code">%s</code> trong mẫu.</p></div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+    <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+        <span>Ví dụ</span>
+        <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+    </div>
+    <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">String</span> dynamicButtonXpath = <span class="tok-str">"//button[@id='%s']"</span>;
+
+<span class="tok-type">String</span> loginButton = <span class="tok-type">String</span>.<span class="tok-fn">format</span>(dynamicButtonXpath, <span class="tok-str">"login"</span>);       <span class="tok-com">// //button[@id='login']</span>
+<span class="tok-type">String</span> registerButton = <span class="tok-type">String</span>.<span class="tok-fn">format</span>(dynamicButtonXpath, <span class="tok-str">"register"</span>); <span class="tok-com">// //button[@id='register']</span>
+
+<span class="tok-type">Assert</span>.<span class="tok-fn">assertTrue</span>(driver.<span class="tok-fn">findElement</span>(<span class="tok-type">By</span>.<span class="tok-fn">xpath</span>(loginButton)).<span class="tok-fn">isDisplayed</span>());
+<span class="tok-type">Assert</span>.<span class="tok-fn">assertTrue</span>(driver.<span class="tok-fn">findElement</span>(<span class="tok-type">By</span>.<span class="tok-fn">xpath</span>(registerButton)).<span class="tok-fn">isDisplayed</span>());</code></pre>
+</div>
+</div>
+</section>
 
                 <!-- 4. Lỗi hay gặp -->
                 <section id="mistakes" class="scroll-mt-20 space-y-4">
@@ -811,7 +1046,32 @@ text = text.<span class="tok-fn">trim</span>();     <span class="tok-com">// Đ�
                                     <td class="py-3 px-4 font-mono text-emerald-400">if (s != null)</td>
                                     <td class="py-3 pl-4">Gọi hàm trên <code class="inline-code">null</code> gây lỗi NullPointerException</td>
                                 </tr>
-                            </tbody>
+                            <tr>
+<td class="py-3 pr-4 font-mono text-[#ff7b72]">text.length</td>
+<td class="py-3 px-4 font-mono text-emerald-400">text.length()</td>
+<td class="py-3 pl-4">String dùng hàm, mảng mới dùng thuộc tính <code class="inline-code">.length</code></td>
+</tr>
+<tr>
+<td class="py-3 pr-4 font-mono text-[#ff7b72]">Float.parseFloat("$99.50")</td>
+<td class="py-3 px-4 font-mono text-emerald-400">Float.parseFloat("$99.50".replace("$", ""))</td>
+<td class="py-3 pl-4">Còn ký hiệu tiền tệ thì báo <code class="inline-code">NumberFormatException</code></td>
+</tr>
+<tr>
+<td class="py-3 pr-4 font-mono text-[#ff7b72]">Sắp xếp giá khi còn là String</td>
+<td class="py-3 px-4 font-mono text-emerald-400">Đổi sang số rồi mới sắp xếp</td>
+<td class="py-3 pl-4">String sắp xếp theo từng ký tự, không theo giá trị số</td>
+</tr>
+<tr>
+<td class="py-3 pr-4 font-mono text-[#ff7b72]">"   ".isEmpty() để bắt ô chỉ có khoảng trắng</td>
+<td class="py-3 px-4 font-mono text-emerald-400">"   ".isBlank()</td>
+<td class="py-3 pl-4"><code class="inline-code">isEmpty()</code> chỉ đúng khi độ dài bằng 0</td>
+</tr>
+<tr>
+<td class="py-3 pr-4 font-mono text-[#ff7b72]">osName.contains("windows")</td>
+<td class="py-3 px-4 font-mono text-emerald-400">osName.toLowerCase().contains("windows")</td>
+<td class="py-3 pl-4"><code class="inline-code">contains()</code> phân biệt hoa thường, giá trị thật là <code class="inline-code">"Windows 11"</code></td>
+</tr>
+</tbody>
                         </table>
                     </div>
                 </section>
@@ -979,7 +1239,25 @@ text = text.<span class="tok-fn">trim</span>();     <span class="tok-com">// Đ�
                                         <td class="py-3 px-4 font-mono text-slate-200">s.split(" ")</td>
                                         <td class="py-3 pl-4 font-mono text-slate-200">{"Hello", "Java"}</td>
                                     </tr>
-                                </tbody>
+                                <tr class="hover:bg-[#1c2026]/60">
+<td class="py-3 pr-4 font-mono font-medium text-[#ff7b72]">toCharArray()</td>
+<td class="py-3 px-4 text-slate-200">Tách thành mảng ký tự char[]</td>
+<td class="py-3 px-4 font-mono text-slate-200">s.toCharArray()</td>
+<td class="py-3 pl-4 font-mono text-slate-200">{'H', 'e', ..., 'a'}</td>
+</tr>
+<tr class="hover:bg-[#1c2026]/60">
+<td class="py-3 pr-4 font-mono font-medium text-[#ff7b72]">concat()</td>
+<td class="py-3 px-4 text-slate-200">Nối chuỗi</td>
+<td class="py-3 px-4 font-mono text-slate-200">s.concat("!")</td>
+<td class="py-3 pl-4 font-mono text-slate-200">"Hello Java!"</td>
+</tr>
+<tr class="hover:bg-[#1c2026]/60">
+<td class="py-3 pr-4 font-mono font-medium text-[#ff7b72]">String.format()</td>
+<td class="py-3 px-4 text-slate-200">Chèn tham số vào mẫu</td>
+<td class="py-3 px-4 font-mono text-slate-200">String.format("id=%s", "login")</td>
+<td class="py-3 pl-4 font-mono text-slate-200">"id=login"</td>
+</tr>
+</tbody>
                             </table>
                         </div>
                     </div>
@@ -1010,7 +1288,19 @@ text = text.<span class="tok-fn">trim</span>();     <span class="tok-com">// Đ�
                                         <td class="py-3 px-4 font-mono text-slate-200">String.valueOf(25)</td>
                                         <td class="py-3 pl-4 font-mono text-slate-200">"25"</td>
                                     </tr>
-                                </tbody>
+                                <tr class="hover:bg-[#1c2026]/60">
+<td class="py-3 pr-4 font-mono font-medium text-[#ff7b72]">Float.parseFloat()</td>
+<td class="py-3 px-4 text-slate-200">Chuỗi thành float</td>
+<td class="py-3 px-4 font-mono text-slate-200">Float.parseFloat("99.5")</td>
+<td class="py-3 pl-4 font-mono text-slate-200">99.5</td>
+</tr>
+<tr class="hover:bg-[#1c2026]/60">
+<td class="py-3 pr-4 font-mono font-medium text-[#ff7b72]">Double.parseDouble()</td>
+<td class="py-3 px-4 text-slate-200">Chuỗi thành double</td>
+<td class="py-3 px-4 font-mono text-slate-200">Double.parseDouble("99.5")</td>
+<td class="py-3 pl-4 font-mono text-slate-200">99.5</td>
+</tr>
+</tbody>
                             </table>
                         </div>
                     </div>
@@ -1132,7 +1422,80 @@ Số ký tự in hoa: 4</pre>
                             </div>
                         </details>
                     </div>
-                </section>
+                <div id="exercise-3" data-spy class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7">
+<h3 class="text-lg font-bold text-white">Bài 3: Đếm chữ hoa, chữ thường và chữ số <span class="ml-1 text-sm font-normal text-slate-400">Dễ</span></h3>
+<p class="mt-3">Cho một chuỗi, đếm số chữ in hoa, số chữ in thường và số chữ số.</p>
+<pre class="mt-3 rounded-lg bg-[#2b2d31] text-slate-100 px-5 py-4 overflow-x-auto text-sm leading-7">Nhập: "Automation Testing 2021"
+Xuất: Chữ hoa: 2, chữ thường: 15, chữ số: 4</pre>
+<details class="mt-5 pt-4 border-t border-[#2b313a]">
+<summary>Gợi ý</summary>
+<ul class="mt-3 pl-9 space-y-2 list-disc"><li>Dùng <code class="inline-code">toCharArray()</code> để tách chuỗi thành từng ký tự.</li><li>So sánh ký tự theo khoảng: <code class="inline-code">'A'</code> đến <code class="inline-code">'Z'</code>, <code class="inline-code">'a'</code> đến <code class="inline-code">'z'</code>, <code class="inline-code">'0'</code> đến <code class="inline-code">'9'</code>.</li><li>Đếm từng chữ số rời, nên "2021" tính là 4.</li></ul>
+</details>
+<details class="mt-4 pt-4 border-t border-[#2b313a]">
+<summary>Code mẫu</summary>
+<div class="mt-5"><div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+    <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+        <span>Bai3.java</span>
+        <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+    </div>
+    <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">String</span> courseName = <span class="tok-str">"Automation Testing 2021"</span>;
+<span class="tok-kw">int</span> countUpper = <span class="tok-num">0</span>;
+<span class="tok-kw">int</span> countLower = <span class="tok-num">0</span>;
+<span class="tok-kw">int</span> countNumber = <span class="tok-num">0</span>;
+
+<span class="tok-kw">for</span> (<span class="tok-kw">char</span> c : courseName.<span class="tok-fn">toCharArray</span>()) {
+    <span class="tok-kw">if</span> (c &gt;= <span class="tok-str">'A'</span> &amp;&amp; c &lt;= <span class="tok-str">'Z'</span>) {
+        countUpper++;
+    } <span class="tok-kw">else</span> <span class="tok-kw">if</span> (c &gt;= <span class="tok-str">'a'</span> &amp;&amp; c &lt;= <span class="tok-str">'z'</span>) {
+        countLower++;
+    } <span class="tok-kw">else</span> <span class="tok-kw">if</span> (c &gt;= <span class="tok-str">'0'</span> &amp;&amp; c &lt;= <span class="tok-str">'9'</span>) {
+        countNumber++;
+    }
+}
+
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(countUpper);  <span class="tok-com">// 2</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(countLower);  <span class="tok-com">// 15</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(countNumber); <span class="tok-com">// 4</span></code></pre>
+</div></div>
+</details>
+</div>
+<div id="exercise-4" data-spy class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7">
+<h3 class="text-lg font-bold text-white">Bài 4: Đảo ngược chuỗi <span class="ml-1 text-sm font-normal text-slate-400">Trung bình</span></h3>
+<p class="mt-3">Cho một chuỗi, in ra chuỗi theo thứ tự ngược lại.</p>
+<pre class="mt-3 rounded-lg bg-[#2b2d31] text-slate-100 px-5 py-4 overflow-x-auto text-sm leading-7">Nhập: "Testing"
+Xuất: "gnitseT"</pre>
+<details class="mt-5 pt-4 border-t border-[#2b313a]">
+<summary>Gợi ý</summary>
+<ul class="mt-3 pl-9 space-y-2 list-disc"><li>Cách 1: dùng vòng lặp <code class="inline-code">for</code> chạy từ <code class="inline-code">length - 1</code> lùi về <code class="inline-code">0</code>.</li><li>Cách 2: dùng <code class="inline-code">StringBuilder</code> có sẵn hàm <code class="inline-code">reverse()</code>, ngắn gọn nhất.</li><li>Cách 3: tách bằng <code class="inline-code">split("")</code>, đưa vào <code class="inline-code">List</code> rồi gọi <code class="inline-code">Collections.reverse()</code>.</li></ul>
+</details>
+<details class="mt-4 pt-4 border-t border-[#2b313a]">
+<summary>Code mẫu</summary>
+<div class="mt-5"><div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+    <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+        <span>Bai4.java</span>
+        <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+    </div>
+    <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">String</span> text = <span class="tok-str">"Testing"</span>;
+
+<span class="tok-com">// Cách 1: vòng lặp for</span>
+<span class="tok-kw">char</span>[] chars = text.<span class="tok-fn">toCharArray</span>();
+<span class="tok-type">String</span> result = <span class="tok-str">""</span>;
+<span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = chars.length - <span class="tok-num">1</span>; i &gt;= <span class="tok-num">0</span>; i--) {
+    result = result + chars[i];
+}
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(result); <span class="tok-com">// gnitseT</span>
+
+<span class="tok-com">// Cách 2: StringBuilder</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-kw">new</span> <span class="tok-type">StringBuilder</span>(text).<span class="tok-fn">reverse</span>().<span class="tok-fn">toString</span>()); <span class="tok-com">// gnitseT</span>
+
+<span class="tok-com">// Cách 3: Collections.reverse()</span>
+<span class="tok-type">List</span>&lt;<span class="tok-type">String</span>&gt; letters = <span class="tok-type">Arrays</span>.<span class="tok-fn">asList</span>(text.<span class="tok-fn">split</span>(<span class="tok-str">""</span>));
+<span class="tok-type">Collections</span>.<span class="tok-fn">reverse</span>(letters);
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-type">String</span>.<span class="tok-fn">join</span>(<span class="tok-str">""</span>, letters)); <span class="tok-com">// gnitseT</span></code></pre>
+</div></div>
+</details>
+</div>
+</section>
 
                 <!-- Footer -->
                 <footer class="pt-8 border-t border-[#2b313a] text-sm text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">

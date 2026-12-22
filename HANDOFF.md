@@ -28,7 +28,12 @@ Ghi lại bối cảnh phiên làm việc gần nhất để phiên sau (ngườ
 
 ## Các việc đã hoàn thành (các phiên gần đây, mới nhất ở trên)
 
-### Automation: trình bày lại lý thuyết các phương thức (mới nhất, 2026-12-22)
+### Automation: bổ sung bài String (mới nhất, 2026-12-22)
+- Thêm vào `public/automation/java-string.html`: mục 1.2 String Pool/Heap (mục chỉ mục thành 1.3); `concat()`, `toCharArray()`, `parseFloat/parseDouble`, `String.format()`; 7 ứng dụng automation; thêm dòng ở "Lỗi hay gặp" và bảng tra cứu; Bài tập 3 và 4.
+- Người dùng đã yêu cầu **bỏ** đoạn định nghĩa "chuỗi ký tự nối tiếp nhau" ở 1.1 và mọi ghi chú về XPath `ends-with` — đừng thêm lại.
+- Bảng `#mistakes` dùng `table-layout: fixed` để code dài không làm tràn ngang.
+
+### Automation: trình bày lại lý thuyết các phương thức (2026-12-22)
 - 18 phương thức ở mục 2.1–2.4: câu giới thiệu + `<dl class="method-info">` (Trả về / Lưu ý / Cách hoạt động / Dùng khi / Cách gọi / Tham số) + ví dụ.
 - Người dùng muốn **giữ nguyên nội dung, chỉ đổi cách trình bày**; không thích khung viền quanh lý thuyết và không thích kiểu thẻ có thanh tiêu đề.
 
