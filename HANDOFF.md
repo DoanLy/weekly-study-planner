@@ -28,6 +28,11 @@ Ghi lại bối cảnh phiên làm việc gần nhất để phiên sau (ngườ
 
 ## Các việc đã hoàn thành (các phiên gần đây, mới nhất ở trên)
 
+### Automation: bài "Cách locator" (2026-12-22)
+
+- File mới `public/automation/locator-syntax.html`, đứng thứ hai trong menu "Locator/ XPath/ Css Selector" (`lessons.js`). Tổng hợp cú pháp By, CSS, XPath, Relative Locator, mỗi cách có ví dụ.
+- Verify: selector CSS và XPath khớp đúng element trên HTML mẫu (chạy trong trình duyệt). Chưa chạy code Java và Relative Locator.
+
 ### Automation: sửa 5 bài XPath Text, Điều kiện, Axes, CSS Selector, Mẹo DevTools (2026-12-22)
 
 - Thêm HTML mẫu (Text bài tập 2, loading icon, Customer ID, bảng giá, ancestor), sửa vài tiêu đề và diễn đạt, cảnh báo click bằng JavaScript, Force state `:hover`.
