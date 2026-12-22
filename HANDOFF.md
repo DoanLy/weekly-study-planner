@@ -28,6 +28,13 @@ Ghi lại bối cảnh phiên làm việc gần nhất để phiên sau (ngườ
 
 ## Các việc đã hoàn thành (các phiên gần đây, mới nhất ở trên)
 
+### Automation: sửa bài "Locator và XPath cơ bản" (2026-12-22)
+
+- Sửa: lý do không dùng `*` (ví dụ `label` khớp `@id` là sai), HTML trùng `id`, ghi chú Copy XPath / Copy full XPath, code 3.1 dùng `By.id`.
+- Thêm trang đăng nhập mẫu dùng chung ở mục 2.1, bảng số node ở 2.3, HTML `success-msg` ở 2.5; bài tập 2 đổi thành phân biệt hai nút.
+- Verify: số node XPath đúng trên trang mẫu; xem mục 2.1 bằng ui-only. Chưa chạy code Java.
+- Chưa làm (góp ý review): ví dụ cho 8 loại locator, điều kiện "ổn định", `NoSuchElementException`.
+
 ### Automation: bài "WebDriver, Driver và findElement" (2026-12-22)
 
 - File mới `public/automation/webdriver-findelement.html`, đứng đầu menu "Locator/ XPath/ Css Selector" trong `lessons.js`.
