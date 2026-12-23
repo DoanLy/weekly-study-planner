@@ -32,6 +32,7 @@ Ghi lại bối cảnh phiên làm việc gần nhất để phiên sau (ngườ
 
 - File mới `public/automation/locator-concepts.html`, đứng ngay trên "Cách locator" trong menu. Gộp từ `locator-basic`, `xpath-text`, `css-selector`, `locator-tips` (sau khi đã chỉnh theo review: bỏ bài tập, bảng tra cứu, SelectorsHub; viết lại mục attribute/property và element khó bắt).
 - 4 file cũ đã **xoá khỏi repo** theo yêu cầu (khôi phục được từ commit `471d1b8`). Sửa nội dung thì sửa ở `locator-concepts.html`.
+- Cũng đã xoá `xpath-axes.html` và `xpath-conditions.html` (đã gỡ menu trước đó); khôi phục được từ commit `94d8ac6`.
 - Verify: preview UI-only; các bước DevTools ở mục "Element khó bắt" chưa chạy thử trên DevTools thật.
 
 ### Automation: chỉnh 3 bài XPath theo review trên preview (2026-12-23)
