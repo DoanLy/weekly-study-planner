@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mẹo DevTools và element khó bắt</title>
-    <meta name="claude:search" content="Bài học tiếng Việt về mẹo DevTools: tìm XPath/CSS, $$ và $x trong Console, lấy value, click bằng JavaScript, SelectorsHub, bắt tooltip và loading icon.">
+    <meta name="claude:search" content="Bài học tiếng Việt về mẹo DevTools: tìm XPath/CSS, $$ và $x trong Console, lấy value, click bằng JavaScript, bắt tooltip và loading icon.">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -196,8 +196,44 @@
 <h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">1. Khái niệm</h2>
 <section id="attr-property" class="scroll-mt-20 space-y-4">
 <h3 class="text-xl font-bold text-white">1.1 Attribute và property</h3>
-<p><strong class="text-white">Attribute</strong> là giá trị khai báo trong HTML. <strong class="text-white">Property</strong> là thuộc tính của đối tượng DOM, có thể thay đổi khi trang chạy, ví dụ <code class="inline-code">value</code> người dùng vừa gõ. Selenium 4 có <code class="inline-code">getDomAttribute()</code> và <code class="inline-code">getDomProperty()</code> cho hai loại này.</p>
-<p>Xem property: Chrome, Edge có tab <strong class="text-white">Properties</strong> cạnh tab Styles; Firefox chuột phải vào node rồi chọn <strong class="text-white">Show DOM Properties</strong>.</p>
+<p>Một ô nhập liệu có <strong class="text-white">hai nơi lưu giá trị</strong>, và chúng có thể khác nhau. Ví dụ trang có ô tên đã điền sẵn chữ "An":</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;input</span> id=<span class="tok-str">"name"</span> value=<span class="tok-str">"An"</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<p>Bây giờ người dùng xóa chữ "An" và gõ "Bình". Lúc này:</p>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Loại</th><th class="py-3 px-4 font-semibold">Là gì</th><th class="py-3 px-4 font-semibold">Giá trị của value</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 align-top font-semibold text-white">Attribute</td><td class="py-3 px-4 align-top">Chữ viết trong mã HTML, giống giá trị <strong class="text-white">ban đầu</strong></td><td class="py-3 px-4 align-top">"An" (không đổi)</td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white">Property</td><td class="py-3 px-4 align-top">Giá trị <strong class="text-white">hiện tại</strong> mà trình duyệt đang giữ cho element</td><td class="py-3 px-4 align-top">"Bình" (đúng với màn hình)</td></tr>
+</tbody>
+</table>
+</div>
+<p>Tự kiểm tra: mở Console, gõ vào ô rồi chạy từng dòng.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Console</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code>document.<span class="tok-fn">querySelector</span>(<span class="tok-str">"#name"</span>).<span class="tok-fn">getAttribute</span>(<span class="tok-str">"value"</span>)   <span class="tok-com">// An</span>
+document.<span class="tok-fn">querySelector</span>(<span class="tok-str">"#name"</span>).value                  <span class="tok-com">// Bình</span></code></pre>
+</div>
+<p>Trong Selenium cũng có hai hàm tương ứng:</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Java</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code>element.<span class="tok-fn">getDomAttribute</span>(<span class="tok-str">"value"</span>);   <span class="tok-com">// An</span>
+element.<span class="tok-fn">getDomProperty</span>(<span class="tok-str">"value"</span>);    <span class="tok-com">// Bình</span></code></pre>
+</div>
+<p><strong class="text-white">Ghi nhớ:</strong> muốn kiểm tra người dùng đã nhập gì thì đọc <strong class="text-white">property</strong>.</p>
+<p>Xem property ngay trong DevTools: Chrome, Edge có tab <strong class="text-white">Properties</strong> cạnh tab Styles; Firefox chuột phải vào node rồi chọn <strong class="text-white">Show DOM Properties</strong>.</p>
 </section>
 </section>
 <section id="usage" class="scroll-mt-20 space-y-6">
@@ -245,31 +281,23 @@ $(<span class="tok-str">"#newsletter-form button"</span>).<span class="tok-fn">c
 <p>Đây là câu hỏi phỏng vấn hay gặp: click một nút chỉ bằng DevTools.</p>
 <p><strong class="text-white">Lưu ý:</strong> click bằng JavaScript không giống người dùng click: nút đang bị che hay bị ẩn vẫn click được, nên test có thể pass dù giao diện lỗi.</p>
 </section>
-<section id="selectorshub" class="scroll-mt-20 space-y-4">
-<h3 class="text-xl font-bold text-white">2.4 Extension SelectorsHub</h3>
-<p>SelectorsHub (Chrome, Firefox) sinh XPath, CSS selector, đếm số element khớp và cho tự viết để kiểm tra.</p>
-<div class="rounded-lg border border-[#5c4918] bg-[#2c2410] p-4 sm:p-5 flex gap-3.5">
-<div class="shrink-0 text-amber-400 mt-0.5"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg></div>
-<div class="min-w-0 text-sm text-[#f3e5ab] space-y-2"><p class="font-bold text-white">Học cú pháp trước, dùng công cụ sau</p>
-<p>Công cụ chỉ bắt tốt element đã có giá trị duy nhất. Trường hợp khó nó sinh XPath dài hoặc theo index, đổi giao diện là fail. Điều này cũng đúng với AI: là trợ lý, không thay cho kiến thức nền.</p></div>
-</div>
-</section>
 </section>
 <section id="automation" class="scroll-mt-20 space-y-6">
 <h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">3. Ứng dụng trong Automation</h2>
-<p>Ba loại element khó bắt: <strong class="text-white">tooltip</strong> hiện khi hover (inspect là mất), <strong class="text-white">loading icon</strong> biến mất rất nhanh, và <strong class="text-white">menu hover</strong> hoặc trang chặn chuột phải (vẫn mở DevTools bằng <code class="inline-code">F12</code>).</p>
-<section id="freeze" class="scroll-mt-20 space-y-4">
-<h3 class="text-xl font-bold text-white">3.1 Đóng băng trang bằng F8</h3>
-<ol class="list-decimal pl-5 space-y-1.5"><li>Mở DevTools, chuyển sang tab <strong class="text-white">Sources</strong> và bấm vào đó để con trỏ bàn phím ở DevTools.</li><li>Đưa chuột lên trang cho tooltip hoặc menu hiện ra.</li><li>Nhấn <code class="inline-code">F8</code> để tạm dừng script.</li><li>Sang tab <strong class="text-white">Elements</strong>, viết và kiểm tra locator.</li><li>Quay lại Sources và cho chạy tiếp.</li></ol>
-<p>Menu hiện bằng CSS <code class="inline-code">:hover</code> còn một cách khác: ở tab <strong class="text-white">Elements</strong> chọn element đang nhận hover, trong tab <strong class="text-white">Styles</strong> bấm <code class="inline-code">:hov</code> rồi tích <code class="inline-code">:hover</code>. Cách này không dùng được cho menu hiện bằng JavaScript.</p>
-</section>
-<section id="throttle" class="scroll-mt-20 space-y-4">
-<h3 class="text-xl font-bold text-white">3.2 Giả lập mạng chậm</h3>
-<p>Tab <strong class="text-white">Network</strong>, mục <strong class="text-white">Throttling</strong>, chọn mạng chậm (3G, Slow 4G). Loading icon tồn tại lâu hơn, đủ thời gian để tạm dừng. Xong nhớ trả về <strong class="text-white">No throttling</strong>.</p>
-</section>
+<p>Muốn viết locator thì phải nhìn thấy element trong tab Elements. Có những element <strong class="text-white">chỉ xuất hiện trong chốc lát</strong>: bạn vừa đưa chuột sang DevTools để tìm thì nó đã biến mất.</p>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Element</th><th class="py-3 px-4 font-semibold">Vì sao khó bắt</th><th class="py-3 px-4 font-semibold">Nên dùng</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 align-top font-semibold text-white">Tooltip, menu hover</td><td class="py-3 px-4 align-top">Rời chuột khỏi là ẩn</td><td class="py-3 px-4 align-top">Mục 3.1, 3.2 hoặc 3.3</td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white">Loading icon</td><td class="py-3 px-4 align-top">Hiện chưa đến một giây</td><td class="py-3 px-4 align-top">Mục 3.4</td></tr>
+</tbody>
+</table>
+</div>
+<p>Mẹo chung là <strong class="text-white">làm trang đứng yên</strong> đúng lúc element đang hiện. Nếu trang chặn chuột phải, mở DevTools bằng <code class="inline-code">F12</code>.</p>
 <section id="timeout" class="scroll-mt-20 space-y-4">
-<h3 class="text-xl font-bold text-white">3.3 setTimeout và debugger</h3>
-<p>Cách dễ dùng nhất với tooltip và menu: gõ lệnh sau vào Console, trong 3 giây đưa chuột lên element rồi chờ trang tự dừng.</p>
+<h3 class="text-xl font-bold text-white">3.1 Hẹn giờ dừng trang (dễ nhất)</h3>
+<p>Lệnh dưới đây nghĩa là: "3 giây nữa thì tạm dừng trang". <code class="inline-code">setTimeout</code> là hẹn giờ, <code class="inline-code">3000</code> là 3000 mili giây, <code class="inline-code">debugger</code> là lệnh tạm dừng.</p>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Console</span>
@@ -277,6 +305,26 @@ $(<span class="tok-str">"#newsletter-form button"</span>).<span class="tok-fn">c
 </div>
 <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-fn">setTimeout</span>(() =&gt; { debugger; }, <span class="tok-num">3000</span>);</code></pre>
 </div>
+<p>Ví dụ cần bắt menu con hiện ra khi rê chuột vào "Sách":</p>
+<ol class="list-decimal pl-5 space-y-1.5"><li>Mở DevTools, dán lệnh vào tab Console, nhấn Enter.</li><li>Trong 3 giây, đưa chuột lên chữ "Sách" cho menu xổ ra, rồi giữ yên.</li><li>Hết giờ, trang dừng lại (hiện dòng <strong class="text-white">Paused in debugger</strong>). Menu vẫn nằm đó.</li><li>Sang tab <strong class="text-white">Elements</strong>, nhấn <code class="inline-code">Ctrl + F</code>, viết và kiểm tra locator.</li><li>Xong, nhấn <code class="inline-code">F8</code> để trang chạy tiếp.</li></ol>
+<p>Cần nhiều thời gian hơn để thao tác thì đổi <code class="inline-code">3000</code> thành <code class="inline-code">5000</code>.</p>
+</section>
+<section id="freeze" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">3.2 Tự bấm F8 để dừng</h3>
+<p><code class="inline-code">F8</code> là phím tạm dừng JavaScript của DevTools. Khác mục 3.1 là bạn tự chọn thời điểm dừng.</p>
+<ol class="list-decimal pl-5 space-y-1.5"><li>Mở DevTools, bấm vào tab <strong class="text-white">Sources</strong> để bàn phím đang điều khiển DevTools.</li><li>Đưa chuột lên element cho tooltip hiện ra.</li><li>Giữ yên chuột, nhấn <code class="inline-code">F8</code>.</li><li>Đưa chuột về DevTools. Nếu trang dừng kịp thì tooltip vẫn còn, sang tab <strong class="text-white">Elements</strong> để viết locator.</li><li>Nhấn <code class="inline-code">F8</code> lần nữa để chạy tiếp.</li></ol>
+<p>F8 chỉ dừng khi trang chạy đoạn JavaScript tiếp theo. Nếu tooltip vẫn biến mất, hãy dùng mục 3.1.</p>
+</section>
+<section id="force-hover" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">3.3 Ép trạng thái :hover</h3>
+<p>Nhiều menu hiện ra nhờ CSS <code class="inline-code">:hover</code>. Với loại này có thể bảo trình duyệt "coi như chuột đang nằm trên element", không cần rê chuột.</p>
+<ol class="list-decimal pl-5 space-y-1.5"><li>Ở tab <strong class="text-white">Elements</strong>, chọn element mà bạn thường rê chuột vào (ví dụ mục "Sách").</li><li>Ở khung <strong class="text-white">Styles</strong>, bấm nút <code class="inline-code">:hov</code>.</li><li>Tích ô <code class="inline-code">:hover</code>. Menu hiện ra và giữ nguyên.</li><li>Viết locator, rồi bỏ tích.</li></ol>
+<p>Tích rồi mà không thấy gì thì menu này chạy bằng JavaScript, hãy quay lại mục 3.1.</p>
+</section>
+<section id="throttle" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">3.4 Bắt loading icon bằng mạng chậm</h3>
+<p>Loading icon hiện trong lúc trang chờ dữ liệu. Làm mạng chậm đi thì thời gian chờ dài ra, icon ở lại lâu hơn.</p>
+<ol class="list-decimal pl-5 space-y-1.5"><li>Mở tab <strong class="text-white">Network</strong>, tại ô <strong class="text-white">Throttling</strong> (mặc định là No throttling) chọn <strong class="text-white">Slow 4G</strong> hoặc <strong class="text-white">3G</strong>.</li><li>Làm thao tác gây loading, ví dụ bấm nút Login.</li><li>Khi icon đang quay, chuyển sang tab <strong class="text-white">Sources</strong> và nhấn <code class="inline-code">F8</code> để giữ lại.</li><li>Sang tab <strong class="text-white">Elements</strong> viết locator.</li><li>Nhấn <code class="inline-code">F8</code> chạy tiếp và trả về <strong class="text-white">No throttling</strong>.</li></ol>
 </section>
 </section>
 <section id="mistakes" class="scroll-mt-20 space-y-6">
@@ -291,57 +339,6 @@ $(<span class="tok-str">"#newsletter-form button"</span>).<span class="tok-fn">c
 <tr><td class="py-3 px-4 align-top font-semibold text-white">Chép nguyên locator của công cụ</td><td class="py-3 px-4 align-top">Tự viết lại, kiểm tra <code class="inline-code">1 of 1</code></td><td class="py-3 px-4 align-top">Locator theo index dễ hỏng</td></tr>
 </tbody>
 </table>
-</div>
-</section>
-<section id="reference" class="scroll-mt-20 space-y-6">
-<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">5. Bảng tra cứu</h2>
-<div class="overflow-x-auto">
-<table class="w-full text-left text-sm border-collapse">
-<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Lệnh, phím</th><th class="py-3 px-4 font-semibold">Công dụng</th></tr></thead>
-<tbody class="divide-y divide-[#2b313a]">
-<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">Ctrl + F</code></td><td class="py-3 px-4 align-top">tìm XPath, CSS trong tab Elements</td></tr>
-<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">$$(css)</code></td><td class="py-3 px-4 align-top">tìm theo CSS trong Console</td></tr>
-<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">$x(xpath)</code></td><td class="py-3 px-4 align-top">tìm theo XPath trong Console</td></tr>
-<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">F8</code></td><td class="py-3 px-4 align-top">tạm dừng, chạy tiếp script</td></tr>
-</tbody>
-</table>
-</div>
-</section>
-<section id="exercises" class="scroll-mt-20 space-y-6">
-<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">6. Bài tập</h2>
-<div id="exercise-1" class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7 space-y-3">
-<h3 class="text-lg font-bold text-white">Bài 1: XPath Diner <span class="ml-1 text-sm font-normal text-slate-400">Trung bình</span></h3>
-<p>Hoàn thành các level tại <code class="inline-code">topswagcode.com/xpath/</code> (bỏ level 19), chụp màn hình kết quả.</p>
-<details class="pt-4 border-t border-[#2b313a]">
-<summary>Gợi ý</summary>
-<div class="mt-3 space-y-3">
-<p>Làm đúng cách mà level yêu cầu mới qua được.</p>
-</div>
-</details>
-<details class="pt-4 border-t border-[#2b313a]">
-<summary>Code mẫu</summary>
-<div class="mt-3 space-y-3">
-<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
-<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
-<span class="font-mono font-medium">XPath</span>
-<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
-</div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code>//plate                  <span class="tok-com">// mọi đĩa</span>
-//plate[@id=<span class="tok-str">'fancy'</span>]     <span class="tok-com">// đĩa có id fancy</span>
-//plate//apple           <span class="tok-com">// táo nằm trong đĩa</span></code></pre>
-</div>
-</div>
-</details>
-</div>
-<div id="exercise-2" class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7 space-y-3">
-<h3 class="text-lg font-bold text-white">Bài 2: Bắt menu hover <span class="ml-1 text-sm font-normal text-slate-400">Trung bình</span></h3>
-<p>Trên một trang có menu hiện khi rê chuột (ví dụ <code class="inline-code">fahasa.com</code>), dùng <code class="inline-code">setTimeout</code> để giữ menu rồi viết locator cho một mục con.</p>
-<details class="pt-4 border-t border-[#2b313a]">
-<summary>Gợi ý</summary>
-<div class="mt-3 space-y-3">
-<p>Chạy lệnh trước, rê chuột sau, chờ trang dừng rồi mới mở tab Elements.</p>
-</div>
-</details>
 </div>
 </section>
 </article>

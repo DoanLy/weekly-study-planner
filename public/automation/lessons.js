@@ -5,11 +5,8 @@
 window.AUTOMATION_LESSONS = [
     { group: 'HTML', title: 'HTML và Web Element', file: 'html-selenium.html' },
     { group: 'Locator/ XPath/ Css Selector', title: 'WebDriver, Driver và findElement', file: 'webdriver-findelement.html' },
+    { group: 'Locator/ XPath/ Css Selector', title: 'Kiến thức nền về Locator', file: 'locator-concepts.html' },
     { group: 'Locator/ XPath/ Css Selector', title: 'Cách locator', file: 'locator-syntax.html' },
-    { group: 'Locator/ XPath/ Css Selector', title: 'Locator và XPath cơ bản', file: 'locator-basic.html' },
-    { group: 'Locator/ XPath/ Css Selector', title: 'XPath: Hàm và Text', file: 'xpath-text.html' },
-    { group: 'Locator/ XPath/ Css Selector', title: 'CSS Selector', file: 'css-selector.html' },
-    { group: 'Locator/ XPath/ Css Selector', title: 'Mẹo DevTools và element khó bắt', file: 'locator-tips.html' },
     { group: 'Selenium WebDriver version 4.x' },
     { group: 'TestNG testing framework' },
     { group: 'Java Basic', title: 'Biến, Kiểu dữ liệu & Toán tử', file: 'java-variables.html' },

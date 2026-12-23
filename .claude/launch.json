@@ -44,6 +44,12 @@
       "port": 5190
     },
     {
+      "name": "lyly-commerce-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "D:/CODE_2026/lyly-commerce", "run", "dev", "--", "--port", "5180", "--strictPort"],
+      "port": 5180
+    },
+    {
       "name": "weekly-study-planner-ui-only-c",
       "runtimeExecutable": "npm",
       "runtimeArgs": [

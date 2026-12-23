@@ -260,66 +260,6 @@
 </div>
 </section>
 </section>
-<section id="exercises" class="scroll-mt-20 space-y-6">
-<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">4. Bài tập</h2>
-<div id="exercise-1" class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7 space-y-3">
-<h3 class="text-lg font-bold text-white">Bài 1: Lọc locator cho ô email <span class="ml-1 text-sm font-normal text-slate-400">Dễ</span></h3>
-<p>Mở một trang đăng nhập bất kỳ, liệt kê mọi XPath một thuộc tính cho ô email, ghi số node của từng cái rồi chọn một cái chỉ trỏ đến đúng một node và có ý nghĩa, ưu tiên <code class="inline-code">id</code>, <code class="inline-code">class</code>, <code class="inline-code">name</code>.</p>
-<details class="pt-4 border-t border-[#2b313a]">
-<summary>Gợi ý</summary>
-<div class="mt-3 space-y-3">
-<p>Dùng <code class="inline-code">Ctrl + F</code> trong tab Elements để đếm node.</p>
-</div>
-</details>
-<details class="pt-4 border-t border-[#2b313a]">
-<summary>Code mẫu</summary>
-<div class="mt-3 space-y-3">
-<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
-<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
-<span class="font-mono font-medium">XPath</span>
-<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
-</div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code>//input[@name=<span class="tok-str">'login[username]'</span>]
-//input[@id=<span class="tok-str">'email'</span>]</code></pre>
-</div>
-</div>
-</details>
-</div>
-<div id="exercise-2" class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7 space-y-3">
-<h3 class="text-lg font-bold text-white">Bài 2: Phân biệt hai nút giống nhau <span class="ml-1 text-sm font-normal text-slate-400">Trung bình</span></h3>
-<p>Với trang đăng nhập dưới đây, viết XPath chỉ trỏ đến nút <code class="inline-code">Subscribe</code> của form đăng ký nhận tin, chỉ dùng thuộc tính.</p>
-<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
-<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
-<span class="font-mono font-medium">HTML</span>
-<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
-</div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;form</span> id=<span class="tok-str">"login-form"</span><span class="tok-kw">&gt;</span>
-  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"submit"</span> class=<span class="tok-str">"button"</span><span class="tok-kw">&gt;</span>Login<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
-<span class="tok-kw">&lt;/form</span><span class="tok-kw">&gt;</span>
-<span class="tok-kw">&lt;form</span> id=<span class="tok-str">"newsletter-form"</span><span class="tok-kw">&gt;</span>
-  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"submit"</span> class=<span class="tok-str">"button"</span><span class="tok-kw">&gt;</span>Subscribe<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
-<span class="tok-kw">&lt;/form</span><span class="tok-kw">&gt;</span></code></pre>
-</div>
-<details class="pt-4 border-t border-[#2b313a]">
-<summary>Gợi ý</summary>
-<div class="mt-3 space-y-3">
-<p>Đi từ thẻ <code class="inline-code">form</code> phía trên.</p>
-</div>
-</details>
-<details class="pt-4 border-t border-[#2b313a]">
-<summary>Code mẫu</summary>
-<div class="mt-3 space-y-3">
-<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
-<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
-<span class="font-mono font-medium">XPath</span>
-<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
-</div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code>//form[@id=<span class="tok-str">'newsletter-form'</span>]//button[@type=<span class="tok-str">'submit'</span>]</code></pre>
-</div>
-</div>
-</details>
-</div>
-</section>
 </article>
         </main>
         </div>
