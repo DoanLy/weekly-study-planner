@@ -28,6 +28,11 @@ Ghi lại bối cảnh phiên làm việc gần nhất để phiên sau (ngườ
 
 ## Các việc đã hoàn thành (các phiên gần đây, mới nhất ở trên)
 
+### Automation: giải thích chi tiết CSS 2.8–2.11 và toàn bộ XPath (2026-12-23)
+
+- `locator-syntax.html`: viết lại mục 2.8–2.11 và 3.1–3.20 theo mẫu của mục 2.7: đoạn giải thích, ý gạch đầu dòng, HTML minh họa, ví dụ có chú thích số kết quả (kể cả trường hợp 0 kết quả). Mục mới viết theo mẫu này.
+- Verify: chạy selector CSS/XPath trên HTML minh họa trong trình duyệt, khớp chú thích. Ví dụ Java (3.20) chưa chạy bằng Selenium.
+
 ### Automation: thêm HTML minh họa cho "Cách locator" (2026-12-23)
 
 - `locator-syntax.html`: các mục CSS, XPath, Relative Locator có thêm khung "HTML minh họa" trước ví dụ. Mục mới thêm cũng theo thứ tự Cú pháp → HTML → Ví dụ.

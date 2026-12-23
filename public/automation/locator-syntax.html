@@ -608,7 +608,9 @@ ul#menu &gt; li &gt; ul &gt; li</code></pre>
 </section>
 <section id="css-sibling" class="scroll-mt-20 space-y-4">
 <h3 class="text-xl font-bold text-white">2.8 Anh em phía sau: <code class="inline-code">+</code> và <code class="inline-code">~</code></h3>
-<p><code class="inline-code">+</code> lấy đúng element liền ngay sau. <code class="inline-code">~</code> lấy tất cả element cùng cha nằm phía sau.</p>
+<p>Các thẻ nằm cạnh nhau và có <strong class="text-white">cùng một thẻ cha</strong> gọi là <strong class="text-white">anh em</strong>. Hai dấu này dùng khi element cần tìm khó nhận ra, nhưng nó đứng sau một element dễ tìm (gọi là <strong class="text-white">mốc</strong>).</p>
+<ul class="list-disc pl-5 space-y-1.5"><li><code class="inline-code">mốc + thẻ</code>: chỉ xét <strong class="text-white">một</strong> element đứng <strong class="text-white">liền ngay sau</strong> mốc. Nếu element đó không đúng thẻ thì không tìm được gì.</li><li><code class="inline-code">mốc ~ thẻ</code>: lấy <strong class="text-white">tất cả</strong> anh em đúng thẻ nằm phía sau mốc, gần hay xa đều được.</li><li>Cả hai <strong class="text-white">chỉ đi về phía sau</strong>. Muốn lấy element đứng trước mốc thì dùng XPath <code class="inline-code">preceding-sibling</code> (mục 3.17).</li></ul>
+<p>Ví dụ lấy mục đang chọn "Sản phẩm" làm mốc:</p>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Cú pháp</span>
@@ -622,27 +624,43 @@ mốc <span class="dk-op">~</span> các_element_phía_sau</code></pre>
 <span class="font-mono font-medium">HTML minh họa</span>
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;label</span> for=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span>Mật khẩu<span class="tok-kw">&lt;/label</span><span class="tok-kw">&gt;</span>
-<span class="tok-kw">&lt;input</span> type=<span class="tok-str">"password"</span> id=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;ul</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span>Trang chủ<span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>                <span class="tok-com">&lt;!-- đứng trước mốc --&gt;</span>
+  <span class="tok-kw">&lt;li</span> class=<span class="tok-str">"active"</span><span class="tok-kw">&gt;</span>Sản phẩm<span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>  <span class="tok-com">&lt;!-- mốc --&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span>Khuyến mãi<span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>               <span class="tok-com">&lt;!-- liền ngay sau --&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span>Liên hệ<span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>                  <span class="tok-com">&lt;!-- phía sau --&gt;</span>
+<span class="tok-kw">&lt;/ul</span><span class="tok-kw">&gt;</span>
 
-<span class="tok-kw">&lt;ul</span> id=<span class="tok-str">"menu"</span><span class="tok-kw">&gt;</span>
-  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/"</span><span class="tok-kw">&gt;</span>Trang chủ<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
-  <span class="tok-kw">&lt;li</span> class=<span class="tok-str">"active"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/products"</span><span class="tok-kw">&gt;</span>Sản phẩm<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
-  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/contact"</span><span class="tok-kw">&gt;</span>Liên hệ<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
-<span class="tok-kw">&lt;/ul</span><span class="tok-kw">&gt;</span></code></pre>
+<span class="tok-kw">&lt;label</span> for=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span>Mật khẩu<span class="tok-kw">&lt;/label</span><span class="tok-kw">&gt;</span>  <span class="tok-com">&lt;!-- mốc --&gt;</span>
+<span class="tok-kw">&lt;input</span> type=<span class="tok-str">"password"</span> id=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span>   <span class="tok-com">&lt;!-- liền ngay sau --&gt;</span>
+<span class="tok-kw">&lt;button</span> type=<span class="tok-str">"submit"</span><span class="tok-kw">&gt;</span>Đăng nhập<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span></code></pre>
 </div>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Ví dụ CSS</span>
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code>label<span class="dk-op">[</span>for<span class="dk-op">=</span><span class="tok-str">'pass'</span><span class="dk-op">]</span> <span class="dk-op">+</span> input     <span class="tok-com">// ô mật khẩu</span>
-li<span class="dk-fn">.active</span> <span class="dk-op">~</span> li               <span class="tok-com">// li "Liên hệ"</span></code></pre>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// 1 kết quả: Khuyến mãi</span>
+li.active + li
+
+<span class="tok-com">// 2 kết quả: Khuyến mãi, Liên hệ</span>
+li.active ~ li
+
+<span class="tok-com">// Ô không có chữ, tìm qua nhãn đứng trước nó</span>
+label[for=<span class="tok-str">'pass'</span>] + input
+
+<span class="tok-com">// 0 kết quả: ngay sau nhãn là input, không phải button</span>
+label[for=<span class="tok-str">'pass'</span>] + button
+
+<span class="tok-com">// 1 kết quả: ~ bỏ qua input ở giữa và tìm được button</span>
+label[for=<span class="tok-str">'pass'</span>] ~ button</code></pre>
 </div>
 </section>
 <section id="css-nth" class="scroll-mt-20 space-y-4">
 <h3 class="text-xl font-bold text-white">2.9 Theo vị trí: <code class="inline-code">:nth-child</code>, <code class="inline-code">:nth-of-type</code></h3>
-<p><code class="inline-code">:nth-child(n)</code> là con thứ n của cha (đếm mọi loại thẻ). <code class="inline-code">:nth-of-type(n)</code> chỉ đếm các thẻ cùng tên. Ngoài ra có <code class="inline-code">:first-child</code>, <code class="inline-code">:last-child</code>.</p>
+<p>Dùng khi nhiều element giống nhau và chỉ khác <strong class="text-white">vị trí</strong> trong thẻ cha. Số đếm bắt đầu từ <strong class="text-white">1</strong>. Hai cách khác nhau ở chỗ <strong class="text-white">đếm cái gì</strong>:</p>
+<ul class="list-disc pl-5 space-y-1.5"><li><code class="inline-code">input:nth-child(2)</code>: đếm <strong class="text-white">tất cả</strong> thẻ con. Đọc là "con thứ 2 của cha, <strong class="text-white">và</strong> con đó phải là input".</li><li><code class="inline-code">input:nth-of-type(2)</code>: <strong class="text-white">chỉ đếm các thẻ input</strong>. Đọc là "thẻ input thứ 2 trong cha".</li><li><code class="inline-code">:first-child</code> và <code class="inline-code">:last-child</code>: con đầu tiên và con cuối cùng, tính trên tất cả thẻ con.</li></ul>
+<p>Ví dụ một khung đăng nhập, chú thích ghi hai cách đếm của từng thẻ:</p>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Cú pháp</span>
@@ -658,33 +676,40 @@ tagname<span class="dk-kw">:last-child</span></code></pre>
 <span class="font-mono font-medium">HTML minh họa</span>
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;ul</span> id=<span class="tok-str">"menu"</span><span class="tok-kw">&gt;</span>
-  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/"</span><span class="tok-kw">&gt;</span>Trang chủ<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
-  <span class="tok-kw">&lt;li</span> class=<span class="tok-str">"active"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/products"</span><span class="tok-kw">&gt;</span>Sản phẩm<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
-  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/contact"</span><span class="tok-kw">&gt;</span>Liên hệ<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
-<span class="tok-kw">&lt;/ul</span><span class="tok-kw">&gt;</span>
-
-<span class="tok-kw">&lt;form</span><span class="tok-kw">&gt;</span>
-  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> id=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>
-  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"password"</span> id=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span>
-  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"submit"</span><span class="tok-kw">&gt;</span>Đăng nhập<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
-  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"reset"</span><span class="tok-kw">&gt;</span>Xóa<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
-<span class="tok-kw">&lt;/form</span><span class="tok-kw">&gt;</span></code></pre>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;div</span> id=<span class="tok-str">"box"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;h3</span><span class="tok-kw">&gt;</span>Đăng nhập<span class="tok-kw">&lt;/h3</span><span class="tok-kw">&gt;</span>      <span class="tok-com">&lt;!-- con thứ 1, h3 thứ 1 --&gt;</span>
+  <span class="tok-kw">&lt;input</span> id=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>      <span class="tok-com">&lt;!-- con thứ 2, input thứ 1 --&gt;</span>
+  <span class="tok-kw">&lt;input</span> id=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span>       <span class="tok-com">&lt;!-- con thứ 3, input thứ 2 --&gt;</span>
+  <span class="tok-kw">&lt;a</span><span class="tok-kw">&gt;</span>Quên mật khẩu?<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span>   <span class="tok-com">&lt;!-- con thứ 4, a thứ 1 --&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span></code></pre>
 </div>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Ví dụ CSS</span>
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code>ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:nth-child</span>(<span class="dk-num">2</span>)        <span class="tok-com">// Sản phẩm</span>
-form input<span class="dk-kw">:nth-of-type</span>(<span class="dk-num">2</span>)      <span class="tok-com">// ô mật khẩu</span>
-ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:first-child</span>         <span class="tok-com">// Trang chủ</span>
-ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:last-child</span>          <span class="tok-com">// Liên hệ</span></code></pre>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// Ô email: con thứ 2 và đúng là input</span>
+#box input:nth-child(2)
+
+<span class="tok-com">// Ô mật khẩu: input thứ 2</span>
+#box input:nth-of-type(2)
+
+<span class="tok-com">// 0 kết quả: con thứ 1 là h3, không phải input</span>
+#box input:nth-child(1)
+
+<span class="tok-com">// Ô email: input thứ 1</span>
+#box input:nth-of-type(1)
+
+<span class="tok-com">// Tiêu đề "Đăng nhập" (con đầu) và link (con cuối)</span>
+#box &gt; :first-child
+#box &gt; :last-child</code></pre>
 </div>
 </section>
 <section id="css-oftype" class="scroll-mt-20 space-y-4">
 <h3 class="text-xl font-bold text-white">2.10 Đầu và cuối theo loại thẻ: <code class="inline-code">:first-of-type</code>, <code class="inline-code">:last-of-type</code></h3>
-<p>Lấy thẻ đầu tiên hoặc cuối cùng trong số các thẻ cùng tên, cùng cha.</p>
+<p>Lấy thẻ <strong class="text-white">đầu tiên</strong> hoặc <strong class="text-white">cuối cùng</strong> trong số các thẻ <strong class="text-white">cùng tên</strong> nằm chung một thẻ cha. Thẻ khác tên không được tính, nên không cần biết phía trước có bao nhiêu thẻ khác.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li><code class="inline-code">input:first-of-type</code>: trong các input của cùng một cha, lấy cái đầu tiên.</li><li><code class="inline-code">input:last-of-type</code>: trong các input đó, lấy cái cuối cùng.</li><li>Khác với <code class="inline-code">:first-child</code>: <code class="inline-code">input:first-child</code> đòi input phải là <strong class="text-white">con đầu tiên</strong> của cha, đứng sau thẻ khác là không khớp.</li><li>Đếm theo <strong class="text-white">tên thẻ</strong>, không theo class hay thuộc tính. Trang có nhiều thẻ cha thì <strong class="text-white">mỗi cha</strong> cho một kết quả.</li></ul>
+<p>Ví dụ một khung đăng nhập có tiêu đề đứng trên cùng:</p>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Cú pháp</span>
@@ -698,25 +723,41 @@ tagname<span class="dk-kw">:last-of-type</span></code></pre>
 <span class="font-mono font-medium">HTML minh họa</span>
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;form</span><span class="tok-kw">&gt;</span>
-  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> id=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>
-  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"password"</span> id=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span>
-  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"submit"</span><span class="tok-kw">&gt;</span>Đăng nhập<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
-  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"reset"</span><span class="tok-kw">&gt;</span>Xóa<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
-<span class="tok-kw">&lt;/form</span><span class="tok-kw">&gt;</span></code></pre>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;div</span> id=<span class="tok-str">"box"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;h3</span><span class="tok-kw">&gt;</span>Đăng nhập<span class="tok-kw">&lt;/h3</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> id=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>              <span class="tok-com">&lt;!-- input đầu tiên --&gt;</span>
+  <span class="tok-kw">&lt;input</span> id=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span>               <span class="tok-com">&lt;!-- input cuối cùng --&gt;</span>
+  <span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Đăng nhập<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>      <span class="tok-com">&lt;!-- button đầu tiên --&gt;</span>
+  <span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Xóa<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>            <span class="tok-com">&lt;!-- button cuối cùng --&gt;</span>
+  <span class="tok-kw">&lt;a</span><span class="tok-kw">&gt;</span>Quên mật khẩu?<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span></code></pre>
 </div>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Ví dụ CSS</span>
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code>form input<span class="dk-kw">:first-of-type</span>    <span class="tok-com">// ô email</span>
-form button<span class="dk-kw">:last-of-type</span>    <span class="tok-com">// nút Xóa</span></code></pre>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// Ô email</span>
+#box input:first-of-type
+
+<span class="tok-com">// Ô mật khẩu</span>
+#box input:last-of-type
+
+<span class="tok-com">// Nút "Xóa"</span>
+#box button:last-of-type
+
+<span class="tok-com">// 0 kết quả: con đầu tiên là h3, không phải input</span>
+#box input:first-child
+
+<span class="tok-com">// 0 kết quả: con cuối cùng là link, không phải button</span>
+#box button:last-child</code></pre>
 </div>
 </section>
 <section id="css-not" class="scroll-mt-20 space-y-4">
 <h3 class="text-xl font-bold text-white">2.11 Loại trừ: <code class="inline-code">:not()</code></h3>
-<p>Lấy các element không thỏa điều kiện trong ngoặc.</p>
+<p><code class="inline-code">:not(...)</code> nghĩa là <strong class="text-white">"trừ ra"</strong>. Trình duyệt lấy tất cả element khớp phần đứng trước, rồi <strong class="text-white">bỏ đi</strong> những cái khớp điều kiện trong ngoặc. Dùng khi mô tả cái cần loại dễ hơn mô tả cái cần lấy.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li><code class="inline-code">input:not([type=&#39;hidden&#39;])</code>: đọc là "mọi input, trừ input ẩn".</li><li>Trong ngoặc có thể là thẻ, <code class="inline-code">#id</code>, <code class="inline-code">.class</code> hoặc <code class="inline-code">[thuộc tính]</code>.</li><li>Muốn loại nhiều thứ thì viết <strong class="text-white">nối liền</strong> nhiều <code class="inline-code">:not()</code>.</li><li>Nên ghi tên thẻ hoặc thẻ cha phía trước. Viết mỗi <code class="inline-code">:not(...)</code> sẽ lấy gần như cả trang.</li></ul>
+<p>Ví dụ một form có cả ô ẩn và nút đang bị khóa:</p>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Cú pháp</span>
@@ -729,26 +770,30 @@ form button<span class="dk-kw">:last-of-type</span>    <span class="tok-com">// 
 <span class="font-mono font-medium">HTML minh họa</span>
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;form</span><span class="tok-kw">&gt;</span>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;form</span> id=<span class="tok-str">"login"</span><span class="tok-kw">&gt;</span>
   <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> id=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>
   <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"password"</span> id=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"hidden"</span> id=<span class="tok-str">"token"</span><span class="tok-kw">&gt;</span>
   <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"submit"</span><span class="tok-kw">&gt;</span>Đăng nhập<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
-  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"reset"</span><span class="tok-kw">&gt;</span>Xóa<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
-<span class="tok-kw">&lt;/form</span><span class="tok-kw">&gt;</span>
-
-<span class="tok-kw">&lt;ul</span> id=<span class="tok-str">"menu"</span><span class="tok-kw">&gt;</span>
-  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/"</span><span class="tok-kw">&gt;</span>Trang chủ<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
-  <span class="tok-kw">&lt;li</span> class=<span class="tok-str">"active"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/products"</span><span class="tok-kw">&gt;</span>Sản phẩm<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
-  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/contact"</span><span class="tok-kw">&gt;</span>Liên hệ<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
-<span class="tok-kw">&lt;/ul</span><span class="tok-kw">&gt;</span></code></pre>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"reset"</span> disabled<span class="tok-kw">&gt;</span>Xóa<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/form</span><span class="tok-kw">&gt;</span></code></pre>
 </div>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Ví dụ CSS</span>
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code>input<span class="dk-kw">:not</span>(<span class="dk-op">[</span>type<span class="dk-op">=</span><span class="tok-str">'password'</span><span class="dk-op">]</span>)   <span class="tok-com">// ô email</span>
-ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:not</span>(<span class="dk-fn">.active</span>)        <span class="tok-com">// Trang chủ, Liên hệ</span></code></pre>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// Ô email và ô mật khẩu: bỏ ô ẩn</span>
+#login input:not([type=<span class="tok-str">'hidden'</span>])
+
+<span class="tok-com">// Chỉ ô email: bỏ ô ẩn và ô mật khẩu</span>
+#login input:not([type=<span class="tok-str">'hidden'</span>]):not(#pass)
+
+<span class="tok-com">// Nút "Đăng nhập": bỏ nút đang bị khóa</span>
+#login button:not([disabled])
+
+<span class="tok-com">// 2 nút: mọi thẻ con không phải input</span>
+#login &gt; :not(input)</code></pre>
 </div>
 </section>
 </section>
@@ -757,7 +802,9 @@ ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:not</span>(<span class
 <p>Dùng trong <code class="inline-code">By.xpath("...")</code>.</p>
 <section id="xp-absolute" class="scroll-mt-20 space-y-4">
 <h3 class="text-xl font-bold text-white">3.1 Tuyệt đối và tương đối: <code class="inline-code">/</code> và <code class="inline-code">//</code></h3>
-<p>XPath tuyệt đối đi từ <code class="inline-code">html</code> qua từng cấp bằng <code class="inline-code">/</code>, rất dễ hỏng khi giao diện đổi. XPath tương đối bắt đầu bằng <code class="inline-code">//</code>, tìm ở bất kỳ đâu trên trang, là cách nên dùng.</p>
+<p>XPath là <strong class="text-white">đường đi</strong> tới một element trong cây HTML. Có hai cách viết đường đi, khác nhau ở điểm bắt đầu.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li><strong class="text-white">Tuyệt đối</strong> bắt đầu bằng một dấu <code class="inline-code">/</code>: đi từ gốc <code class="inline-code">html</code>, liệt kê đủ từng cấp. Chỉ cần thêm một thẻ bọc ngoài là đường đi sai.</li><li><strong class="text-white">Tương đối</strong> bắt đầu bằng <code class="inline-code">//</code>: tìm ở bất kỳ đâu trên trang, không cần biết phía trên nó có gì. Đây là cách nên dùng.</li><li>Ở giữa đường đi cũng vậy: <code class="inline-code">a/b</code> là <code class="inline-code">b</code> nằm <strong class="text-white">ngay bên trong</strong> <code class="inline-code">a</code>, còn <code class="inline-code">a//b</code> là <code class="inline-code">b</code> nằm bên trong <code class="inline-code">a</code> ở <strong class="text-white">độ sâu bất kỳ</strong>.</li></ul>
+<p>Ví dụ form đăng nhập có ô mật khẩu được bọc thêm một thẻ <code class="inline-code">div</code>:</p>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Cú pháp</span>
@@ -775,7 +822,9 @@ ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:not</span>(<span class
 <span class="tok-kw">&lt;body</span><span class="tok-kw">&gt;</span>
   <span class="tok-kw">&lt;form</span><span class="tok-kw">&gt;</span>
     <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> id=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>
-    <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"password"</span> id=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span>
+      <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"password"</span> id=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
   <span class="tok-kw">&lt;/form</span><span class="tok-kw">&gt;</span>
 <span class="tok-kw">&lt;/body</span><span class="tok-kw">&gt;</span>
 <span class="tok-kw">&lt;/html</span><span class="tok-kw">&gt;</span></code></pre>
@@ -785,13 +834,24 @@ ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:not</span>(<span class
 <span class="font-mono font-medium">Ví dụ XPath</span>
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">/</span>html<span class="dk-op">/</span>body<span class="dk-op">/</span>form<span class="dk-op">/</span>input<span class="dk-op">[</span><span class="dk-num">1</span><span class="dk-op">]</span>   <span class="tok-com">// tuyệt đối: ô email</span>
-<span class="dk-op">//</span>form<span class="dk-op">/</span>input<span class="dk-op">[</span><span class="dk-num">1</span><span class="dk-op">]</span>            <span class="tok-com">// tương đối: ô email</span></code></pre>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// Ô email, đi đủ từng cấp từ gốc</span>
+<span class="dk-op">/</span>html<span class="dk-op">/</span>body<span class="dk-op">/</span>form<span class="dk-op">/</span>input
+
+<span class="tok-com">// Ô email và ô mật khẩu: input ở mọi độ sâu trong form</span>
+<span class="dk-op">//</span>form<span class="dk-op">//</span>input
+
+<span class="tok-com">// Chỉ ô email: ô mật khẩu không nằm ngay trong form</span>
+<span class="dk-op">//</span>form<span class="dk-op">/</span>input
+
+<span class="tok-com">// Ô mật khẩu, không cần biết phía trên có gì</span>
+<span class="dk-op">//</span>input<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'pass'</span><span class="dk-op">]</span></code></pre>
 </div>
 </section>
 <section id="xp-attr" class="scroll-mt-20 space-y-4">
 <h3 class="text-xl font-bold text-white">3.2 Theo thuộc tính: <code class="inline-code">@</code></h3>
-<p><code class="inline-code">@</code> đứng trước tên thuộc tính. Dấu <code class="inline-code">*</code> thay cho tên thẻ bất kỳ (chỉ nên dùng khi thật cần).</p>
+<p>Thuộc tính là phần <code class="inline-code">tên="giá trị"</code> nằm trong thẻ mở, ví dụ <code class="inline-code">name="username"</code>. Đây là cách tìm hay dùng nhất.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li><code class="inline-code">//input</code> chọn mọi thẻ input. Phần trong <code class="inline-code">[ ]</code> là <strong class="text-white">điều kiện lọc</strong> những thẻ đó.</li><li><code class="inline-code">@name</code> là "thuộc tính name". Giá trị phải <strong class="text-white">giống hệt</strong>, kể cả chữ hoa và chữ thường.</li><li><code class="inline-code">*</code> là "thẻ nào cũng được". Chỉ dùng khi thật sự không biết hoặc không quan tâm tên thẻ.</li></ul>
+<p>Ví dụ:</p>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Cú pháp</span>
@@ -817,13 +877,21 @@ ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:not</span>(<span class
 <span class="font-mono font-medium">Ví dụ XPath</span>
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>input<span class="dk-op">[</span><span class="dk-num">@name</span><span class="dk-op">=</span><span class="tok-str">'username'</span><span class="dk-op">]</span>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// Ô tên đăng nhập</span>
+<span class="dk-op">//</span>input<span class="dk-op">[</span><span class="dk-num">@name</span><span class="dk-op">=</span><span class="tok-str">'username'</span><span class="dk-op">]</span>
+
+<span class="tok-com">// 0 kết quả: sai chữ hoa</span>
+<span class="dk-op">//</span>input<span class="dk-op">[</span><span class="dk-num">@name</span><span class="dk-op">=</span><span class="tok-str">'UserName'</span><span class="dk-op">]</span>
+
+<span class="tok-com">// Thẻ ul, tìm mà không ghi tên thẻ</span>
 <span class="dk-op">//</span><span class="dk-op">*</span><span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'menu'</span><span class="dk-op">]</span></code></pre>
 </div>
 </section>
 <section id="xp-hasattr" class="scroll-mt-20 space-y-4">
 <h3 class="text-xl font-bold text-white">3.3 Chỉ cần có thuộc tính</h3>
-<p>Ghi <code class="inline-code">@attribute</code> mà không kèm giá trị: lấy mọi element có khai báo thuộc tính đó.</p>
+<p>Đôi khi chỉ cần biết element <strong class="text-white">có khai báo</strong> một thuộc tính hay không, còn giá trị là gì cũng được.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li><code class="inline-code">[@id]</code> không có dấu <code class="inline-code">=</code>: lấy mọi thẻ có thuộc tính <code class="inline-code">id</code>, kể cả <code class="inline-code">id=""</code> rỗng.</li><li><code class="inline-code">[not(@id)]</code> là ngược lại: lấy thẻ không có <code class="inline-code">id</code>.</li><li>Hay dùng để phân biệt link thật (có <code class="inline-code">href</code>) với thẻ <code class="inline-code">a</code> chỉ dùng làm mốc trên trang.</li></ul>
+<p>Ví dụ có hai ô nhập và hai thẻ <code class="inline-code">a</code>:</p>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Cú pháp</span>
@@ -846,13 +914,21 @@ ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:not</span>(<span class
 <span class="font-mono font-medium">Ví dụ XPath</span>
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>input<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">]</span>        <span class="tok-com">// mọi input có id</span>
-<span class="dk-op">//</span>a<span class="dk-op">[</span><span class="dk-num">@href</span><span class="dk-op">]</span>          <span class="tok-com">// mọi đường link có href</span></code></pre>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// 1 kết quả: ô có id</span>
+<span class="dk-op">//</span>input<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">]</span>
+
+<span class="tok-com">// 1 kết quả: ô không có id</span>
+<span class="dk-op">//</span>input<span class="dk-op">[</span><span class="dk-fn">not</span>(<span class="dk-num">@id</span>)<span class="dk-op">]</span>
+
+<span class="tok-com">// Link "Quên mật khẩu?", bỏ qua thẻ a không có href</span>
+<span class="dk-op">//</span>a<span class="dk-op">[</span><span class="dk-num">@href</span><span class="dk-op">]</span></code></pre>
 </div>
 </section>
 <section id="xp-anyattr" class="scroll-mt-20 space-y-4">
 <h3 class="text-xl font-bold text-white">3.4 Thuộc tính bất kỳ: <code class="inline-code">@*</code></h3>
-<p><code class="inline-code">@*</code> thay cho tên thuộc tính bất kỳ. Dùng khi biết giá trị nhưng không quan tâm nó nằm ở thuộc tính nào.</p>
+<p><code class="inline-code">@*</code> nghĩa là "<strong class="text-white">thuộc tính nào cũng được</strong>". Dùng khi bạn biết giá trị nhưng không chắc nó nằm ở <code class="inline-code">id</code>, <code class="inline-code">name</code>, <code class="inline-code">class</code> hay thuộc tính khác.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li><code class="inline-code">[@*='email']</code>: có <strong class="text-white">ít nhất một</strong> thuộc tính mang đúng giá trị <code class="inline-code">email</code>.</li><li><code class="inline-code">[@*]</code>: có ít nhất một thuộc tính bất kỳ.</li><li><code class="inline-code">[not(@*)]</code>: thẻ trơn, không có thuộc tính nào.</li><li>Cách tìm này dễ lấy nhầm, chỉ nên dùng khi không còn cách rõ ràng hơn.</li></ul>
+<p>Ví dụ:</p>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Cú pháp</span>
@@ -878,14 +954,21 @@ ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:not</span>(<span class
 <span class="font-mono font-medium">Ví dụ XPath</span>
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span><span class="dk-op">*</span><span class="dk-op">[</span><span class="dk-op">@</span><span class="dk-op">*=</span><span class="tok-str">'email'</span><span class="dk-op">]</span>      <span class="tok-com">// thẻ có thuộc tính bất kỳ bằng email</span>
-<span class="dk-op">//</span>div<span class="dk-op">[</span><span class="dk-op">@</span><span class="dk-op">*</span><span class="dk-op">]</span>            <span class="tok-com">// div có ít nhất một thuộc tính</span>
-<span class="dk-op">//</span>span<span class="dk-op">[</span><span class="dk-fn">not</span>(<span class="dk-op">@</span><span class="dk-op">*</span>)<span class="dk-op">]</span>      <span class="tok-com">// span không có thuộc tính nào</span></code></pre>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// Ô nhập, vì type="email"</span>
+<span class="dk-op">//</span><span class="dk-op">*</span><span class="dk-op">[</span><span class="dk-num">@*</span><span class="dk-op">=</span><span class="tok-str">'email'</span><span class="dk-op">]</span>
+
+<span class="tok-com">// 1 kết quả: div có class</span>
+<span class="dk-op">//</span>div<span class="dk-op">[</span><span class="dk-num">@*</span><span class="dk-op">]</span>
+
+<span class="tok-com">// 1 kết quả: span không có thuộc tính</span>
+<span class="dk-op">//</span>span<span class="dk-op">[</span><span class="dk-fn">not</span>(<span class="dk-num">@*</span>)<span class="dk-op">]</span></code></pre>
 </div>
 </section>
 <section id="xp-logic" class="scroll-mt-20 space-y-4">
 <h3 class="text-xl font-bold text-white">3.5 Nhiều điều kiện: <code class="inline-code">and</code>, <code class="inline-code">or</code>, <code class="inline-code">not()</code></h3>
-<p><code class="inline-code">and</code> yêu cầu đúng cả hai, <code class="inline-code">or</code> chỉ cần một, <code class="inline-code">not()</code> phủ định.</p>
+<p>Khi một điều kiện chưa đủ để chỉ đúng element, ta ghép nhiều điều kiện trong <code class="inline-code">[ ]</code>.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li><code class="inline-code">A and B</code>: phải đúng <strong class="text-white">cả hai</strong>. Viết <code class="inline-code">[A][B]</code> cũng cho kết quả giống vậy.</li><li><code class="inline-code">A or B</code>: chỉ cần đúng <strong class="text-white">một trong hai</strong>.</li><li><code class="inline-code">not(A)</code>: <strong class="text-white">phủ định</strong>, lấy những element không thỏa A. Element không có thuộc tính đó cũng được tính là không thỏa.</li><li><code class="inline-code">and</code>, <code class="inline-code">or</code>, <code class="inline-code">not</code> phải viết thường.</li></ul>
+<p>Ví dụ form hai ô nhập và một menu:</p>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Cú pháp</span>
@@ -916,14 +999,24 @@ ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:not</span>(<span class
 <span class="font-mono font-medium">Ví dụ XPath</span>
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>input<span class="dk-op">[</span><span class="dk-num">@type</span><span class="dk-op">=</span><span class="tok-str">'email'</span> <span class="dk-kw">and</span> <span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'email'</span><span class="dk-op">]</span>
-<span class="dk-op">//</span>input<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'email'</span> <span class="dk-kw">or</span> <span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'pass'</span><span class="dk-op">]</span>      <span class="tok-com">// 2 ô nhập</span>
-<span class="dk-op">//</span>li<span class="dk-op">[</span><span class="dk-fn">not</span>(<span class="dk-num">@class</span><span class="dk-op">=</span><span class="tok-str">'active'</span>)<span class="dk-op">]</span>              <span class="tok-com">// Trang chủ, Liên hệ</span></code></pre>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// Ô email: đúng cả type lẫn id</span>
+<span class="dk-op">//</span>input<span class="dk-op">[</span><span class="dk-num">@type</span><span class="dk-op">=</span><span class="tok-str">'email'</span> and <span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'email'</span><span class="dk-op">]</span>
+
+<span class="tok-com">// 0 kết quả: không ô nào đúng cả hai</span>
+<span class="dk-op">//</span>input<span class="dk-op">[</span><span class="dk-num">@type</span><span class="dk-op">=</span><span class="tok-str">'email'</span> and <span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'pass'</span><span class="dk-op">]</span>
+
+<span class="tok-com">// Cả hai ô nhập</span>
+<span class="dk-op">//</span>input<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'email'</span> or <span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'pass'</span><span class="dk-op">]</span>
+
+<span class="tok-com">// 2 mục: Trang chủ, Liên hệ (li không có class vẫn được lấy)</span>
+<span class="dk-op">//</span>li<span class="dk-op">[</span><span class="dk-fn">not</span>(<span class="dk-num">@class</span><span class="dk-op">=</span><span class="tok-str">'active'</span>)<span class="dk-op">]</span></code></pre>
 </div>
 </section>
 <section id="xp-text" class="scroll-mt-20 space-y-4">
 <h3 class="text-xl font-bold text-white">3.6 Theo chữ: <code class="inline-code">text()</code></h3>
-<p>So khớp chính xác chữ nằm trực tiếp trong thẻ, kể cả khoảng trắng thừa.</p>
+<p><code class="inline-code">text()</code> là <strong class="text-white">chữ viết trực tiếp giữa thẻ mở và thẻ đóng</strong>, không phải thuộc tính. Dùng cho link, nút, tiêu đề không có <code class="inline-code">id</code> hay <code class="inline-code">name</code>.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li>So sánh bằng <code class="inline-code">=</code> đòi <strong class="text-white">giống hệt</strong>: đúng dấu, đúng hoa thường, đúng cả khoảng trắng.</li><li>Chỉ đọc chữ nằm trực tiếp trong thẻ, không đọc chữ trong thẻ con (xem 3.8).</li><li>Chữ có khoảng trắng thừa thì dùng <code class="inline-code">normalize-space()</code> (xem 3.10).</li></ul>
+<p>Ví dụ:</p>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Cú pháp</span>
@@ -944,13 +1037,24 @@ ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:not</span>(<span class
 <span class="font-mono font-medium">Ví dụ XPath</span>
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>a<span class="dk-op">[</span><span class="dk-fn">text</span>()<span class="dk-op">=</span><span class="tok-str">'Sản phẩm'</span><span class="dk-op">]</span>
-<span class="dk-op">//</span>h2<span class="dk-op">[</span><span class="dk-fn">text</span>()<span class="dk-op">=</span><span class="tok-str">'Đăng nhập'</span><span class="dk-op">]</span></code></pre>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// Link "Sản phẩm"</span>
+<span class="dk-op">//</span>a<span class="dk-op">[</span><span class="dk-fn">text</span>()<span class="dk-op">=</span><span class="tok-str">'Sản phẩm'</span><span class="dk-op">]</span>
+
+<span class="tok-com">// Tiêu đề "Đăng nhập"</span>
+<span class="dk-op">//</span>h2<span class="dk-op">[</span><span class="dk-fn">text</span>()<span class="dk-op">=</span><span class="tok-str">'Đăng nhập'</span><span class="dk-op">]</span>
+
+<span class="tok-com">// 0 kết quả: thiếu chữ, không giống hệt</span>
+<span class="dk-op">//</span>a<span class="dk-op">[</span><span class="dk-fn">text</span>()<span class="dk-op">=</span><span class="tok-str">'Sản'</span><span class="dk-op">]</span>
+
+<span class="tok-com">// 0 kết quả: sai chữ hoa</span>
+<span class="dk-op">//</span>a<span class="dk-op">[</span><span class="dk-fn">text</span>()<span class="dk-op">=</span><span class="tok-str">'sản phẩm'</span><span class="dk-op">]</span></code></pre>
 </div>
 </section>
 <section id="xp-contains" class="scroll-mt-20 space-y-4">
 <h3 class="text-xl font-bold text-white">3.7 Chứa một phần: <code class="inline-code">contains()</code></h3>
-<p>Khớp khi thuộc tính hoặc chữ có chứa chuỗi đưa vào.</p>
+<p><code class="inline-code">contains(a, b)</code> trả lời câu hỏi "<strong class="text-white">trong a có đoạn b không?</strong>". Dùng khi giá trị dài hoặc có phần thay đổi, chỉ một đoạn là cố định.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li>Đối số thứ nhất là nơi tìm (<code class="inline-code">@class</code>, <code class="inline-code">text()</code>), đối số thứ hai là đoạn chữ cần có.</li><li>Phân biệt chữ hoa và chữ thường.</li><li>Cẩn thận: <code class="inline-code">contains(@class,'btn')</code> khớp cả <code class="inline-code">btn-primary</code> và <code class="inline-code">submit-btn</code>, vì nó so <strong class="text-white">chuỗi ký tự</strong> chứ không so từng class.</li><li><code class="inline-code">contains(text(), ...)</code> chỉ xét <strong class="text-white">đoạn chữ đầu tiên</strong> nằm trực tiếp trong thẻ.</li></ul>
+<p>Ví dụ:</p>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Cú pháp</span>
@@ -965,20 +1069,30 @@ ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:not</span>(<span class
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
 <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> class=<span class="tok-str">"input-text required"</span><span class="tok-kw">&gt;</span>
-<span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/forgot-password"</span><span class="tok-kw">&gt;</span>Quên mật khẩu?<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span></code></pre>
+<span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/forgot-password"</span><span class="tok-kw">&gt;</span>Quên mật khẩu?<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;button</span> class=<span class="tok-str">"btn"</span><span class="tok-kw">&gt;</span>Hủy<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;button</span> class=<span class="tok-str">"btn-primary"</span><span class="tok-kw">&gt;</span>Gửi<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span></code></pre>
 </div>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Ví dụ XPath</span>
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>input<span class="dk-op">[</span><span class="dk-fn">contains</span>(<span class="dk-num">@class</span>,<span class="tok-str">'required'</span>)<span class="dk-op">]</span>
-<span class="dk-op">//</span>a<span class="dk-op">[</span><span class="dk-fn">contains</span>(<span class="dk-fn">text</span>(),<span class="tok-str">'Quên'</span>)<span class="dk-op">]</span></code></pre>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// Ô email: class có đoạn "required"</span>
+<span class="dk-op">//</span>input<span class="dk-op">[</span><span class="dk-fn">contains</span>(<span class="dk-num">@class</span>,<span class="tok-str">'required'</span>)<span class="dk-op">]</span>
+
+<span class="tok-com">// Link "Quên mật khẩu?"</span>
+<span class="dk-op">//</span>a<span class="dk-op">[</span><span class="dk-fn">contains</span>(<span class="dk-fn">text</span>(),<span class="tok-str">'Quên'</span>)<span class="dk-op">]</span>
+
+<span class="tok-com">// 2 nút: "btn" cũng nằm trong "btn-primary"</span>
+<span class="dk-op">//</span>button<span class="dk-op">[</span><span class="dk-fn">contains</span>(<span class="dk-num">@class</span>,<span class="tok-str">'btn'</span>)<span class="dk-op">]</span></code></pre>
 </div>
 </section>
 <section id="xp-string" class="scroll-mt-20 space-y-4">
 <h3 class="text-xl font-bold text-white">3.8 Chữ nằm cả trong thẻ con: <code class="inline-code">string()</code> và <code class="inline-code">.</code></h3>
-<p><code class="inline-code">text()</code> chỉ đọc chữ nằm trực tiếp trong thẻ. <code class="inline-code">string()</code> hoặc dấu <code class="inline-code">.</code> đọc toàn bộ chữ của thẻ và các thẻ con bên trong.</p>
+<p>Chữ nhìn thấy trên màn hình có thể bị <strong class="text-white">chia ra nhiều thẻ</strong>. Ví dụ <code class="inline-code">&lt;a&gt;&lt;b&gt;Ứng dụng&lt;/b&gt; AI&lt;/a&gt;</code>: chữ "Ứng dụng" thuộc thẻ <code class="inline-code">b</code>, chỉ có " AI" thuộc trực tiếp thẻ <code class="inline-code">a</code>.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li><code class="inline-code">text()</code> chỉ thấy phần chữ trực tiếp, ở đây là " AI".</li><li><code class="inline-code">.</code> (hoặc <code class="inline-code">string()</code>) gom <strong class="text-white">toàn bộ chữ</strong> của thẻ và mọi thẻ con: "Ứng dụng AI".</li><li>Nhớ ghi tên thẻ. <code class="inline-code">//*[contains(.,'AI')]</code> sẽ khớp cả mọi thẻ cha bên ngoài.</li></ul>
+<p>Ví dụ:</p>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Cú pháp</span>
@@ -999,13 +1113,21 @@ ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:not</span>(<span class
 <span class="font-mono font-medium">Ví dụ XPath</span>
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>a<span class="dk-op">[</span><span class="dk-fn">contains</span>(<span class="dk-fn">string</span>(),<span class="tok-str">'Ứng dụng AI'</span>)<span class="dk-op">]</span>
-<span class="dk-op">//</span>a<span class="dk-op">[</span><span class="dk-fn">contains</span>(<span class="dk-op">.</span>,<span class="tok-str">'Ứng dụng AI'</span>)<span class="dk-op">]</span></code></pre>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// 0 kết quả: text() không thấy chữ trong thẻ b</span>
+<span class="dk-op">//</span>a<span class="dk-op">[</span><span class="dk-fn">contains</span>(<span class="dk-fn">text</span>(),<span class="tok-str">'Ứng dụng'</span>)<span class="dk-op">]</span>
+
+<span class="tok-com">// 1 kết quả</span>
+<span class="dk-op">//</span>a<span class="dk-op">[</span><span class="dk-fn">contains</span>(.,<span class="tok-str">'Ứng dụng AI'</span>)<span class="dk-op">]</span>
+
+<span class="tok-com">// 1 kết quả, cách viết khác của dòng trên</span>
+<span class="dk-op">//</span>a<span class="dk-op">[</span><span class="dk-fn">contains</span>(<span class="dk-fn">string</span>(),<span class="tok-str">'Ứng dụng AI'</span>)<span class="dk-op">]</span></code></pre>
 </div>
 </section>
 <section id="xp-starts" class="scroll-mt-20 space-y-4">
 <h3 class="text-xl font-bold text-white">3.9 Bắt đầu bằng: <code class="inline-code">starts-with()</code></h3>
-<p>Khớp khi giá trị bắt đầu bằng chuỗi đưa vào. Hợp với <code class="inline-code">id</code> sinh động kiểu <code class="inline-code">user_1234</code>.</p>
+<p><code class="inline-code">starts-with(a, b)</code> đúng khi a <strong class="text-white">bắt đầu</strong> bằng b. Hợp với giá trị có đầu cố định, đuôi thay đổi, như <code class="inline-code">id="user_1234"</code> mỗi lần tải lại một số khác.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li>Khác <code class="inline-code">contains()</code>: đoạn chữ phải nằm ở <strong class="text-white">đầu</strong>, nằm ở giữa thì không tính.</li><li>Dùng được với thuộc tính lẫn <code class="inline-code">text()</code>.</li><li>XPath mà trình duyệt hỗ trợ không có <code class="inline-code">ends-with()</code>. Muốn khớp đuôi thì dùng CSS <code class="inline-code">[href$='...']</code>.</li></ul>
+<p>Ví dụ:</p>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Cú pháp</span>
@@ -1028,13 +1150,21 @@ ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:not</span>(<span class
 <span class="font-mono font-medium">Ví dụ XPath</span>
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>a<span class="dk-op">[</span><span class="dk-fn">starts-with</span>(<span class="dk-num">@href</span>,<span class="tok-str">'/forgot'</span>)<span class="dk-op">]</span>
-<span class="dk-op">//</span>input<span class="dk-op">[</span><span class="dk-fn">starts-with</span>(<span class="dk-num">@placeholder</span>,<span class="tok-str">'Nhập'</span>)<span class="dk-op">]</span>   <span class="tok-com">// 2 ô nhập</span></code></pre>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// Link có href bắt đầu bằng /forgot</span>
+<span class="dk-op">//</span>a<span class="dk-op">[</span><span class="dk-fn">starts-with</span>(<span class="dk-num">@href</span>,<span class="tok-str">'/forgot'</span>)<span class="dk-op">]</span>
+
+<span class="tok-com">// 0 kết quả: "password" nằm ở cuối, không ở đầu</span>
+<span class="dk-op">//</span>a<span class="dk-op">[</span><span class="dk-fn">starts-with</span>(<span class="dk-num">@href</span>,<span class="tok-str">'password'</span>)<span class="dk-op">]</span>
+
+<span class="tok-com">// 2 ô nhập có gợi ý bắt đầu bằng "Nhập"</span>
+<span class="dk-op">//</span>input<span class="dk-op">[</span><span class="dk-fn">starts-with</span>(<span class="dk-num">@placeholder</span>,<span class="tok-str">'Nhập'</span>)<span class="dk-op">]</span></code></pre>
 </div>
 </section>
 <section id="xp-normalize" class="scroll-mt-20 space-y-4">
 <h3 class="text-xl font-bold text-white">3.10 Bỏ khoảng trắng thừa: <code class="inline-code">normalize-space()</code></h3>
-<p>Cắt khoảng trắng đầu, cuối và gộp khoảng trắng liên tiếp trước khi so sánh.</p>
+<p>Trong HTML, chữ hay bị thừa dấu cách hoặc xuống dòng mà mắt thường không thấy trên màn hình. So sánh <code class="inline-code">text()=</code> sẽ trượt vì những khoảng trắng đó.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li><code class="inline-code">normalize-space()</code> <strong class="text-white">cắt</strong> khoảng trắng ở đầu và cuối.</li><li>Nhiều khoảng trắng hoặc xuống dòng ở giữa được <strong class="text-white">gộp thành một</strong> dấu cách.</li><li>Để trống trong ngoặc nghĩa là áp dụng cho toàn bộ chữ của thẻ đang xét.</li></ul>
+<p>Ví dụ nút có khoảng trắng thừa:</p>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Cú pháp</span>
@@ -1054,12 +1184,18 @@ ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:not</span>(<span class
 <span class="font-mono font-medium">Ví dụ XPath</span>
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>button<span class="dk-op">[</span><span class="dk-fn">normalize-space</span>()<span class="dk-op">=</span><span class="tok-str">'Đăng nhập'</span><span class="dk-op">]</span></code></pre>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// 0 kết quả: chữ thật có khoảng trắng hai đầu</span>
+<span class="dk-op">//</span>button<span class="dk-op">[</span><span class="dk-fn">text</span>()<span class="dk-op">=</span><span class="tok-str">'Đăng nhập'</span><span class="dk-op">]</span>
+
+<span class="tok-com">// 1 kết quả</span>
+<span class="dk-op">//</span>button<span class="dk-op">[</span><span class="dk-fn">normalize-space</span>()<span class="dk-op">=</span><span class="tok-str">'Đăng nhập'</span><span class="dk-op">]</span></code></pre>
 </div>
 </section>
 <section id="xp-concat" class="scroll-mt-20 space-y-4">
 <h3 class="text-xl font-bold text-white">3.11 Chữ có cả nháy đơn và nháy kép: <code class="inline-code">concat()</code></h3>
-<p><code class="inline-code">concat()</code> nối nhiều chuỗi lại. Mỗi đoạn được bọc bằng loại nháy không xuất hiện bên trong nó.</p>
+<p>Trong XPath, chuỗi được bọc bằng nháy đơn <code class="inline-code">'</code> hoặc nháy kép <code class="inline-code">"</code>, và <strong class="text-white">không có cách thoát ký tự</strong>. Khi chữ cần tìm chứa cả hai loại nháy thì không bọc một lần được.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li>Cách làm: <strong class="text-white">cắt chữ thành nhiều đoạn</strong>, mỗi đoạn bọc bằng loại nháy mà nó không chứa.</li><li><code class="inline-code">concat()</code> nối các đoạn lại thành chuỗi ban đầu, cần ít nhất hai đoạn.</li><li>Ở ví dụ dưới: đoạn đầu có nháy kép nên bọc nháy đơn, đoạn sau có nháy đơn nên bọc nháy kép.</li></ul>
+<p>Ví dụ:</p>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Cú pháp</span>
@@ -1072,19 +1208,26 @@ ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:not</span>(<span class
 <span class="font-mono font-medium">HTML minh họa</span>
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;span</span><span class="tok-kw">&gt;</span>Hello <span class="tok-str">"World"</span> what's up<span class="tok-kw">&lt;/span</span><span class="tok-kw">&gt;</span></code></pre>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;span</span><span class="tok-kw">&gt;</span>Hello <span class="tok-str">"World"</span> what's up<span class="tok-kw">&lt;/span</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;p</span><span class="tok-kw">&gt;</span>what's up<span class="tok-kw">&lt;/p</span><span class="tok-kw">&gt;</span></code></pre>
 </div>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Ví dụ XPath</span>
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>span<span class="dk-op">[</span><span class="dk-fn">text</span>()<span class="dk-op">=</span><span class="dk-fn">concat</span>(<span class="tok-str">'Hello "World"'</span>, <span class="tok-str">" what's up"</span>)<span class="dk-op">]</span></code></pre>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// 1 kết quả</span>
+<span class="dk-op">//</span>span<span class="dk-op">[</span><span class="dk-fn">text</span>()<span class="dk-op">=</span><span class="dk-fn">concat</span>(<span class="tok-str">'Hello "World"'</span>, <span class="tok-str">" what's up"</span>)<span class="dk-op">]</span>
+
+<span class="tok-com">// Chữ chỉ có nháy đơn thì không cần concat, bọc nháy kép là đủ</span>
+<span class="dk-op">//</span>p<span class="dk-op">[</span><span class="dk-fn">text</span>()<span class="dk-op">=</span><span class="tok-str">"what's up"</span><span class="dk-op">]</span></code></pre>
 </div>
 </section>
 <section id="xp-index" class="scroll-mt-20 space-y-4">
 <h3 class="text-xl font-bold text-white">3.12 Theo vị trí: <code class="inline-code">[n]</code>, <code class="inline-code">last()</code></h3>
-<p>Chỉ số bắt đầu từ 1, tính trong cùng một cha. Bọc cả XPath trong <code class="inline-code">( )</code> để đánh số trên toàn bộ kết quả.</p>
+<p>Khi nhiều element giống nhau, có thể chọn theo <strong class="text-white">số thứ tự</strong> trong <code class="inline-code">[ ]</code>. Số đếm bắt đầu từ <strong class="text-white">1</strong>, không phải 0.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li><code class="inline-code">li[2]</code>: thẻ li thứ 2 <strong class="text-white">trong cùng một cha</strong>.</li><li><code class="inline-code">last()</code>: element cuối cùng, không cần biết có bao nhiêu cái.</li><li><code class="inline-code">//input[1]</code> lấy input đầu tiên <strong class="text-white">của mỗi cha</strong>, nên có thể ra nhiều kết quả.</li><li><code class="inline-code">(//input)[1]</code> gom hết input lại rồi mới đếm, nên chỉ ra đúng một.</li></ul>
+<p>Ví dụ có hai form, mỗi form một ô nhập:</p>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Cú pháp</span>
@@ -1107,6 +1250,8 @@ ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:not</span>(<span class
 
 <span class="tok-kw">&lt;form</span><span class="tok-kw">&gt;</span>
   <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> id=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/form</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;form</span><span class="tok-kw">&gt;</span>
   <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"password"</span> id=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span>
 <span class="tok-kw">&lt;/form</span><span class="tok-kw">&gt;</span></code></pre>
 </div>
@@ -1115,14 +1260,24 @@ ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:not</span>(<span class
 <span class="font-mono font-medium">Ví dụ XPath</span>
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>ul<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'menu'</span><span class="dk-op">]</span><span class="dk-op">/</span>li<span class="dk-op">[</span><span class="dk-num">2</span><span class="dk-op">]</span>           <span class="tok-com">// Sản phẩm</span>
-<span class="dk-op">//</span>ul<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'menu'</span><span class="dk-op">]</span><span class="dk-op">/</span>li<span class="dk-op">[</span><span class="dk-fn">last</span>()<span class="dk-op">]</span>      <span class="tok-com">// Liên hệ</span>
-(<span class="dk-op">//</span>input)<span class="dk-op">[</span><span class="dk-num">2</span><span class="dk-op">]</span>                     <span class="tok-com">// ô mật khẩu</span></code></pre>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// Mục "Sản phẩm"</span>
+<span class="dk-op">//</span>ul<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'menu'</span><span class="dk-op">]</span><span class="dk-op">/</span>li<span class="dk-op">[</span>2<span class="dk-op">]</span>
+
+<span class="tok-com">// Mục "Liên hệ"</span>
+<span class="dk-op">//</span>ul<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'menu'</span><span class="dk-op">]</span><span class="dk-op">/</span>li<span class="dk-op">[</span><span class="dk-fn">last</span>()<span class="dk-op">]</span>
+
+<span class="tok-com">// 2 kết quả: ô đầu tiên của mỗi form</span>
+<span class="dk-op">//</span>form<span class="dk-op">/</span>input<span class="dk-op">[</span>1<span class="dk-op">]</span>
+
+<span class="tok-com">// 1 kết quả: ô thứ 2 của cả trang (pass)</span>
+(<span class="dk-op">//</span>input)<span class="dk-op">[</span>2<span class="dk-op">]</span></code></pre>
 </div>
 </section>
 <section id="xp-position" class="scroll-mt-20 space-y-4">
 <h3 class="text-xl font-bold text-white">3.13 Lọc theo vị trí: <code class="inline-code">position()</code>, <code class="inline-code">last()-1</code></h3>
-<p><code class="inline-code">position()</code> cho phép so sánh vị trí để lấy một khoảng element. <code class="inline-code">last()-1</code> là element kế cuối.</p>
+<p><code class="inline-code">position()</code> là <strong class="text-white">số thứ tự</strong> của element đang xét. Nhờ so sánh được (<code class="inline-code">&lt;</code>, <code class="inline-code">&gt;</code>, <code class="inline-code">&lt;=</code>) nên lấy được cả một khoảng, không chỉ một cái.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li><code class="inline-code">[position()&lt;=2]</code>: các element từ đầu đến vị trí 2.</li><li><code class="inline-code">[position()&gt;1]</code>: tất cả trừ cái đầu, hay dùng để bỏ hàng tiêu đề của bảng.</li><li><code class="inline-code">[last()-1]</code>: cái kế cuối. <code class="inline-code">last()</code> là số thứ tự của cái cuối, trừ đi 1.</li></ul>
+<p>Ví dụ menu ba mục:</p>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Cú pháp</span>
@@ -1148,14 +1303,21 @@ ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:not</span>(<span class
 <span class="font-mono font-medium">Ví dụ XPath</span>
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>ul<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'menu'</span><span class="dk-op">]</span><span class="dk-op">/</span>li<span class="dk-op">[</span><span class="dk-fn">position</span>()&lt;<span class="dk-op">=</span><span class="dk-num">2</span><span class="dk-op">]</span>   <span class="tok-com">// hai mục đầu</span>
-<span class="dk-op">//</span>ul<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'menu'</span><span class="dk-op">]</span><span class="dk-op">/</span>li<span class="dk-op">[</span><span class="dk-fn">position</span>()<span class="dk-op">&gt;</span><span class="dk-num">1</span><span class="dk-op">]</span>    <span class="tok-com">// bỏ mục đầu</span>
-<span class="dk-op">//</span>ul<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'menu'</span><span class="dk-op">]</span><span class="dk-op">/</span>li<span class="dk-op">[</span><span class="dk-fn">last</span>()-<span class="dk-num">1</span><span class="dk-op">]</span>        <span class="tok-com">// mục kế cuối</span></code></pre>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// 2 kết quả: Trang chủ, Sản phẩm</span>
+<span class="dk-op">//</span>ul<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'menu'</span><span class="dk-op">]</span><span class="dk-op">/</span>li<span class="dk-op">[</span><span class="dk-fn">position</span>()<span class="dk-op">&lt;=</span>2<span class="dk-op">]</span>
+
+<span class="tok-com">// 2 kết quả: Sản phẩm, Liên hệ</span>
+<span class="dk-op">//</span>ul<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'menu'</span><span class="dk-op">]</span><span class="dk-op">/</span>li<span class="dk-op">[</span><span class="dk-fn">position</span>()<span class="dk-op">&gt;</span>1<span class="dk-op">]</span>
+
+<span class="tok-com">// 1 kết quả: Sản phẩm</span>
+<span class="dk-op">//</span>ul<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'menu'</span><span class="dk-op">]</span><span class="dk-op">/</span>li<span class="dk-op">[</span><span class="dk-fn">last</span>()-1<span class="dk-op">]</span></code></pre>
 </div>
 </section>
 <section id="xp-parent" class="scroll-mt-20 space-y-4">
 <h3 class="text-xl font-bold text-white">3.14 Đi lên: <code class="inline-code">parent</code>, <code class="inline-code">ancestor</code></h3>
-<p><code class="inline-code">parent::</code> là cha trực tiếp (viết tắt <code class="inline-code">/..</code>). <code class="inline-code">ancestor::</code> là mọi cấp phía trên: cha, ông, cụ.</p>
+<p>CSS chỉ đi xuống, còn XPath <strong class="text-white">đi ngược lên</strong> được. Dùng khi element dễ nhận ra (ví dụ có chữ) nằm bên trong element bạn thật sự cần.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li>Cách viết là <code class="inline-code">mốc/trục::tên-thẻ</code>. "Trục" là hướng đi tính từ mốc.</li><li><code class="inline-code">parent::</code>: chỉ lên <strong class="text-white">một cấp</strong>, là thẻ bọc trực tiếp. Viết tắt là <code class="inline-code">/..</code>.</li><li><code class="inline-code">ancestor::</code>: lên <strong class="text-white">mọi cấp</strong> phía trên: cha, ông, cụ.</li></ul>
+<p>Ví dụ lấy link "Trang chủ" làm mốc:</p>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Cú pháp</span>
@@ -1180,13 +1342,21 @@ ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:not</span>(<span class
 <span class="font-mono font-medium">Ví dụ XPath</span>
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>a<span class="dk-op">[</span><span class="dk-fn">text</span>()<span class="dk-op">=</span><span class="tok-str">'Trang chủ'</span><span class="dk-op">]</span><span class="dk-op">/</span><span class="dk-kw">parent::</span>li
-<span class="dk-op">//</span>a<span class="dk-op">[</span><span class="dk-fn">text</span>()<span class="dk-op">=</span><span class="tok-str">'Trang chủ'</span><span class="dk-op">]</span><span class="dk-op">/</span><span class="dk-kw">ancestor::</span>ul</code></pre>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// Thẻ li bọc ngoài link</span>
+<span class="dk-op">//</span>a<span class="dk-op">[</span><span class="dk-fn">text</span>()<span class="dk-op">=</span><span class="tok-str">'Trang chủ'</span><span class="dk-op">]</span><span class="dk-op">/</span>parent<span class="dk-op">::</span>li
+
+<span class="tok-com">// 0 kết quả: cha trực tiếp là li, không phải ul</span>
+<span class="dk-op">//</span>a<span class="dk-op">[</span><span class="dk-fn">text</span>()<span class="dk-op">=</span><span class="tok-str">'Trang chủ'</span><span class="dk-op">]</span><span class="dk-op">/</span>parent<span class="dk-op">::</span>ul
+
+<span class="tok-com">// 1 kết quả: ul là "ông" của link</span>
+<span class="dk-op">//</span>a<span class="dk-op">[</span><span class="dk-fn">text</span>()<span class="dk-op">=</span><span class="tok-str">'Trang chủ'</span><span class="dk-op">]</span><span class="dk-op">/</span>ancestor<span class="dk-op">::</span>ul</code></pre>
 </div>
 </section>
 <section id="xp-down" class="scroll-mt-20 space-y-4">
 <h3 class="text-xl font-bold text-white">3.15 Đi xuống: <code class="inline-code">child</code>, <code class="inline-code">descendant</code></h3>
-<p><code class="inline-code">child::</code> là con trực tiếp (giống <code class="inline-code">/</code>). <code class="inline-code">descendant::</code> là con cháu mọi cấp (giống <code class="inline-code">//</code>).</p>
+<p>Đây là hướng <strong class="text-white">đi xuống</strong> từ mốc, viết theo dạng trục. Hai trục này trùng với <code class="inline-code">/</code> và <code class="inline-code">//</code> đã học ở 3.1.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li><code class="inline-code">child::li</code> giống <code class="inline-code">/li</code>: chỉ thẻ li nằm <strong class="text-white">ngay bên trong</strong> mốc.</li><li><code class="inline-code">descendant::a</code> giống <code class="inline-code">//a</code>: thẻ a ở <strong class="text-white">mọi độ sâu</strong> bên trong mốc.</li><li>Thực tế thường viết <code class="inline-code">/</code> và <code class="inline-code">//</code> cho ngắn.</li></ul>
+<p>Ví dụ:</p>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Cú pháp</span>
@@ -1211,13 +1381,21 @@ ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:not</span>(<span class
 <span class="font-mono font-medium">Ví dụ XPath</span>
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>ul<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'menu'</span><span class="dk-op">]</span><span class="dk-op">/</span><span class="dk-kw">child::</span>li          <span class="tok-com">// 3 thẻ li</span>
-<span class="dk-op">//</span>ul<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'menu'</span><span class="dk-op">]</span><span class="dk-op">/</span><span class="dk-kw">descendant::</span>a      <span class="tok-com">// 3 link</span></code></pre>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// 3 kết quả: ba thẻ li</span>
+<span class="dk-op">//</span>ul<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'menu'</span><span class="dk-op">]</span><span class="dk-op">/</span>child<span class="dk-op">::</span>li
+
+<span class="tok-com">// 0 kết quả: a không nằm ngay trong ul</span>
+<span class="dk-op">//</span>ul<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'menu'</span><span class="dk-op">]</span><span class="dk-op">/</span>child<span class="dk-op">::</span>a
+
+<span class="tok-com">// 3 kết quả: ba link</span>
+<span class="dk-op">//</span>ul<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'menu'</span><span class="dk-op">]</span><span class="dk-op">/</span>descendant<span class="dk-op">::</span>a</code></pre>
 </div>
 </section>
 <section id="xp-scope" class="scroll-mt-20 space-y-4">
 <h3 class="text-xl font-bold text-white">3.16 Khoanh vùng theo cha: <code class="inline-code">//cha//con</code></h3>
-<p>Khi nhiều element giống hệt nhau, đi từ một thẻ cha phân biệt được rồi mới đi xuống element cần tìm.</p>
+<p>Trang hay có nhiều element <strong class="text-white">giống hệt nhau</strong>, ví dụ mỗi form có một nút submit. Tìm thẳng sẽ ra nhiều kết quả và <code class="inline-code">findElement</code> lấy nhầm cái đầu tiên.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li>Bước 1: tìm một <strong class="text-white">thẻ cha phân biệt được</strong>, thường là thẻ có <code class="inline-code">id</code>.</li><li>Bước 2: từ đó dùng <code class="inline-code">//</code> đi xuống element cần tìm. Việc tìm chỉ diễn ra bên trong thẻ cha.</li></ul>
+<p>Ví dụ có hai form:</p>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Cú pháp</span>
@@ -1242,13 +1420,21 @@ ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:not</span>(<span class
 <span class="font-mono font-medium">Ví dụ XPath</span>
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>button<span class="dk-op">[</span><span class="dk-num">@type</span><span class="dk-op">=</span><span class="tok-str">'submit'</span><span class="dk-op">]</span>                           <span class="tok-com">// 2 nút giống nhau</span>
-<span class="dk-op">//</span>form<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'login-form'</span><span class="dk-op">]</span><span class="dk-op">//</span>button<span class="dk-op">[</span><span class="dk-num">@type</span><span class="dk-op">=</span><span class="tok-str">'submit'</span><span class="dk-op">]</span>   <span class="tok-com">// chỉ nút Login</span></code></pre>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// 2 kết quả: chưa khoanh vùng</span>
+<span class="dk-op">//</span>button<span class="dk-op">[</span><span class="dk-num">@type</span><span class="dk-op">=</span><span class="tok-str">'submit'</span><span class="dk-op">]</span>
+
+<span class="tok-com">// 1 kết quả: nút Login</span>
+<span class="dk-op">//</span>form<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'login-form'</span><span class="dk-op">]</span><span class="dk-op">//</span>button<span class="dk-op">[</span><span class="dk-num">@type</span><span class="dk-op">=</span><span class="tok-str">'submit'</span><span class="dk-op">]</span>
+
+<span class="tok-com">// 1 kết quả: nút Subscribe</span>
+<span class="dk-op">//</span>form<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'newsletter-form'</span><span class="dk-op">]</span><span class="dk-op">//</span>button<span class="dk-op">[</span><span class="dk-num">@type</span><span class="dk-op">=</span><span class="tok-str">'submit'</span><span class="dk-op">]</span></code></pre>
 </div>
 </section>
 <section id="xp-sibling" class="scroll-mt-20 space-y-4">
 <h3 class="text-xl font-bold text-white">3.17 Anh em: <code class="inline-code">following-sibling</code>, <code class="inline-code">preceding-sibling</code></h3>
-<p>Element cùng cha, nằm sau (<code class="inline-code">following-sibling</code>) hoặc nằm trước (<code class="inline-code">preceding-sibling</code>) element mốc.</p>
+<p><strong class="text-white">Anh em</strong> là các thẻ có cùng một thẻ cha. Dùng khi element cần tìm khó nhận ra nhưng đứng cạnh một element dễ tìm, như ô nhập đứng sau nhãn.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li><code class="inline-code">following-sibling::</code>: anh em đứng <strong class="text-white">sau</strong> mốc.</li><li><code class="inline-code">preceding-sibling::</code>: anh em đứng <strong class="text-white">trước</strong> mốc, điều mà CSS không làm được.</li><li>Thêm <code class="inline-code">[1]</code> để lấy cái <strong class="text-white">gần mốc nhất</strong>, theo cả hai hướng.</li></ul>
+<p>Ví dụ:</p>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Cú pháp</span>
@@ -1276,13 +1462,21 @@ ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:not</span>(<span class
 <span class="font-mono font-medium">Ví dụ XPath</span>
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>label<span class="dk-op">[</span><span class="dk-num">@for</span><span class="dk-op">=</span><span class="tok-str">'email'</span><span class="dk-op">]</span><span class="dk-op">/</span><span class="dk-kw">following-sibling::</span>input<span class="dk-op">[</span><span class="dk-num">1</span><span class="dk-op">]</span>   <span class="tok-com">// ô email</span>
-<span class="dk-op">//</span>li<span class="dk-op">[</span><span class="dk-num">@class</span><span class="dk-op">=</span><span class="tok-str">'active'</span><span class="dk-op">]</span><span class="dk-op">/</span><span class="dk-kw">preceding-sibling::</span>li         <span class="tok-com">// Trang chủ</span></code></pre>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// Ô email đứng ngay sau nhãn</span>
+<span class="dk-op">//</span>label<span class="dk-op">[</span><span class="dk-num">@for</span><span class="dk-op">=</span><span class="tok-str">'email'</span><span class="dk-op">]</span><span class="dk-op">/</span>following-sibling<span class="dk-op">::</span>input<span class="dk-op">[</span>1<span class="dk-op">]</span>
+
+<span class="tok-com">// 1 kết quả: mục đứng trước mục đang chọn (Trang chủ)</span>
+<span class="dk-op">//</span>li<span class="dk-op">[</span><span class="dk-num">@class</span><span class="dk-op">=</span><span class="tok-str">'active'</span><span class="dk-op">]</span><span class="dk-op">/</span>preceding-sibling<span class="dk-op">::</span>li
+
+<span class="tok-com">// 1 kết quả: mục đứng sau mục đang chọn (Liên hệ)</span>
+<span class="dk-op">//</span>li<span class="dk-op">[</span><span class="dk-num">@class</span><span class="dk-op">=</span><span class="tok-str">'active'</span><span class="dk-op">]</span><span class="dk-op">/</span>following-sibling<span class="dk-op">::</span>li</code></pre>
 </div>
 </section>
 <section id="xp-following" class="scroll-mt-20 space-y-4">
 <h3 class="text-xl font-bold text-white">3.18 Trước, sau trong cả trang: <code class="inline-code">following</code>, <code class="inline-code">preceding</code></h3>
-<p>Lấy mọi element nằm sau hoặc trước mốc theo thứ tự trong tài liệu, không cần cùng cha.</p>
+<p>Hai trục này <strong class="text-white">không cần cùng cha</strong>. Cứ tưởng tượng đọc mã HTML từ trên xuống: element nào xuất hiện sau mốc, hoặc trước mốc, đều được xét.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li><code class="inline-code">following::</code>: mọi element bắt đầu <strong class="text-white">sau khi mốc đã đóng thẻ</strong>, nên không gồm con của mốc.</li><li><code class="inline-code">preceding::</code>: mọi element đã đóng thẻ <strong class="text-white">trước mốc</strong>, nên không gồm cha, ông của mốc.</li><li>Phạm vi rộng nên thường thêm <code class="inline-code">[1]</code> để lấy cái gần mốc nhất.</li></ul>
+<p>Ví dụ có một form rồi đến menu:</p>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Cú pháp</span>
@@ -1315,13 +1509,21 @@ ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:not</span>(<span class
 <span class="font-mono font-medium">Ví dụ XPath</span>
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>input<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'pass'</span><span class="dk-op">]</span><span class="dk-op">/</span><span class="dk-kw">following::</span>a<span class="dk-op">[</span><span class="dk-num">1</span><span class="dk-op">]</span>      <span class="tok-com">// Quên mật khẩu?</span>
-<span class="dk-op">//</span>ul<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'menu'</span><span class="dk-op">]</span><span class="dk-op">/</span><span class="dk-kw">preceding::</span>button<span class="dk-op">[</span><span class="dk-num">1</span><span class="dk-op">]</span>    <span class="tok-com">// nút Xóa</span></code></pre>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// Link "Quên mật khẩu?"</span>
+<span class="dk-op">//</span>input<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'pass'</span><span class="dk-op">]</span><span class="dk-op">/</span>following<span class="dk-op">::</span>a<span class="dk-op">[</span>1<span class="dk-op">]</span>
+
+<span class="tok-com">// 4 kết quả: link quên mật khẩu và ba link menu</span>
+<span class="dk-op">//</span>input<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'pass'</span><span class="dk-op">]</span><span class="dk-op">/</span>following<span class="dk-op">::</span>a
+
+<span class="tok-com">// Nút "Xóa": nút gần menu nhất ở phía trên</span>
+<span class="dk-op">//</span>ul<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'menu'</span><span class="dk-op">]</span><span class="dk-op">/</span>preceding<span class="dk-op">::</span>button<span class="dk-op">[</span>1<span class="dk-op">]</span></code></pre>
 </div>
 </section>
 <section id="xp-self" class="scroll-mt-20 space-y-4">
 <h3 class="text-xl font-bold text-white">3.19 Gồm cả chính nó: <code class="inline-code">self</code>, <code class="inline-code">...-or-self</code></h3>
-<p><code class="inline-code">self::</code> là chính element mốc. <code class="inline-code">ancestor-or-self::</code> là tổ tiên và chính nó, <code class="inline-code">descendant-or-self::</code> là con cháu và chính nó.</p>
+<p><code class="inline-code">self::</code> chỉ <strong class="text-white">chính element mốc</strong>. Hai trục <code class="inline-code">...-or-self</code> là trục quen thuộc cộng thêm chính mốc.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li><code class="inline-code">self::a</code>: giữ lại mốc <strong class="text-white">nếu nó là thẻ a</strong>, không phải thì không ra gì.</li><li><code class="inline-code">ancestor-or-self::</code>: mốc và mọi thẻ bọc bên ngoài nó.</li><li><code class="inline-code">descendant-or-self::</code>: mốc và mọi thẻ bên trong nó.</li></ul>
+<p>Ví dụ:</p>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Cú pháp</span>
@@ -1352,14 +1554,23 @@ ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:not</span>(<span class
 <span class="font-mono font-medium">Ví dụ XPath</span>
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>a<span class="dk-op">[</span><span class="dk-fn">text</span>()<span class="dk-op">=</span><span class="tok-str">'Liên hệ'</span><span class="dk-op">]</span><span class="dk-op">/</span><span class="dk-kw">self::</span>a
-<span class="dk-op">//</span>input<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'email'</span><span class="dk-op">]</span><span class="dk-op">/</span><span class="dk-kw">ancestor-or-self::</span><span class="dk-op">*</span>        <span class="tok-com">// ô email và mọi tổ tiên</span>
-<span class="dk-op">//</span>ul<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'menu'</span><span class="dk-op">]</span><span class="dk-op">/</span><span class="dk-kw">descendant-or-self::</span><span class="dk-op">*</span>          <span class="tok-com">// ul và mọi thẻ bên trong</span></code></pre>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// 1 kết quả: chính link "Liên hệ"</span>
+<span class="dk-op">//</span>a<span class="dk-op">[</span><span class="dk-fn">text</span>()<span class="dk-op">=</span><span class="tok-str">'Liên hệ'</span><span class="dk-op">]</span><span class="dk-op">/</span>self<span class="dk-op">::</span>a
+
+<span class="tok-com">// 0 kết quả: mốc là a, không phải li</span>
+<span class="dk-op">//</span>a<span class="dk-op">[</span><span class="dk-fn">text</span>()<span class="dk-op">=</span><span class="tok-str">'Liên hệ'</span><span class="dk-op">]</span><span class="dk-op">/</span>self<span class="dk-op">::</span>li
+
+<span class="tok-com">// 2 kết quả: ô email và thẻ form bọc nó</span>
+<span class="dk-op">//</span>input<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'email'</span><span class="dk-op">]</span><span class="dk-op">/</span>ancestor-or-self<span class="dk-op">::</span><span class="dk-op">*</span><span class="dk-op">[</span>self<span class="dk-op">::</span>input or self<span class="dk-op">::</span>form<span class="dk-op">]</span>
+
+<span class="tok-com">// 7 kết quả: ul, 3 li, 3 a</span>
+<span class="dk-op">//</span>ul<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'menu'</span><span class="dk-op">]</span><span class="dk-op">/</span>descendant-or-self<span class="dk-op">::</span><span class="dk-op">*</span></code></pre>
 </div>
 </section>
 <section id="xp-dynamic" class="scroll-mt-20 space-y-4">
 <h3 class="text-xl font-bold text-white">3.20 Locator động: <code class="inline-code">String.format</code></h3>
-<p>Viết một XPath có chỗ trống <code class="inline-code">%s</code> rồi truyền giá trị vào, dùng lại được cho nhiều element cùng cấu trúc. Giá trị truyền vào không được chứa nháy đơn.</p>
+<p>Trang bán hàng có nhiều sản phẩm cùng cấu trúc, chỉ khác tên. Thay vì viết mỗi sản phẩm một XPath, ta viết <strong class="text-white">một mẫu</strong> có chỗ trống rồi điền tên vào khi cần.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li><code class="inline-code">%s</code> là chỗ trống. <code class="inline-code">String.format(xpath, "IPhone")</code> thay <code class="inline-code">%s</code> bằng <code class="inline-code">IPhone</code>.</li><li>Đọc XPath trong ví dụ: tìm link có đúng tên, <strong class="text-white">lên</strong> thẻ <code class="inline-code">h2</code>, <strong class="text-white">sang</strong> khối <code class="inline-code">actions</code> đứng sau, rồi <strong class="text-white">xuống</strong> nút.</li><li>Giá trị truyền vào không được chứa nháy đơn, vì sẽ đóng chuỗi sớm và làm XPath sai cú pháp.</li></ul>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Cú pháp</span>
