@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Locator và XPath cơ bản</title>
-    <meta name="claude:search" content="Bài học tiếng Việt về locator trong Selenium: cấu tạo element, DevTools, 4 điều kiện chọn locator tối ưu, các lưu ý khi viết.">
+    <meta name="claude:search" content="Bài học tiếng Việt về locator trong Selenium: cấu tạo element, các lưu ý khi viết.">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -103,9 +103,6 @@
         .method-info li + li { margin-top: 0.35rem; }
         :is(#java-compare, #java-search, #java-clean, #java-info) .inline-code { border-color: transparent; padding: 0.05rem 0.3rem; }
         .method-info li::marker { color: #6e7681; }
-        /* Bảng lỗi hay gặp: code dài tự xuống dòng thay vì đẩy bảng tràn ngang */
-        #mistakes table { table-layout: fixed; }
-        #mistakes th, #mistakes td { overflow-wrap: anywhere; }
         /* Thanh tìm chữ trong bài: góc phải (mobile nằm trong header) */
         #searchBar { position: sticky; top: 0; z-index: 30; display: flex; justify-content: flex-end; align-items: center; height: 3.5rem; padding: 0 1rem; background: #121417; }
         @media (max-width: 1023px) {
@@ -212,81 +209,11 @@
 </div>
 <p>Ở ví dụ trên, <code class="inline-code">input</code> là thẻ; <code class="inline-code">type</code>, <code class="inline-code">autocorrect</code>, <code class="inline-code">spellcheck</code>, <code class="inline-code">name</code>, <code class="inline-code">value</code>, <code class="inline-code">id</code>, <code class="inline-code">class</code>, <code class="inline-code">title</code> là thuộc tính. <code class="inline-code">required</code> và <code class="inline-code">autofocus</code> là thuộc tính không cần giá trị.</p>
 </section>
-<section id="xpath-types" class="scroll-mt-20 space-y-4">
-<h3 class="text-xl font-bold text-white">1.3 XPath tuyệt đối và XPath tương đối</h3>
-<div class="rounded-lg border border-[#5c4918] bg-[#2c2410] p-4 sm:p-5 flex gap-3.5">
-<div class="shrink-0 text-amber-400 mt-0.5"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg></div>
-<div class="min-w-0 text-sm text-[#f3e5ab] space-y-2"><p class="font-bold text-white">Không dùng XPath tuyệt đối trong dự án</p>
-<p>XPath tuyệt đối chạy nhanh vì chỉ đường từng bước, nhưng chỉ cần đổi bố cục là sai. Ví dụ hai khối <strong class="text-white">Login</strong> và <strong class="text-white">New Customers</strong> đổi chỗ trái phải: chức năng vẫn y nguyên nhưng <code class="inline-code">div[1]</code>, <code class="inline-code">div[2]</code> đã trỏ nhầm.</p></div>
-</div>
-</section>
 </section>
 <section id="usage" class="scroll-mt-20 space-y-6">
 <h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">2. Cách dùng</h2>
-<section id="syntax" class="scroll-mt-20 space-y-4">
-<h3 class="text-xl font-bold text-white">2.1 Trang mẫu</h3>
-<p>Các ví dụ trong bài dùng chung trang đăng nhập mẫu dưới đây, có thêm ô đăng ký nhận tin.</p>
-<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
-<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
-<span class="font-mono font-medium">HTML</span>
-<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
-</div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;form</span> id=<span class="tok-str">"login-form"</span><span class="tok-kw">&gt;</span>
-  <span class="tok-kw">&lt;ul</span><span class="tok-kw">&gt;</span>
-    <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span>
-      <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> autocorrect=<span class="tok-str">"off"</span> spellcheck=<span class="tok-str">"false"</span>
-             name=<span class="tok-str">"login[username]"</span> value=<span class="tok-str">""</span> id=<span class="tok-str">"email"</span>
-             class=<span class="tok-str">"input-text"</span> title=<span class="tok-str">"Email Address"</span> required autofocus<span class="tok-kw">&gt;</span>
-    <span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
-    <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span>
-      <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"password"</span> name=<span class="tok-str">"login[password]"</span> id=<span class="tok-str">"pass"</span>
-             class=<span class="tok-str">"input-text"</span> title=<span class="tok-str">"Password"</span><span class="tok-kw">&gt;</span>
-    <span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
-  <span class="tok-kw">&lt;/ul</span><span class="tok-kw">&gt;</span>
-  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"submit"</span> class=<span class="tok-str">"button"</span><span class="tok-kw">&gt;</span>Login<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
-<span class="tok-kw">&lt;/form</span><span class="tok-kw">&gt;</span>
-<span class="tok-kw">&lt;form</span> id=<span class="tok-str">"newsletter-form"</span><span class="tok-kw">&gt;</span>
-  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> name=<span class="tok-str">"email"</span> id=<span class="tok-str">"newsletter"</span>
-         class=<span class="tok-str">"input-text"</span> title=<span class="tok-str">"Sign up for our newsletter"</span><span class="tok-kw">&gt;</span>
-  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"submit"</span> class=<span class="tok-str">"button"</span><span class="tok-kw">&gt;</span>Subscribe<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
-<span class="tok-kw">&lt;/form</span><span class="tok-kw">&gt;</span></code></pre>
-</div>
-</section>
-<section id="devtools" class="scroll-mt-20 space-y-4">
-<h3 class="text-xl font-bold text-white">2.2 Lấy và kiểm tra XPath trong DevTools</h3>
-<ol class="list-decimal pl-5 space-y-1.5"><li>Bấm chuột phải vào element, chọn <strong class="text-white">Inspect</strong>.</li><li>Ở tab <strong class="text-white">Elements</strong>, nhấn <code class="inline-code">Ctrl + F</code> để mở ô tìm kiếm.</li><li>Gõ XPath và xem số kết quả. <code class="inline-code">1 of 1</code> nghĩa là locator chỉ trỏ đến một node.</li></ol>
-<p>Có thể chuột phải vào node và chọn <strong class="text-white">Copy &gt; Copy XPath</strong> hoặc <strong class="text-white">Copy full XPath</strong>. Đây chỉ là gợi ý cơ bản:</p>
-<ul class="list-disc pl-5 space-y-1.5"><li><strong class="text-white">Copy XPath</strong>: element có <code class="inline-code">id</code> thì ra ngắn, dạng <code class="inline-code">//*[@id="email"]</code>, nhớ đổi <code class="inline-code">*</code> thành tên thẻ. Không có gì riêng thì ra rất dài.</li><li><strong class="text-white">Copy full XPath</strong>: luôn là XPath tuyệt đối, bắt đầu bằng <code class="inline-code">/html</code>.</li></ul>
-</section>
-<section id="priority" class="scroll-mt-20 space-y-4">
-<h3 class="text-xl font-bold text-white">2.3 Bốn điều kiện chọn locator</h3>
-<p>Áp dụng cho cả XPath và CSS selector, xét lần lượt từ trên xuống.</p>
-<ol class="list-decimal pl-5 space-y-1.5"><li><strong class="text-white">Duy nhất</strong>: chỉ ra đúng một node (<code class="inline-code">1 of 1</code>).</li><li><strong class="text-white">Có ý nghĩa</strong>: giá trị liên quan đến chức năng của element. <code class="inline-code">name='login[username]'</code> đạt, <code class="inline-code">class='input-text'</code> không đạt.</li><li><strong class="text-white">Ưu tiên <code class="inline-code">id</code>, <code class="inline-code">class</code>, <code class="inline-code">name</code></strong>: đây cũng là các loại locator trực tiếp của Selenium.</li><li>Không có hoặc bị trùng cả ba thì dùng <strong class="text-white">thuộc tính bất kỳ</strong> thỏa điều kiện 1 và 2, ví dụ <code class="inline-code">title</code>.</li></ol>
-<div class="rounded-lg border border-blue-900/60 bg-blue-950/30 p-4 flex gap-3.5">
-<div class="shrink-0 text-blue-400 mt-0.5"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
-<div class="min-w-0 text-sm text-blue-200 space-y-2"><p class="font-bold text-white">Vì sao phải duy nhất</p>
-<p><code class="inline-code">findElement</code> luôn lấy element <strong class="text-white">khớp đầu tiên</strong>. Nếu element bạn cần không phải cái đầu tiên thì bước đó thao tác nhầm. Một test case gồm nhiều bước, chỉ một locator sai là cả test case fail.</p></div>
-</div>
-<p>Xét ô email đăng nhập trong trang mẫu ở mục 2.1, với từng thuộc tính:</p>
-<div class="overflow-x-auto">
-<table class="w-full text-left text-sm border-collapse">
-<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Điều kiện trong [ ]</th><th class="py-3 px-4 font-semibold">Số node</th><th class="py-3 px-4 font-semibold">Có ý nghĩa</th><th class="py-3 px-4 font-semibold">Là id, class, name và đạt 1, 2</th></tr></thead>
-<tbody class="divide-y divide-[#2b313a]">
-<tr><td class="py-3 px-4 align-top"><code class="inline-code">@type='email'</code></td><td class="py-3 px-4 align-top">2</td><td class="py-3 px-4 align-top">Không</td><td class="py-3 px-4 align-top">Không</td></tr>
-<tr><td class="py-3 px-4 align-top"><code class="inline-code">@autocorrect='off'</code></td><td class="py-3 px-4 align-top">1</td><td class="py-3 px-4 align-top">Không</td><td class="py-3 px-4 align-top">Không</td></tr>
-<tr><td class="py-3 px-4 align-top"><code class="inline-code">@spellcheck='false'</code></td><td class="py-3 px-4 align-top">1</td><td class="py-3 px-4 align-top">Không</td><td class="py-3 px-4 align-top">Không</td></tr>
-<tr><td class="py-3 px-4 align-top"><code class="inline-code">@name='login[username]'</code></td><td class="py-3 px-4 align-top">1</td><td class="py-3 px-4 align-top">Có</td><td class="py-3 px-4 align-top">Có</td></tr>
-<tr><td class="py-3 px-4 align-top"><code class="inline-code">@value=''</code></td><td class="py-3 px-4 align-top">1</td><td class="py-3 px-4 align-top">Không</td><td class="py-3 px-4 align-top">Không</td></tr>
-<tr><td class="py-3 px-4 align-top"><code class="inline-code">@id='email'</code></td><td class="py-3 px-4 align-top">1</td><td class="py-3 px-4 align-top">Có</td><td class="py-3 px-4 align-top">Có</td></tr>
-<tr><td class="py-3 px-4 align-top"><code class="inline-code">@class='input-text'</code></td><td class="py-3 px-4 align-top">3</td><td class="py-3 px-4 align-top">Không</td><td class="py-3 px-4 align-top">Không</td></tr>
-<tr><td class="py-3 px-4 align-top"><code class="inline-code">@title='Email Address'</code></td><td class="py-3 px-4 align-top">1</td><td class="py-3 px-4 align-top">Có</td><td class="py-3 px-4 align-top">Không</td></tr>
-</tbody>
-</table>
-</div>
-<p>Sau điều kiện 1 và 2 còn <code class="inline-code">name</code>, <code class="inline-code">id</code>, <code class="inline-code">title</code>; sau điều kiện 3 còn <code class="inline-code">name</code> và <code class="inline-code">id</code>, dùng cái nào cũng được.</p>
-</section>
 <section id="notes" class="scroll-mt-20 space-y-4">
-<h3 class="text-xl font-bold text-white">2.4 Ba lưu ý khi viết</h3>
+<h3 class="text-xl font-bold text-white">2.1 Ba lưu ý khi viết</h3>
 <p><strong class="text-white">Không lấy trọn giá trị <code class="inline-code">href</code>.</strong> Mỗi môi trường (dev, testing, staging, production) có domain khác nhau, gắn cứng domain thì đổi môi trường là fail.</p>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
@@ -310,49 +237,34 @@
 </section>
 <section id="automation" class="scroll-mt-20 space-y-6">
 <h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">3. Ứng dụng trong Automation</h2>
-<section id="auto-use" class="scroll-mt-20 space-y-4">
-<h3 class="text-xl font-bold text-white">3.1 Dùng locator trong test script</h3>
-<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
-<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
-<span class="font-mono font-medium">LoginTest.java</span>
-<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
-</div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code>driver.<span class="tok-fn">findElement</span>(<span class="tok-type">By</span>.<span class="tok-fn">id</span>(<span class="tok-str">"email"</span>)).<span class="tok-fn">sendKeys</span>(<span class="tok-str">"test@example.com"</span>);
-driver.<span class="tok-fn">findElement</span>(<span class="tok-type">By</span>.<span class="tok-fn">id</span>(<span class="tok-str">"pass"</span>)).<span class="tok-fn">sendKeys</span>(<span class="tok-str">"123456"</span>);
-<span class="tok-com">// Nút Login không có thuộc tính riêng nên đi từ form</span>
-driver.<span class="tok-fn">findElement</span>(<span class="tok-type">By</span>.<span class="tok-fn">xpath</span>(<span class="tok-str">"//form[@id='login-form']//button[@type='submit']"</span>)).<span class="tok-fn">click</span>();</code></pre>
-</div>
-</section>
 <section id="auto-change" class="scroll-mt-20 space-y-4">
-<h3 class="text-xl font-bold text-white">3.2 Khi developer đổi giao diện</h3>
-<p>Developer xây ứng dụng theo nghiệp vụ, không theo automation test, nên tester bám theo <strong class="text-white">yêu cầu</strong>, không bám theo developer. Trong Scrum, thay đổi thường thành ticket và được bàn ở buổi planning, nên cả team biết trước.</p>
-<ul class="list-disc pl-5 space-y-1.5"><li>Hay đổi: vị trí element, thêm bớt element, <code class="inline-code">class</code> (vì CSS bám vào đó). Ít đổi: <code class="inline-code">id</code>, <code class="inline-code">name</code>.</li><li>Chỉ đổi giao diện: cập nhật lại locator.</li><li>Đổi cả nghiệp vụ: sửa lại test case và các bước trong script.</li></ul>
-<div class="rounded-lg border border-blue-900/60 bg-blue-950/30 p-4 flex gap-3.5">
-<div class="shrink-0 text-blue-400 mt-0.5"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
-<div class="min-w-0 text-sm text-blue-200 space-y-2"><p class="font-bold text-white">Thuộc tính sinh động</p>
-<p>Một số framework sinh <code class="inline-code">id</code>, <code class="inline-code">class</code> thay đổi mỗi lần build hoặc tải trang, không dùng nguyên giá trị đó. Xem <code class="inline-code">starts-with()</code> ở bài <strong class="text-white">XPath: Hàm và Text</strong>.</p></div>
-</div>
-</section>
-</section>
-<section id="mistakes" class="scroll-mt-20 space-y-6">
-<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">4. Lỗi hay gặp</h2>
+<h3 class="text-xl font-bold text-white">3.1 Khi developer đổi giao diện</h3>
+<p>Locator tìm element dựa vào thuộc tính và vị trí của nó. Developer đổi đúng thứ mà locator đang dựa vào thì script không tìm thấy element nữa, và test fail dù chức năng vẫn chạy đúng.</p>
+<p>Khi gặp trường hợp này, trước hết xem <strong class="text-white">cái gì đã đổi</strong>:</p>
 <div class="overflow-x-auto">
 <table class="w-full text-left text-sm border-collapse">
-<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Sai</th><th class="py-3 px-4 font-semibold">Đúng</th><th class="py-3 px-4 font-semibold">Lý do</th></tr></thead>
+<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Loại thay đổi</th><th class="py-3 px-4 font-semibold">Ví dụ</th><th class="py-3 px-4 font-semibold">Cần sửa</th></tr></thead>
 <tbody class="divide-y divide-[#2b313a]">
-<tr><td class="py-3 px-4 align-top font-semibold text-white">Copy full XPath vào code</td><td class="py-3 px-4 align-top"><code class="inline-code">//input[@id='email']</code></td><td class="py-3 px-4 align-top">Phụ thuộc vị trí, rất dễ hỏng</td></tr>
-<tr><td class="py-3 px-4 align-top font-semibold text-white">Locator ra nhiều node</td><td class="py-3 px-4 align-top">Lọc đến <code class="inline-code">1 of 1</code></td><td class="py-3 px-4 align-top"><code class="inline-code">findElement</code> lấy node đầu tiên</td></tr>
-<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">//*[@id='email']</code></td><td class="py-3 px-4 align-top"><code class="inline-code">//input[@id='email']</code></td><td class="py-3 px-4 align-top">Ghi rõ tên thẻ</td></tr>
-<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">href</code> có cả domain</td><td class="py-3 px-4 align-top"><code class="inline-code">contains(@href,'...')</code></td><td class="py-3 px-4 align-top">Chạy được trên mọi môi trường</td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white">Chỉ đổi giao diện</td><td class="py-3 px-4 align-top">Nút Login chuyển sang chỗ khác, hoặc đổi <code class="inline-code">class</code></td><td class="py-3 px-4 align-top">Sửa locator. Test case giữ nguyên.</td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white">Đổi nghiệp vụ</td><td class="py-3 px-4 align-top">Đăng nhập thêm bước nhập mã OTP</td><td class="py-3 px-4 align-top">Sửa test case trước, rồi sửa các bước và locator trong script.</td></tr>
 </tbody>
 </table>
 </div>
+<p><strong class="text-white">Để ít phải sửa locator:</strong></p>
+<ul class="list-disc pl-5 space-y-1.5"><li>Ưu tiên <code class="inline-code">id</code>, <code class="inline-code">name</code> vì ít khi đổi.</li><li>Hạn chế dựa vào <code class="inline-code">class</code> (hay đổi theo CSS) và vị trí như <code class="inline-code">div[2]</code> (đổi khi thêm, bớt element).</li></ul>
+<p><strong class="text-white">Để biết trước thay đổi:</strong> đọc ticket và tham gia buổi planning (trong Scrum). Tester sửa test theo yêu cầu trong ticket, không đợi test fail rồi mới đoán developer đã đổi gì.</p>
+<div class="rounded-lg border border-blue-900/60 bg-blue-950/30 p-4 flex gap-3.5">
+<div class="shrink-0 text-blue-400 mt-0.5"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+<div class="min-w-0 text-sm text-blue-200 space-y-2"><p class="font-bold text-white">Thuộc tính tự sinh</p>
+<p>Một số framework tự sinh <code class="inline-code">id</code>, <code class="inline-code">class</code> và giá trị đổi sau mỗi lần build hoặc tải trang. Không đưa nguyên giá trị đó vào locator. Xem <code class="inline-code">starts-with()</code> ở bài <strong class="text-white">Cách locator</strong>.</p></div>
+</div>
+</section>
 </section>
 <section id="exercises" class="scroll-mt-20 space-y-6">
-<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">5. Bài tập</h2>
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">4. Bài tập</h2>
 <div id="exercise-1" class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7 space-y-3">
 <h3 class="text-lg font-bold text-white">Bài 1: Lọc locator cho ô email <span class="ml-1 text-sm font-normal text-slate-400">Dễ</span></h3>
-<p>Mở một trang đăng nhập bất kỳ, liệt kê mọi XPath một thuộc tính cho ô email, ghi số node của từng cái rồi chọn theo bốn điều kiện.</p>
+<p>Mở một trang đăng nhập bất kỳ, liệt kê mọi XPath một thuộc tính cho ô email, ghi số node của từng cái rồi chọn một cái chỉ trỏ đến đúng một node và có ý nghĩa, ưu tiên <code class="inline-code">id</code>, <code class="inline-code">class</code>, <code class="inline-code">name</code>.</p>
 <details class="pt-4 border-t border-[#2b313a]">
 <summary>Gợi ý</summary>
 <div class="mt-3 space-y-3">
@@ -375,7 +287,19 @@ driver.<span class="tok-fn">findElement</span>(<span class="tok-type">By</span>.
 </div>
 <div id="exercise-2" class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7 space-y-3">
 <h3 class="text-lg font-bold text-white">Bài 2: Phân biệt hai nút giống nhau <span class="ml-1 text-sm font-normal text-slate-400">Trung bình</span></h3>
-<p>Với trang mẫu ở mục 2.1, viết XPath chỉ trỏ đến nút <code class="inline-code">Subscribe</code> của form đăng ký nhận tin, chỉ dùng thuộc tính.</p>
+<p>Với trang đăng nhập dưới đây, viết XPath chỉ trỏ đến nút <code class="inline-code">Subscribe</code> của form đăng ký nhận tin, chỉ dùng thuộc tính.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;form</span> id=<span class="tok-str">"login-form"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"submit"</span> class=<span class="tok-str">"button"</span><span class="tok-kw">&gt;</span>Login<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/form</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;form</span> id=<span class="tok-str">"newsletter-form"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"submit"</span> class=<span class="tok-str">"button"</span><span class="tok-kw">&gt;</span>Subscribe<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/form</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
 <details class="pt-4 border-t border-[#2b313a]">
 <summary>Gợi ý</summary>
 <div class="mt-3 space-y-3">

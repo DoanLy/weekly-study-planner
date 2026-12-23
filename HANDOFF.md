@@ -28,6 +28,13 @@ Ghi lại bối cảnh phiên làm việc gần nhất để phiên sau (ngườ
 
 ## Các việc đã hoàn thành (các phiên gần đây, mới nhất ở trên)
 
+### Automation: chỉnh 3 bài XPath theo review trên preview (2026-12-23)
+
+- `locator-basic.html`: bỏ mục XPath tuyệt đối/tương đối, Trang mẫu, DevTools, Bốn điều kiện chọn locator, Dùng locator trong test script, Lỗi hay gặp; viết lại mục "Khi developer đổi giao diện"; bài tập tự kèm HTML cần dùng.
+- `xpath-text.html`: viết lại "Thuộc tính và hàm", "Chữ hiển thị và giá trị thuộc tính", "Lỗi hay gặp" bằng ví dụ cụ thể; bỏ phần "Cách dùng" và "Ứng dụng trong Automation".
+- `xpath-conditions.html`: bỏ mục "and, or, not" và "not", viết lại "Index trong XPath" có ví dụ. Bài này đã **gỡ khỏi menu** (`lessons.js`), file vẫn giữ.
+- Verify: xem trên preview UI-only (port 5174).
+
 ### Automation: bỏ nội dung trùng với "Cách locator" ở 5 bài (2026-12-23)
 
 - `locator-basic`, `xpath-text`, `xpath-conditions`, `xpath-axes`, `css-selector`: bỏ mục và ví dụ cú pháp đã có trong `locator-syntax.html` (người dùng đã duyệt danh sách), giữ lưu ý, so sánh, ứng dụng, lỗi hay gặp, bài tập; đánh số lại.

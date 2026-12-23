@@ -194,52 +194,43 @@
 
 <section id="concept" class="scroll-mt-20 space-y-6">
 <h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">1. Khái niệm</h2>
-<section id="logic" class="scroll-mt-20 space-y-4">
-<h3 class="text-xl font-bold text-white">1.1 and, or, not</h3>
-<div class="overflow-x-auto">
-<table class="w-full text-left text-sm border-collapse">
-<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Toán tử</th><th class="py-3 px-4 font-semibold">Đúng khi</th><th class="py-3 px-4 font-semibold">Trong XPath</th><th class="py-3 px-4 font-semibold">Trong Java</th></tr></thead>
-<tbody class="divide-y divide-[#2b313a]">
-<tr><td class="py-3 px-4 align-top font-semibold text-white">and</td><td class="py-3 px-4 align-top">cả hai điều kiện đúng</td><td class="py-3 px-4 align-top"><code class="inline-code">and</code></td><td class="py-3 px-4 align-top"><code class="inline-code">&amp;&amp;</code></td></tr>
-<tr><td class="py-3 px-4 align-top font-semibold text-white">or</td><td class="py-3 px-4 align-top">ít nhất một điều kiện đúng</td><td class="py-3 px-4 align-top"><code class="inline-code">or</code></td><td class="py-3 px-4 align-top"><code class="inline-code">||</code></td></tr>
-<tr><td class="py-3 px-4 align-top font-semibold text-white">not</td><td class="py-3 px-4 align-top">đảo ngược điều kiện</td><td class="py-3 px-4 align-top"><code class="inline-code">not(...)</code></td><td class="py-3 px-4 align-top"><code class="inline-code">!</code></td></tr>
-</tbody>
-</table>
-</div>
-<p><code class="inline-code">and</code> được dùng nhiều hơn vì làm locator chính xác hơn. <code class="inline-code">or</code> dùng khi muốn gom nhiều loại element.</p>
-</section>
 <section id="index" class="scroll-mt-20 space-y-4">
-<h3 class="text-xl font-bold text-white">1.2 Index trong XPath</h3>
-<p>Index <strong class="text-white">bắt đầu từ 1</strong> và được tính trong phạm vi các thẻ cùng tên, <strong class="text-white">cùng một cha</strong>.</p>
-</section>
-</section>
-<section id="usage" class="scroll-mt-20 space-y-6">
-<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">2. Cách dùng</h2>
-<section id="not" class="scroll-mt-20 space-y-4">
-<h3 class="text-xl font-bold text-white">2.1 not</h3>
-<p>Ví dụ thực tế: trang có hai loading icon cùng <code class="inline-code">class</code>, một cái luôn ẩn (<code class="inline-code">display: none</code>), một cái đang hiển thị có <code class="inline-code">style</code> chứa tọa độ thay đổi theo màn hình. Đừng bắt cứng tọa độ, hãy <strong class="text-white">dùng cái cố định để loại cái không cần</strong>.</p>
+<h3 class="text-xl font-bold text-white">1.1 Index trong XPath</h3>
+<p>Index là số thứ tự viết trong <code class="inline-code">[ ]</code> để chọn một element khi có nhiều element giống nhau. Ví dụ <code class="inline-code">button[2]</code> là "nút thứ hai". Index <strong class="text-white">bắt đầu từ 1</strong>, không phải từ 0 như mảng trong Java.</p>
+<p>Điều dễ nhầm là XPath đếm lại từ đầu trong mỗi thẻ cha. Xét trang có hai khối:</p>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">HTML</span>
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;div</span> class=<span class="tok-str">"raDiv"</span> style=<span class="tok-str">"display: none;"</span><span class="tok-kw">&gt;</span>
-  <span class="tok-kw">&lt;img</span> src=<span class="tok-str">"loading.gif"</span><span class="tok-kw">&gt;</span>
-<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
-<span class="tok-kw">&lt;div</span> class=<span class="tok-str">"raDiv"</span> style=<span class="tok-str">"top: 120px; left: 340px;"</span><span class="tok-kw">&gt;</span>
-  <span class="tok-kw">&lt;img</span> src=<span class="tok-str">"loading.gif"</span><span class="tok-kw">&gt;</span>
-<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span></code></pre>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;div</span> id=<span class="tok-str">"top"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button&gt;</span>Lưu<span class="tok-kw">&lt;/button&gt;</span>
+  <span class="tok-kw">&lt;span&gt;</span>|<span class="tok-kw">&lt;/span&gt;</span>
+  <span class="tok-kw">&lt;button&gt;</span>Hủy<span class="tok-kw">&lt;/button&gt;</span>
+<span class="tok-kw">&lt;/div&gt;</span>
+<span class="tok-kw">&lt;div</span> id=<span class="tok-str">"bottom"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button&gt;</span>Sửa<span class="tok-kw">&lt;/button&gt;</span>
+  <span class="tok-kw">&lt;button&gt;</span>Xóa<span class="tok-kw">&lt;/button&gt;</span>
+<span class="tok-kw">&lt;/div&gt;</span></code></pre>
 </div>
+<ul class="list-disc pl-5 space-y-1.5"><li><strong class="text-white">Đếm riêng trong từng cha</strong>: khối <code class="inline-code">top</code> có Lưu là 1, Hủy là 2; khối <code class="inline-code">bottom</code> đếm lại, Sửa là 1, Xóa là 2.</li><li><strong class="text-white">Chỉ đếm thẻ cùng tên</strong>: thẻ <code class="inline-code">span</code> nằm giữa không được tính, nên Hủy vẫn là <code class="inline-code">button[2]</code>.</li></ul>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">XPath</span>
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code>//div[@class=<span class="tok-str">'raDiv'</span> <span class="tok-kw">and</span> <span class="tok-kw">not</span>(<span class="tok-fn">contains</span>(@style,<span class="tok-str">'display: none'</span>))]</code></pre>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code>//button[1]                  <span class="tok-com">// 2 kết quả: Lưu, Sửa</span>
+//button[2]                  <span class="tok-com">// 2 kết quả: Hủy, Xóa</span>
+//div[@id=<span class="tok-str">'bottom'</span>]/button[2]   <span class="tok-com">// 1 kết quả: Xóa</span>
+(//button)[3]                <span class="tok-com">// 1 kết quả: Sửa</span></code></pre>
 </div>
+<p><code class="inline-code">//button[1]</code> không có nghĩa là "nút đầu tiên của trang" mà là "mọi nút đứng đầu trong cha của nó". Muốn đếm trên cả trang thì đặt XPath trong ngoặc tròn rồi mới ghi index, như <code class="inline-code">(//button)[3]</code>.</p>
 </section>
+</section>
+<section id="usage" class="scroll-mt-20 space-y-6">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">2. Cách dùng</h2>
 <section id="index-use" class="scroll-mt-20 space-y-4">
-<h3 class="text-xl font-bold text-white">2.2 Index: cùng cha và khác cha</h3>
+<h3 class="text-xl font-bold text-white">2.1 Index: cùng cha và khác cha</h3>
 <p>Các phần tử <strong class="text-white">cùng cha</strong> thì đặt index trực tiếp:</p>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
@@ -316,7 +307,7 @@
 <h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">5. Bài tập</h2>
 <div id="exercise-1" class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7 space-y-3">
 <h3 class="text-lg font-bold text-white">Bài 1: Nút thứ ba <span class="ml-1 text-sm font-normal text-slate-400">Dễ</span></h3>
-<p>Với HTML ở mục 2.2, viết XPath lấy nút thứ ba và nút cuối cùng.</p>
+<p>Với HTML ở mục 2.1, viết XPath lấy nút thứ ba và nút cuối cùng.</p>
 <details class="pt-4 border-t border-[#2b313a]">
 <summary>Gợi ý</summary>
 <div class="mt-3 space-y-3">
@@ -339,11 +330,23 @@
 </div>
 <div id="exercise-2" class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7 space-y-3">
 <h3 class="text-lg font-bold text-white">Bài 2: Loại phần tử ẩn <span class="ml-1 text-sm font-normal text-slate-400">Trung bình</span></h3>
-<p>Với HTML ở mục 2.1, viết XPath lấy <code class="inline-code">div</code> có class <code class="inline-code">raDiv</code> đang hiển thị, không dùng giá trị tọa độ.</p>
+<p>Trang dưới đây có hai loading icon cùng <code class="inline-code">class</code>, một cái luôn ẩn (<code class="inline-code">display: none</code>). Viết XPath lấy <code class="inline-code">div</code> có class <code class="inline-code">raDiv</code> đang hiển thị, không dùng giá trị tọa độ.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;div</span> class=<span class="tok-str">"raDiv"</span> style=<span class="tok-str">"display: none;"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;img</span> src=<span class="tok-str">"loading.gif"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span> class=<span class="tok-str">"raDiv"</span> style=<span class="tok-str">"top: 120px; left: 340px;"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;img</span> src=<span class="tok-str">"loading.gif"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
 <details class="pt-4 border-t border-[#2b313a]">
 <summary>Gợi ý</summary>
 <div class="mt-3 space-y-3">
-<p>Phủ định điều kiện của phần tử đang ẩn.</p>
+<p>Dùng <code class="inline-code">not(...)</code> để phủ định điều kiện của phần tử đang ẩn.</p>
 </div>
 </details>
 <details class="pt-4 border-t border-[#2b313a]">

@@ -196,149 +196,112 @@
 <h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">1. Khái niệm</h2>
 <section id="attr-function" class="scroll-mt-20 space-y-4">
 <h3 class="text-xl font-bold text-white">1.1 Thuộc tính và hàm</h3>
-<div class="overflow-x-auto">
-<table class="w-full text-left text-sm border-collapse">
-<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Tiêu chí</th><th class="py-3 px-4 font-semibold">Thuộc tính (attribute)</th><th class="py-3 px-4 font-semibold">Hàm (function)</th></tr></thead>
-<tbody class="divide-y divide-[#2b313a]">
-<tr><td class="py-3 px-4 align-top font-semibold text-white">Nhận biết</td><td class="py-3 px-4 align-top">Có <code class="inline-code">@</code>, không có <code class="inline-code">()</code></td><td class="py-3 px-4 align-top">Không có <code class="inline-code">@</code>, có <code class="inline-code">()</code></td></tr>
-<tr><td class="py-3 px-4 align-top font-semibold text-white">Nguồn gốc</td><td class="py-3 px-4 align-top">Của HTML trang đang test: <code class="inline-code">id</code>, <code class="inline-code">class</code>, <code class="inline-code">title</code></td><td class="py-3 px-4 align-top">Của XPath: <code class="inline-code">contains()</code>, <code class="inline-code">last()</code></td></tr>
-</tbody>
-</table>
+<p>Trong điều kiện <code class="inline-code">[ ]</code> của XPath, bạn sẽ gặp hai thứ trông giống nhau nhưng khác hẳn: thuộc tính và hàm. Lấy thẻ này làm ví dụ:</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
-<p>Các hàm hay dùng: <code class="inline-code">contains()</code>, <code class="inline-code">starts-with()</code>, <code class="inline-code">string()</code>, <code class="inline-code">normalize-space()</code>, <code class="inline-code">concat()</code>, <code class="inline-code">position()</code>, <code class="inline-code">last()</code>. <code class="inline-code">text()</code> viết giống hàm và dùng để lấy đoạn chữ nằm trực tiếp trong thẻ.</p>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;a</span> title=<span class="tok-str">"Sách Java"</span><span class="tok-kw">&gt;</span>Mua ngay<span class="tok-kw">&lt;/a&gt;</span></code></pre>
+</div>
+<ul class="list-disc pl-5 space-y-1.5"><li><strong class="text-white">Thuộc tính</strong> là thông tin viết sẵn trong thẻ HTML, ở đây là <code class="inline-code">title</code>. Muốn dùng thì thêm <code class="inline-code">@</code> phía trước: <code class="inline-code">@title</code>.</li><li><strong class="text-white">Hàm</strong> là công cụ có sẵn của XPath để xử lý hoặc so sánh, ví dụ <code class="inline-code">contains()</code>. Hàm luôn đi kèm <code class="inline-code">()</code>.</li></ul>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">XPath</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code>//a[@title=<span class="tok-str">'Sách Java'</span>]             <span class="tok-com">// thuộc tính: title bằng đúng giá trị này</span>
+//a[<span class="tok-fn">contains</span>(@title,<span class="tok-str">'Java'</span>)]        <span class="tok-com">// hàm: title có chứa chữ Java</span>
+//a[<span class="tok-fn">text</span>()=<span class="tok-str">'Mua ngay'</span>]              <span class="tok-com">// chữ hiển thị giữa thẻ mở và thẻ đóng</span></code></pre>
+</div>
+<p><code class="inline-code">text()</code> viết giống hàm, dùng để lấy đoạn chữ nằm trực tiếp trong thẻ (ở đây là <code class="inline-code">Mua ngay</code>).</p>
+<p>Các hàm hay dùng: <code class="inline-code">contains()</code>, <code class="inline-code">starts-with()</code>, <code class="inline-code">string()</code>, <code class="inline-code">normalize-space()</code>, <code class="inline-code">concat()</code>, <code class="inline-code">position()</code>, <code class="inline-code">last()</code>.</p>
 </section>
 <section id="text-vs-attr" class="scroll-mt-20 space-y-4">
 <h3 class="text-xl font-bold text-white">1.2 Chữ hiển thị và giá trị thuộc tính</h3>
-<p><code class="inline-code">title</code> của thẻ <code class="inline-code">a</code> hay <code class="inline-code">alt</code> của thẻ <code class="inline-code">img</code> có thể ghi đúng tên sản phẩm nhưng đó là <strong class="text-white">giá trị thuộc tính</strong>, không phải text. Phải dùng <code class="inline-code">@title</code>, <code class="inline-code">@alt</code>; <code class="inline-code">text()</code> không tìm được.</p>
-</section>
-</section>
-<section id="usage" class="scroll-mt-20 space-y-6">
-<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">2. Cách dùng</h2>
-<section id="starts-with" class="scroll-mt-20 space-y-4">
-<h3 class="text-xl font-bold text-white">2.1 starts-with: giá trị có phần đầu cố định</h3>
-<p>Dùng khi giá trị đổi mỗi lần tải trang nhưng phần đầu giữ nguyên, ví dụ thuộc tính <code class="inline-code">data-spm-anchor-id</code> trên trang đăng nhập Lazada.</p>
-<p>Phần cố định nằm ở giữa hoặc cuối thì dùng <code class="inline-code">contains()</code>.</p>
-<div class="rounded-lg border border-blue-900/60 bg-blue-950/30 p-4 flex gap-3.5">
-<div class="shrink-0 text-blue-400 mt-0.5"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
-<div class="min-w-0 text-sm text-blue-200 space-y-2"><p class="font-bold text-white">XPath không có ends-with</p>
-<p>Trình duyệt chỉ hỗ trợ XPath 1.0, còn <code class="inline-code">ends-with()</code> thuộc XPath 2.0. CSS selector làm được việc này bằng <code class="inline-code">$=</code>.</p></div>
-</div>
-</section>
-<section id="text-equals" class="scroll-mt-20 space-y-4">
-<h3 class="text-xl font-bold text-white">2.2 text() = : khớp toàn bộ chữ</h3>
-<p>Dùng khi chữ nằm <strong class="text-white">trực tiếp</strong> trong thẻ đang xét và <strong class="text-white">không có</strong> khoảng trắng, tab, xuống dòng ở đầu hoặc cuối. Chữ đứng trước hay sau thẻ con đều được.</p>
-<p>Giao diện trông bình thường nhưng HTML vẫn có thể chứa khoảng trắng. Bắt không ra thì chuột phải vào thẻ, chọn <strong class="text-white">Edit as HTML</strong> để xem chữ thật.</p>
-</section>
-<section id="contains-text" class="scroll-mt-20 space-y-4">
-<h3 class="text-xl font-bold text-white">2.3 contains(text(), ...): một phần của đoạn chữ đầu tiên</h3>
-<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
-<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
-<span class="font-mono font-medium">XPath</span>
-<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
-</div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code>//a[<span class="tok-fn">contains</span>(<span class="tok-fn">text</span>(),<span class="tok-str">'Bí mật tư duy triệu phú'</span>)]</code></pre>
-</div>
-<p>Chịu được khoảng trắng và xuống dòng quanh chữ. Nhưng hàm này <strong class="text-white">chỉ xét đoạn chữ đầu tiên</strong> của thẻ. Hai thẻ dưới đây nhìn giống nhau trên giao diện:</p>
+<p>Chữ bạn nhìn thấy (hoặc tưởng là thấy) trên trang có thể nằm ở hai chỗ khác nhau trong HTML. Hai thẻ sau đều liên quan đến cuốn "Đắc nhân tâm":</p>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">HTML</span>
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">&lt;!-- Bắt được: chữ đứng trước img --&gt;</span>
-<span class="tok-kw">&lt;a</span><span class="tok-kw">&gt;</span>Ứng dụng AI vào doanh nghiệp <span class="tok-kw">&lt;img</span> src=<span class="tok-str">"book.png"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span>
-
-<span class="tok-com">&lt;!-- Không bắt được: trước img đã có một đoạn chữ chỉ gồm khoảng trắng --&gt;</span>
-<span class="tok-kw">&lt;a</span><span class="tok-kw">&gt;</span>
-    <span class="tok-kw">&lt;img</span> src=<span class="tok-str">"book.png"</span><span class="tok-kw">&gt;</span>
-    Ứng dụng AI vào doanh nghiệp
-<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span></code></pre>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"#"</span><span class="tok-kw">&gt;</span>Đắc nhân tâm<span class="tok-kw">&lt;/a&gt;</span>
+<span class="tok-kw">&lt;img</span> src=<span class="tok-str">"book.png"</span> alt=<span class="tok-str">"Đắc nhân tâm"</span><span class="tok-kw">&gt;</span></code></pre>
 </div>
-</section>
-<section id="contains-string" class="scroll-mt-20 space-y-4">
-<h3 class="text-xl font-bold text-white">2.4 contains(string(), ...) và contains(., ...)</h3>
-<p><code class="inline-code">string()</code> và dấu <code class="inline-code">.</code> là <strong class="text-white">toàn bộ chữ</strong> của thẻ, gộp cả chữ trong thẻ con, thẻ cháu. Hai cách viết tương đương; <code class="inline-code">string()</code> dễ đọc hơn với người mới.</p>
-<p>Dùng khi chữ nằm sau thẻ con, nằm trong thẻ con, hoặc bị tách thành nhiều phần (nested text):</p>
-<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
-<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
-<span class="font-mono font-medium">HTML</span>
-<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
-</div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;b</span><span class="tok-kw">&gt;</span>Please <span class="tok-kw">&lt;strong</span><span class="tok-kw">&gt;</span>check your inbox<span class="tok-kw">&lt;/strong</span><span class="tok-kw">&gt;</span> at <span class="tok-kw">&lt;a</span> href=<span class="tok-str">"#"</span><span class="tok-kw">&gt;</span>mail@example.com<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/b</span><span class="tok-kw">&gt;</span></code></pre>
-</div>
+<ul class="list-disc pl-5 space-y-1.5"><li>Thẻ <code class="inline-code">a</code>: chữ nằm <strong class="text-white">giữa thẻ mở và thẻ đóng</strong>. Đây là <strong class="text-white">text</strong>, bắt bằng <code class="inline-code">text()</code>.</li><li>Thẻ <code class="inline-code">img</code>: chữ nằm <strong class="text-white">bên trong dấu</strong> <code class="inline-code">&lt; &gt;</code>, sau <code class="inline-code">alt=</code>. Đây là <strong class="text-white">giá trị thuộc tính</strong>, bắt bằng <code class="inline-code">@alt</code>.</li></ul>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">XPath</span>
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code>//b[<span class="tok-fn">contains</span>(<span class="tok-fn">string</span>(),<span class="tok-str">'check your inbox at'</span>)]</code></pre>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code>//a[<span class="tok-fn">text</span>()=<span class="tok-str">'Đắc nhân tâm'</span>]        <span class="tok-com">// đúng: chữ của thẻ a là text</span>
+//img[@alt=<span class="tok-str">'Đắc nhân tâm'</span>]       <span class="tok-com">// đúng: chữ của thẻ img nằm trong alt</span>
+//img[<span class="tok-fn">text</span>()=<span class="tok-str">'Đắc nhân tâm'</span>]      <span class="tok-com">// sai: 0 kết quả, thẻ img không có text</span></code></pre>
 </div>
-<div class="rounded-lg border border-[#5c4918] bg-[#2c2410] p-4 sm:p-5 flex gap-3.5">
-<div class="shrink-0 text-amber-400 mt-0.5"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg></div>
-<div class="min-w-0 text-sm text-[#f3e5ab] space-y-2"><p class="font-bold text-white">Luôn ghi rõ tên thẻ</p>
-<p><code class="inline-code">//*[contains(.,'Ứng dụng AI')]</code> khớp cả thẻ chứa chữ lẫn mọi thẻ cha của nó, kể cả <code class="inline-code">html</code>.</p></div>
-</div>
-</section>
-<section id="compare" class="scroll-mt-20 space-y-4">
-<h3 class="text-xl font-bold text-white">2.5 So sánh ba cách</h3>
-<div class="overflow-x-auto">
-<table class="w-full text-left text-sm border-collapse">
-<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Vị trí của chữ</th><th class="py-3 px-4 font-semibold"><code class="inline-code">text()=</code></th><th class="py-3 px-4 font-semibold"><code class="inline-code">contains(text(),)</code></th><th class="py-3 px-4 font-semibold"><code class="inline-code">contains(string(),)</code></th></tr></thead>
-<tbody class="divide-y divide-[#2b313a]">
-<tr><td class="py-3 px-4 align-top font-semibold text-white">Trực tiếp, không khoảng trắng thừa</td><td class="py-3 px-4 align-top">Được</td><td class="py-3 px-4 align-top">Được</td><td class="py-3 px-4 align-top">Được</td></tr>
-<tr><td class="py-3 px-4 align-top font-semibold text-white">Trực tiếp, có khoảng trắng thừa</td><td class="py-3 px-4 align-top">Không</td><td class="py-3 px-4 align-top">Được</td><td class="py-3 px-4 align-top">Được</td></tr>
-<tr><td class="py-3 px-4 align-top font-semibold text-white">Trực tiếp, sau thẻ con</td><td class="py-3 px-4 align-top">Được (nếu không có khoảng trắng thừa)</td><td class="py-3 px-4 align-top">Không, khi trước đó có đoạn chữ khác</td><td class="py-3 px-4 align-top">Được</td></tr>
-<tr><td class="py-3 px-4 align-top font-semibold text-white">Nằm trong thẻ con, thẻ cháu</td><td class="py-3 px-4 align-top">Không</td><td class="py-3 px-4 align-top">Không</td><td class="py-3 px-4 align-top">Được</td></tr>
-</tbody>
-</table>
-</div>
-<p>Cả ba chỉ chênh nhau vài mili giây. Chọn cái <strong class="text-white">phù hợp</strong>: lấy được toàn bộ thì dùng <code class="inline-code">text()=</code>, cần một phần thì <code class="inline-code">contains(text(),)</code>, còn lại mới dùng <code class="inline-code">contains(string(),)</code>.</p>
-</section>
-<section id="normalize" class="scroll-mt-20 space-y-4">
-<h3 class="text-xl font-bold text-white">2.6 normalize-space: bỏ khoảng trắng thừa</h3>
-<p><code class="inline-code">normalize-space()</code> cắt khoảng trắng đầu cuối và gộp các khoảng trắng liên tiếp, kể cả xuống dòng.</p>
-<p><code class="inline-code">normalize-space()</code> không bỏ được ký tự <code class="inline-code">&amp;nbsp;</code> trong HTML. Gặp chữ nhìn như có dấu cách mà vẫn không khớp, hãy mở <strong class="text-white">Edit as HTML</strong> để kiểm tra.</p>
-</section>
-<section id="concat" class="scroll-mt-20 space-y-4">
-<h3 class="text-xl font-bold text-white">2.7 concat: chữ có cả nháy đơn và nháy kép</h3>
-<p>XPath 1.0 không có ký tự thoát, nên chuỗi chứa cả hai loại nháy phải cắt ra rồi nối lại. Đoạn có nháy đơn bọc bằng nháy kép, đoạn có nháy kép bọc bằng nháy đơn.</p>
-<p>Trong code Java, nháy kép còn phải viết thành <code class="inline-code">\"</code>. Trường hợp này rất hiếm gặp.</p>
-</section>
-</section>
-<section id="automation" class="scroll-mt-20 space-y-6">
-<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">3. Ứng dụng trong Automation</h2>
-<section id="auto-message" class="scroll-mt-20 space-y-4">
-<h3 class="text-xl font-bold text-white">3.1 Kiểm tra thông báo lỗi</h3>
-<p>Chữ trên một màn hình thường là duy nhất nên rất hợp để bắt thông báo, header, label, tên sản phẩm. Nếu hai thông báo giống nhau (ở ô Email và ô Password) thì thêm điều kiện <code class="inline-code">id</code>.</p>
-<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
-<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
-<span class="font-mono font-medium">ErrorMessageTest.java</span>
-<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
-</div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">String</span> actual = driver.<span class="tok-fn">findElement</span>(<span class="tok-type">By</span>.<span class="tok-fn">xpath</span>(<span class="tok-str">"//div[@id='advice-required-entry-email']"</span>)).<span class="tok-fn">getText</span>();
-<span class="tok-type">Assert</span>.<span class="tok-fn">assertEquals</span>(actual, <span class="tok-str">"This is a required field."</span>);</code></pre>
-</div>
-</section>
-<section id="auto-logic" class="scroll-mt-20 space-y-4">
-<h3 class="text-xl font-bold text-white">3.2 Không xử lý logic bằng XPath</h3>
-<p>XPath càng phức tạp càng chậm và khó bảo trì. Cần tìm giá lớn nhất, nhỏ nhất hay so sánh thì lấy hết element ra bằng <code class="inline-code">findElements</code> rồi xử lý bằng Java.</p>
+<p>Thuộc tính <code class="inline-code">title</code> cũng vậy: muốn tìm theo nó thì dùng <code class="inline-code">@title</code>, không dùng <code class="inline-code">text()</code>.</p>
 </section>
 </section>
 <section id="mistakes" class="scroll-mt-20 space-y-6">
-<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">4. Lỗi hay gặp</h2>
-<div class="overflow-x-auto">
-<table class="w-full text-left text-sm border-collapse">
-<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Sai</th><th class="py-3 px-4 font-semibold">Đúng</th><th class="py-3 px-4 font-semibold">Lý do</th></tr></thead>
-<tbody class="divide-y divide-[#2b313a]">
-<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">//a[contains(text()='Sign')]</code></td><td class="py-3 px-4 align-top"><code class="inline-code">//a[contains(text(),'Sign')]</code></td><td class="py-3 px-4 align-top">Hàm ngăn tham số bằng dấu phẩy</td></tr>
-<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">//a[@contains(title,'Sign')]</code></td><td class="py-3 px-4 align-top"><code class="inline-code">//a[contains(@title,'Sign')]</code></td><td class="py-3 px-4 align-top"><code class="inline-code">@</code> chỉ đứng trước thuộc tính</td></tr>
-<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">text()=</code> với chữ có khoảng trắng thừa</td><td class="py-3 px-4 align-top"><code class="inline-code">contains(text(),)</code> hoặc <code class="inline-code">normalize-space()</code></td><td class="py-3 px-4 align-top">Khoảng trắng cũng là một phần của chữ</td></tr>
-<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">text()</code> để tìm <code class="inline-code">title</code>, <code class="inline-code">alt</code></td><td class="py-3 px-4 align-top"><code class="inline-code">@title</code>, <code class="inline-code">@alt</code></td><td class="py-3 px-4 align-top">Đó là thuộc tính</td></tr>
-</tbody>
-</table>
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">2. Lỗi hay gặp</h2>
+<div class="space-y-3">
+<h3 class="text-lg font-bold text-white">Lỗi 1: thiếu dấu phẩy trong contains()</h3>
+<p><code class="inline-code">contains()</code> cần hai thứ, cách nhau bằng dấu phẩy: tìm ở đâu, rồi tìm chữ gì. Nó không dùng dấu <code class="inline-code">=</code>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">XPath</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// sai</span>
+//a[<span class="tok-fn">contains</span>(<span class="tok-fn">text</span>()=<span class="tok-str">'Sign'</span>)]
+<span class="tok-com">// đúng</span>
+//a[<span class="tok-fn">contains</span>(<span class="tok-fn">text</span>(),<span class="tok-str">'Sign'</span>)]</code></pre>
+</div>
+</div>
+<div class="space-y-3">
+<h3 class="text-lg font-bold text-white">Lỗi 2: đặt @ sai chỗ</h3>
+<p><code class="inline-code">@</code> chỉ đứng trước thuộc tính (<code class="inline-code">title</code>), không đứng trước hàm (<code class="inline-code">contains</code>).</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">XPath</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// sai</span>
+//a[@<span class="tok-fn">contains</span>(title,<span class="tok-str">'Sign'</span>)]
+<span class="tok-com">// đúng</span>
+//a[<span class="tok-fn">contains</span>(@title,<span class="tok-str">'Sign'</span>)]</code></pre>
+</div>
+</div>
+<div class="space-y-3">
+<h3 class="text-lg font-bold text-white">Lỗi 3: chữ có khoảng trắng thừa</h3>
+<p>HTML là <code class="inline-code">&lt;a&gt;   Sign up   &lt;/a&gt;</code>. <code class="inline-code">text()=</code> đòi giống hệt từng ký tự nên không khớp. <code class="inline-code">normalize-space()</code> cắt khoảng trắng ở đầu và cuối rồi mới so sánh.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">XPath</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// sai</span>
+//a[<span class="tok-fn">text</span>()=<span class="tok-str">'Sign up'</span>]
+<span class="tok-com">// đúng</span>
+//a[<span class="tok-fn">normalize-space</span>()=<span class="tok-str">'Sign up'</span>]</code></pre>
+</div>
+</div>
+<div class="space-y-3">
+<h3 class="text-lg font-bold text-white">Lỗi 4: dùng text() cho chữ nằm trong thuộc tính</h3>
+<p>HTML là <code class="inline-code">&lt;img alt=&quot;Logo&quot;&gt;</code>. Chữ "Logo" nằm trong thuộc tính <code class="inline-code">alt</code>, không phải text (xem mục 1.2).</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">XPath</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// sai</span>
+//img[<span class="tok-fn">text</span>()=<span class="tok-str">'Logo'</span>]
+<span class="tok-com">// đúng</span>
+//img[@alt=<span class="tok-str">'Logo'</span>]</code></pre>
+</div>
 </div>
 </section>
 <section id="exercises" class="scroll-mt-20 space-y-6">
-<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">5. Bài tập</h2>
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">3. Bài tập</h2>
 <div id="exercise-1" class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7 space-y-3">
 <h3 class="text-lg font-bold text-white">Bài 1: Chữ có khoảng trắng <span class="ml-1 text-sm font-normal text-slate-400">Dễ</span></h3>
 <p>Viết XPath cho thẻ sau, không dùng thuộc tính.</p>
