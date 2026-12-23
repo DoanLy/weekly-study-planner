@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập Locator</title>
+    <meta name="claude:search" content="30 bài tập locator hay gặp khi phỏng vấn automation test, tự gõ XPath hoặc CSS và được chấm ngay.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #121417;
+            color: #d1d5db;
+        }
+        code, pre {
+            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        }
+        /* Highlighting tokens similar to One Dark / screenshot */
+        .tok-kw { color: #c678dd; font-weight: 500; } /* Keyword */
+        .tok-str { color: #98c379; } /* String */
+        .tok-com { color: #6e7681; font-style: italic; } /* Comment */
+        .tok-fn { color: #e5c07b; font-weight: 500; } /* Method/Function */
+        .tok-num { color: #d19a66; } /* Number */
+        .tok-type { color: #61afef; } /* Class/Type */
+        
+        .inline-code {
+            background-color: #21252b;
+            color: #e5e7eb;
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.875em;
+            border: 1px solid #30363d;
+        }
+        /* Style Codelearn inline badge - Dark Mode */
+        .inline-code-pink {
+            background-color: rgba(244, 63, 94, 0.15);
+            color: #fb7185;
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+            font-weight: 500;
+            border: 1px solid rgba(244, 63, 94, 0.3);
+        }
+        /* Dark theme code block */
+        .dark-code-block {
+            background-color: #16191d;
+            color: #e5e7eb;
+            border: 1px solid #2b313a;
+            border-radius: 8px;
+        }
+        .dk-kw { color: #c678dd; }
+        .dk-type { color: #61afef; }
+        .dk-fn { color: #e5c07b; }
+        .dk-str { color: #98c379; }
+        .dk-num { color: #d19a66; }
+        .dk-op { color: #56b6c2; }
+        .dk-com { color: #6e7681; font-style: italic; }
+        .sidebar-link.active {
+            color: #ff7b72;
+            font-weight: 600;
+            border-left-color: #ff7b72;
+            background-color: rgba(255, 123, 114, 0.1);
+        }
+        /* Thẻ bài tập: Gợi ý / Code mẫu bấm để mở */
+        .exercise summary {
+            cursor: pointer;
+            color: #f1f5f9;
+            font-weight: 500;
+            width: 100%;
+            padding: 0.25rem 0;
+        }
+        .exercise summary:hover { color: #ffffff; }
+        .exercise summary:focus-visible { outline: 2px solid #61afef; outline-offset: 4px; border-radius: 4px; }
+        /* Menu trái: nhóm bài học 2 cấp, thu gọn/mở rộng được */
+        html { color-scheme: dark; }
+        .course-group summary { cursor: pointer; list-style: none; }
+        .course-group summary::-webkit-details-marker { display: none; }
+        .course-group .chevron { transition: transform .15s; }
+        .course-group[open] .chevron { transform: rotate(90deg); }
+        @media (min-width: 1024px) {
+            #sidebar { width: 15rem; padding-left: 0.75rem; padding-right: 0.75rem; }
+            html.sidebar-collapsed #sidebar { width: 3rem; padding-left: 0.375rem; padding-right: 0.375rem; }
+            html.sidebar-collapsed #sidebar .sidebar-body { display: none; }
+            html.sidebar-collapsed #sidebar .sidebar-head { justify-content: center; }
+            html.sidebar-collapsed #sidebarToggle svg { transform: rotate(180deg); }
+        }
+        /* Tóm tắt lý thuyết của một phương thức: Trả về + Lưu ý */
+        .method-info {
+            display: grid;
+            grid-template-columns: 7.5rem minmax(0, 1fr);
+            gap: 0.5rem 0.75rem;
+            font-size: 0.9375rem;
+        }
+        @media (max-width: 639px) {
+            .method-info { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+            .method-info dd { margin-bottom: 0.5rem; overflow-wrap: anywhere; }
+        }
+        .method-info dt { color: #8b949e; font-weight: 600; }
+        .method-info ul { list-style: disc; padding-left: 1.1rem; }
+        .method-info li + li { margin-top: 0.35rem; }
+        :is(#java-compare, #java-search, #java-clean, #java-info) .inline-code { border-color: transparent; padding: 0.05rem 0.3rem; }
+        .method-info li::marker { color: #6e7681; }
+        /* Thanh tìm chữ trong bài: góc phải (mobile nằm trong header) */
+        #searchBar { position: sticky; top: 0; z-index: 30; display: flex; justify-content: flex-end; align-items: center; height: 3.5rem; padding: 0 1rem; background: #121417; }
+        @media (max-width: 1023px) {
+            #searchBar { position: fixed; right: 0; left: 3.75rem; z-index: 45; padding: 0 0.75rem 0 0; background: transparent; }
+        }
+        #searchBox { display: flex; align-items: center; gap: 0.25rem; width: 22rem; max-width: 100%; padding: 0.25rem 0.375rem 0.25rem 0.75rem; border: 1px solid #2b313a; border-radius: 8px; background: #16191d; }
+        #searchBox:focus-within { border-color: #61afef; }
+        #searchInput { flex: 1; min-width: 0; background: transparent; outline: none; font-size: 0.875rem; color: #e5e7eb; }
+        #searchInput::-webkit-search-cancel-button { display: none; }
+        #searchCount { font-size: 0.75rem; color: #8b949e; white-space: nowrap; }
+        #searchBox button { display: flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border-radius: 6px; color: #94a3b8; }
+        #searchBox button:hover:not(:disabled) { background: #21252b; color: #fff; }
+        #searchBox button:disabled { opacity: 0.35; }
+        #searchResults { position: absolute; top: calc(100% - 0.25rem); right: 1rem; width: 30rem; max-width: calc(100% - 1rem); max-height: 70vh; overflow-y: auto; padding: 0.375rem; border: 1px solid #2b313a; border-radius: 8px; background: #16191d; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5); font-size: 0.8125rem; }
+        @media (max-width: 1023px) { #searchResults { right: 0.75rem; } }
+        .search-heading { padding: 0.5rem 0.75rem 0.25rem; font-weight: 600; color: #e5e7eb; }
+        .search-row { display: block; width: 100%; padding: 0.375rem 0.75rem; border-radius: 6px; text-align: left; color: #cbd5e1; }
+        .search-row:hover, .search-row:focus-visible { background: #21252b; }
+        .search-mark { background: #5c4a12; color: #fff; border-radius: 2px; }
+        ::highlight(search) { background-color: #5c4a12; color: #fff; }
+        ::highlight(search-current) { background-color: #fbbf24; color: #111; }
+        .exercise { scroll-margin-top: 4rem; }
+     .level { font-size: 0.75rem; font-weight: 600; color: #8b949e; border: 1px solid #30363d; border-radius: 999px; padding: 0.1rem 0.5rem; margin-left: 0.5rem; vertical-align: middle; }
+        .answer-row { display: flex; gap: 0.5rem; }
+        .answer { flex: 1; min-width: 0; background: #16191d; border: 1px solid #2b313a; border-radius: 8px; padding: 0.6rem 0.75rem; font: 0.875rem 'JetBrains Mono', monospace; color: #e5e7eb; }
+        .answer:focus { outline: none; border-color: #61afef; }
+        .check { border-radius: 8px; padding: 0 1rem; background: #61afef; color: #0b1220; font-weight: 600; white-space: nowrap; }
+        .result { border-radius: 8px; padding: 0.6rem 0.75rem; border: 1px solid; }
+        .result[data-state="ok"] { color: #b5e890; border-color: #3f6b2a; background: rgba(152, 195, 121, 0.12); }
+        .result[data-state="warn"] { color: #f0d08a; border-color: #7a6030; background: rgba(229, 192, 123, 0.12); }
+        .result[data-state="bad"] { color: #ff9d94; border-color: #7a3732; background: rgba(255, 123, 114, 0.12); }
+    </style>
+    <link rel="stylesheet" href="lesson-titles.css">
+</head>
+<body class="antialiased selection:bg-amber-500/30 selection:text-white">
+
+    <!-- Top Header -->
+    <header class="lg:hidden sticky top-0 z-40 bg-[#121417]/95 backdrop-blur border-b border-[#2b313a]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-md text-slate-400 hover:bg-[#21252b] hover:text-white" aria-label="Mở mục lục">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="px-4 sm:px-6 lg:px-0 flex flex-col lg:flex-row">
+        
+        <!-- Sidebar TOC -->
+        <aside id="sidebar" class="hidden lg:block lg:shrink-0 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto py-4 border-r border-[#2b313a]">
+            <div class="sidebar-head flex items-center justify-between gap-2 mb-3">
+                <span class="sidebar-body px-3 text-xs font-bold uppercase tracking-wider text-slate-500">Bài học</span>
+                <button id="sidebarToggle" type="button" class="p-1.5 rounded-md text-slate-400 hover:bg-[#21252b] hover:text-white" aria-expanded="true" aria-label="Thu hẹp menu" title="Thu hẹp menu">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/></svg>
+                </button>
+            </div>
+            <div class="sidebar-body">
+                <nav class="text-sm" aria-label="Menu bài học" data-lesson-menu="sidebar"></nav>
+            </div>
+        </aside>
+
+        <!-- Mobile Drawer Overlay -->
+        <div id="mobileDrawer" class="fixed inset-0 z-50 hidden lg:hidden">
+            <div class="fixed inset-0 bg-black/70 backdrop-blur-sm" id="drawerBackdrop"></div>
+            <div class="fixed inset-y-0 left-0 w-72 bg-[#16191d] border-r border-[#2b313a] shadow-xl p-6 overflow-y-auto">
+                <div class="flex items-center justify-between mb-6">
+                    <span class="font-bold text-white">Mục lục bài học</span>
+                    <button id="closeDrawerBtn" class="p-1.5 rounded-md text-slate-400 hover:bg-[#21252b] hover:text-white">✕</button>
+                </div>
+                <nav class="text-sm" aria-label="Menu bài học" data-lesson-menu="drawer"></nav>
+            </div>
+        </div>
+
+        <!-- Cột nội dung: thanh tìm kiếm + bài viết -->
+        <div class="flex-1 min-w-0">
+        <div id="searchBar" role="search">
+            <div id="searchBox">
+                <input id="searchInput" type="search" placeholder="Tìm trong bài..." aria-label="Tìm trong bài" autocomplete="off" spellcheck="false">
+                <span id="searchCount" aria-live="polite"></span>
+                <button id="searchPrev" type="button" aria-label="Kết quả trước" title="Kết quả trước (Shift+Enter)" disabled>&uarr;</button>
+                <button id="searchNext" type="button" aria-label="Kết quả sau" title="Kết quả sau (Enter)" disabled>&darr;</button>
+                <button id="searchClear" type="button" aria-label="Xóa tìm kiếm" title="Xóa (Esc)">&times;</button>
+            </div>
+            <div id="searchResults" hidden></div>
+        </div>
+
+        <!-- Article Content -->
+        <main class="min-w-0 py-8 lg:pt-2 lg:px-10 max-w-4xl lg:mx-auto">
+            <article class="space-y-12 text-[16px] leading-relaxed text-slate-300">
+<div>
+<h1 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Bài tập Locator</h1>
+<p class="mt-3">Đọc HTML, tự gõ <strong class="text-white">XPath</strong> hoặc <strong class="text-white">CSS selector</strong> rồi bấm <strong class="text-white">Kiểm tra</strong>. Trang chấm trên HTML của bài, sau đó thử lại trên một phiên bản giao diện đã đổi. Đạt cả hai mới tính là xong.</p>
+<p class="mt-2 text-slate-400">Đã làm đúng: <strong id="score" class="text-white">0</strong>/30</p>
+</div>
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">A. Tình huống hay gặp khi phỏng vấn</h2>
+<section id="bt1" class="exercise scroll-mt-20 space-y-4" data-change="tải lại trang thì số trong id đổi, và phía trên có thêm một ô tìm kiếm">
+<h3 class="text-xl font-bold text-white">Bài 1. id thay đổi mỗi lần tải trang <span class="level">Dễ</span></h3>
+<p>Tìm ô <strong class="text-white">tên đăng nhập</strong>. Phần số trong <code class="inline-code">id</code> đổi mỗi lần tải lại trang.</p>
+
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;form</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"text"</span> id=<span class="tok-str">"user_83921"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"password"</span> id=<span class="tok-str">"pass_55102"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/form</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><form>
+  <input type="text" id="user_83921" data-t>
+  <input type="password" id="pass_55102">
+</form></script>
+<script type="text/plain" class="alt"><input type="text" id="q_100">
+<form>
+  <input type="text" id="user_20417" data-t>
+  <input type="password" id="pass_90233">
+</form></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator cho bài 1" placeholder="Gõ XPath hoặc CSS selector rồi nhấn Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Kiểm tra</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Xem đáp án và giải thích</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>//input[starts-with(@id,'user_')]
+input[id^='user_']</code></pre>
+<p>Chỉ phần đầu <code class="inline-code">user_</code> cố định nên khớp theo phần đầu. Chép nguyên id sẽ hỏng ở lần chạy sau.</p>
+<p class="text-slate-400"><strong class="text-white">Phỏng vấn hay hỏi thêm:</strong> Ngoài <code class="inline-code">starts-with</code> còn cách nào xử lý thuộc tính động? (<code class="inline-code">contains</code>, <code class="inline-code">$=</code>, dựa vào thẻ cha hoặc nhãn bên cạnh.)</p>
+</div>
+</details>
+</section>
+<section id="bt2" class="exercise scroll-mt-20 space-y-4" data-change="thứ tự các link đổi">
+<h3 class="text-xl font-bold text-white">Bài 2. Tìm theo chữ có khoảng trắng thừa <span class="level">Dễ</span></h3>
+<p>Tìm link <strong class="text-white">Đăng xuất</strong>. Link không có id hay class.</p>
+
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"#"</span><span class="tok-kw">&gt;</span>Trang chủ<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;a</span> href=<span class="tok-str">"#"</span><span class="tok-kw">&gt;</span>
+    Đăng xuất
+<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><a href="#">Trang chủ</a>
+<a href="#" data-t>
+    Đăng xuất
+</a></script>
+<script type="text/plain" class="alt"><a href="#" data-t>
+  Đăng xuất  </a>
+<a href="#">Trang chủ</a>
+<a href="#">Hỗ trợ</a></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator cho bài 2" placeholder="Gõ XPath hoặc CSS selector rồi nhấn Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Kiểm tra</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Xem đáp án và giải thích</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>//a[normalize-space()='Đăng xuất']</code></pre>
+<p><code class="inline-code">text()=</code> so cả khoảng trắng và xuống dòng nên không khớp. <code class="inline-code">normalize-space()</code> cắt chúng trước khi so. CSS không tìm theo chữ được.</p>
+<p class="text-slate-400"><strong class="text-white">Phỏng vấn hay hỏi thêm:</strong> <code class="inline-code">By.linkText</code> khác <code class="inline-code">By.partialLinkText</code> ở đâu? (Khớp đúng cả chữ, và khớp một đoạn.)</p>
+</div>
+</details>
+</section>
+<section id="bt3" class="exercise scroll-mt-20 space-y-4" data-change="">
+<h3 class="text-xl font-bold text-white">Bài 3. Chữ bị chia ra nhiều thẻ <span class="level">Dễ</span></h3>
+<p>Tìm nút <strong class="text-white">Thêm vào giỏ</strong>.</p>
+
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;span</span><span class="tok-kw">&gt;</span>Thêm<span class="tok-kw">&lt;/span</span><span class="tok-kw">&gt;</span> vào giỏ<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;span</span><span class="tok-kw">&gt;</span>Thêm<span class="tok-kw">&lt;/span</span><span class="tok-kw">&gt;</span> yêu thích<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><button data-t><span>Thêm</span> vào giỏ</button>
+<button><span>Thêm</span> yêu thích</button></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator cho bài 3" placeholder="Gõ XPath hoặc CSS selector rồi nhấn Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Kiểm tra</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Xem đáp án và giải thích</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>//button[normalize-space()='Thêm vào giỏ']
+//button[contains(.,'vào giỏ')]</code></pre>
+<p>Chữ "Thêm" nằm trong <code class="inline-code">span</code>, nên <code class="inline-code">text()</code> của <code class="inline-code">button</code> không thấy đủ. Dấu <code class="inline-code">.</code> gom chữ của cả thẻ con.</p>
+<p class="text-slate-400"><strong class="text-white">Phỏng vấn hay hỏi thêm:</strong> <code class="inline-code">text()</code> và <code class="inline-code">.</code> khác nhau thế nào?</p>
+</div>
+</details>
+</section>
+<section id="bt4" class="exercise scroll-mt-20 space-y-4" data-change="bảng được sắp xếp lại và có thêm một người">
+<h3 class="text-xl font-bold text-white">Bài 4. Bấm nút trong đúng hàng của bảng <span class="level">Trung bình</span></h3>
+<p>Tìm nút <strong class="text-white">Xóa</strong> của người dùng <strong class="text-white">Bình</strong>.</p>
+
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;table</span> id=<span class="tok-str">"users"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;tr</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;th</span><span class="tok-kw">&gt;</span>Tên<span class="tok-kw">&lt;/th</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;th</span><span class="tok-kw">&gt;</span>Email<span class="tok-kw">&lt;/th</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;th</span><span class="tok-kw">&gt;</span>Thao tác<span class="tok-kw">&lt;/th</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/tr</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;tr</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span>An<span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span>an@mail.com<span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Sửa<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span> <span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Xóa<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;/tr</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;tr</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span>Bình<span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span>binh@mail.com<span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Sửa<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span> <span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Xóa<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;/tr</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;tr</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span>Chi<span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span>chi@mail.com<span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Sửa<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span> <span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Xóa<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;/tr</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/table</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><table id="users">
+  <tr><th>Tên</th><th>Email</th><th>Thao tác</th></tr>
+  <tr>
+    <td>An</td>
+    <td>an@mail.com</td>
+    <td><button>Sửa</button> <button>Xóa</button></td>
+  </tr>
+  <tr>
+    <td>Bình</td>
+    <td>binh@mail.com</td>
+    <td><button>Sửa</button> <button data-t>Xóa</button></td>
+  </tr>
+  <tr>
+    <td>Chi</td>
+    <td>chi@mail.com</td>
+    <td><button>Sửa</button> <button>Xóa</button></td>
+  </tr>
+</table></script>
+<script type="text/plain" class="alt"><table id="users">
+  <tr><th>Tên</th><th>Email</th><th>Thao tác</th></tr>
+  <tr>
+    <td>Dũng</td>
+    <td>dung@mail.com</td>
+    <td><button>Sửa</button> <button>Xóa</button></td>
+  </tr>
+  <tr>
+    <td>Chi</td>
+    <td>chi@mail.com</td>
+    <td><button>Sửa</button> <button>Xóa</button></td>
+  </tr>
+  <tr>
+    <td>Bình</td>
+    <td>binh@mail.com</td>
+    <td><button>Sửa</button> <button data-t>Xóa</button></td>
+  </tr>
+  <tr>
+    <td>An</td>
+    <td>an@mail.com</td>
+    <td><button>Sửa</button> <button>Xóa</button></td>
+  </tr>
+</table></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator cho bài 4" placeholder="Gõ XPath hoặc CSS selector rồi nhấn Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Kiểm tra</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Xem đáp án và giải thích</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>//tr[td[text()='Bình']]//button[text()='Xóa']
+//td[text()='Bình']/parent::tr//button[text()='Xóa']</code></pre>
+<p>Tìm <strong class="text-white">hàng</strong> có ô "Bình" trước, rồi mới tìm nút trong hàng đó. Đếm theo số hàng như <code class="inline-code">tr[3]</code> sẽ bấm nhầm người khi bảng đổi thứ tự.</p>
+<p class="text-slate-400"><strong class="text-white">Phỏng vấn hay hỏi thêm:</strong> Làm sao lấy tất cả tên trong cột đầu? (<code class="inline-code">findElements</code> với <code class="inline-code">//table[@id='users']//tr/td[1]</code>.)</p>
+</div>
+</details>
+</section>
+<section id="bt5" class="exercise scroll-mt-20 space-y-4" data-change="Chi đổi email, chuyển lên đầu bảng và bảng có thêm một cột">
+<h3 class="text-xl font-bold text-white">Bài 5. Lấy giá trị ở cột bên cạnh <span class="level">Trung bình</span></h3>
+<p>Tìm ô chứa <strong class="text-white">email của Chi</strong>. Không được dựa vào nội dung email.</p>
+
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;table</span> id=<span class="tok-str">"users"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;tr</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;th</span><span class="tok-kw">&gt;</span>Tên<span class="tok-kw">&lt;/th</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;th</span><span class="tok-kw">&gt;</span>Email<span class="tok-kw">&lt;/th</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;th</span><span class="tok-kw">&gt;</span>Thao tác<span class="tok-kw">&lt;/th</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/tr</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;tr</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span>An<span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span>an@mail.com<span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Sửa<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span> <span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Xóa<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;/tr</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;tr</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span>Bình<span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span>binh@mail.com<span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Sửa<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span> <span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Xóa<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;/tr</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;tr</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span>Chi<span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span>chi@mail.com<span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Sửa<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span> <span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Xóa<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;/tr</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/table</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><table id="users">
+  <tr><th>Tên</th><th>Email</th><th>Thao tác</th></tr>
+  <tr>
+    <td>An</td>
+    <td>an@mail.com</td>
+    <td><button>Sửa</button> <button>Xóa</button></td>
+  </tr>
+  <tr>
+    <td>Bình</td>
+    <td>binh@mail.com</td>
+    <td><button>Sửa</button> <button>Xóa</button></td>
+  </tr>
+  <tr>
+    <td>Chi</td>
+    <td data-t>chi@mail.com</td>
+    <td><button>Sửa</button> <button>Xóa</button></td>
+  </tr>
+</table></script>
+<script type="text/plain" class="alt"><table id="users">
+  <tr><th>Tên</th><th>Email</th><th>Thao tác</th></tr>
+  <tr>
+    <td>Chi</td>
+    <td data-t>chi.moi@mail.com</td>
+    <td><button>Sửa</button> <button>Xóa</button></td><td>Hoạt động</td>
+  </tr>
+  <tr>
+    <td>An</td>
+    <td>an@mail.com</td>
+    <td><button>Sửa</button> <button>Xóa</button></td><td>Hoạt động</td>
+  </tr>
+  <tr>
+    <td>Dũng</td>
+    <td>dung@mail.com</td>
+    <td><button>Sửa</button> <button>Xóa</button></td><td>Hoạt động</td>
+  </tr>
+  <tr>
+    <td>Bình</td>
+    <td>binh@mail.com</td>
+    <td><button>Sửa</button> <button>Xóa</button></td><td>Hoạt động</td>
+  </tr>
+</table></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator cho bài 5" placeholder="Gõ XPath hoặc CSS selector rồi nhấn Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Kiểm tra</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Xem đáp án và giải thích</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>//td[text()='Chi']/following-sibling::td[1]
+//tr[td[text()='Chi']]/td[2]</code></pre>
+<p>Email là thứ cần đọc ra nên không thể dùng để tìm. Lấy ô tên làm mốc rồi đi sang ô liền sau.</p>
+<p class="text-slate-400"><strong class="text-white">Phỏng vấn hay hỏi thêm:</strong> <code class="inline-code">following-sibling</code> khác <code class="inline-code">following</code> thế nào?</p>
+</div>
+</details>
+</section>
+<section id="bt6" class="exercise scroll-mt-20 space-y-4" data-change="các lựa chọn đổi thứ tự và có thêm lựa chọn mới">
+<h3 class="text-xl font-bold text-white">Bài 6. Checkbox đứng trước nhãn <span class="level">Trung bình</span></h3>
+<p>Tìm checkbox <strong class="text-white">Nhận email khuyến mãi</strong>.</p>
+
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"checkbox"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;label</span><span class="tok-kw">&gt;</span>Ghi nhớ đăng nhập<span class="tok-kw">&lt;/label</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"checkbox"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;label</span><span class="tok-kw">&gt;</span>Nhận email khuyến mãi<span class="tok-kw">&lt;/label</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"checkbox"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;label</span><span class="tok-kw">&gt;</span>Đồng ý điều khoản<span class="tok-kw">&lt;/label</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><div>
+  <input type="checkbox">
+  <label>Ghi nhớ đăng nhập</label>
+</div>
+<div>
+  <input type="checkbox" data-t>
+  <label>Nhận email khuyến mãi</label>
+</div>
+<div>
+  <input type="checkbox">
+  <label>Đồng ý điều khoản</label>
+</div></script>
+<script type="text/plain" class="alt"><div>
+  <input type="checkbox">
+  <label>Nhận SMS</label>
+</div>
+<div>
+  <input type="checkbox">
+  <label>Đồng ý điều khoản</label>
+</div>
+<div>
+  <input type="checkbox" data-t>
+  <label>Nhận email khuyến mãi</label>
+</div></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator cho bài 6" placeholder="Gõ XPath hoặc CSS selector rồi nhấn Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Kiểm tra</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Xem đáp án và giải thích</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>//label[text()='Nhận email khuyến mãi']/preceding-sibling::input
+//div[label[text()='Nhận email khuyến mãi']]/input</code></pre>
+<p>Checkbox không có gì để nhận ra, nhưng nhãn thì có chữ. Đi từ nhãn <strong class="text-white">ngược lên</strong> checkbox. CSS không đi ngược được.</p>
+<p class="text-slate-400"><strong class="text-white">Phỏng vấn hay hỏi thêm:</strong> Kiểm tra checkbox đã được chọn chưa bằng hàm nào? (<code class="inline-code">isSelected()</code>.)</p>
+</div>
+</details>
+</section>
+<section id="bt7" class="exercise scroll-mt-20 space-y-4" data-change="form thêm trường mới và đổi thứ tự">
+<h3 class="text-xl font-bold text-white">Bài 7. Ô nhập không có thuộc tính nào <span class="level">Trung bình</span></h3>
+<p>Tìm ô nhập <strong class="text-white">Số điện thoại</strong>.</p>
+
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;div</span> class=<span class="tok-str">"row"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;label</span><span class="tok-kw">&gt;</span>Họ tên<span class="tok-kw">&lt;/label</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;input</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span> class=<span class="tok-str">"row"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;label</span><span class="tok-kw">&gt;</span>Số điện thoại<span class="tok-kw">&lt;/label</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;input</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span> class=<span class="tok-str">"row"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;label</span><span class="tok-kw">&gt;</span>Địa chỉ<span class="tok-kw">&lt;/label</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;input</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><div class="row">
+  <label>Họ tên</label>
+  <div><input></div>
+</div>
+<div class="row">
+  <label>Số điện thoại</label>
+  <div><input data-t></div>
+</div>
+<div class="row">
+  <label>Địa chỉ</label>
+  <div><input></div>
+</div></script>
+<script type="text/plain" class="alt"><div class="row">
+  <label>Họ tên</label>
+  <div><input></div>
+</div>
+<div class="row">
+  <label>Ngày sinh</label>
+  <div><input></div>
+</div>
+<div class="row">
+  <label>Địa chỉ</label>
+  <div><input></div>
+</div>
+<div class="row">
+  <label>Số điện thoại</label>
+  <div><input data-t></div>
+</div></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator cho bài 7" placeholder="Gõ XPath hoặc CSS selector rồi nhấn Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Kiểm tra</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Xem đáp án và giải thích</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>//div[label[text()='Số điện thoại']]//input
+//label[text()='Số điện thoại']/following::input[1]</code></pre>
+<p>Dùng nhãn làm mốc. Ô nhập không phải anh em của nhãn vì nằm trong một <code class="inline-code">div</code> khác, nên <code class="inline-code">following-sibling::input</code> ra 0 kết quả.</p>
+<p class="text-slate-400"><strong class="text-white">Phỏng vấn hay hỏi thêm:</strong> Selenium 4 có cách nào tìm theo vị trí hiển thị? (Relative Locator: <code class="inline-code">with(By.tagName("input")).below(...)</code>.)</p>
+</div>
+</details>
+</section>
+<section id="bt8" class="exercise scroll-mt-20 space-y-4" data-change="trang có thêm một form và các form đổi chỗ">
+<h3 class="text-xl font-bold text-white">Bài 8. Hai nút giống hệt nhau <span class="level">Dễ</span></h3>
+<p>Tìm nút <strong class="text-white">Gửi</strong> của form <strong class="text-white">đăng ký nhận tin</strong> (<code class="inline-code">newsletter</code>).</p>
+
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;form</span> id=<span class="tok-str">"contact"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"submit"</span><span class="tok-kw">&gt;</span>Gửi<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/form</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;form</span> id=<span class="tok-str">"newsletter"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"submit"</span><span class="tok-kw">&gt;</span>Gửi<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/form</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><form id="contact">
+  <input type="email">
+  <button type="submit">Gửi</button>
+</form>
+<form id="newsletter">
+  <input type="email">
+  <button type="submit" data-t>Gửi</button>
+</form></script>
+<script type="text/plain" class="alt"><form id="search">
+  <input type="email">
+  <button type="submit">Gửi</button>
+</form>
+<form id="newsletter">
+  <input type="email">
+  <button type="submit" data-t>Gửi</button>
+</form>
+<form id="contact">
+  <input type="email">
+  <button type="submit">Gửi</button>
+</form></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator cho bài 8" placeholder="Gõ XPath hoặc CSS selector rồi nhấn Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Kiểm tra</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Xem đáp án và giải thích</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>#newsletter button[type='submit']
+//form[@id='newsletter']//button</code></pre>
+<p>Hai nút giống nhau hoàn toàn, chỉ khác thẻ cha. Khoanh vùng theo <code class="inline-code">id</code> của form rồi mới tìm nút.</p>
+<p class="text-slate-400"><strong class="text-white">Phỏng vấn hay hỏi thêm:</strong> Nếu locator khớp 2 element thì <code class="inline-code">findElement</code> làm gì? (Lấy cái đầu tiên, không báo lỗi.)</p>
+</div>
+</details>
+</section>
+<section id="bt9" class="exercise scroll-mt-20 space-y-4" data-change="danh sách sản phẩm đổi thứ tự và có thêm sản phẩm">
+<h3 class="text-xl font-bold text-white">Bài 9. Nút của đúng sản phẩm <span class="level">Khó</span></h3>
+<p>Tìm nút <strong class="text-white">Thêm vào giỏ</strong> của sản phẩm <strong class="text-white">iPhone 15</strong> (không phải bản Pro).</p>
+
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;div</span> class=<span class="tok-str">"product"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;div</span> class=<span class="tok-str">"info"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;h3</span><span class="tok-kw">&gt;</span>iPhone 15 Pro<span class="tok-kw">&lt;/h3</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;div</span> class=<span class="tok-str">"actions"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Thêm vào giỏ<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span> class=<span class="tok-str">"product"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;div</span> class=<span class="tok-str">"info"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;h3</span><span class="tok-kw">&gt;</span>iPhone 15<span class="tok-kw">&lt;/h3</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;div</span> class=<span class="tok-str">"actions"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Thêm vào giỏ<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span> class=<span class="tok-str">"product"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;div</span> class=<span class="tok-str">"info"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;h3</span><span class="tok-kw">&gt;</span>Galaxy S24<span class="tok-kw">&lt;/h3</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;div</span> class=<span class="tok-str">"actions"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Thêm vào giỏ<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><div class="product">
+  <div class="info"><h3>iPhone 15 Pro</h3></div>
+  <div class="actions"><button>Thêm vào giỏ</button></div>
+</div>
+<div class="product">
+  <div class="info"><h3>iPhone 15</h3></div>
+  <div class="actions"><button data-t>Thêm vào giỏ</button></div>
+</div>
+<div class="product">
+  <div class="info"><h3>Galaxy S24</h3></div>
+  <div class="actions"><button>Thêm vào giỏ</button></div>
+</div></script>
+<script type="text/plain" class="alt"><div class="product">
+  <div class="info"><h3>Galaxy S24</h3></div>
+  <div class="actions"><button>Thêm vào giỏ</button></div>
+</div>
+<div class="product">
+  <div class="info"><h3>iPhone 15</h3></div>
+  <div class="actions"><button data-t>Thêm vào giỏ</button></div>
+</div>
+<div class="product">
+  <div class="info"><h3>Pixel 9</h3></div>
+  <div class="actions"><button>Thêm vào giỏ</button></div>
+</div>
+<div class="product">
+  <div class="info"><h3>iPhone 15 Pro</h3></div>
+  <div class="actions"><button>Thêm vào giỏ</button></div>
+</div></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator cho bài 9" placeholder="Gõ XPath hoặc CSS selector rồi nhấn Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Kiểm tra</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Xem đáp án và giải thích</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>//h3[text()='iPhone 15']/ancestor::div[@class='product']//button
+//div[@class='product'][.//h3[text()='iPhone 15']]//button</code></pre>
+<p>Từ tên sản phẩm <strong class="text-white">đi lên</strong> khung <code class="inline-code">product</code>, rồi <strong class="text-white">đi xuống</strong> nút. Dùng <code class="inline-code">contains</code> với "iPhone 15" sẽ khớp cả bản Pro.</p>
+<p class="text-slate-400"><strong class="text-white">Phỏng vấn hay hỏi thêm:</strong> <code class="inline-code">parent</code> khác <code class="inline-code">ancestor</code> thế nào?</p>
+</div>
+</details>
+</section>
+<section id="bt10" class="exercise scroll-mt-20 space-y-4" data-change="form có thêm ô số điện thoại">
+<h3 class="text-xl font-bold text-white">Bài 10. Loại bỏ ô ẩn và ô bị khóa <span class="level">Khó</span></h3>
+<p>Tìm <strong class="text-white">tất cả</strong> ô nhập người dùng gõ được: không ẩn, không bị khóa.</p>
+
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;form</span> id=<span class="tok-str">"register"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"hidden"</span> name=<span class="tok-str">"token"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"text"</span> name=<span class="tok-str">"name"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"text"</span> name=<span class="tok-str">"code"</span> disabled<span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> name=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/form</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><form id="register">
+  <input type="hidden" name="token">
+  <input type="text" name="name" data-t>
+  <input type="text" name="code" disabled>
+  <input type="email" name="email" data-t>
+</form></script>
+<script type="text/plain" class="alt"><form id="register">
+  <input type="text" name="name" data-t>
+  <input type="hidden" name="token">
+  <input type="email" name="email" data-t>
+  <input type="tel" name="phone" data-t>
+  <input type="text" name="ref" disabled>
+</form></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator cho bài 10" placeholder="Gõ XPath hoặc CSS selector rồi nhấn Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Kiểm tra</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Xem đáp án và giải thích</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>#register input:not([type='hidden']):not([disabled])
+//form[@id='register']//input[not(@type='hidden') and not(@disabled)]</code></pre>
+<p>Mô tả cái cần <strong class="text-white">loại</strong> ngắn và bền hơn liệt kê từng ô cần lấy. Bài này dùng <code class="inline-code">findElements</code>.</p>
+<p class="text-slate-400"><strong class="text-white">Phỏng vấn hay hỏi thêm:</strong> <code class="inline-code">isDisplayed()</code> và <code class="inline-code">isEnabled()</code> khác nhau thế nào?</p>
+</div>
+</details>
+</section>
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">B. Luyện cú pháp CSS selector</h2>
+<section id="bt11" class="exercise scroll-mt-20 space-y-4" data-change="" data-kind="css" data-need="#">
+<h3 class="text-xl font-bold text-white">Bài 11. Theo id <span class="level">Dễ</span></h3>
+<p>Tìm ô <strong class="text-white">email</strong> bằng id.</p>
+<p class="text-slate-400">Yêu cầu: viết bằng <strong class="text-white">CSS selector</strong>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> id=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;input</span> type=<span class="tok-str">"password"</span> id=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><input type="email" id="email" data-t>
+<input type="password" id="pass"></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator cho bài 11" placeholder="Gõ XPath hoặc CSS selector rồi nhấn Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Kiểm tra</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Xem đáp án và giải thích</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>#email
+input#email</code></pre>
+<p><code class="inline-code">#</code> đứng trước giá trị id.</p>
+
+</div>
+</details>
+</section>
+<section id="bt12" class="exercise scroll-mt-20 space-y-4" data-change="" data-kind="css" data-need="\.[\w-]+\.[\w-]+">
+<h3 class="text-xl font-bold text-white">Bài 12. Đủ hai class <span class="level">Dễ</span></h3>
+<p>Tìm nút <strong class="text-white">Lưu</strong>, dùng cả hai class.</p>
+<p class="text-slate-400">Yêu cầu: viết bằng <strong class="text-white">CSS selector</strong>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;button</span> class=<span class="tok-str">"btn primary"</span><span class="tok-kw">&gt;</span>Lưu<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;button</span> class=<span class="tok-str">"btn"</span><span class="tok-kw">&gt;</span>Hủy<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;a</span> class=<span class="tok-str">"primary"</span><span class="tok-kw">&gt;</span>Trợ giúp<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><button class="btn primary" data-t>Lưu</button>
+<button class="btn">Hủy</button>
+<a class="primary">Trợ giúp</a></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator cho bài 12" placeholder="Gõ XPath hoặc CSS selector rồi nhấn Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Kiểm tra</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Xem đáp án và giải thích</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>.btn.primary
+button.btn.primary</code></pre>
+<p>Viết liền hai dấu <code class="inline-code">.</code>, không có khoảng trắng.</p>
+
+</div>
+</details>
+</section>
+<section id="bt13" class="exercise scroll-mt-20 space-y-4" data-change="" data-kind="css" data-need="\[">
+<h3 class="text-xl font-bold text-white">Bài 13. Theo thuộc tính <span class="level">Dễ</span></h3>
+<p>Tìm ô <strong class="text-white">số điện thoại</strong> theo thuộc tính <code class="inline-code">name</code>.</p>
+<p class="text-slate-400">Yêu cầu: viết bằng <strong class="text-white">CSS selector</strong>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;input</span> name=<span class="tok-str">"fullname"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;input</span> name=<span class="tok-str">"phone"</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><input name="fullname">
+<input name="phone" data-t></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator cho bài 13" placeholder="Gõ XPath hoặc CSS selector rồi nhấn Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Kiểm tra</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Xem đáp án và giải thích</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>input[name='phone']
+[name='phone']</code></pre>
+<p>Cú pháp <code class="inline-code">[thuộc-tính='giá trị']</code>.</p>
+
+</div>
+</details>
+</section>
+<section id="bt14" class="exercise scroll-mt-20 space-y-4" data-change="" data-kind="css" data-need="\^=">
+<h3 class="text-xl font-bold text-white">Bài 14. Giá trị bắt đầu bằng <span class="level">Dễ</span></h3>
+<p>Tìm link có <code class="inline-code">href</code> <strong class="text-white">bắt đầu</strong> bằng <code class="inline-code">https</code>.</p>
+<p class="text-slate-400">Yêu cầu: viết bằng <strong class="text-white">CSS selector</strong>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/home"</span><span class="tok-kw">&gt;</span>Trang chủ<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;a</span> href=<span class="tok-str">"https://example.com"</span><span class="tok-kw">&gt;</span>Đối tác<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/docs/https"</span><span class="tok-kw">&gt;</span>Tài liệu<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><a href="/home">Trang chủ</a>
+<a href="https://example.com" data-t>Đối tác</a>
+<a href="/docs/https">Tài liệu</a></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator cho bài 14" placeholder="Gõ XPath hoặc CSS selector rồi nhấn Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Kiểm tra</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Xem đáp án và giải thích</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>a[href^='https']</code></pre>
+<p><code class="inline-code">^=</code> là bắt đầu bằng.</p>
+
+</div>
+</details>
+</section>
+<section id="bt15" class="exercise scroll-mt-20 space-y-4" data-change="" data-kind="css" data-need="\$=">
+<h3 class="text-xl font-bold text-white">Bài 15. Giá trị kết thúc bằng <span class="level">Dễ</span></h3>
+<p>Tìm link tải file <strong class="text-white">PDF</strong> theo đuôi của <code class="inline-code">href</code>.</p>
+<p class="text-slate-400">Yêu cầu: viết bằng <strong class="text-white">CSS selector</strong>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/files/pdf-guide.docx"</span><span class="tok-kw">&gt;</span>Hướng dẫn<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/files/report.pdf"</span><span class="tok-kw">&gt;</span>Báo cáo<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><a href="/files/pdf-guide.docx">Hướng dẫn</a>
+<a href="/files/report.pdf" data-t>Báo cáo</a></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator cho bài 15" placeholder="Gõ XPath hoặc CSS selector rồi nhấn Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Kiểm tra</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Xem đáp án và giải thích</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>a[href$='.pdf']</code></pre>
+<p><code class="inline-code">$=</code> là kết thúc bằng.</p>
+
+</div>
+</details>
+</section>
+<section id="bt16" class="exercise scroll-mt-20 space-y-4" data-change="" data-kind="css" data-need="\*=">
+<h3 class="text-xl font-bold text-white">Bài 16. Giá trị có chứa <span class="level">Dễ</span></h3>
+<p>Tìm ô có <code class="inline-code">placeholder</code> <strong class="text-white">chứa</strong> chữ <code class="inline-code">email</code>.</p>
+<p class="text-slate-400">Yêu cầu: viết bằng <strong class="text-white">CSS selector</strong>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;input</span> placeholder=<span class="tok-str">"Nhập email của bạn"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;input</span> placeholder=<span class="tok-str">"Nhập mật khẩu"</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><input placeholder="Nhập email của bạn" data-t>
+<input placeholder="Nhập mật khẩu"></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator cho bài 16" placeholder="Gõ XPath hoặc CSS selector rồi nhấn Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Kiểm tra</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Xem đáp án và giải thích</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>input[placeholder*='email']</code></pre>
+<p><code class="inline-code">*=</code> là có chứa.</p>
+
+</div>
+</details>
+</section>
+<section id="bt17" class="exercise scroll-mt-20 space-y-4" data-change="" data-kind="css" data-need="&gt;">
+<h3 class="text-xl font-bold text-white">Bài 17. Con trực tiếp <span class="level">Dễ</span></h3>
+<p>Tìm <strong class="text-white">hai mục cấp một</strong> của menu, không lấy mục con.</p>
+<p class="text-slate-400">Yêu cầu: viết bằng <strong class="text-white">CSS selector</strong>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;ul</span> id=<span class="tok-str">"menu"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span>Áo
+    <span class="tok-kw">&lt;ul</span><span class="tok-kw">&gt;</span>
+      <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span>Áo thun<span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;/ul</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span>Quần<span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/ul</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><ul id="menu">
+  <li data-t>Áo
+    <ul>
+      <li>Áo thun</li>
+    </ul>
+  </li>
+  <li data-t>Quần</li>
+</ul></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator cho bài 17" placeholder="Gõ XPath hoặc CSS selector rồi nhấn Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Kiểm tra</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Xem đáp án và giải thích</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>#menu &gt; li</code></pre>
+<p><code class="inline-code">&gt;</code> chỉ đi xuống đúng một cấp.</p>
+
+</div>
+</details>
+</section>
+<section id="bt18" class="exercise scroll-mt-20 space-y-4" data-change="" data-kind="css" data-need="\+">
+<h3 class="text-xl font-bold text-white">Bài 18. Element liền ngay sau <span class="level">Trung bình</span></h3>
+<p>Tìm ô nhập <strong class="text-white">đứng ngay sau</strong> nhãn <code class="inline-code">for="city"</code>.</p>
+<p class="text-slate-400">Yêu cầu: viết bằng <strong class="text-white">CSS selector</strong>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;label</span> for=<span class="tok-str">"name"</span><span class="tok-kw">&gt;</span>Tên<span class="tok-kw">&lt;/label</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;input</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;label</span> for=<span class="tok-str">"city"</span><span class="tok-kw">&gt;</span>Thành phố<span class="tok-kw">&lt;/label</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;input</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;input</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><label for="name">Tên</label>
+<input>
+<label for="city">Thành phố</label>
+<input data-t>
+<input></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator cho bài 18" placeholder="Gõ XPath hoặc CSS selector rồi nhấn Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Kiểm tra</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Xem đáp án và giải thích</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>label[for='city'] + input</code></pre>
+<p><code class="inline-code">+</code> lấy anh em liền ngay sau.</p>
+
+</div>
+</details>
+</section>
+<section id="bt19" class="exercise scroll-mt-20 space-y-4" data-change="" data-kind="css" data-need=":nth-">
+<h3 class="text-xl font-bold text-white">Bài 19. Theo vị trí <span class="level">Dễ</span></h3>
+<p>Tìm mục <strong class="text-white">thứ ba</strong> của danh sách bằng vị trí.</p>
+<p class="text-slate-400">Yêu cầu: viết bằng <strong class="text-white">CSS selector</strong>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;ul</span> id=<span class="tok-str">"steps"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span>Chọn hàng<span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span>Địa chỉ<span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span>Thanh toán<span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span>Xong<span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/ul</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><ul id="steps">
+  <li>Chọn hàng</li>
+  <li>Địa chỉ</li>
+  <li data-t>Thanh toán</li>
+  <li>Xong</li>
+</ul></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator cho bài 19" placeholder="Gõ XPath hoặc CSS selector rồi nhấn Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Kiểm tra</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Xem đáp án và giải thích</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>#steps li:nth-child(3)
+#steps li:nth-of-type(3)</code></pre>
+<p>Số đếm bắt đầu từ 1.</p>
+
+</div>
+</details>
+</section>
+<section id="bt20" class="exercise scroll-mt-20 space-y-4" data-change="" data-kind="css" data-need=":not\(">
+<h3 class="text-xl font-bold text-white">Bài 20. Loại trừ <span class="level">Trung bình</span></h3>
+<p>Tìm các tab <strong class="text-white">không</strong> có class <code class="inline-code">active</code>.</p>
+<p class="text-slate-400">Yêu cầu: viết bằng <strong class="text-white">CSS selector</strong>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;div</span> id=<span class="tok-str">"tabs"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> class=<span class="tok-str">"active"</span><span class="tok-kw">&gt;</span>Mô tả<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Đánh giá<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Hỏi đáp<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><div id="tabs">
+  <button class="active">Mô tả</button>
+  <button data-t>Đánh giá</button>
+  <button data-t>Hỏi đáp</button>
+</div></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator cho bài 20" placeholder="Gõ XPath hoặc CSS selector rồi nhấn Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Kiểm tra</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Xem đáp án và giải thích</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>#tabs button:not(.active)</code></pre>
+<p><code class="inline-code">:not(...)</code> bỏ những element khớp điều kiện trong ngoặc.</p>
+
+</div>
+</details>
+</section>
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">C. Luyện cú pháp XPath</h2>
+<section id="bt21" class="exercise scroll-mt-20 space-y-4" data-change="" data-kind="xpath" data-need="@">
+<h3 class="text-xl font-bold text-white">Bài 21. Theo thuộc tính <span class="level">Dễ</span></h3>
+<p>Tìm nút có <code class="inline-code">type</code> là <strong class="text-white">submit</strong>.</p>
+<p class="text-slate-400">Yêu cầu: viết bằng <strong class="text-white">XPath</strong>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;button</span> type=<span class="tok-str">"button"</span><span class="tok-kw">&gt;</span>Quay lại<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;button</span> type=<span class="tok-str">"submit"</span><span class="tok-kw">&gt;</span>Gửi<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><button type="button">Quay lại</button>
+<button type="submit" data-t>Gửi</button></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator cho bài 21" placeholder="Gõ XPath hoặc CSS selector rồi nhấn Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Kiểm tra</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Xem đáp án và giải thích</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>//button[@type='submit']</code></pre>
+<p>Tên thuộc tính trong XPath có <code class="inline-code">@</code> đứng trước.</p>
+
+</div>
+</details>
+</section>
+<section id="bt22" class="exercise scroll-mt-20 space-y-4" data-change="" data-kind="xpath" data-need="text\(\)">
+<h3 class="text-xl font-bold text-white">Bài 22. Chữ đúng y hệt <span class="level">Dễ</span></h3>
+<p>Tìm link có chữ đúng là <strong class="text-white">Giỏ hàng</strong>, theo nội dung chữ.</p>
+<p class="text-slate-400">Yêu cầu: viết bằng <strong class="text-white">XPath</strong>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;a</span><span class="tok-kw">&gt;</span>Giỏ hàng của tôi<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;a</span><span class="tok-kw">&gt;</span>Giỏ hàng<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><a>Giỏ hàng của tôi</a>
+<a data-t>Giỏ hàng</a></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator cho bài 22" placeholder="Gõ XPath hoặc CSS selector rồi nhấn Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Kiểm tra</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Xem đáp án và giải thích</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>//a[text()='Giỏ hàng']</code></pre>
+<p><code class="inline-code">text()=</code> đòi khớp toàn bộ chữ.</p>
+
+</div>
+</details>
+</section>
+<section id="bt23" class="exercise scroll-mt-20 space-y-4" data-change="" data-kind="xpath" data-need="contains\(">
+<h3 class="text-xl font-bold text-white">Bài 23. Chữ có chứa <span class="level">Dễ</span></h3>
+<p>Tìm thông báo lỗi có <strong class="text-white">chứa</strong> chữ <code class="inline-code">mật khẩu</code>.</p>
+<p class="text-slate-400">Yêu cầu: viết bằng <strong class="text-white">XPath</strong>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;p</span><span class="tok-kw">&gt;</span>Đăng nhập thất bại<span class="tok-kw">&lt;/p</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;p</span><span class="tok-kw">&gt;</span>Sai mật khẩu, còn 2 lần thử<span class="tok-kw">&lt;/p</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><p>Đăng nhập thất bại</p>
+<p data-t>Sai mật khẩu, còn 2 lần thử</p></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator cho bài 23" placeholder="Gõ XPath hoặc CSS selector rồi nhấn Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Kiểm tra</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Xem đáp án và giải thích</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>//p[contains(text(),'mật khẩu')]</code></pre>
+<p><code class="inline-code">contains(nơi-tìm, đoạn-chữ)</code>.</p>
+
+</div>
+</details>
+</section>
+<section id="bt24" class="exercise scroll-mt-20 space-y-4" data-change="" data-kind="xpath" data-need="starts-with\(">
+<h3 class="text-xl font-bold text-white">Bài 24. Giá trị bắt đầu bằng <span class="level">Dễ</span></h3>
+<p>Tìm <strong class="text-white">hai</strong> dòng đơn hàng, <code class="inline-code">id</code> bắt đầu bằng <code class="inline-code">order-</code>.</p>
+<p class="text-slate-400">Yêu cầu: viết bằng <strong class="text-white">XPath</strong>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;div</span> id=<span class="tok-str">"header-order"</span><span class="tok-kw">&gt;</span>Tiêu đề<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span> id=<span class="tok-str">"order-101"</span><span class="tok-kw">&gt;</span>Đơn 101<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span> id=<span class="tok-str">"order-102"</span><span class="tok-kw">&gt;</span>Đơn 102<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><div id="header-order">Tiêu đề</div>
+<div id="order-101" data-t>Đơn 101</div>
+<div id="order-102" data-t>Đơn 102</div></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator cho bài 24" placeholder="Gõ XPath hoặc CSS selector rồi nhấn Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Kiểm tra</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Xem đáp án và giải thích</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>//div[starts-with(@id,'order-')]</code></pre>
+<p>Đoạn chữ phải nằm ở đầu giá trị.</p>
+
+</div>
+</details>
+</section>
+<section id="bt25" class="exercise scroll-mt-20 space-y-4" data-change="" data-kind="xpath" data-need="\s(and|or)\s">
+<h3 class="text-xl font-bold text-white">Bài 25. Hai điều kiện cùng lúc <span class="level">Dễ</span></h3>
+<p>Tìm ô nhập có <code class="inline-code">type="text"</code> <strong class="text-white">và</strong> <code class="inline-code">name="code"</code>.</p>
+<p class="text-slate-400">Yêu cầu: viết bằng <strong class="text-white">XPath</strong>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;input</span> type=<span class="tok-str">"text"</span> name=<span class="tok-str">"name"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;input</span> type=<span class="tok-str">"text"</span> name=<span class="tok-str">"code"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;input</span> type=<span class="tok-str">"hidden"</span> name=<span class="tok-str">"code"</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><input type="text" name="name">
+<input type="text" name="code" data-t>
+<input type="hidden" name="code"></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator cho bài 25" placeholder="Gõ XPath hoặc CSS selector rồi nhấn Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Kiểm tra</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Xem đáp án và giải thích</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>//input[@type='text' and @name='code']</code></pre>
+<p><code class="inline-code">and</code> yêu cầu đúng cả hai.</p>
+
+</div>
+</details>
+</section>
+<section id="bt26" class="exercise scroll-mt-20 space-y-4" data-change="" data-kind="xpath" data-need="last\(\)">
+<h3 class="text-xl font-bold text-white">Bài 26. Element cuối cùng <span class="level">Dễ</span></h3>
+<p>Tìm <strong class="text-white">hàng cuối</strong> của bảng mà không đếm số hàng.</p>
+<p class="text-slate-400">Yêu cầu: viết bằng <strong class="text-white">XPath</strong>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;table</span> id=<span class="tok-str">"log"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;tr</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span>08:00<span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/tr</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;tr</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span>09:00<span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/tr</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;tr</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span>10:00<span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/tr</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/table</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><table id="log">
+  <tr><td>08:00</td></tr>
+  <tr><td>09:00</td></tr>
+  <tr data-t><td>10:00</td></tr>
+</table></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator cho bài 26" placeholder="Gõ XPath hoặc CSS selector rồi nhấn Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Kiểm tra</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Xem đáp án và giải thích</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>//table[@id='log']//tr[last()]</code></pre>
+<p><code class="inline-code">last()</code> là vị trí cuối cùng.</p>
+
+</div>
+</details>
+</section>
+<section id="bt27" class="exercise scroll-mt-20 space-y-4" data-change="" data-kind="xpath" data-need="^\(.*\)\[\d+\]">
+<h3 class="text-xl font-bold text-white">Bài 27. Thứ n trên cả trang <span class="level">Trung bình</span></h3>
+<p>Tìm nút <strong class="text-white">Mua</strong> thứ hai tính trên <strong class="text-white">toàn trang</strong>.</p>
+<p class="text-slate-400">Yêu cầu: viết bằng <strong class="text-white">XPath</strong>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Mua<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Mua<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Mua<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><div><button>Mua</button></div>
+<div><button data-t>Mua</button></div>
+<div><button>Mua</button></div></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator cho bài 27" placeholder="Gõ XPath hoặc CSS selector rồi nhấn Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Kiểm tra</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Xem đáp án và giải thích</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>(//button[text()='Mua'])[2]
+(//button)[2]</code></pre>
+<p>Phải bọc trong <code class="inline-code">( )</code>. Viết <code class="inline-code">//button[2]</code> là nút thứ 2 trong cùng một cha, ở đây không có.</p>
+
+</div>
+</details>
+</section>
+<section id="bt28" class="exercise scroll-mt-20 space-y-4" data-change="" data-kind="xpath" data-need="parent::|ancestor::|/\.\.">
+<h3 class="text-xl font-bold text-white">Bài 28. Đi lên thẻ cha <span class="level">Trung bình</span></h3>
+<p>Từ chữ <strong class="text-white">Hết hàng</strong>, tìm thẻ <code class="inline-code">li</code> chứa nó.</p>
+<p class="text-slate-400">Yêu cầu: viết bằng <strong class="text-white">XPath</strong>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;ul</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;span</span><span class="tok-kw">&gt;</span>Còn hàng<span class="tok-kw">&lt;/span</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;span</span><span class="tok-kw">&gt;</span>Hết hàng<span class="tok-kw">&lt;/span</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/ul</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><ul>
+  <li><span>Còn hàng</span></li>
+  <li data-t><span>Hết hàng</span></li>
+</ul></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator cho bài 28" placeholder="Gõ XPath hoặc CSS selector rồi nhấn Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Kiểm tra</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Xem đáp án và giải thích</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>//span[text()='Hết hàng']/parent::li
+//span[text()='Hết hàng']/..</code></pre>
+<p><code class="inline-code">parent::</code> hoặc <code class="inline-code">/..</code> đi lên một cấp.</p>
+
+</div>
+</details>
+</section>
+<section id="bt29" class="exercise scroll-mt-20 space-y-4" data-change="" data-kind="xpath" data-need="following-sibling::">
+<h3 class="text-xl font-bold text-white">Bài 29. Anh em phía sau <span class="level">Trung bình</span></h3>
+<p>Tìm giá trị đứng sau nhãn <strong class="text-white">Tổng tiền</strong>.</p>
+<p class="text-slate-400">Yêu cầu: viết bằng <strong class="text-white">XPath</strong>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;dl</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;dt</span><span class="tok-kw">&gt;</span>Phí ship<span class="tok-kw">&lt;/dt</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;dd</span><span class="tok-kw">&gt;</span>30.000<span class="tok-kw">&lt;/dd</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;dt</span><span class="tok-kw">&gt;</span>Tổng tiền<span class="tok-kw">&lt;/dt</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;dd</span><span class="tok-kw">&gt;</span>530.000<span class="tok-kw">&lt;/dd</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/dl</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><dl>
+  <dt>Phí ship</dt>
+  <dd>30.000</dd>
+  <dt>Tổng tiền</dt>
+  <dd data-t>530.000</dd>
+</dl></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator cho bài 29" placeholder="Gõ XPath hoặc CSS selector rồi nhấn Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Kiểm tra</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Xem đáp án và giải thích</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>//dt[text()='Tổng tiền']/following-sibling::dd[1]</code></pre>
+<p><code class="inline-code">[1]</code> lấy cái gần mốc nhất.</p>
+
+</div>
+</details>
+</section>
+<section id="bt30" class="exercise scroll-mt-20 space-y-4" data-change="" data-kind="xpath" data-need="preceding-sibling::">
+<h3 class="text-xl font-bold text-white">Bài 30. Anh em phía trước <span class="level">Trung bình</span></h3>
+<p>Từ nút <strong class="text-white">Xóa</strong>, tìm ô chọn số lượng đứng <strong class="text-white">trước</strong> nó.</p>
+<p class="text-slate-400">Yêu cầu: viết bằng <strong class="text-white">XPath</strong>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;span</span><span class="tok-kw">&gt;</span>Bút bi<span class="tok-kw">&lt;/span</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;select</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/select</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Xóa<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><div>
+  <span>Bút bi</span>
+  <select data-t></select>
+  <button>Xóa</button>
+</div></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator cho bài 30" placeholder="Gõ XPath hoặc CSS selector rồi nhấn Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Kiểm tra</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Xem đáp án và giải thích</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>//button[text()='Xóa']/preceding-sibling::select</code></pre>
+<p>CSS không đi ngược được, XPath dùng <code class="inline-code">preceding-sibling::</code>.</p>
+
+</div>
+</details>
+</section>
+</article>
+        </main>
+        </div>
+    </div>
+
+    <script src="lessons.js"></script>
+    <script src="lesson-nav.js"></script>
+    <script>
+        function copyCode(button) {
+            const pre = button.closest('.code-box').querySelector('pre');
+            const text = pre.innerText;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                const original = button.innerText;
+                button.innerText = 'Đã chép!';
+                button.classList.add('text-green-600', 'font-medium');
+                setTimeout(() => {
+                    button.innerText = original;
+                    button.classList.remove('text-green-600', 'font-medium');
+                }, 1500);
+            } catch (err) {
+                button.innerText = 'Lỗi copy';
+            }
+            document.body.removeChild(textarea);
+        }
+
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        const drawerBackdrop = document.getElementById('drawerBackdrop');
+        const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+
+        function toggleDrawer(show) {
+            mobileDrawer.classList.toggle('hidden', !show);
+        }
+        mobileMenuBtn.addEventListener('click', () => toggleDrawer(true));
+        drawerBackdrop.addEventListener('click', () => toggleDrawer(false));
+        closeDrawerBtn.addEventListener('click', () => toggleDrawer(false));
+        document.querySelectorAll('.drawer-link').forEach(link => {
+            link.addEventListener('click', () => toggleDrawer(false));
+        });
+
+        document.querySelectorAll('.sidebar-link').forEach(link => {
+            link.addEventListener('click', (event) => {
+                if (!link.classList.contains('active')) return;
+                event.preventDefault();
+                window.scrollTo({ top: 0 });
+            });
+        });
+
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        function setSidebarCollapsed(collapsed) {
+            document.documentElement.classList.toggle('sidebar-collapsed', collapsed);
+            const label = collapsed ? 'Mở rộng menu' : 'Thu hẹp menu';
+            sidebarToggle.setAttribute('aria-expanded', String(!collapsed));
+            sidebarToggle.setAttribute('aria-label', label);
+            sidebarToggle.title = label;
+            try { localStorage.setItem('automation-sidebar-collapsed', collapsed ? '1' : ''); } catch (e) {}
+        }
+        sidebarToggle.addEventListener('click', () => {
+            setSidebarCollapsed(!document.documentElement.classList.contains('sidebar-collapsed'));
+        });
+        try { setSidebarCollapsed(localStorage.getItem('automation-sidebar-collapsed') === '1'); } catch (e) {}
+    </script>
+    <script>
+        (() => {
+            const solved = new Set();
+            const isXPath = (q) => /^(\/|\(|\.\/)/.test(q);
+            // Trả về danh sách element khớp, hoặc null nếu viết sai cú pháp
+            function query(source, q) {
+                const doc = new DOMParser().parseFromString(source, 'text/html');
+                const targets = [...doc.querySelectorAll('[data-t]')];
+                targets.forEach((el) => el.removeAttribute('data-t'));
+                try {
+                    let found;
+                    if (isXPath(q)) {
+                        const r = doc.evaluate(q, doc, null, XPathResult.ORDERED_NODE_SNAPSHOT_TYPE, null);
+                        found = Array.from({ length: r.snapshotLength }, (_, i) => r.snapshotItem(i));
+                    } else {
+                        found = [...doc.querySelectorAll(q)];
+                    }
+                    const ok = found.length === targets.length && targets.every((el) => found.includes(el));
+                    return { ok, count: found.length, hit: targets.some((el) => found.includes(el)), want: targets.length };
+                } catch (e) {
+                    return null;
+                }
+            }
+            document.querySelectorAll('section.exercise').forEach((box) => {
+                const input = box.querySelector('.answer');
+                const result = box.querySelector('.result');
+                const show = (state, text) => {
+                    result.hidden = false;
+                    result.dataset.state = state;
+                    result.textContent = text;
+                    if (state === 'ok') solved.add(box.id); else solved.delete(box.id);
+                    document.getElementById('score').textContent = solved.size;
+                };
+                const check = () => {
+                    const q = input.value.trim();
+                    if (!q) return show('bad', 'Bạn chưa gõ locator.');
+                    const kind = isXPath(q) ? 'XPath' : 'CSS selector';
+                    const now = query(box.querySelector('.src').textContent, q);
+                    if (!now) return show('bad', `Sai cú pháp ${kind}. Kiểm tra lại dấu ngoặc và dấu nháy.`);
+                    if (!now.ok) {
+                        if (!now.count) return show('bad', `Chưa đúng: ${kind} này không khớp element nào.`);
+                        if (now.hit && now.count > now.want) return show('bad', `Chưa đúng: khớp ${now.count} element, cần ${now.want}. Thêm điều kiện để thu hẹp.`);
+                        return show('bad', `Chưa đúng: khớp ${now.count} element nhưng chưa phải ${now.want > 1 ? 'đủ các element' : 'element'} cần tìm.`);
+                    }
+                    const alt = box.querySelector('.alt');
+                    if (alt && !query(alt.textContent, q).ok) {
+                        return show('warn', `Đúng trên HTML này nhưng hỏng khi ${box.dataset.change}. Thử cách không phụ thuộc vào vị trí hay giá trị hay đổi.`);
+                    }
+                    const { kind: want, need } = box.dataset;
+                    if (want && (want === 'xpath') !== isXPath(q)) {
+                        return show('warn', `Tìm đúng element, nhưng bài này luyện ${want === 'xpath' ? 'XPath' : 'CSS selector'}.`);
+                    }
+                    if (need && !new RegExp(need).test(q)) {
+                        return show('warn', 'Tìm đúng element, nhưng chưa dùng cú pháp bài này đang luyện. Đọc lại tên bài và thử cách khác.');
+                    }
+                    show('ok', `Chính xác! ${kind} này tìm đúng${alt ? ', kể cả khi ' + box.dataset.change : ''}.`);
+                };
+                box.querySelector('.check').addEventListener('click', check);
+                input.addEventListener('keydown', (event) => { if (event.key === 'Enter') check(); });
+            });
+        })();
+    </script>
+</body>
+</html>

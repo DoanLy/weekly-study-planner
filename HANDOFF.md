@@ -28,6 +28,12 @@ Ghi lại bối cảnh phiên làm việc gần nhất để phiên sau (ngườ
 
 ## Các việc đã hoàn thành (các phiên gần đây, mới nhất ở trên)
 
+### Automation: thêm trang "Bài tập Locator" (2026-12-23)
+
+- File mới `public/automation/locator-exercises.html`, menu nằm ngay dưới "Cách locator". 30 bài: 1–10 tình huống phỏng vấn, 11–20 cú pháp CSS, 21–30 cú pháp XPath.
+- Mỗi bài tự chấm trong trình duyệt: element cần tìm đánh dấu `data-t` trong `<script class="src">`; `<script class="alt">` là giao diện đã đổi để bắt locator dễ gãy; `data-kind`/`data-need` buộc dùng đúng cú pháp đang luyện. Số câu đúng không lưu, tải lại là về 0.
+- Verify: đáp án mẫu của 30 bài đều chấm đúng trên preview UI-only, không chạy bằng Selenium.
+
 ### Automation: giải thích chi tiết CSS 2.8–2.11 và toàn bộ XPath (2026-12-23)
 
 - `locator-syntax.html`: viết lại mục 2.8–2.11 và 3.1–3.20 theo mẫu của mục 2.7: đoạn giải thích, ý gạch đầu dòng, HTML minh họa, ví dụ có chú thích số kết quả (kể cả trường hợp 0 kết quả). Mục mới viết theo mẫu này.
