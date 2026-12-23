@@ -258,6 +258,28 @@ driver.<span class="dk-fn">findElement</span>(<span class="dk-type">By</span>.<s
 <span class="tok-com">// By.className("btn")              khớp 2 nút, lấy nút đầu tiên</span>
 <span class="tok-com">// By.className("btn btn-primary")  SAI: InvalidSelectorException</span></code></pre>
 </div>
+<p><strong class="text-white">Muốn dùng cả hai class</strong> để tìm chính xác hơn thì đổi sang CSS selector hoặc XPath:</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Ví dụ Java</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// HTML: &lt;button class="btn btn-primary"&gt;</span>
+<span class="tok-com">// Cách nên dùng: CSS, viết liền hai class, mỗi class một dấu chấm</span>
+driver.<span class="dk-fn">findElement</span>(<span class="dk-type">By</span>.<span class="dk-fn">cssSelector</span>(<span class="tok-str">"button.btn.btn-primary"</span>));
+
+<span class="tok-com">// XPath: so đúng cả chuỗi trong class</span>
+driver.<span class="dk-fn">findElement</span>(<span class="dk-type">By</span>.<span class="dk-fn">xpath</span>(<span class="tok-str">"//button[@class='btn btn-primary']"</span>));</code></pre>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Cách viết</th><th class="py-3 px-4 font-semibold">Đổi thứ tự thành <code class="inline-code">btn-primary btn</code></th><th class="py-3 px-4 font-semibold">Thêm class thứ ba</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 align-top"><code class="inline-code">.btn.btn-primary</code></td><td class="py-3 px-4 align-top">Vẫn tìm được</td><td class="py-3 px-4 align-top">Vẫn tìm được</td></tr>
+<tr><td class="py-3 px-4 align-top"><code class="inline-code">@class='btn btn-primary'</code></td><td class="py-3 px-4 align-top">Không tìm được</td><td class="py-3 px-4 align-top">Không tìm được</td></tr>
+</tbody>
+</table>
+</div>
 </section>
 <section id="by-tagname" class="scroll-mt-20 space-y-4">
 <h3 class="text-xl font-bold text-white">1.4 <code class="inline-code">By.tagName</code></h3>
@@ -367,6 +389,13 @@ driver.<span class="dk-fn">findElement</span>(<span class="dk-type">By</span>.<s
 <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-fn">#id</span>
 tagname<span class="dk-fn">#id</span></code></pre>
 </div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML minh họa</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> id=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Ví dụ CSS</span>
@@ -387,6 +416,14 @@ input<span class="dk-fn">#email</span></code></pre>
 <pre class="p-4 overflow-x-auto text-sm leading-6"><code>tagname<span class="dk-fn">.class</span>
 tagname<span class="dk-fn">.class1</span><span class="dk-fn">.class2</span></code></pre>
 </div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML minh họa</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> class=<span class="tok-str">"input-text required"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;button</span> class=<span class="tok-str">"btn btn-primary"</span><span class="tok-kw">&gt;</span>Đăng nhập<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Ví dụ CSS</span>
@@ -406,13 +443,19 @@ input<span class="dk-fn">.input-text</span><span class="dk-fn">.required</span> 
 </div>
 <pre class="p-4 overflow-x-auto text-sm leading-6"><code>tagname<span class="dk-op">[</span>class<span class="dk-op">=</span><span class="tok-str">'giá trị đầy đủ'</span><span class="dk-op">]</span></code></pre>
 </div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML minh họa</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;div</span> class=<span class="tok-str">"col-1 new-users"</span><span class="tok-kw">&gt;</span>Khách hàng mới<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Ví dụ CSS</span>
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// HTML: &lt;div class="col-1 new-users"&gt;</span>
-div<span class="dk-op">[</span>class<span class="dk-op">=</span><span class="tok-str">'col-1 new-users'</span><span class="dk-op">]</span>   <span class="tok-com">// khớp</span>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code>div<span class="dk-op">[</span>class<span class="dk-op">=</span><span class="tok-str">'col-1 new-users'</span><span class="dk-op">]</span>   <span class="tok-com">// khớp</span>
 div<span class="dk-op">[</span>class<span class="dk-op">=</span><span class="tok-str">'new-users col-1'</span><span class="dk-op">]</span>   <span class="tok-com">// không khớp vì sai thứ tự</span>
 div<span class="dk-fn">.new-users</span><span class="dk-fn">.col-1</span>            <span class="tok-com">// khớp, không cần đúng thứ tự</span></code></pre>
 </div>
@@ -428,6 +471,14 @@ div<span class="dk-fn">.new-users</span><span class="dk-fn">.col-1</span>       
 <pre class="p-4 overflow-x-auto text-sm leading-6"><code>tagname<span class="dk-op">[</span>attribute<span class="dk-op">=</span><span class="tok-str">'value'</span><span class="dk-op">]</span>
 tagname<span class="dk-op">[</span>attr1<span class="dk-op">=</span><span class="tok-str">'value1'</span><span class="dk-op">]</span><span class="dk-op">[</span>attr2<span class="dk-op">=</span><span class="tok-str">'value2'</span><span class="dk-op">]</span></code></pre>
 </div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML minh họa</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;input</span> type=<span class="tok-str">"text"</span> name=<span class="tok-str">"username"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;button</span> type=<span class="tok-str">"submit"</span> class=<span class="tok-str">"btn btn-primary"</span><span class="tok-kw">&gt;</span>Đăng nhập<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Ví dụ CSS</span>
@@ -439,7 +490,8 @@ button<span class="dk-op">[</span>type<span class="dk-op">=</span><span class="t
 </section>
 <section id="css-or" class="scroll-mt-20 space-y-4">
 <h3 class="text-xl font-bold text-white">2.5 Điều kiện "hoặc": dấu <code class="inline-code">,</code></h3>
-<p>Ngăn các selector bằng dấu phẩy: element khớp một trong số đó đều được lấy.</p>
+<p>Dấu phẩy có nghĩa là <strong class="text-white">hoặc</strong>: viết nhiều selector trong cùng một chuỗi, element khớp <strong class="text-white">bất kỳ selector nào</strong> cũng được lấy. Trình duyệt chạy từng selector rồi gộp kết quả lại.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li><strong class="text-white">findElements</strong> trả về tất cả element khớp.</li><li><strong class="text-white">findElement</strong> chỉ lấy một element, là cái <strong class="text-white">đứng trước trong HTML</strong>, không phải cái khớp selector viết trước.</li><li>Mỗi bên dấu phẩy là một selector <strong class="text-white">đầy đủ</strong>. Phần thẻ cha ở bên trái không áp dụng cho bên phải.</li></ul>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Cú pháp</span>
@@ -447,12 +499,34 @@ button<span class="dk-op">[</span>type<span class="dk-op">=</span><span class="t
 </div>
 <pre class="p-4 overflow-x-auto text-sm leading-6"><code>selector_1, selector_2</code></pre>
 </div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML minh họa</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;form</span> id=<span class="tok-str">"login"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> id=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"password"</span> id=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"submit"</span><span class="tok-kw">&gt;</span>Đăng nhập<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/form</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> id=<span class="tok-str">"newsletter"</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Ví dụ CSS</span>
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code>input<span class="dk-op">[</span>id<span class="dk-op">=</span><span class="tok-str">'email'</span><span class="dk-op">]</span>, input<span class="dk-op">[</span>id<span class="dk-op">=</span><span class="tok-str">'pass'</span><span class="dk-op">]</span>   <span class="tok-com">// cả hai ô nhập</span></code></pre>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// Lấy ô mật khẩu hoặc nút: 2 element</span>
+#pass, button[type=<span class="tok-str">'submit'</span>]
+
+<span class="tok-com">// Đảo thứ tự viết: findElement vẫn lấy ô mật khẩu vì nó đứng trước trong HTML</span>
+button[type=<span class="tok-str">'submit'</span>], #pass
+
+<span class="tok-com">// Sai ý: "#login" chỉ đi với selector đầu, nên lấy cả ô newsletter</span>
+#login input[type=<span class="tok-str">'email'</span>], input[type=<span class="tok-str">'password'</span>], input[type=<span class="tok-str">'email'</span>]
+
+<span class="tok-com">// Đúng: lặp lại "#login" ở mỗi selector, chỉ lấy 2 ô trong form</span>
+#login input[type=<span class="tok-str">'email'</span>], #login input[type=<span class="tok-str">'password'</span>]</code></pre>
 </div>
 </section>
 <section id="css-partial" class="scroll-mt-20 space-y-4">
@@ -467,6 +541,14 @@ button<span class="dk-op">[</span>type<span class="dk-op">=</span><span class="t
 tagname<span class="dk-op">[</span>attribute<span class="dk-op">$=</span><span class="tok-str">'cuối'</span><span class="dk-op">]</span>
 tagname<span class="dk-op">[</span>attribute<span class="dk-op">*=</span><span class="tok-str">'giữa'</span><span class="dk-op">]</span></code></pre>
 </div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML minh họa</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/forgot-password"</span><span class="tok-kw">&gt;</span>Quên mật khẩu?<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;input</span> placeholder=<span class="tok-str">"Nhập email của bạn"</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Ví dụ CSS</span>
@@ -479,7 +561,9 @@ input<span class="dk-op">[</span>placeholder<span class="dk-op">*=</span><span c
 </section>
 <section id="css-child" class="scroll-mt-20 space-y-4">
 <h3 class="text-xl font-bold text-white">2.7 Con và con cháu: <code class="inline-code">&gt;</code> và khoảng trắng</h3>
-<p><code class="inline-code">&gt;</code> chỉ lấy con trực tiếp. Khoảng trắng lấy con cháu ở mọi cấp.</p>
+<p>Các thẻ HTML lồng vào nhau giống cây gia đình. Thẻ nằm ngay bên trong là <strong class="text-white">con</strong>, thẻ nằm sâu hơn (con của con) là <strong class="text-white">cháu</strong>. Con và cháu gọi chung là <strong class="text-white">con cháu</strong>.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li><code class="inline-code">cha &gt; con</code>: chỉ lấy thẻ nằm <strong class="text-white">ngay bên trong</strong> thẻ cha.</li><li><code class="inline-code">cha con</code> (cách nhau bằng khoảng trắng): lấy thẻ nằm <strong class="text-white">bên trong ở bất kỳ độ sâu nào</strong>.</li></ul>
+<p>Ví dụ một menu có mục "Sản phẩm" chứa menu con:</p>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Cú pháp</span>
@@ -488,13 +572,38 @@ input<span class="dk-op">[</span>placeholder<span class="dk-op">*=</span><span c
 <pre class="p-4 overflow-x-auto text-sm leading-6"><code>cha <span class="dk-op">&gt;</span> con
 cha con_cháu</code></pre>
 </div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML minh họa</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;ul</span> id=<span class="tok-str">"menu"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span>Trang chủ<span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>                <span class="tok-com">&lt;!-- con --&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span>Sản phẩm                      <span class="tok-com">&lt;!-- con --&gt;</span>
+    <span class="tok-kw">&lt;ul</span><span class="tok-kw">&gt;</span>
+      <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span>Điện thoại<span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>           <span class="tok-com">&lt;!-- cháu --&gt;</span>
+      <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span>Laptop<span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>               <span class="tok-com">&lt;!-- cháu --&gt;</span>
+    <span class="tok-kw">&lt;/ul</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span>Liên hệ<span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>                  <span class="tok-com">&lt;!-- con --&gt;</span>
+<span class="tok-kw">&lt;/ul</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Ví dụ CSS</span>
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code>ul<span class="dk-fn">#menu</span> <span class="dk-op">&gt;</span> li        <span class="tok-com">// 3 thẻ li</span>
-ul<span class="dk-fn">#menu</span> a           <span class="tok-com">// 3 link nằm bên trong menu</span></code></pre>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// 3 kết quả: Trang chủ, Sản phẩm, Liên hệ</span>
+ul#menu &gt; li
+
+<span class="tok-com">// 5 kết quả: 3 mục trên và thêm Điện thoại, Laptop</span>
+ul#menu li
+
+<span class="tok-com">// 0 kết quả: ul con nằm trong li, không nằm ngay dưới ul#menu</span>
+ul#menu &gt; ul
+
+<span class="tok-com">// 2 kết quả: đi từng cấp, chỉ lấy menu con</span>
+ul#menu &gt; li &gt; ul &gt; li</code></pre>
 </div>
 </section>
 <section id="css-sibling" class="scroll-mt-20 space-y-4">
@@ -507,6 +616,20 @@ ul<span class="dk-fn">#menu</span> a           <span class="tok-com">// 3 link n
 </div>
 <pre class="p-4 overflow-x-auto text-sm leading-6"><code>mốc <span class="dk-op">+</span> element_liền_sau
 mốc <span class="dk-op">~</span> các_element_phía_sau</code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML minh họa</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;label</span> for=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span>Mật khẩu<span class="tok-kw">&lt;/label</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;input</span> type=<span class="tok-str">"password"</span> id=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span>
+
+<span class="tok-kw">&lt;ul</span> id=<span class="tok-str">"menu"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/"</span><span class="tok-kw">&gt;</span>Trang chủ<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span> class=<span class="tok-str">"active"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/products"</span><span class="tok-kw">&gt;</span>Sản phẩm<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/contact"</span><span class="tok-kw">&gt;</span>Liên hệ<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/ul</span><span class="tok-kw">&gt;</span></code></pre>
 </div>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
@@ -530,6 +653,24 @@ tagname<span class="dk-kw">:nth-of-type</span>(n)
 tagname<span class="dk-kw">:first-child</span>
 tagname<span class="dk-kw">:last-child</span></code></pre>
 </div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML minh họa</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;ul</span> id=<span class="tok-str">"menu"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/"</span><span class="tok-kw">&gt;</span>Trang chủ<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span> class=<span class="tok-str">"active"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/products"</span><span class="tok-kw">&gt;</span>Sản phẩm<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/contact"</span><span class="tok-kw">&gt;</span>Liên hệ<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/ul</span><span class="tok-kw">&gt;</span>
+
+<span class="tok-kw">&lt;form</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> id=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"password"</span> id=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"submit"</span><span class="tok-kw">&gt;</span>Đăng nhập<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"reset"</span><span class="tok-kw">&gt;</span>Xóa<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/form</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Ví dụ CSS</span>
@@ -552,6 +693,18 @@ ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:last-child</span>     
 <pre class="p-4 overflow-x-auto text-sm leading-6"><code>tagname<span class="dk-kw">:first-of-type</span>
 tagname<span class="dk-kw">:last-of-type</span></code></pre>
 </div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML minh họa</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;form</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> id=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"password"</span> id=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"submit"</span><span class="tok-kw">&gt;</span>Đăng nhập<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"reset"</span><span class="tok-kw">&gt;</span>Xóa<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/form</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Ví dụ CSS</span>
@@ -570,6 +723,24 @@ form button<span class="dk-kw">:last-of-type</span>    <span class="tok-com">// 
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
 <pre class="p-4 overflow-x-auto text-sm leading-6"><code>tagname<span class="dk-kw">:not</span>(điều_kiện)</code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML minh họa</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;form</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> id=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"password"</span> id=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"submit"</span><span class="tok-kw">&gt;</span>Đăng nhập<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"reset"</span><span class="tok-kw">&gt;</span>Xóa<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/form</span><span class="tok-kw">&gt;</span>
+
+<span class="tok-kw">&lt;ul</span> id=<span class="tok-str">"menu"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/"</span><span class="tok-kw">&gt;</span>Trang chủ<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span> class=<span class="tok-str">"active"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/products"</span><span class="tok-kw">&gt;</span>Sản phẩm<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/contact"</span><span class="tok-kw">&gt;</span>Liên hệ<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/ul</span><span class="tok-kw">&gt;</span></code></pre>
 </div>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
@@ -595,6 +766,20 @@ ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:not</span>(<span class
 <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">/</span>html<span class="dk-op">/</span>body<span class="dk-op">/</span><span class="dk-op">.</span><span class="dk-op">.</span><span class="dk-op">.</span>
 <span class="dk-op">//</span>tagname</code></pre>
 </div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML minh họa</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;html</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;body</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;form</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> id=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"password"</span> id=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;/form</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/body</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/html</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Ví dụ XPath</span>
@@ -615,6 +800,18 @@ ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:not</span>(<span class
 <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>tagname<span class="dk-op">[</span><span class="dk-num">@attribute</span><span class="dk-op">=</span><span class="tok-str">'value'</span><span class="dk-op">]</span>
 <span class="dk-op">//</span><span class="dk-op">*</span><span class="dk-op">[</span><span class="dk-num">@attribute</span><span class="dk-op">=</span><span class="tok-str">'value'</span><span class="dk-op">]</span></code></pre>
 </div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML minh họa</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;input</span> type=<span class="tok-str">"text"</span> name=<span class="tok-str">"username"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;ul</span> id=<span class="tok-str">"menu"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/"</span><span class="tok-kw">&gt;</span>Trang chủ<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span> class=<span class="tok-str">"active"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/products"</span><span class="tok-kw">&gt;</span>Sản phẩm<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/contact"</span><span class="tok-kw">&gt;</span>Liên hệ<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/ul</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Ví dụ XPath</span>
@@ -633,6 +830,16 @@ ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:not</span>(<span class
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
 <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>tagname<span class="dk-op">[</span><span class="dk-num">@attribute</span><span class="dk-op">]</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML minh họa</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;input</span> type=<span class="tok-str">"text"</span> id=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;input</span> type=<span class="tok-str">"text"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/forgot-password"</span><span class="tok-kw">&gt;</span>Quên mật khẩu?<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;a</span> name=<span class="tok-str">"top"</span><span class="tok-kw">&gt;</span>Đầu trang<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span></code></pre>
 </div>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
@@ -654,6 +861,17 @@ ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:not</span>(<span class
 <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>tagname<span class="dk-op">[</span><span class="dk-op">@</span><span class="dk-op">*=</span><span class="tok-str">'value'</span><span class="dk-op">]</span>
 <span class="dk-op">//</span>tagname<span class="dk-op">[</span><span class="dk-op">@</span><span class="dk-op">*</span><span class="dk-op">]</span>
 <span class="dk-op">//</span>tagname<span class="dk-op">[</span><span class="dk-fn">not</span>(<span class="dk-op">@</span><span class="dk-op">*</span>)<span class="dk-op">]</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML minh họa</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span> class=<span class="tok-str">"box"</span><span class="tok-kw">&gt;</span>Div có thuộc tính<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span>Div không có<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;span</span><span class="tok-kw">&gt;</span>Span không có<span class="tok-kw">&lt;/span</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;span</span> id=<span class="tok-str">"note"</span><span class="tok-kw">&gt;</span>Span có thuộc tính<span class="tok-kw">&lt;/span</span><span class="tok-kw">&gt;</span></code></pre>
 </div>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
@@ -677,6 +895,22 @@ ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:not</span>(<span class
 <span class="dk-op">//</span>tagname<span class="dk-op">[</span><span class="dk-num">@a</span><span class="dk-op">=</span><span class="tok-str">'1'</span> <span class="dk-kw">or</span> <span class="dk-num">@b</span><span class="dk-op">=</span><span class="tok-str">'2'</span><span class="dk-op">]</span>
 <span class="dk-op">//</span>tagname<span class="dk-op">[</span><span class="dk-fn">not</span>(<span class="dk-num">@a</span><span class="dk-op">=</span><span class="tok-str">'1'</span>)<span class="dk-op">]</span></code></pre>
 </div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML minh họa</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;form</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> id=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"password"</span> id=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/form</span><span class="tok-kw">&gt;</span>
+
+<span class="tok-kw">&lt;ul</span> id=<span class="tok-str">"menu"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/"</span><span class="tok-kw">&gt;</span>Trang chủ<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span> class=<span class="tok-str">"active"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/products"</span><span class="tok-kw">&gt;</span>Sản phẩm<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/contact"</span><span class="tok-kw">&gt;</span>Liên hệ<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/ul</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Ví dụ XPath</span>
@@ -696,6 +930,14 @@ ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:not</span>(<span class
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
 <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>tagname<span class="dk-op">[</span><span class="dk-fn">text</span>()<span class="dk-op">=</span><span class="tok-str">'chữ'</span><span class="dk-op">]</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML minh họa</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;h2</span><span class="tok-kw">&gt;</span>Đăng nhập<span class="tok-kw">&lt;/h2</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/products"</span><span class="tok-kw">&gt;</span>Sản phẩm<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span></code></pre>
 </div>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
@@ -717,6 +959,14 @@ ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:not</span>(<span class
 <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>tagname<span class="dk-op">[</span><span class="dk-fn">contains</span>(<span class="dk-num">@attribute</span>,<span class="tok-str">'phần'</span>)<span class="dk-op">]</span>
 <span class="dk-op">//</span>tagname<span class="dk-op">[</span><span class="dk-fn">contains</span>(<span class="dk-fn">text</span>(),<span class="tok-str">'phần'</span>)<span class="dk-op">]</span></code></pre>
 </div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML minh họa</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> class=<span class="tok-str">"input-text required"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/forgot-password"</span><span class="tok-kw">&gt;</span>Quên mật khẩu?<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Ví dụ XPath</span>
@@ -737,13 +987,19 @@ ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:not</span>(<span class
 <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>tagname<span class="dk-op">[</span><span class="dk-fn">contains</span>(<span class="dk-fn">string</span>(),<span class="tok-str">'phần'</span>)<span class="dk-op">]</span>
 <span class="dk-op">//</span>tagname<span class="dk-op">[</span><span class="dk-fn">contains</span>(<span class="dk-op">.</span>,<span class="tok-str">'phần'</span>)<span class="dk-op">]</span></code></pre>
 </div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML minh họa</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"#"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;b</span><span class="tok-kw">&gt;</span>Ứng dụng<span class="tok-kw">&lt;/b</span><span class="tok-kw">&gt;</span> AI<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Ví dụ XPath</span>
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// HTML: &lt;a&gt;&lt;b&gt;Ứng dụng&lt;/b&gt; AI&lt;/a&gt;</span>
-<span class="dk-op">//</span>a<span class="dk-op">[</span><span class="dk-fn">contains</span>(<span class="dk-fn">string</span>(),<span class="tok-str">'Ứng dụng AI'</span>)<span class="dk-op">]</span>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>a<span class="dk-op">[</span><span class="dk-fn">contains</span>(<span class="dk-fn">string</span>(),<span class="tok-str">'Ứng dụng AI'</span>)<span class="dk-op">]</span>
 <span class="dk-op">//</span>a<span class="dk-op">[</span><span class="dk-fn">contains</span>(<span class="dk-op">.</span>,<span class="tok-str">'Ứng dụng AI'</span>)<span class="dk-op">]</span></code></pre>
 </div>
 </section>
@@ -757,6 +1013,15 @@ ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:not</span>(<span class
 </div>
 <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>tagname<span class="dk-op">[</span><span class="dk-fn">starts-with</span>(<span class="dk-num">@attribute</span>,<span class="tok-str">'đầu'</span>)<span class="dk-op">]</span>
 <span class="dk-op">//</span>tagname<span class="dk-op">[</span><span class="dk-fn">starts-with</span>(<span class="dk-fn">text</span>(),<span class="tok-str">'đầu'</span>)<span class="dk-op">]</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML minh họa</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/forgot-password"</span><span class="tok-kw">&gt;</span>Quên mật khẩu?<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> placeholder=<span class="tok-str">"Nhập email"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;input</span> type=<span class="tok-str">"password"</span> placeholder=<span class="tok-str">"Nhập mật khẩu"</span><span class="tok-kw">&gt;</span></code></pre>
 </div>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
@@ -777,13 +1042,19 @@ ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:not</span>(<span class
 </div>
 <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>tagname<span class="dk-op">[</span><span class="dk-fn">normalize-space</span>()<span class="dk-op">=</span><span class="tok-str">'chữ'</span><span class="dk-op">]</span></code></pre>
 </div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML minh họa</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>  Đăng nhập  <span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Ví dụ XPath</span>
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// Nút có khoảng trắng thừa: &lt;button&gt;  Đăng nhập  &lt;/button&gt;</span>
-<span class="dk-op">//</span>button<span class="dk-op">[</span><span class="dk-fn">normalize-space</span>()<span class="dk-op">=</span><span class="tok-str">'Đăng nhập'</span><span class="dk-op">]</span></code></pre>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>button<span class="dk-op">[</span><span class="dk-fn">normalize-space</span>()<span class="dk-op">=</span><span class="tok-str">'Đăng nhập'</span><span class="dk-op">]</span></code></pre>
 </div>
 </section>
 <section id="xp-concat" class="scroll-mt-20 space-y-4">
@@ -796,13 +1067,19 @@ ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:not</span>(<span class
 </div>
 <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>tagname<span class="dk-op">[</span><span class="dk-fn">text</span>()<span class="dk-op">=</span><span class="dk-fn">concat</span>(<span class="tok-str">'đoạn 1'</span>, <span class="tok-str">"đoạn 2"</span>)<span class="dk-op">]</span></code></pre>
 </div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML minh họa</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;span</span><span class="tok-kw">&gt;</span>Hello <span class="tok-str">"World"</span> what's up<span class="tok-kw">&lt;/span</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Ví dụ XPath</span>
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// HTML: &lt;span&gt;Hello "World" what's up&lt;/span&gt;</span>
-<span class="dk-op">//</span>span<span class="dk-op">[</span><span class="dk-fn">text</span>()<span class="dk-op">=</span><span class="dk-fn">concat</span>(<span class="tok-str">'Hello "World"'</span>, <span class="tok-str">" what's up"</span>)<span class="dk-op">]</span></code></pre>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>span<span class="dk-op">[</span><span class="dk-fn">text</span>()<span class="dk-op">=</span><span class="dk-fn">concat</span>(<span class="tok-str">'Hello "World"'</span>, <span class="tok-str">" what's up"</span>)<span class="dk-op">]</span></code></pre>
 </div>
 </section>
 <section id="xp-index" class="scroll-mt-20 space-y-4">
@@ -816,6 +1093,22 @@ ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:not</span>(<span class
 <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>cha<span class="dk-op">/</span>con<span class="dk-op">[</span>n<span class="dk-op">]</span>
 <span class="dk-op">//</span>cha<span class="dk-op">/</span>con<span class="dk-op">[</span><span class="dk-fn">last</span>()<span class="dk-op">]</span>
 (<span class="dk-op">//</span>tagname)<span class="dk-op">[</span>n<span class="dk-op">]</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML minh họa</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;ul</span> id=<span class="tok-str">"menu"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/"</span><span class="tok-kw">&gt;</span>Trang chủ<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span> class=<span class="tok-str">"active"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/products"</span><span class="tok-kw">&gt;</span>Sản phẩm<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/contact"</span><span class="tok-kw">&gt;</span>Liên hệ<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/ul</span><span class="tok-kw">&gt;</span>
+
+<span class="tok-kw">&lt;form</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> id=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"password"</span> id=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/form</span><span class="tok-kw">&gt;</span></code></pre>
 </div>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
@@ -839,6 +1132,17 @@ ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:not</span>(<span class
 <span class="dk-op">//</span>cha<span class="dk-op">/</span>con<span class="dk-op">[</span><span class="dk-fn">position</span>()<span class="dk-op">&gt;</span>n<span class="dk-op">]</span>
 <span class="dk-op">//</span>cha<span class="dk-op">/</span>con<span class="dk-op">[</span><span class="dk-fn">last</span>()-<span class="dk-num">1</span><span class="dk-op">]</span></code></pre>
 </div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML minh họa</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;ul</span> id=<span class="tok-str">"menu"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/"</span><span class="tok-kw">&gt;</span>Trang chủ<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span> class=<span class="tok-str">"active"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/products"</span><span class="tok-kw">&gt;</span>Sản phẩm<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/contact"</span><span class="tok-kw">&gt;</span>Liên hệ<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/ul</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Ví dụ XPath</span>
@@ -860,6 +1164,17 @@ ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:not</span>(<span class
 <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>mốc<span class="dk-op">/</span><span class="dk-kw">parent::</span>tagname
 <span class="dk-op">//</span>mốc<span class="dk-op">/</span><span class="dk-kw">ancestor::</span>tagname</code></pre>
 </div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML minh họa</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;ul</span> id=<span class="tok-str">"menu"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/"</span><span class="tok-kw">&gt;</span>Trang chủ<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span> class=<span class="tok-str">"active"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/products"</span><span class="tok-kw">&gt;</span>Sản phẩm<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/contact"</span><span class="tok-kw">&gt;</span>Liên hệ<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/ul</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Ví dụ XPath</span>
@@ -880,6 +1195,17 @@ ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:not</span>(<span class
 <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>mốc<span class="dk-op">/</span><span class="dk-kw">child::</span>tagname
 <span class="dk-op">//</span>mốc<span class="dk-op">/</span><span class="dk-kw">descendant::</span>tagname</code></pre>
 </div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML minh họa</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;ul</span> id=<span class="tok-str">"menu"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/"</span><span class="tok-kw">&gt;</span>Trang chủ<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span> class=<span class="tok-str">"active"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/products"</span><span class="tok-kw">&gt;</span>Sản phẩm<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/contact"</span><span class="tok-kw">&gt;</span>Liên hệ<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/ul</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Ví dụ XPath</span>
@@ -898,6 +1224,18 @@ ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:not</span>(<span class
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
 <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>cha<span class="dk-op">[</span><span class="dk-num">@attribute</span><span class="dk-op">=</span><span class="tok-str">'value'</span><span class="dk-op">]</span><span class="dk-op">//</span>con</code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML minh họa</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;form</span> id=<span class="tok-str">"login-form"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"submit"</span><span class="tok-kw">&gt;</span>Login<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/form</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;form</span> id=<span class="tok-str">"newsletter-form"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"submit"</span><span class="tok-kw">&gt;</span>Subscribe<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/form</span><span class="tok-kw">&gt;</span></code></pre>
 </div>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
@@ -919,6 +1257,20 @@ ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:not</span>(<span class
 <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>mốc<span class="dk-op">/</span><span class="dk-kw">following-sibling::</span>tagname
 <span class="dk-op">//</span>mốc<span class="dk-op">/</span><span class="dk-kw">preceding-sibling::</span>tagname</code></pre>
 </div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML minh họa</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;label</span> for=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>Email<span class="tok-kw">&lt;/label</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> id=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>
+
+<span class="tok-kw">&lt;ul</span> id=<span class="tok-str">"menu"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/"</span><span class="tok-kw">&gt;</span>Trang chủ<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span> class=<span class="tok-str">"active"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/products"</span><span class="tok-kw">&gt;</span>Sản phẩm<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/contact"</span><span class="tok-kw">&gt;</span>Liên hệ<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/ul</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Ví dụ XPath</span>
@@ -938,6 +1290,25 @@ ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:not</span>(<span class
 </div>
 <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>mốc<span class="dk-op">/</span><span class="dk-kw">following::</span>tagname
 <span class="dk-op">//</span>mốc<span class="dk-op">/</span><span class="dk-kw">preceding::</span>tagname</code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML minh họa</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;form</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> id=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"password"</span> id=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/forgot-password"</span><span class="tok-kw">&gt;</span>Quên mật khẩu?<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"submit"</span><span class="tok-kw">&gt;</span>Đăng nhập<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"reset"</span><span class="tok-kw">&gt;</span>Xóa<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/form</span><span class="tok-kw">&gt;</span>
+
+<span class="tok-kw">&lt;ul</span> id=<span class="tok-str">"menu"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/"</span><span class="tok-kw">&gt;</span>Trang chủ<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span> class=<span class="tok-str">"active"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/products"</span><span class="tok-kw">&gt;</span>Sản phẩm<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/contact"</span><span class="tok-kw">&gt;</span>Liên hệ<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/ul</span><span class="tok-kw">&gt;</span></code></pre>
 </div>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
@@ -960,6 +1331,22 @@ ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:not</span>(<span class
 <span class="dk-op">//</span>mốc<span class="dk-op">/</span><span class="dk-kw">ancestor-or-self::</span>tagname
 <span class="dk-op">//</span>mốc<span class="dk-op">/</span><span class="dk-kw">descendant-or-self::</span>tagname</code></pre>
 </div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML minh họa</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;form</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> id=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"password"</span> id=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/form</span><span class="tok-kw">&gt;</span>
+
+<span class="tok-kw">&lt;ul</span> id=<span class="tok-str">"menu"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/"</span><span class="tok-kw">&gt;</span>Trang chủ<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span> class=<span class="tok-str">"active"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/products"</span><span class="tok-kw">&gt;</span>Sản phẩm<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/contact"</span><span class="tok-kw">&gt;</span>Liên hệ<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/ul</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Ví dụ XPath</span>
@@ -980,6 +1367,20 @@ ul<span class="dk-fn">#menu</span> li<span class="dk-kw">:not</span>(<span class
 </div>
 <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-type">String</span> xpath = <span class="tok-str">"//tagname[@attribute='%s']"</span>;
 driver.<span class="dk-fn">findElement</span>(<span class="dk-type">By</span>.<span class="dk-fn">xpath</span>(<span class="dk-type">String</span>.<span class="dk-fn">format</span>(xpath, value)));</code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML minh họa</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;div</span> class=<span class="tok-str">"product-info"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;h2</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"#"</span> title=<span class="tok-str">"Sony Xperia"</span><span class="tok-kw">&gt;</span>Sony Xperia<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/h2</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;div</span> class=<span class="tok-str">"actions"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Mua<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span> class=<span class="tok-str">"product-info"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;h2</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"#"</span> title=<span class="tok-str">"IPhone"</span><span class="tok-kw">&gt;</span>IPhone<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/h2</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;div</span> class=<span class="tok-str">"actions"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Mua<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span></code></pre>
 </div>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
@@ -1012,6 +1413,19 @@ driver.<span class="dk-fn">findElement</span>(<span class="dk-type">By</span>.<s
 </div>
 <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-fn">with</span>(<span class="dk-type">By</span>.<span class="dk-fn">tagName</span>(<span class="tok-str">"thẻ"</span>)).<span class="dk-fn">above</span>(mốc)</code></pre>
 </div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML minh họa</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;label</span> for=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>Email<span class="tok-kw">&lt;/label</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> id=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;input</span> type=<span class="tok-str">"password"</span> id=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"submit"</span> class=<span class="tok-str">"btn-primary"</span><span class="tok-kw">&gt;</span>Đăng nhập<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"reset"</span><span class="tok-kw">&gt;</span>Xóa<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Ví dụ Java</span>
@@ -1030,6 +1444,19 @@ driver.<span class="dk-fn">findElement</span>(<span class="dk-fn">with</span>(<s
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
 <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-fn">with</span>(<span class="dk-type">By</span>.<span class="dk-fn">tagName</span>(<span class="tok-str">"thẻ"</span>)).<span class="dk-fn">below</span>(mốc)</code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML minh họa</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;label</span> for=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>Email<span class="tok-kw">&lt;/label</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> id=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;input</span> type=<span class="tok-str">"password"</span> id=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"submit"</span> class=<span class="tok-str">"btn-primary"</span><span class="tok-kw">&gt;</span>Đăng nhập<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"reset"</span><span class="tok-kw">&gt;</span>Xóa<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span></code></pre>
 </div>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
@@ -1050,6 +1477,19 @@ driver.<span class="dk-fn">findElement</span>(<span class="dk-fn">with</span>(<s
 </div>
 <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-fn">with</span>(<span class="dk-type">By</span>.<span class="dk-fn">tagName</span>(<span class="tok-str">"thẻ"</span>)).<span class="dk-fn">toLeftOf</span>(mốc)</code></pre>
 </div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML minh họa</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;label</span> for=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>Email<span class="tok-kw">&lt;/label</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> id=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;input</span> type=<span class="tok-str">"password"</span> id=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"submit"</span> class=<span class="tok-str">"btn-primary"</span><span class="tok-kw">&gt;</span>Đăng nhập<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"reset"</span><span class="tok-kw">&gt;</span>Xóa<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Ví dụ Java</span>
@@ -1068,6 +1508,19 @@ driver.<span class="dk-fn">findElement</span>(<span class="dk-fn">with</span>(<s
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
 <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-fn">with</span>(<span class="dk-type">By</span>.<span class="dk-fn">tagName</span>(<span class="tok-str">"thẻ"</span>)).<span class="dk-fn">toRightOf</span>(mốc)</code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML minh họa</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;label</span> for=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>Email<span class="tok-kw">&lt;/label</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> id=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;input</span> type=<span class="tok-str">"password"</span> id=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"submit"</span> class=<span class="tok-str">"btn-primary"</span><span class="tok-kw">&gt;</span>Đăng nhập<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"reset"</span><span class="tok-kw">&gt;</span>Xóa<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span></code></pre>
 </div>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
@@ -1088,6 +1541,19 @@ driver.<span class="dk-fn">findElement</span>(<span class="dk-fn">with</span>(<s
 </div>
 <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-fn">with</span>(<span class="dk-type">By</span>.<span class="dk-fn">tagName</span>(<span class="tok-str">"thẻ"</span>)).<span class="dk-fn">near</span>(mốc)</code></pre>
 </div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML minh họa</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;label</span> for=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>Email<span class="tok-kw">&lt;/label</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> id=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;input</span> type=<span class="tok-str">"password"</span> id=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"submit"</span> class=<span class="tok-str">"btn-primary"</span><span class="tok-kw">&gt;</span>Đăng nhập<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"reset"</span><span class="tok-kw">&gt;</span>Xóa<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
 <span class="font-mono font-medium">Ví dụ Java</span>
@@ -1106,6 +1572,17 @@ driver.<span class="dk-fn">findElement</span>(<span class="dk-fn">with</span>(<s
 <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
 </div>
 <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-fn">with</span>(<span class="dk-type">By</span>.<span class="dk-fn">tagName</span>(<span class="tok-str">"thẻ"</span>)).<span class="dk-fn">below</span>(mốc_1).<span class="dk-fn">toLeftOf</span>(mốc_2)</code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML minh họa</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;input</span> id=<span class="tok-str">"school"</span> placeholder=<span class="tok-str">"Trường"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> id=<span class="tok-str">"price-from"</span> placeholder=<span class="tok-str">"Giá từ"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> id=<span class="tok-str">"price-to"</span> placeholder=<span class="tok-str">"Giá đến"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span></code></pre>
 </div>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">

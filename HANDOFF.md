@@ -28,6 +28,12 @@ Ghi lại bối cảnh phiên làm việc gần nhất để phiên sau (ngườ
 
 ## Các việc đã hoàn thành (các phiên gần đây, mới nhất ở trên)
 
+### Automation: thêm HTML minh họa cho "Cách locator" (2026-12-23)
+
+- `locator-syntax.html`: các mục CSS, XPath, Relative Locator có thêm khung "HTML minh họa" trước ví dụ. Mục mới thêm cũng theo thứ tự Cú pháp → HTML → Ví dụ.
+- Viết lại mục 2.5 (dấu phẩy) và 2.7 (con, con cháu); thêm vào 1.3 By.className cách tìm theo hai class.
+- Verify: chạy selector CSS/XPath trên chính HTML minh họa trong trình duyệt. Code Java và Relative Locator chưa chạy bằng Selenium.
+
 ### Automation: đồng bộ style tiêu đề các bài (2026-12-23)
 
 - File chung `public/automation/lesson-titles.css` (h2 khối xanh, h3 vàng, h4 đỏ), được link ở cuối `<head>` của cả 10 bài. Bài mới chép từ bài cũ phải giữ thẻ `<link>` này.
