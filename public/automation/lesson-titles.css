@@ -1,0 +1,15 @@
+/* Tiêu đề dùng chung cho mọi bài Automation: phần (h2) khối xanh, mục (h3) vàng, mục con (h4) đỏ.
+   Bài mới chép từ bài có sẵn là được áp dụng, chỉ cần giữ thẻ <link> tới file này. */
+article h2.text-2xl, section > h2, section.term h2 {
+    color: #8cc8ff; background: rgba(97, 175, 239, 0.14); border: 0; border-left: 5px solid #61afef;
+    border-radius: 8px; padding: 0.75rem 1rem;
+}
+article h3.text-xl, section > h3 {
+    color: #f0d08a; padding-bottom: 0.5rem; border-bottom: 1px solid rgba(229, 192, 123, 0.3);
+}
+article h3.text-xl::before, section > h3::before {
+    content: ""; display: inline-block; width: 4px; height: 1.1em; margin-right: 0.625rem;
+    vertical-align: -0.17em; border-radius: 2px; background: #e5c07b;
+}
+article h3.text-xl .inline-code { color: #f0d08a; }
+article h4 { color: #ff7b72; }

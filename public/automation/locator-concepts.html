@@ -124,7 +124,9 @@
         .search-mark { background: #5c4a12; color: #fff; border-radius: 2px; }
         ::highlight(search) { background-color: #5c4a12; color: #fff; }
         ::highlight(search-current) { background-color: #fbbf24; color: #111; }
+        #concept, #write, #devtools, #hard, #change, #mistakes { scroll-margin-top: 4rem; }
     </style>
+    <link rel="stylesheet" href="lesson-titles.css">
 </head>
 <body class="antialiased selection:bg-amber-500/30 selection:text-white">
 
@@ -315,36 +317,8 @@ element.<span class="tok-fn">getDomProperty</span>(<span class="tok-str">"value"
 </div>
 <p>Không có lựa chọn đúng cho mọi trường hợp. Element đơn giản, có giá trị duy nhất thì CSS gọn; cần chữ hoặc cây phức tạp (bảng, đi ngược) thì dùng XPath. Ưu tiên <code class="inline-code">id</code>, <code class="inline-code">name</code>, <code class="inline-code">class</code> trước.</p>
 </section>
-<section id="nth" class="scroll-mt-20 space-y-4">
-<h3 class="text-xl font-bold text-white">2.2 CSS: nth-of-type và nth-child</h3>
-<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
-<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
-<span class="font-mono font-medium">HTML</span>
-<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button>
-</div>
-<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;section</span><span class="tok-kw">&gt;</span>
-  <span class="tok-kw">&lt;h2</span><span class="tok-kw">&gt;</span>Tiêu đề<span class="tok-kw">&lt;/h2</span><span class="tok-kw">&gt;</span>
-  <span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span>A<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
-  <span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span>B<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
-  <span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span>C<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
-<span class="tok-kw">&lt;/section</span><span class="tok-kw">&gt;</span></code></pre>
-</div>
-<div class="overflow-x-auto">
-<table class="w-full text-left text-sm border-collapse">
-<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Selector</th><th class="py-3 px-4 font-semibold">Kết quả</th><th class="py-3 px-4 font-semibold">Giải thích</th></tr></thead>
-<tbody class="divide-y divide-[#2b313a]">
-<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">div:nth-of-type(1)</code></td><td class="py-3 px-4 align-top">A</td><td class="py-3 px-4 align-top"><code class="inline-code">div</code> thứ nhất trong các <code class="inline-code">div</code></td></tr>
-<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">div:nth-child(1)</code></td><td class="py-3 px-4 align-top">không có</td><td class="py-3 px-4 align-top">con thứ nhất là <code class="inline-code">h2</code></td></tr>
-<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">div:nth-child(2)</code></td><td class="py-3 px-4 align-top">A</td><td class="py-3 px-4 align-top">con thứ hai và là <code class="inline-code">div</code></td></tr>
-<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">div:first-of-type</code></td><td class="py-3 px-4 align-top">A</td><td class="py-3 px-4 align-top"><code class="inline-code">div</code> đầu tiên</td></tr>
-<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">div:last-of-type</code></td><td class="py-3 px-4 align-top">C</td><td class="py-3 px-4 align-top"><code class="inline-code">div</code> cuối cùng</td></tr>
-</tbody>
-</table>
-</div>
-<p><code class="inline-code">nth-of-type</code> chỉ đếm các thẻ cùng tên, <code class="inline-code">nth-child</code> đếm mọi thẻ con. Trong dự án nên hạn chế bắt theo vị trí vì dễ phải sửa khi giao diện đổi.</p>
-</section>
 <section id="notes" class="scroll-mt-20 space-y-4">
-<h3 class="text-xl font-bold text-white">2.3 Ba lưu ý khi viết</h3>
+<h3 class="text-xl font-bold text-white">2.2 Ba lưu ý khi viết</h3>
 <p><strong class="text-white">Không lấy trọn giá trị <code class="inline-code">href</code>.</strong> Mỗi môi trường (dev, testing, staging, production) có domain khác nhau, gắn cứng domain thì đổi môi trường là fail.</p>
 <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
 <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
@@ -366,7 +340,7 @@ element.<span class="tok-fn">getDomProperty</span>(<span class="tok-str">"value"
 </div>
 </section>
 <section id="good" class="scroll-mt-20 space-y-4">
-<h3 class="text-xl font-bold text-white">2.4 Locator tốt là thế nào</h3>
+<h3 class="text-xl font-bold text-white">2.3 Locator tốt là thế nào</h3>
 <ul class="list-disc pl-5 space-y-1.5"><li>Duy nhất và có nghĩa.</li><li>Chạy được trên mọi trình duyệt cần test.</li><li>Ổn định qua nhiều lần chạy, chịu được việc đổi giao diện, đổi vị trí.</li><li>Dùng lại được cho nhiều bước.</li></ul>
 </section>
 </section>

@@ -28,6 +28,12 @@ Ghi lại bối cảnh phiên làm việc gần nhất để phiên sau (ngườ
 
 ## Các việc đã hoàn thành (các phiên gần đây, mới nhất ở trên)
 
+### Automation: đồng bộ style tiêu đề các bài (2026-12-23)
+
+- File chung `public/automation/lesson-titles.css` (h2 khối xanh, h3 vàng, h4 đỏ), được link ở cuối `<head>` của cả 10 bài. Bài mới chép từ bài cũ phải giữ thẻ `<link>` này.
+- `locator-syntax.html`: bỏ màu tiêu đề riêng. `locator-concepts.html`: bỏ mục "nth-of-type và nth-child".
+- Verify: preview UI-only, kiểm tra màu tiêu đề và không tràn ngang ở khung rộng 1000px.
+
 ### Automation: gộp 4 bài thành "Kiến thức nền về Locator" (2026-12-23)
 
 - File mới `public/automation/locator-concepts.html`, đứng ngay trên "Cách locator" trong menu. Gộp từ `locator-basic`, `xpath-text`, `css-selector`, `locator-tips` (sau khi đã chỉnh theo review: bỏ bài tập, bảng tra cứu, SelectorsHub; viết lại mục attribute/property và element khó bắt).
