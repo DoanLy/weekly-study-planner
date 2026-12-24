@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Variables, Data Types & Operators in Java</title>
+    <meta name="claude:search" content="An English lesson on variables, data types, type casting and operators in Java, with Selenium examples and exercises.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #121417;
+            color: #d1d5db;
+        }
+        code, pre {
+            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        }
+        /* Highlighting tokens similar to One Dark / screenshot */
+        .tok-kw { color: #c678dd; font-weight: 500; } /* Keyword */
+        .tok-str { color: #98c379; } /* String */
+        .tok-com { color: #6e7681; font-style: italic; } /* Comment */
+        .tok-fn { color: #e5c07b; font-weight: 500; } /* Method/Function */
+        .tok-num { color: #d19a66; } /* Number */
+        .tok-type { color: #61afef; } /* Class/Type */
+        
+        .inline-code {
+            background-color: #21252b;
+            color: #e5e7eb;
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.875em;
+            border: 1px solid #30363d;
+        }
+        /* Style Codelearn inline badge - Dark Mode */
+        .inline-code-pink {
+            background-color: rgba(244, 63, 94, 0.15);
+            color: #fb7185;
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+            font-weight: 500;
+            border: 1px solid rgba(244, 63, 94, 0.3);
+        }
+        /* Dark theme code block */
+        .dark-code-block {
+            background-color: #16191d;
+            color: #e5e7eb;
+            border: 1px solid #2b313a;
+            border-radius: 8px;
+        }
+        .dk-kw { color: #c678dd; }
+        .dk-type { color: #61afef; }
+        .dk-fn { color: #e5c07b; }
+        .dk-str { color: #98c379; }
+        .dk-num { color: #d19a66; }
+        .dk-op { color: #56b6c2; }
+        .dk-com { color: #6e7681; font-style: italic; }
+        .sidebar-link.active {
+            color: #ff7b72;
+            font-weight: 600;
+            border-left-color: #ff7b72;
+            background-color: rgba(255, 123, 114, 0.1);
+        }
+        /* Thẻ bài tập: Gợi ý / Code mẫu bấm để mở */
+        .exercise summary {
+            cursor: pointer;
+            color: #f1f5f9;
+            font-weight: 500;
+            width: 100%;
+            padding: 0.25rem 0;
+        }
+        .exercise summary:hover { color: #ffffff; }
+        .exercise summary:focus-visible { outline: 2px solid #61afef; outline-offset: 4px; border-radius: 4px; }
+        /* Menu trái: nhóm bài học 2 cấp, thu gọn/mở rộng được */
+        html { color-scheme: dark; }
+        .course-group summary { cursor: pointer; list-style: none; }
+        .course-group summary::-webkit-details-marker { display: none; }
+        .course-group .chevron { transition: transform .15s; }
+        .course-group[open] .chevron { transform: rotate(90deg); }
+        @media (min-width: 1024px) {
+            #sidebar { width: 15rem; padding-left: 0.75rem; padding-right: 0.75rem; }
+            html.sidebar-collapsed #sidebar { width: 3rem; padding-left: 0.375rem; padding-right: 0.375rem; }
+            html.sidebar-collapsed #sidebar .sidebar-body { display: none; }
+            html.sidebar-collapsed #sidebar .sidebar-head { justify-content: center; }
+            html.sidebar-collapsed #sidebarToggle svg { transform: rotate(180deg); }
+        }
+        /* Tóm tắt lý thuyết của một phương thức: Trả về + Lưu ý */
+        .method-info {
+            display: grid;
+            grid-template-columns: 7.5rem minmax(0, 1fr);
+            gap: 0.5rem 0.75rem;
+            font-size: 0.9375rem;
+        }
+        @media (max-width: 639px) {
+            .method-info { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+            .method-info dd { margin-bottom: 0.5rem; overflow-wrap: anywhere; }
+        }
+        .method-info dt { color: #8b949e; font-weight: 600; }
+        .method-info ul { list-style: disc; padding-left: 1.1rem; }
+        .method-info li + li { margin-top: 0.35rem; }
+        :is(#java-compare, #java-search, #java-clean, #java-info) .inline-code { border-color: transparent; padding: 0.05rem 0.3rem; }
+        .method-info li::marker { color: #6e7681; }
+        /* Bảng lỗi hay gặp: code dài tự xuống dòng thay vì đẩy bảng tràn ngang */
+        #mistakes table { table-layout: fixed; }
+        #mistakes th, #mistakes td { overflow-wrap: anywhere; }
+        /* Thanh tìm chữ trong bài: góc phải (mobile nằm trong header) */
+        #searchBar { position: sticky; top: 0; z-index: 30; display: flex; justify-content: flex-end; align-items: center; height: 3.5rem; padding: 0 1rem; background: #121417; }
+        @media (max-width: 1023px) {
+            #searchBar { position: fixed; right: 0; left: 3.75rem; z-index: 45; padding: 0 0.75rem 0 0; background: transparent; }
+        }
+        #searchBox { display: flex; align-items: center; gap: 0.25rem; width: 22rem; max-width: 100%; padding: 0.25rem 0.375rem 0.25rem 0.75rem; border: 1px solid #2b313a; border-radius: 8px; background: #16191d; }
+        #searchBox:focus-within { border-color: #61afef; }
+        #searchInput { flex: 1; min-width: 0; background: transparent; outline: none; font-size: 0.875rem; color: #e5e7eb; }
+        #searchInput::-webkit-search-cancel-button { display: none; }
+        #searchCount { font-size: 0.75rem; color: #8b949e; white-space: nowrap; }
+        #searchBox button { display: flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border-radius: 6px; color: #94a3b8; }
+        #searchBox button:hover:not(:disabled) { background: #21252b; color: #fff; }
+        #searchBox button:disabled { opacity: 0.35; }
+        #searchResults { position: absolute; top: calc(100% - 0.25rem); right: 1rem; width: 30rem; max-width: calc(100% - 1rem); max-height: 70vh; overflow-y: auto; padding: 0.375rem; border: 1px solid #2b313a; border-radius: 8px; background: #16191d; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5); font-size: 0.8125rem; }
+        @media (max-width: 1023px) { #searchResults { right: 0.75rem; } }
+        .search-heading { padding: 0.5rem 0.75rem 0.25rem; font-weight: 600; color: #e5e7eb; }
+        .search-row { display: block; width: 100%; padding: 0.375rem 0.75rem; border-radius: 6px; text-align: left; color: #cbd5e1; }
+        .search-row:hover, .search-row:focus-visible { background: #21252b; }
+        .search-mark { background: #5c4a12; color: #fff; border-radius: 2px; }
+        ::highlight(search) { background-color: #5c4a12; color: #fff; }
+        ::highlight(search-current) { background-color: #fbbf24; color: #111; }
+    </style>
+    <link rel="stylesheet" href="../lesson-titles.css">
+</head>
+<body class="antialiased selection:bg-amber-500/30 selection:text-white">
+
+    <!-- Top Header -->
+    <header class="lg:hidden sticky top-0 z-40 bg-[#121417]/95 backdrop-blur border-b border-[#2b313a]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-md text-slate-400 hover:bg-[#21252b] hover:text-white" aria-label="Open table of contents">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="px-4 sm:px-6 lg:px-0 flex flex-col lg:flex-row">
+        
+        <!-- Sidebar TOC -->
+        <aside id="sidebar" class="hidden lg:block lg:shrink-0 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto py-4 border-r border-[#2b313a]">
+            <div class="sidebar-head flex items-center justify-between gap-2 mb-3">
+                <span class="sidebar-body px-3 text-xs font-bold uppercase tracking-wider text-slate-500">Lessons</span>
+                <button id="sidebarToggle" type="button" class="p-1.5 rounded-md text-slate-400 hover:bg-[#21252b] hover:text-white" aria-expanded="true" aria-label="Collapse menu" title="Collapse menu">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/></svg>
+                </button>
+            </div>
+            <div class="sidebar-body">
+                <nav class="text-sm" aria-label="Lessons menu" data-lesson-menu="sidebar"></nav>
+            </div>
+        </aside>
+
+        <!-- Mobile Drawer Overlay -->
+        <div id="mobileDrawer" class="fixed inset-0 z-50 hidden lg:hidden">
+            <div class="fixed inset-0 bg-black/70 backdrop-blur-sm" id="drawerBackdrop"></div>
+            <div class="fixed inset-y-0 left-0 w-72 bg-[#16191d] border-r border-[#2b313a] shadow-xl p-6 overflow-y-auto">
+                <div class="flex items-center justify-between mb-6">
+                    <span class="font-bold text-white">Lesson contents</span>
+                    <button id="closeDrawerBtn" class="p-1.5 rounded-md text-slate-400 hover:bg-[#21252b] hover:text-white">✕</button>
+                </div>
+                <nav class="text-sm" aria-label="Lessons menu" data-lesson-menu="drawer"></nav>
+            </div>
+        </div>
+
+        <!-- Cột nội dung: thanh tìm kiếm + bài viết -->
+        <div class="flex-1 min-w-0">
+        <div id="searchBar" role="search">
+            <div id="searchBox">
+                <input id="searchInput" type="search" placeholder="Search this lesson..." aria-label="Search this lesson" autocomplete="off" spellcheck="false">
+                <span id="searchCount" aria-live="polite"></span>
+                <button id="searchPrev" type="button" aria-label="Previous result" title="Previous result (Shift+Enter)" disabled>&uarr;</button>
+                <button id="searchNext" type="button" aria-label="Next result" title="Next result (Enter)" disabled>&darr;</button>
+                <button id="searchClear" type="button" aria-label="Clear search" title="Clear (Esc)">&times;</button>
+            </div>
+            <div id="searchResults" hidden></div>
+        </div>
+
+        <!-- Article Content -->
+        <main class="min-w-0 py-8 lg:pt-2 lg:px-10 max-w-4xl lg:mx-auto">
+            <article class="space-y-12 text-[16px] leading-relaxed text-slate-300">
+<div>
+<h1 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Variables, Data Types & Operators in Java</h1>
+</div>
+
+<section id="concept" class="scroll-mt-20 space-y-10">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">1. Concepts</h2>
+<section id="var-declare" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">1.1 Variables and how to declare them</h3>
+<p>A <strong class="text-white">variable</strong> is a named memory location used to store a value while the program runs. To use a variable, you declare its <strong class="text-white">data type</strong>, <strong class="text-white">name</strong> and (if needed) <strong class="text-white">initial value</strong>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// dataType variableName = value;</span>
+<span class="tok-kw">int</span> studentNumber = <span class="tok-num">10</span>;
+<span class="tok-type">String</span> studentName = <span class="tok-str">"Nguyen Van A"</span>;</code></pre>
+</div>
+<p>Name variables after the meaning of their data (<code class="inline-code">studentName</code>, <code class="inline-code">studentNumber</code>), in <strong class="text-white">camelCase</strong>: the first word is lowercase and each following word starts with a capital letter.</p>
+</section>
+<section id="var-scope" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">1.2 Instance, local and static variables</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Criterion</th><th class="py-3 px-4 font-semibold">Instance variable</th><th class="py-3 px-4 font-semibold">Local variable</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 font-semibold text-white">Where declared</td><td class="py-3 px-4">Inside the class, outside all methods</td><td class="py-3 px-4">Inside a method or block, e.g. <code class="inline-code">main</code></td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">Scope</td><td class="py-3 px-4">The methods of the class</td><td class="py-3 px-4">Only inside that method or block</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">Default values</td><td class="py-3 px-4">Yes, e.g. <code class="inline-code">int</code> is <code class="inline-code">0</code></td><td class="py-3 px-4">None; must be assigned before use</td></tr>
+</tbody>
+</table>
+</div>
+<p><code class="inline-code">main</code> is a <code class="inline-code">static</code> method, so it <strong class="text-white">cannot directly access</strong> a non-<code class="inline-code">static</code> variable. There are two options: declare the variable <code class="inline-code">static</code>, or create an object of the class and access it through that object.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono">VariableDemo.java</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">public</span> <span class="tok-kw">class</span> <span class="tok-type">VariableDemo</span> {
+    <span class="tok-kw">int</span> studentNumber;                 <span class="tok-com">// instance variable</span>
+    <span class="tok-kw">static</span> <span class="tok-type">String</span> school = <span class="tok-str">"Java"</span>;     <span class="tok-com">// static variable</span>
+
+    <span class="tok-kw">public</span> <span class="tok-kw">static</span> <span class="tok-kw">void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(school);                  <span class="tok-com">// Java</span>
+
+        <span class="tok-type">VariableDemo</span> demo = <span class="tok-kw">new</span> <span class="tok-type">VariableDemo</span>();
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(demo.studentNumber);      <span class="tok-com">// 0 (default value)</span>
+
+        <span class="tok-kw">int</span> age;                                     <span class="tok-com">// local variable</span>
+        <span class="tok-com">// System.out.println(age);                  // Compile error: age has not been assigned</span>
+        age = <span class="tok-num">20</span>;
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(age);                     <span class="tok-com">// 20</span>
+    }
+}</code></pre>
+</div>
+<div class="rounded-lg border border-[#5c4918] bg-[#2c2410] p-4 sm:p-5 flex gap-3.5">
+<div class="shrink-0 text-amber-400 mt-0.5"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg></div>
+<div class="text-sm text-[#f3e5ab] space-y-1"><p class="font-bold text-white">The error "non-static variable cannot be referenced from a static context"</p><p>This error appears when you use a non-<code class="inline-code">static</code> variable directly in <code class="inline-code">main</code>. Create an object (<code class="inline-code">demo.studentNumber</code>) or add <code class="inline-code">static</code> to the variable.</p></div>
+</div>
+</section>
+<section id="var-types" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">1.3 Two groups of data types</h3>
+<p>The data type decides <strong class="text-white">what kind of value</strong> a variable can hold and <strong class="text-white">how much memory</strong> it takes. Java has two groups:</p>
+<ul class="pl-6 space-y-2 list-disc"><li><strong class="text-white">Primitive types:</strong> <code class="inline-code">byte</code>, <code class="inline-code">short</code>, <code class="inline-code">int</code>, <code class="inline-code">long</code>, <code class="inline-code">float</code>, <code class="inline-code">double</code>, <code class="inline-code">char</code>, <code class="inline-code">boolean</code>. The variable stores the value directly.</li><li><strong class="text-white">Reference types:</strong> <code class="inline-code">class</code>, <code class="inline-code">interface</code>, arrays, <code class="inline-code">String</code> and types you define yourself such as <code class="inline-code">Student</code>. The variable stores an address pointing to an object.</li></ul>
+</section>
+</section>
+
+<section id="usage" class="scroll-mt-20 space-y-10">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">2. Usage</h2>
+<section id="type-primitive" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.1 Primitive data types</h3>
+<p>Computers store data in <strong class="text-white">bits</strong> (0 or 1). The more bits a type takes, the larger the values it can hold.</p>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Unit</th><th class="py-3 px-4 font-semibold">Equals</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 font-semibold text-white">1 byte</td><td class="py-3 px-4">8 bits (can represent 256 values)</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">1 KB</td><td class="py-3 px-4">1024 byte</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">1 MB</td><td class="py-3 px-4">1024 KB</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">1 GB</td><td class="py-3 px-4">1024 MB</td></tr>
+</tbody>
+</table>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h4 class="font-semibold text-[#ff7b72]">Integers: byte, short, int, long</h4>
+<p>For numbers without a fractional part. <code class="inline-code">int</code> is the most used type; <code class="inline-code">long</code> is for numbers outside the <code class="inline-code">int</code> range and needs the <code class="inline-code">L</code> suffix.</p>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Type</th><th class="py-3 px-4 font-semibold">Size</th><th class="py-3 px-4 font-semibold">Range</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">byte</code></td><td class="py-3 px-4">1 byte (8 bit)</td><td class="py-3 px-4">-128 to 127</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">short</code></td><td class="py-3 px-4">2 byte (16 bit)</td><td class="py-3 px-4">-32,768 to 32,767</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">int</code></td><td class="py-3 px-4">4 byte (32 bit)</td><td class="py-3 px-4">about -2.1 billion to 2.1 billion</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">long</code></td><td class="py-3 px-4">8 byte (64 bit)</td><td class="py-3 px-4">about -9.2 × 10^18 to 9.2 × 10^18</td></tr>
+</tbody>
+</table>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">byte</span> small = <span class="tok-num">127</span>;
+<span class="tok-com">// byte wrong = 128;          // Compile error: out of byte range</span>
+<span class="tok-kw">int</span> price = <span class="tok-num">1500000</span>;
+<span class="tok-kw">long</span> population = <span class="tok-num">8000000000L</span>;</code></pre>
+</div>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h4 class="font-semibold text-[#ff7b72]">Floating-point numbers: float, double</h4>
+<p>For numbers with a fractional part. A decimal literal in code is a <code class="inline-code">double</code> (64 bits) by default; to assign it to a <code class="inline-code">float</code> (32 bits) you must add the <code class="inline-code">f</code> suffix.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">double</span> salary = <span class="tok-num">15.5</span>;
+<span class="tok-kw">float</span> rate = <span class="tok-num">7.5f</span>;
+<span class="tok-com">// float wrong = 7.5;         // Error: 7.5 is a double</span></code></pre>
+</div>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h4 class="font-semibold text-[#ff7b72]">Characters and true/false: char, boolean</h4>
+<ul class="pl-6 space-y-2 list-disc"><li><code class="inline-code">char</code> takes 16 bits and stores <strong class="text-white">one</strong> Unicode character in single quotes; it has 65,536 values (0 to 65,535).</li><li><code class="inline-code">boolean</code> holds only <code class="inline-code">true</code> or <code class="inline-code">false</code>, usually used as a condition.</li></ul>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">char</span> grade = <span class="tok-str">'A'</span>;
+<span class="tok-kw">boolean</span> isPassed = <span class="tok-kw">true</span>;</code></pre>
+</div>
+</div>
+</section>
+<section id="type-reference" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.2 Reference data types</h3>
+<p>A reference variable does not contain the object but the <strong class="text-white">address</strong> of an object in <strong class="text-white">Heap</strong> memory. Objects are created with the <code class="inline-code">new</code> keyword (<code class="inline-code">String</code> can also be declared directly).</p>
+<p>When you assign one reference variable to another, you only copy the address: both point to <strong class="text-white">the same object</strong>, so a change made through one is visible through the other.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono">Student.java</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">public</span> <span class="tok-kw">class</span> <span class="tok-type">Student</span> {
+    <span class="tok-type">String</span> name;
+
+    <span class="tok-kw">public</span> <span class="tok-kw">static</span> <span class="tok-kw">void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {
+        <span class="tok-type">Student</span> first = <span class="tok-kw">new</span> <span class="tok-type">Student</span>();
+        first.name = <span class="tok-str">"Nguyen Van A"</span>;
+
+        <span class="tok-type">Student</span> second = first;          <span class="tok-com">// copies the address, no new object</span>
+        second.name = <span class="tok-str">"Le Van Long"</span>;
+
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(first.name);  <span class="tok-com">// Le Van Long</span>
+    }
+}</code></pre>
+</div>
+<p>Primitive types are different: assignment copies the <strong class="text-white">value</strong>, and the two variables are independent.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">int</span> x = <span class="tok-num">5</span>;
+<span class="tok-kw">int</span> y = x;
+y = <span class="tok-num">10</span>;
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(x); <span class="tok-com">// 5</span></code></pre>
+</div>
+</section>
+<section id="type-compare" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.3 Primitive vs reference</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Criterion</th><th class="py-3 px-4 font-semibold">Primitive</th><th class="py-3 px-4 font-semibold">Reference</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 font-semibold text-white">What the variable stores</td><td class="py-3 px-4">Value</td><td class="py-3 px-4">The object’s address</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">When assigned to another variable</td><td class="py-3 px-4">Copies the value</td><td class="py-3 px-4">Copies the address; the object is shared</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">Can be <code class="inline-code">null</code></td><td class="py-3 px-4">No</td><td class="py-3 px-4">Yes</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">Has methods to call</td><td class="py-3 px-4">No</td><td class="py-3 px-4">Yes</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">Default value (instance variables)</td><td class="py-3 px-4">Numbers: <code class="inline-code">0</code> / <code class="inline-code">0.0</code>, <code class="inline-code">char</code>: <code class="inline-code">'\u0000'</code>, <code class="inline-code">boolean</code>: <code class="inline-code">false</code></td><td class="py-3 px-4"><code class="inline-code">null</code></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="type-casting" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.4 Type casting</h3>
+<p><strong class="text-white">Casting</strong> converts a value to another data type. The original variable’s type does not change; Java creates a new value of the target type.</p>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h4 class="font-semibold text-[#ff7b72]">Implicit casting (smaller to larger)</h4>
+<p>Java does it automatically with nothing extra to write, in the order <code class="inline-code">byte</code> → <code class="inline-code">short</code> → <code class="inline-code">int</code> → <code class="inline-code">long</code> → <code class="inline-code">float</code> → <code class="inline-code">double</code> (<code class="inline-code">char</code> is also widened to <code class="inline-code">int</code> automatically).</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">byte</span> b = <span class="tok-num">126</span>;
+<span class="tok-kw">short</span> s = b;
+<span class="tok-kw">int</span> i = s;
+<span class="tok-kw">long</span> l = i;
+<span class="tok-kw">double</span> d = i;                  <span class="tok-com">// 126.0</span></code></pre>
+</div>
+<p>In most cases no data is lost. Exception: converting very large <code class="inline-code">int</code> or <code class="inline-code">long</code> values to <code class="inline-code">float</code> or <code class="inline-code">double</code> can lose precision.</p>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h4 class="font-semibold text-[#ff7b72]">Explicit casting (larger to smaller)</h4>
+<p>You must state the target type in parentheses <code class="inline-code">(type)</code>, and <strong class="text-white">data can be lost</strong>: the fractional part is truncated, and out-of-range numbers get the wrong value.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">double</span> average = <span class="tok-num">3.9</span>;
+<span class="tok-kw">int</span> rounded = (<span class="tok-kw">int</span>) average;
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(rounded);   <span class="tok-com">// 3 (fraction truncated, not rounded)</span>
+
+<span class="tok-kw">int</span> number = <span class="tok-num">128</span>;
+<span class="tok-kw">byte</span> result = (<span class="tok-kw">byte</span>) number;
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(result);    <span class="tok-com">// -128 (out of byte range)</span></code></pre>
+</div>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h4 class="font-semibold text-[#ff7b72]">Reference casting</h4>
+<p>Reference types can also be cast when the two types are related, e.g. a <code class="inline-code">WebDriver</code> variable to <code class="inline-code">JavascriptExecutor</code>. Casting to a type the object really isn’t causes a <code class="inline-code">ClassCastException</code> at runtime.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">WebDriver</span> driver = <span class="tok-kw">new</span> <span class="tok-type">ChromeDriver</span>();   <span class="tok-com">// implicit: ChromeDriver -&gt; WebDriver</span>
+<span class="tok-type">JavascriptExecutor</span> js = (<span class="tok-type">JavascriptExecutor</span>) driver;   <span class="tok-com">// explicit</span></code></pre>
+</div>
+</div>
+</section>
+<section id="operators" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.5 Operators</h3>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h4 class="font-semibold text-[#ff7b72]">Assignment operators</h4>
+<p><code class="inline-code">=</code> assigns the value on the right to the variable on the left. The shorthand forms <code class="inline-code">+=</code>, <code class="inline-code">-=</code>, <code class="inline-code">*=</code>, <code class="inline-code">/=</code>, <code class="inline-code">%=</code> calculate and assign at once.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">int</span> number = <span class="tok-num">10</span>;
+number += <span class="tok-num">5</span>;   <span class="tok-com">// number = number + 5  -&gt; 15</span>
+number -= <span class="tok-num">3</span>;   <span class="tok-com">// 12</span>
+number *= <span class="tok-num">2</span>;   <span class="tok-com">// 24</span>
+number /= <span class="tok-num">4</span>;   <span class="tok-com">// 6</span>
+number %= <span class="tok-num">4</span>;   <span class="tok-com">// 2</span></code></pre>
+</div>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h4 class="font-semibold text-[#ff7b72]">Arithmetic operators</h4>
+<p>They are <code class="inline-code">+</code>, <code class="inline-code">-</code>, <code class="inline-code">*</code>, <code class="inline-code">/</code>, <code class="inline-code">%</code>. <code class="inline-code">*</code>, <code class="inline-code">/</code>, <code class="inline-code">%</code> are evaluated before <code class="inline-code">+</code>, <code class="inline-code">-</code>; use parentheses to change the order. With two integers, <code class="inline-code">/</code> gives the integer quotient and <code class="inline-code">%</code> the remainder. If one side is a <code class="inline-code">String</code>, <code class="inline-code">+</code> concatenates.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-num">15</span> / <span class="tok-num">6</span>);    <span class="tok-com">// 2</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-num">15</span> % <span class="tok-num">6</span>);    <span class="tok-com">// 3</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-num">15.0</span> / <span class="tok-num">6</span>);  <span class="tok-com">// 2.5</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">"Sum: "</span> + <span class="tok-num">1</span> + <span class="tok-num">2</span>);    <span class="tok-com">// Sum: 12</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">"Sum: "</span> + (<span class="tok-num">1</span> + <span class="tok-num">2</span>));  <span class="tok-com">// Sum: 3</span></code></pre>
+</div>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h4 class="font-semibold text-[#ff7b72]">Increment and decrement operators: ++ and --</h4>
+<p><code class="inline-code">++</code> adds 1, <code class="inline-code">--</code> subtracts 1. <strong class="text-white">Postfix</strong> (<code class="inline-code">number++</code>) uses the old value in the expression and then increments; <strong class="text-white">prefix</strong> (<code class="inline-code">++number</code>) increments first and then uses it. Common in <code class="inline-code">for</code> and <code class="inline-code">while</code> loops.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">int</span> number = <span class="tok-num">10</span>;
+<span class="tok-kw">int</span> total = number++ + <span class="tok-num">5</span>;
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(total);    <span class="tok-com">// 15</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(number);   <span class="tok-com">// 11</span>
+
+<span class="tok-kw">int</span> value = <span class="tok-num">10</span>;
+<span class="tok-kw">int</span> sum = ++value + <span class="tok-num">5</span>;
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(sum);      <span class="tok-com">// 16</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(value);    <span class="tok-com">// 11</span></code></pre>
+</div>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h4 class="font-semibold text-[#ff7b72]">Relational (comparison) operators</h4>
+<p>They are <code class="inline-code">==</code>, <code class="inline-code">!=</code>, <code class="inline-code">&gt;</code>, <code class="inline-code">&lt;</code>, <code class="inline-code">&gt;=</code>, <code class="inline-code">&lt;=</code>. The result is always a <code class="inline-code">boolean</code>, usually used as an <code class="inline-code">if</code> condition. Don’t confuse <code class="inline-code">=</code> (assignment) with <code class="inline-code">==</code> (comparison).</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">int</span> number = <span class="tok-num">5</span>;
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(number == <span class="tok-num">5</span>);  <span class="tok-com">// true</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(number != <span class="tok-num">5</span>);  <span class="tok-com">// false</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(number &lt; <span class="tok-num">6</span>);   <span class="tok-com">// true</span></code></pre>
+</div>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h4 class="font-semibold text-[#ff7b72]">Logical operators</h4>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Operators</th><th class="py-3 px-4 font-semibold">Meaning</th><th class="py-3 px-4 font-semibold">True when</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">&amp;&amp;</code></td><td class="py-3 px-4">And</td><td class="py-3 px-4">Both conditions are true</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">||</code></td><td class="py-3 px-4">Or</td><td class="py-3 px-4">At least one condition is true</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">!</code></td><td class="py-3 px-4">Not</td><td class="py-3 px-4">The condition after it is false</td></tr>
+</tbody>
+</table>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">int</span> age = <span class="tok-num">20</span>;
+<span class="tok-kw">boolean</span> hasTicket = <span class="tok-kw">false</span>;
+
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(age &gt;= <span class="tok-num">18</span> &amp;&amp; hasTicket);  <span class="tok-com">// false</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(age &gt;= <span class="tok-num">18</span> || hasTicket);  <span class="tok-com">// true</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(!hasTicket);              <span class="tok-com">// true</span></code></pre>
+</div>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h4 class="font-semibold text-[#ff7b72]">Ternary operator</h4>
+<p>Syntax: <code class="inline-code">condition ? valueIfTrue : valueIfFalse</code>. It is a short form of <code class="inline-code">if ... else</code> when you only need to pick one of two values.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">int</span> score = <span class="tok-num">7</span>;
+<span class="tok-type">String</span> result = (score &gt;= <span class="tok-num">5</span>) ? <span class="tok-str">"Pass"</span> : <span class="tok-str">"Fail"</span>;
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(result);  <span class="tok-com">// Pass</span></code></pre>
+</div>
+</div>
+</section>
+</section>
+
+<section id="application" class="scroll-mt-20 space-y-4">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">3. Use in Automation</h2>
+<p>In Selenium, variables hold data read from the web page, casting unlocks extra driver features, and operators are used to write check conditions.</p>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h3 class="text-lg font-bold text-white">Casting the driver to run JavaScript</h3>
+<div class="space-y-2"><p>The <code class="inline-code">WebDriver</code> interface has no <code class="inline-code">executeScript()</code>, so <code class="inline-code">driver</code> must be cast to <code class="inline-code">JavascriptExecutor</code>.</p>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">WebDriver</span> driver = <span class="tok-kw">new</span> <span class="tok-type">ChromeDriver</span>();
+<span class="tok-type">JavascriptExecutor</span> js = (<span class="tok-type">JavascriptExecutor</span>) driver;
+js.<span class="tok-fn">executeScript</span>(<span class="tok-str">"window.scrollBy(0, 500)"</span>);</code></pre>
+</div>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h3 class="text-lg font-bold text-white">Checking results with relational expressions</h3>
+<div class="space-y-2"><p><code class="inline-code">Assert.assertTrue()</code> takes a condition; the test passes when the condition is <code class="inline-code">true</code>.</p>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">int</span> itemCount = driver.<span class="tok-fn">findElements</span>(<span class="tok-type">By</span>.<span class="tok-fn">cssSelector</span>(<span class="tok-str">".product-item"</span>)).<span class="tok-fn">size</span>();
+<span class="tok-type">Assert</span>.<span class="tok-fn">assertTrue</span>(itemCount &gt; <span class="tok-num">0</span>);</code></pre>
+</div>
+</div>
+</section>
+
+<section id="mistakes" class="scroll-mt-20 space-y-4">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">4. Common mistakes</h2>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead><tr class="border-b border-[#2b313a] text-slate-400"><th class="py-3 pr-4 font-semibold">Wrong</th><th class="py-3 px-4 font-semibold">Correct</th><th class="py-3 pl-4 font-semibold">Reason</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a] text-slate-200">
+<tr><td class="py-3 pr-4 font-mono text-[#ff7b72]">int age; print(age);</td><td class="py-3 px-4 font-mono text-emerald-400">int age = 0; print(age);</td><td class="py-3 pl-4">A local variable must be assigned before use</td></tr>
+<tr><td class="py-3 pr-4 font-mono text-[#ff7b72]">byte b = 128;</td><td class="py-3 px-4 font-mono text-emerald-400">short b = 128;</td><td class="py-3 pl-4"><code class="inline-code">byte</code> only holds up to 127</td></tr>
+<tr><td class="py-3 pr-4 font-mono text-[#ff7b72]">float f = 7.5;</td><td class="py-3 px-4 font-mono text-emerald-400">float f = 7.5f;</td><td class="py-3 pl-4">Decimal literals are <code class="inline-code">double</code> by default</td></tr>
+<tr><td class="py-3 pr-4 font-mono text-[#ff7b72]">char c = "A";</td><td class="py-3 px-4 font-mono text-emerald-400">char c = 'A';</td><td class="py-3 pl-4">' ' is for <code class="inline-code">char</code>, " " is for <code class="inline-code">String</code></td></tr>
+<tr><td class="py-3 pr-4 font-mono text-[#ff7b72]">int n = 3.9;</td><td class="py-3 px-4 font-mono text-emerald-400">int n = (int) 3.9;</td><td class="py-3 pl-4">Larger to smaller needs an explicit cast; the result is 3</td></tr>
+<tr><td class="py-3 pr-4 font-mono text-[#ff7b72]">double d = 15 / 6;</td><td class="py-3 px-4 font-mono text-emerald-400">double d = 15.0 / 6;</td><td class="py-3 pl-4">Dividing two integers gives only the integer part: 2.0</td></tr>
+<tr><td class="py-3 pr-4 font-mono text-[#ff7b72]">if (number = 5)</td><td class="py-3 px-4 font-mono text-emerald-400">if (number == 5)</td><td class="py-3 pl-4"><code class="inline-code">=</code> assigns, <code class="inline-code">==</code> compares</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="reference" class="scroll-mt-20 space-y-8">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">5. Quick reference</h2>
+<div id="ref-types" data-spy class="scroll-mt-20 space-y-3">
+<h3 class="text-xl font-bold text-white">5.1 Primitive data types</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Type</th><th class="py-3 px-4 font-semibold">Size</th><th class="py-3 px-4 font-semibold">Default</th><th class="py-3 px-4 font-semibold">Example</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">byte</code></td><td class="py-3 px-4">8 bit</td><td class="py-3 px-4"><code class="inline-code">0</code></td><td class="py-3 px-4"><code class="inline-code">byte b = 10;</code></td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">short</code></td><td class="py-3 px-4">16 bit</td><td class="py-3 px-4"><code class="inline-code">0</code></td><td class="py-3 px-4"><code class="inline-code">short s = 1000;</code></td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">int</code></td><td class="py-3 px-4">32 bit</td><td class="py-3 px-4"><code class="inline-code">0</code></td><td class="py-3 px-4"><code class="inline-code">int i = 100000;</code></td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">long</code></td><td class="py-3 px-4">64 bit</td><td class="py-3 px-4"><code class="inline-code">0L</code></td><td class="py-3 px-4"><code class="inline-code">long l = 100000L;</code></td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">float</code></td><td class="py-3 px-4">32 bit</td><td class="py-3 px-4"><code class="inline-code">0.0f</code></td><td class="py-3 px-4"><code class="inline-code">float f = 3.5f;</code></td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">double</code></td><td class="py-3 px-4">64 bit</td><td class="py-3 px-4"><code class="inline-code">0.0</code></td><td class="py-3 px-4"><code class="inline-code">double d = 3.5;</code></td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">char</code></td><td class="py-3 px-4">16 bit</td><td class="py-3 px-4"><code class="inline-code">'\u0000'</code></td><td class="py-3 px-4"><code class="inline-code">char c = 'A';</code></td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">boolean</code></td><td class="py-3 px-4">Not precisely defined</td><td class="py-3 px-4"><code class="inline-code">false</code></td><td class="py-3 px-4"><code class="inline-code">boolean ok = true;</code></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="ref-ops" data-spy class="scroll-mt-20 space-y-3">
+<h3 class="text-xl font-bold text-white">5.2 Operators</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Group</th><th class="py-3 px-4 font-semibold">Operators</th><th class="py-3 px-4 font-semibold">Result</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 font-semibold text-white">Assignment</td><td class="py-3 px-4"><code class="inline-code">=</code> <code class="inline-code">+=</code> <code class="inline-code">-=</code> <code class="inline-code">*=</code> <code class="inline-code">/=</code> <code class="inline-code">%=</code></td><td class="py-3 px-4">Store a value in a variable</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">Arithmetic</td><td class="py-3 px-4"><code class="inline-code">+</code> <code class="inline-code">-</code> <code class="inline-code">*</code> <code class="inline-code">/</code> <code class="inline-code">%</code></td><td class="py-3 px-4">A number (or a string when concatenating with <code class="inline-code">+</code>)</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">Increment, decrement</td><td class="py-3 px-4"><code class="inline-code">++</code> <code class="inline-code">--</code></td><td class="py-3 px-4">The variable goes up or down by 1</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">Relational</td><td class="py-3 px-4"><code class="inline-code">==</code> <code class="inline-code">!=</code> <code class="inline-code">&gt;</code> <code class="inline-code">&lt;</code> <code class="inline-code">&gt;=</code> <code class="inline-code">&lt;=</code></td><td class="py-3 px-4"><code class="inline-code">boolean</code></td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">Logic</td><td class="py-3 px-4"><code class="inline-code">&amp;&amp;</code> <code class="inline-code">||</code> <code class="inline-code">!</code></td><td class="py-3 px-4"><code class="inline-code">boolean</code></td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">Ternary</td><td class="py-3 px-4"><code class="inline-code">? :</code></td><td class="py-3 px-4">One of two values</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="practice" class="scroll-mt-20 space-y-6">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">6. Exercises</h2>
+<div id="exercise-1" data-spy class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7">
+<h3 class="text-lg font-bold text-white">Exercise 1: Perimeter and area of a rectangle <span class="ml-1 text-sm font-normal text-slate-400">Easy</span></h3>
+<p class="mt-3">A rectangle has width <code class="inline-code">7.5</code> and length <code class="inline-code">3.8</code>. Print its perimeter and area.</p>
+<pre class="mt-3 rounded-lg bg-[#2b2d31] text-slate-100 px-5 py-4 overflow-x-auto text-sm leading-7">Chu vi: 22.6
+Area: 28.5</pre>
+<details class="mt-5 pt-4 border-t border-[#2b313a]">
+<summary>Hint</summary>
+<ul class="mt-3 pl-9 space-y-2 list-disc"><li>Choose a floating-point type (<code class="inline-code">float</code> or <code class="inline-code">double</code>) because the data has a fractional part.</li><li>Perimeter = (width + length) × 2, area = width × length.</li></ul>
+</details>
+<details class="mt-4 pt-4 border-t border-[#2b313a]">
+<summary>Sample code</summary>
+<div class="mt-5"><div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono">Bai1.java</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">public</span> <span class="tok-kw">class</span> <span class="tok-type">Bai1</span> {
+    <span class="tok-kw">public</span> <span class="tok-kw">static</span> <span class="tok-kw">void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {
+        <span class="tok-kw">double</span> width = <span class="tok-num">7.5</span>;
+        <span class="tok-kw">double</span> length = <span class="tok-num">3.8</span>;
+
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">"Chu vi: "</span> + (width + length) * <span class="tok-num">2</span>);   <span class="tok-com">// 22.6</span>
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">"Area: "</span> + width * length);      <span class="tok-com">// 28.5</span>
+    }
+}</code></pre>
+</div>
+</div>
+</details>
+</div>
+<div id="exercise-2" data-spy class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7">
+<h3 class="text-lg font-bold text-white">Exercise 2: Sum, difference, product, quotient <span class="ml-1 text-sm font-normal text-slate-400">Easy</span></h3>
+<p class="mt-3">Given <code class="inline-code">a = 6</code> and <code class="inline-code">b = 2</code>. Print the sum, difference, product and quotient of the two numbers.</p>
+<pre class="mt-3 rounded-lg bg-[#2b2d31] text-slate-100 px-5 py-4 overflow-x-auto text-sm leading-7">Sum: 8
+Difference: 4
+Product: 12
+Quotient: 3</pre>
+<details class="mt-5 pt-4 border-t border-[#2b313a]">
+<summary>Hint</summary>
+<ul class="mt-3 pl-9 space-y-2 list-disc"><li>Use the <code class="inline-code">+</code>, <code class="inline-code">-</code>, <code class="inline-code">*</code>, <code class="inline-code">/</code> operators.</li><li>Put the calculation in parentheses when concatenating with a string.</li></ul>
+</details>
+<details class="mt-4 pt-4 border-t border-[#2b313a]">
+<summary>Sample code</summary>
+<div class="mt-5"><div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono">Bai2.java</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">public</span> <span class="tok-kw">class</span> <span class="tok-type">Bai2</span> {
+    <span class="tok-kw">public</span> <span class="tok-kw">static</span> <span class="tok-kw">void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {
+        <span class="tok-kw">int</span> a = <span class="tok-num">6</span>;
+        <span class="tok-kw">int</span> b = <span class="tok-num">2</span>;
+
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">"Sum: "</span> + (a + b));
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">"Difference: "</span> + (a - b));
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">"Product: "</span> + (a * b));
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">"Quotient: "</span> + (a / b));
+    }
+}</code></pre>
+</div>
+</div>
+</details>
+</div>
+<div id="exercise-3" data-spy class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7">
+<h3 class="text-lg font-bold text-white">Exercise 3: Age in 15 years <span class="ml-1 text-sm font-normal text-slate-400">Easy</span></h3>
+<p class="mt-3">Enter a person’s name and age, then print how old that person will be in 15 years.</p>
+<pre class="mt-3 rounded-lg bg-[#2b2d31] text-slate-100 px-5 py-4 overflow-x-auto text-sm leading-7">Enter name: An
+Enter age: 25
+In 15 years, An will be 40 years old</pre>
+<details class="mt-5 pt-4 border-t border-[#2b313a]">
+<summary>Hint</summary>
+<ul class="mt-3 pl-9 space-y-2 list-disc"><li>Use <code class="inline-code">Scanner</code>: <code class="inline-code">nextLine()</code> reads the name, <code class="inline-code">nextInt()</code> reads the age.</li><li>Add <code class="inline-code">15</code> to the current age.</li></ul>
+</details>
+<details class="mt-4 pt-4 border-t border-[#2b313a]">
+<summary>Sample code</summary>
+<div class="mt-5"><div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono">Bai3.java</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">import</span> java.util.<span class="tok-type">Scanner</span>;
+
+<span class="tok-kw">public</span> <span class="tok-kw">class</span> <span class="tok-type">Bai3</span> {
+    <span class="tok-kw">public</span> <span class="tok-kw">static</span> <span class="tok-kw">void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {
+        <span class="tok-type">Scanner</span> scanner = <span class="tok-kw">new</span> <span class="tok-type">Scanner</span>(<span class="tok-type">System</span>.in);
+        <span class="tok-type">System</span>.out.<span class="tok-fn">print</span>(<span class="tok-str">"Enter name: "</span>);
+        <span class="tok-type">String</span> name = scanner.<span class="tok-fn">nextLine</span>();
+        <span class="tok-type">System</span>.out.<span class="tok-fn">print</span>(<span class="tok-str">"Enter age: "</span>);
+        <span class="tok-kw">int</span> age = scanner.<span class="tok-fn">nextInt</span>();
+
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">"In 15 years, "</span> + name + <span class="tok-str">" will be "</span> + (age + <span class="tok-num">15</span>) + <span class="tok-str">" years old"</span>);
+        scanner.<span class="tok-fn">close</span>();
+    }
+}</code></pre>
+</div>
+</div>
+</details>
+</div>
+<div id="exercise-4" data-spy class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7">
+<h3 class="text-lg font-bold text-white">Exercise 4: Swap the values of two variables <span class="ml-1 text-sm font-normal text-slate-400">Medium</span></h3>
+<p class="mt-3">Given <code class="inline-code">a = 5</code> and <code class="inline-code">b = 6</code>. Swap them so that <code class="inline-code">a = 6</code>, <code class="inline-code">b = 5</code>. Do it two ways: with and without a third variable.</p>
+<pre class="mt-3 rounded-lg bg-[#2b2d31] text-slate-100 px-5 py-4 overflow-x-auto text-sm leading-7">a = 6, b = 5</pre>
+<details class="mt-5 pt-4 border-t border-[#2b313a]">
+<summary>Hint</summary>
+<ul class="mt-3 pl-9 space-y-2 list-disc"><li>Way 1: temporarily store the value of <code class="inline-code">a</code> in a variable <code class="inline-code">c</code>.</li><li>Way 2: add the two numbers, then subtract: <code class="inline-code">a = a + b</code>, <code class="inline-code">b = a - b</code>, <code class="inline-code">a = a - b</code>.</li></ul>
+</details>
+<details class="mt-4 pt-4 border-t border-[#2b313a]">
+<summary>Sample code</summary>
+<div class="mt-5"><div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono">Bai4.java</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">public</span> <span class="tok-kw">class</span> <span class="tok-type">Bai4</span> {
+    <span class="tok-kw">public</span> <span class="tok-kw">static</span> <span class="tok-kw">void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {
+        <span class="tok-com">// Way 1: use a temporary variable</span>
+        <span class="tok-kw">int</span> a = <span class="tok-num">5</span>;
+        <span class="tok-kw">int</span> b = <span class="tok-num">6</span>;
+        <span class="tok-kw">int</span> c = a;
+        a = b;
+        b = c;
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">"a = "</span> + a + <span class="tok-str">", b = "</span> + b);  <span class="tok-com">// a = 6, b = 5</span>
+
+        <span class="tok-com">// Way 2: no temporary variable</span>
+        <span class="tok-kw">int</span> x = <span class="tok-num">5</span>;
+        <span class="tok-kw">int</span> y = <span class="tok-num">6</span>;
+        x = x + y;  <span class="tok-com">// 11</span>
+        y = x - y;  <span class="tok-com">// 5</span>
+        x = x - y;  <span class="tok-com">// 6</span>
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">"a = "</span> + x + <span class="tok-str">", b = "</span> + y);  <span class="tok-com">// a = 6, b = 5</span>
+    }
+}</code></pre>
+</div>
+</div>
+</details>
+</div>
+<div id="exercise-5" data-spy class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7">
+<h3 class="text-lg font-bold text-white">Exercise 5: Casting practice <span class="ml-1 text-sm font-normal text-slate-400">Medium</span></h3>
+<p class="mt-3">Declare variables of several different data types, cast between them and print the results. Note which cases lose data.</p>
+<details class="mt-5 pt-4 border-t border-[#2b313a]">
+<summary>Hint</summary>
+<ul class="mt-3 pl-9 space-y-2 list-disc"><li>Smaller to larger: assign directly.</li><li>Larger to smaller: write <code class="inline-code">(type)</code> in front, and try a number outside the target type’s range.</li></ul>
+</details>
+<details class="mt-4 pt-4 border-t border-[#2b313a]">
+<summary>Sample code</summary>
+<div class="mt-5"><p class="mt-3 text-slate-500">(No sample code yet; it will be added later.)</p>
+</div>
+</details>
+</div>
+</section>
+
+<footer class="pt-8 border-t border-[#2b313a] text-sm text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">
+<p>Java Basic: Variables &rarr; Data types &rarr; Operators</p>
+<p>Happy studying!</p>
+</footer>
+</article>
+        </main>
+        </div>
+    </div>
+
+    <script src="../lessons.js"></script>
+    <script src="../lesson-nav.js"></script>
+    <script>
+        function copyCode(button) {
+            const pre = button.closest('.code-box').querySelector('pre');
+            const text = pre.innerText;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                const original = button.innerText;
+                button.innerText = 'Copied!';
+                button.classList.add('text-green-600', 'font-medium');
+                setTimeout(() => {
+                    button.innerText = original;
+                    button.classList.remove('text-green-600', 'font-medium');
+                }, 1500);
+            } catch (err) {
+                button.innerText = 'Copy failed';
+            }
+            document.body.removeChild(textarea);
+        }
+
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        const drawerBackdrop = document.getElementById('drawerBackdrop');
+        const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+
+        function toggleDrawer(show) {
+            mobileDrawer.classList.toggle('hidden', !show);
+        }
+        mobileMenuBtn.addEventListener('click', () => toggleDrawer(true));
+        drawerBackdrop.addEventListener('click', () => toggleDrawer(false));
+        closeDrawerBtn.addEventListener('click', () => toggleDrawer(false));
+        document.querySelectorAll('.drawer-link').forEach(link => {
+            link.addEventListener('click', () => toggleDrawer(false));
+        });
+
+        document.querySelectorAll('.sidebar-link').forEach(link => {
+            link.addEventListener('click', (event) => {
+                if (!link.classList.contains('active')) return;
+                event.preventDefault();
+                window.scrollTo({ top: 0 });
+            });
+        });
+
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        function setSidebarCollapsed(collapsed) {
+            document.documentElement.classList.toggle('sidebar-collapsed', collapsed);
+            const label = collapsed ? 'Expand menu' : 'Collapse menu';
+            sidebarToggle.setAttribute('aria-expanded', String(!collapsed));
+            sidebarToggle.setAttribute('aria-label', label);
+            sidebarToggle.title = label;
+            try { localStorage.setItem('automation-sidebar-collapsed', collapsed ? '1' : ''); } catch (e) {}
+        }
+        sidebarToggle.addEventListener('click', () => {
+            setSidebarCollapsed(!document.documentElement.classList.contains('sidebar-collapsed'));
+        });
+        try { setSidebarCollapsed(localStorage.getItem('automation-sidebar-collapsed') === '1'); } catch (e) {}
+    </script>
+</body>
+</html>

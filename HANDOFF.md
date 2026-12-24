@@ -28,6 +28,12 @@ Ghi lại bối cảnh phiên làm việc gần nhất để phiên sau (ngườ
 
 ## Các việc đã hoàn thành (các phiên gần đây, mới nhất ở trên)
 
+### Automation: bài Character và bản tiếng Anh (2026-12-24)
+- Bài mới `public/automation/java-character.html`, menu Java Basic ngay dưới String.
+- Bản tiếng Anh: `public/automation/en/*.html` là **file sinh ra**, không sửa tay. Bản gốc là trang tiếng Việt; bản dịch ở `scripts/i18n/en/*.json` (đoạn tiếng Việt → English).
+- Sửa hoặc thêm bài: `python scripts/i18n/build.py --missing <thư mục>` để lấy đoạn chưa dịch, thêm bản dịch vào JSON, rồi `python scripts/i18n/build.py`. Đoạn chưa dịch sẽ hiện tiếng Việt ở bản Anh. Tên menu tiếng Anh: `titleEn` trong `lessons.js`.
+- Nút Tiếng Việt / English nằm trong `lesson-nav.js`, lựa chọn lưu ở localStorage `automation-lang`.
+
 ### Automation: thêm trang "Bài tập Locator" (2026-12-23)
 
 - File mới `public/automation/locator-exercises.html`, menu nằm ngay dưới "Cách locator". 30 bài: 1–10 tình huống phỏng vấn, 11–20 cú pháp CSS, 21–30 cú pháp XPath.

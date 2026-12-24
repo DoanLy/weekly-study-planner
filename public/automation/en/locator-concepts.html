@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Locator fundamentals</title>
+    <meta name="claude:search" content="What a locator is, XPath and CSS selectors, how to check them in DevTools, hard-to-catch elements and common mistakes.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #121417;
+            color: #d1d5db;
+        }
+        code, pre {
+            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        }
+        /* Highlighting tokens similar to One Dark / screenshot */
+        .tok-kw { color: #c678dd; font-weight: 500; } /* Keyword */
+        .tok-str { color: #98c379; } /* String */
+        .tok-com { color: #6e7681; font-style: italic; } /* Comment */
+        .tok-fn { color: #e5c07b; font-weight: 500; } /* Method/Function */
+        .tok-num { color: #d19a66; } /* Number */
+        .tok-type { color: #61afef; } /* Class/Type */
+        
+        .inline-code {
+            background-color: #21252b;
+            color: #e5e7eb;
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.875em;
+            border: 1px solid #30363d;
+        }
+        /* Style Codelearn inline badge - Dark Mode */
+        .inline-code-pink {
+            background-color: rgba(244, 63, 94, 0.15);
+            color: #fb7185;
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+            font-weight: 500;
+            border: 1px solid rgba(244, 63, 94, 0.3);
+        }
+        /* Dark theme code block */
+        .dark-code-block {
+            background-color: #16191d;
+            color: #e5e7eb;
+            border: 1px solid #2b313a;
+            border-radius: 8px;
+        }
+        .dk-kw { color: #c678dd; }
+        .dk-type { color: #61afef; }
+        .dk-fn { color: #e5c07b; }
+        .dk-str { color: #98c379; }
+        .dk-num { color: #d19a66; }
+        .dk-op { color: #56b6c2; }
+        .dk-com { color: #6e7681; font-style: italic; }
+        .sidebar-link.active {
+            color: #ff7b72;
+            font-weight: 600;
+            border-left-color: #ff7b72;
+            background-color: rgba(255, 123, 114, 0.1);
+        }
+        /* Thẻ bài tập: Gợi ý / Code mẫu bấm để mở */
+        .exercise summary {
+            cursor: pointer;
+            color: #f1f5f9;
+            font-weight: 500;
+            width: 100%;
+            padding: 0.25rem 0;
+        }
+        .exercise summary:hover { color: #ffffff; }
+        .exercise summary:focus-visible { outline: 2px solid #61afef; outline-offset: 4px; border-radius: 4px; }
+        /* Menu trái: nhóm bài học 2 cấp, thu gọn/mở rộng được */
+        html { color-scheme: dark; }
+        .course-group summary { cursor: pointer; list-style: none; }
+        .course-group summary::-webkit-details-marker { display: none; }
+        .course-group .chevron { transition: transform .15s; }
+        .course-group[open] .chevron { transform: rotate(90deg); }
+        @media (min-width: 1024px) {
+            #sidebar { width: 15rem; padding-left: 0.75rem; padding-right: 0.75rem; }
+            html.sidebar-collapsed #sidebar { width: 3rem; padding-left: 0.375rem; padding-right: 0.375rem; }
+            html.sidebar-collapsed #sidebar .sidebar-body { display: none; }
+            html.sidebar-collapsed #sidebar .sidebar-head { justify-content: center; }
+            html.sidebar-collapsed #sidebarToggle svg { transform: rotate(180deg); }
+        }
+        /* Tóm tắt lý thuyết của một phương thức: Trả về + Lưu ý */
+        .method-info {
+            display: grid;
+            grid-template-columns: 7.5rem minmax(0, 1fr);
+            gap: 0.5rem 0.75rem;
+            font-size: 0.9375rem;
+        }
+        @media (max-width: 639px) {
+            .method-info { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+            .method-info dd { margin-bottom: 0.5rem; overflow-wrap: anywhere; }
+        }
+        .method-info dt { color: #8b949e; font-weight: 600; }
+        .method-info ul { list-style: disc; padding-left: 1.1rem; }
+        .method-info li + li { margin-top: 0.35rem; }
+        :is(#java-compare, #java-search, #java-clean, #java-info) .inline-code { border-color: transparent; padding: 0.05rem 0.3rem; }
+        .method-info li::marker { color: #6e7681; }
+        /* Thanh tìm chữ trong bài: góc phải (mobile nằm trong header) */
+        #searchBar { position: sticky; top: 0; z-index: 30; display: flex; justify-content: flex-end; align-items: center; height: 3.5rem; padding: 0 1rem; background: #121417; }
+        @media (max-width: 1023px) {
+            #searchBar { position: fixed; right: 0; left: 3.75rem; z-index: 45; padding: 0 0.75rem 0 0; background: transparent; }
+        }
+        #searchBox { display: flex; align-items: center; gap: 0.25rem; width: 22rem; max-width: 100%; padding: 0.25rem 0.375rem 0.25rem 0.75rem; border: 1px solid #2b313a; border-radius: 8px; background: #16191d; }
+        #searchBox:focus-within { border-color: #61afef; }
+        #searchInput { flex: 1; min-width: 0; background: transparent; outline: none; font-size: 0.875rem; color: #e5e7eb; }
+        #searchInput::-webkit-search-cancel-button { display: none; }
+        #searchCount { font-size: 0.75rem; color: #8b949e; white-space: nowrap; }
+        #searchBox button { display: flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border-radius: 6px; color: #94a3b8; }
+        #searchBox button:hover:not(:disabled) { background: #21252b; color: #fff; }
+        #searchBox button:disabled { opacity: 0.35; }
+        #searchResults { position: absolute; top: calc(100% - 0.25rem); right: 1rem; width: 30rem; max-width: calc(100% - 1rem); max-height: 70vh; overflow-y: auto; padding: 0.375rem; border: 1px solid #2b313a; border-radius: 8px; background: #16191d; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5); font-size: 0.8125rem; }
+        @media (max-width: 1023px) { #searchResults { right: 0.75rem; } }
+        .search-heading { padding: 0.5rem 0.75rem 0.25rem; font-weight: 600; color: #e5e7eb; }
+        .search-row { display: block; width: 100%; padding: 0.375rem 0.75rem; border-radius: 6px; text-align: left; color: #cbd5e1; }
+        .search-row:hover, .search-row:focus-visible { background: #21252b; }
+        .search-mark { background: #5c4a12; color: #fff; border-radius: 2px; }
+        ::highlight(search) { background-color: #5c4a12; color: #fff; }
+        ::highlight(search-current) { background-color: #fbbf24; color: #111; }
+        #concept, #write, #devtools, #hard, #change, #mistakes { scroll-margin-top: 4rem; }
+    </style>
+    <link rel="stylesheet" href="../lesson-titles.css">
+</head>
+<body class="antialiased selection:bg-amber-500/30 selection:text-white">
+
+    <!-- Top Header -->
+    <header class="lg:hidden sticky top-0 z-40 bg-[#121417]/95 backdrop-blur border-b border-[#2b313a]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-md text-slate-400 hover:bg-[#21252b] hover:text-white" aria-label="Open table of contents">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="px-4 sm:px-6 lg:px-0 flex flex-col lg:flex-row">
+        
+        <!-- Sidebar TOC -->
+        <aside id="sidebar" class="hidden lg:block lg:shrink-0 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto py-4 border-r border-[#2b313a]">
+            <div class="sidebar-head flex items-center justify-between gap-2 mb-3">
+                <span class="sidebar-body px-3 text-xs font-bold uppercase tracking-wider text-slate-500">Lessons</span>
+                <button id="sidebarToggle" type="button" class="p-1.5 rounded-md text-slate-400 hover:bg-[#21252b] hover:text-white" aria-expanded="true" aria-label="Collapse menu" title="Collapse menu">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/></svg>
+                </button>
+            </div>
+            <div class="sidebar-body">
+                <nav class="text-sm" aria-label="Lessons menu" data-lesson-menu="sidebar"></nav>
+            </div>
+        </aside>
+
+        <!-- Mobile Drawer Overlay -->
+        <div id="mobileDrawer" class="fixed inset-0 z-50 hidden lg:hidden">
+            <div class="fixed inset-0 bg-black/70 backdrop-blur-sm" id="drawerBackdrop"></div>
+            <div class="fixed inset-y-0 left-0 w-72 bg-[#16191d] border-r border-[#2b313a] shadow-xl p-6 overflow-y-auto">
+                <div class="flex items-center justify-between mb-6">
+                    <span class="font-bold text-white">Lesson contents</span>
+                    <button id="closeDrawerBtn" class="p-1.5 rounded-md text-slate-400 hover:bg-[#21252b] hover:text-white">✕</button>
+                </div>
+                <nav class="text-sm" aria-label="Lessons menu" data-lesson-menu="drawer"></nav>
+            </div>
+        </div>
+
+        <!-- Cột nội dung: thanh tìm kiếm + bài viết -->
+        <div class="flex-1 min-w-0">
+        <div id="searchBar" role="search">
+            <div id="searchBox">
+                <input id="searchInput" type="search" placeholder="Search this lesson..." aria-label="Search this lesson" autocomplete="off" spellcheck="false">
+                <span id="searchCount" aria-live="polite"></span>
+                <button id="searchPrev" type="button" aria-label="Previous result" title="Previous result (Shift+Enter)" disabled>&uarr;</button>
+                <button id="searchNext" type="button" aria-label="Next result" title="Next result (Enter)" disabled>&darr;</button>
+                <button id="searchClear" type="button" aria-label="Clear search" title="Clear (Esc)">&times;</button>
+            </div>
+            <div id="searchResults" hidden></div>
+        </div>
+
+        <!-- Article Content -->
+        <main class="min-w-0 py-8 lg:pt-2 lg:px-10 max-w-4xl lg:mx-auto">
+            <article class="space-y-12 text-[16px] leading-relaxed text-slate-300">
+<div>
+<h1 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Locator fundamentals</h1>
+</div>
+<section id="concept" class="scroll-mt-20 space-y-6">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">1. Concepts</h2>
+<section id="locator-what" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">1.1 What is a locator</h3>
+<p>A <strong class="text-white">locator</strong> is how you tell Selenium which element on the page to act on. Selenium has <strong class="text-white">8 basic locator types</strong>, created from the <code class="inline-code">By</code> class. The syntax of each type is in the <strong class="text-white">Locator Syntax</strong> lesson.</p>
+</section>
+<section id="element-parts" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">1.2 Anatomy of an element</h3>
+<p>An element consists of a <strong class="text-white">tag</strong>, <strong class="text-white">attributes</strong> and attribute <strong class="text-white">values</strong>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> autocorrect=<span class="tok-str">"off"</span> spellcheck=<span class="tok-str">"false"</span>
+       name=<span class="tok-str">"login[username]"</span> value=<span class="tok-str">""</span> id=<span class="tok-str">"email"</span>
+       class=<span class="tok-str">"input-text"</span> title=<span class="tok-str">"Email Address"</span> required autofocus<span class="tok-kw">&gt;</span></code></pre>
+</div>
+<p>In the example above, <code class="inline-code">input</code> is the tag; <code class="inline-code">type</code>, <code class="inline-code">autocorrect</code>, <code class="inline-code">spellcheck</code>, <code class="inline-code">name</code>, <code class="inline-code">value</code>, <code class="inline-code">id</code>, <code class="inline-code">class</code>, <code class="inline-code">title</code> are attributes. <code class="inline-code">required</code> and <code class="inline-code">autofocus</code> are attributes that need no value.</p>
+</section>
+<section id="attr-property" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">1.3 Attribute and property</h3>
+<p>An input field has <strong class="text-white">two places that store its value</strong>, and they can differ. For example, a page has a name field prefilled with "An":</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;input</span> id=<span class="tok-str">"name"</span> value=<span class="tok-str">"An"</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<p>Now the user deletes "An" and types "Binh". At this point:</p>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Type</th><th class="py-3 px-4 font-semibold">What it is</th><th class="py-3 px-4 font-semibold">Value of value</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 align-top font-semibold text-white">Attribute</td><td class="py-3 px-4 align-top">The text written in the HTML code, like the <strong class="text-white">initial</strong> value</td><td class="py-3 px-4 align-top">"An" (unchanged)</td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white">Property</td><td class="py-3 px-4 align-top">The <strong class="text-white">current</strong> value the browser holds for the element</td><td class="py-3 px-4 align-top">"Binh" (matches the screen)</td></tr>
+</tbody>
+</table>
+</div>
+<p>Try it yourself: open the Console, type into the field, then run each line.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Console</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code>document.<span class="tok-fn">querySelector</span>(<span class="tok-str">"#name"</span>).<span class="tok-fn">getAttribute</span>(<span class="tok-str">"value"</span>)   <span class="tok-com">// An</span>
+document.<span class="tok-fn">querySelector</span>(<span class="tok-str">"#name"</span>).value                  <span class="tok-com">// Binh</span></code></pre>
+</div>
+<p>Selenium also has two corresponding methods:</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Java</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code>element.<span class="tok-fn">getDomAttribute</span>(<span class="tok-str">"value"</span>);   <span class="tok-com">// An</span>
+element.<span class="tok-fn">getDomProperty</span>(<span class="tok-str">"value"</span>);    <span class="tok-com">// Binh</span></code></pre>
+</div>
+<p><strong class="text-white">Remember:</strong> to check what the user entered, read the <strong class="text-white">property</strong>.</p>
+<p>View properties right in DevTools: Chrome and Edge have a <strong class="text-white">Properties</strong> tab next to the Styles tab; in Firefox, right-click the node and choose <strong class="text-white">Show DOM Properties</strong>.</p>
+</section>
+<section id="attr-function" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">1.4 Attributes and functions in XPath</h3>
+<p>Inside an XPath condition <code class="inline-code">[ ]</code>, you will meet two things that look alike but are very different: attributes and functions. Take this element as an example:</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;a</span> title=<span class="tok-str">"Java Book"</span><span class="tok-kw">&gt;</span>Buy now<span class="tok-kw">&lt;/a&gt;</span></code></pre>
+</div>
+<ul class="list-disc pl-5 space-y-1.5"><li>An <strong class="text-white">attribute</strong> is information written in the HTML tag, here <code class="inline-code">title</code>. To use it, put <code class="inline-code">@</code> in front: <code class="inline-code">@title</code>.</li><li>A <strong class="text-white">function</strong> is a built-in XPath tool for processing or comparing, for example <code class="inline-code">contains()</code>. A function always comes with <code class="inline-code">()</code>.</li></ul>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">XPath</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code>//a[@title=<span class="tok-str">'Java Book'</span>]             <span class="tok-com">// attribute: title equals exactly this value</span>
+//a[<span class="tok-fn">contains</span>(@title,<span class="tok-str">'Java'</span>)]        <span class="tok-com">// function: title contains the word Java</span>
+//a[<span class="tok-fn">text</span>()=<span class="tok-str">'Buy now'</span>]              <span class="tok-com">// text shown between the opening and closing tags</span></code></pre>
+</div>
+<p><code class="inline-code">text()</code> is written like a function and gets the text located directly inside the element (here <code class="inline-code">Buy now</code>).</p>
+<p>Commonly used functions: <code class="inline-code">contains()</code>, <code class="inline-code">starts-with()</code>, <code class="inline-code">string()</code>, <code class="inline-code">normalize-space()</code>, <code class="inline-code">concat()</code>, <code class="inline-code">position()</code>, <code class="inline-code">last()</code>.</p>
+</section>
+<section id="text-vs-attr" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">1.5 Visible text and attribute values</h3>
+<p>The text you see (or think you see) on a page can live in two different places in the HTML. Both of these elements relate to the book "How to Win Friends and Influence People":</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"#"</span><span class="tok-kw">&gt;</span>How to Win Friends and Influence People<span class="tok-kw">&lt;/a&gt;</span>
+<span class="tok-kw">&lt;img</span> src=<span class="tok-str">"book.png"</span> alt=<span class="tok-str">"How to Win Friends and Influence People"</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<ul class="list-disc pl-5 space-y-1.5"><li>The <code class="inline-code">a</code> element: the words are <strong class="text-white">between the opening and closing tags</strong>. This is <strong class="text-white">text</strong>, matched with <code class="inline-code">text()</code>.</li><li>The <code class="inline-code">img</code> element: the words are <strong class="text-white">inside the</strong> <code class="inline-code">&lt; &gt;</code> brackets, after <code class="inline-code">alt=</code>. This is an <strong class="text-white">attribute value</strong>, matched with <code class="inline-code">@alt</code>.</li></ul>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">XPath</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code>//a[<span class="tok-fn">text</span>()=<span class="tok-str">'How to Win Friends and Influence People'</span>]        <span class="tok-com">// correct: the a element’s words are text</span>
+//img[@alt=<span class="tok-str">'How to Win Friends and Influence People'</span>]       <span class="tok-com">// correct: the img element’s words are in alt</span>
+//img[<span class="tok-fn">text</span>()=<span class="tok-str">'How to Win Friends and Influence People'</span>]      <span class="tok-com">// wrong: 0 results, img has no text</span></code></pre>
+</div>
+<p>The same goes for the <code class="inline-code">title</code> attribute: to search by it, use <code class="inline-code">@title</code>, not <code class="inline-code">text()</code>.</p>
+</section>
+</section>
+<section id="write" class="scroll-mt-20 space-y-6">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">2. Writing locators</h2>
+<section id="choose" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.1 XPath or CSS selector</h3>
+<p>A CSS selector is how CSS selects elements to style them. If you already know XPath, it is mostly just a change of syntax.</p>
+<p>The biggest difference: a CSS selector <strong class="text-white">cannot search by visible text</strong> and <strong class="text-white">only goes forward</strong> from parent to child; it cannot go back up like XPath’s <code class="inline-code">parent</code> or <code class="inline-code">ancestor</code>. Newer browsers have <code class="inline-code">:has()</code>, for example <code class="inline-code">div:has(&gt; a)</code>, but older browsers do not support it.</p>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Criterion</th><th class="py-3 px-4 font-semibold">XPath</th><th class="py-3 px-4 font-semibold">CSS selector</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 align-top font-semibold text-white">Speed</td><td class="py-3 px-4 align-top">Slightly slower, by milliseconds</td><td class="py-3 px-4 align-top">Usually faster, most noticeably in older browsers</td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white">By visible text</td><td class="py-3 px-4 align-top">Yes</td><td class="py-3 px-4 align-top">No</td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white">Going back to parents and earlier siblings</td><td class="py-3 px-4 align-top">Yes</td><td class="py-3 px-4 align-top">No</td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white">Syntax</td><td class="py-3 px-4 align-top">Longer</td><td class="py-3 px-4 align-top">More concise, especially with <code class="inline-code">id</code>, <code class="inline-code">class</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>No choice is right in every case. For a simple element with a unique value, CSS is concise; when you need text or complex tree navigation (tables, going backward), use XPath. Prefer <code class="inline-code">id</code>, <code class="inline-code">name</code>, <code class="inline-code">class</code> first.</p>
+</section>
+<section id="notes" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.2 Three things to watch when writing</h3>
+<p><strong class="text-white">Do not use the whole <code class="inline-code">href</code> value.</strong> Each environment (dev, testing, staging, production) has a different domain, so hardcoding the domain fails when you switch environments.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">XPath</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code>//a[@href=<span class="tok-str">'http://live.techpanda.org/index.php/about-magento-demo-store'</span>]   <span class="tok-com">// avoid</span>
+//a[<span class="tok-fn">contains</span>(@href,<span class="tok-str">'about-magento-demo-store'</span>)]                            <span class="tok-com">// recommended</span></code></pre>
+</div>
+<p><strong class="text-white">State the tag name, do not use <code class="inline-code">*</code>.</strong> <code class="inline-code">*</code> matches every tag: if a <code class="inline-code">div</code> or <code class="inline-code">button</code> carries the same value, the locator returns several nodes. Readers also cannot tell what kind of element it is.</p>
+<p><strong class="text-white">Use single quotes inside XPath.</strong> The Java string is already wrapped in double quotes.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">LocatorQuote.java</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">By</span>.<span class="tok-fn">xpath</span>(<span class="tok-str">"//input[@id=\"confirmation\"]"</span>);   <span class="tok-com">// hard to read</span>
+<span class="tok-type">By</span>.<span class="tok-fn">xpath</span>(<span class="tok-str">"//input[@id='confirmation']"</span>);     <span class="tok-com">// recommended</span></code></pre>
+</div>
+</section>
+<section id="good" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.3 What makes a good locator</h3>
+<ul class="list-disc pl-5 space-y-1.5"><li>Unique and meaningful.</li><li>Works on every browser you need to test.</li><li>Stable across runs and resilient to UI and position changes.</li><li>Reusable across multiple steps.</li></ul>
+</section>
+</section>
+<section id="devtools" class="scroll-mt-20 space-y-6">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">3. Checking in DevTools</h2>
+<section id="find" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">3.1 Finding and verifying a selector</h3>
+<ul class="list-disc pl-5 space-y-1.5"><li>In the <strong class="text-white">Elements</strong> tab (Firefox: <strong class="text-white">Inspector</strong>), the search box does not appear on its own: press <code class="inline-code">Ctrl + F</code>.</li><li>In the <strong class="text-white">Console</strong> tab, use <code class="inline-code">$$()</code> for CSS and <code class="inline-code">$x()</code> for XPath.</li></ul>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Console</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code>$$(<span class="tok-str">"input[id='search']"</span>)
+$<span class="tok-fn">x</span>(<span class="tok-str">"//input[@id='search']"</span>)</code></pre>
+</div>
+<p>The result is an array of elements; clicking one jumps to the Elements tab. An empty array <code class="inline-code">[]</code> means nothing matched. Chrome blocks the first paste into the Console: type <code class="inline-code">allow pasting</code>, then press Enter.</p>
+</section>
+<section id="value" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">3.2 Getting the entered value</h3>
+<p>For example, using this newsletter signup form:</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;form</span> id=<span class="tok-str">"newsletter-form"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> id=<span class="tok-str">"newsletter"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"submit"</span><span class="tok-kw">&gt;</span>Subscribe<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/form</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<p>The value the user enters is in the <code class="inline-code">value</code> property, not in the text.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Console</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code>$<span class="tok-fn">x</span>(<span class="tok-str">"//input[@id='newsletter']"</span>)[<span class="tok-num">0</span>].value
+$$(<span class="tok-str">"input#newsletter"</span>)[<span class="tok-num">0</span>].value
+document.<span class="tok-fn">querySelector</span>(<span class="tok-str">"input#newsletter"</span>).value
+$(<span class="tok-str">"input#newsletter"</span>).<span class="tok-fn">val</span>()     <span class="tok-com">// only if the page uses jQuery</span></code></pre>
+</div>
+<p>Example of testing a <strong class="text-white">Clear</strong> button: enter data, read <code class="inline-code">value</code> and see it is correct, click Clear, read again and it must be empty. In Selenium use <code class="inline-code">getDomProperty("value")</code>.</p>
+</section>
+<section id="js-click" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">3.3 Clicking with JavaScript</h3>
+<p>Click the <code class="inline-code">Subscribe</code> button of the form in section 3.2 using only the Console:</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Console</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code>document.<span class="tok-fn">querySelector</span>(<span class="tok-str">"#newsletter-form button"</span>).<span class="tok-fn">click</span>()
+$<span class="tok-fn">x</span>(<span class="tok-str">"//form[@id='newsletter-form']//button"</span>)[<span class="tok-num">0</span>].<span class="tok-fn">click</span>()
+$(<span class="tok-str">"#newsletter-form button"</span>).<span class="tok-fn">click</span>()      <span class="tok-com">// jQuery</span></code></pre>
+</div>
+<p>This is a common interview question: click a button using only DevTools.</p>
+<p><strong class="text-white">Note:</strong> clicking with JavaScript is not the same as a user click: a covered or hidden button can still be clicked, so a test may pass even though the UI is broken.</p>
+</section>
+</section>
+<section id="hard" class="scroll-mt-20 space-y-6">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">4. Hard-to-catch elements</h2>
+<p>To write a locator, you have to see the element in the Elements tab. Some elements <strong class="text-white">appear only briefly</strong>: as soon as you move the mouse to DevTools to find one, it is gone.</p>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Element</th><th class="py-3 px-4 font-semibold">Why it is hard to catch</th><th class="py-3 px-4 font-semibold">Use</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 align-top font-semibold text-white">Tooltip, menu hover</td><td class="py-3 px-4 align-top">Hides when the mouse leaves</td><td class="py-3 px-4 align-top">Section 4.1, 4.2 or 4.3</td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white">Loading icon</td><td class="py-3 px-4 align-top">Shown for less than a second</td><td class="py-3 px-4 align-top">Section 4.4</td></tr>
+</tbody>
+</table>
+</div>
+<p>The general trick is to <strong class="text-white">freeze the page</strong> right while the element is showing. If the page blocks right-click, open DevTools with <code class="inline-code">F12</code>.</p>
+<section id="timeout" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">4.1 Pause the page with a timer (easiest)</h3>
+<p>The command below means: "pause the page in 3 seconds". <code class="inline-code">setTimeout</code> is a timer, <code class="inline-code">3000</code> is 3000 milliseconds, <code class="inline-code">debugger</code> is the pause statement.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Console</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-fn">setTimeout</span>(() =&gt; { debugger; }, <span class="tok-num">3000</span>);</code></pre>
+</div>
+<p>For example, you need to catch the submenu that appears when hovering over "Books":</p>
+<ol class="list-decimal pl-5 space-y-1.5"><li>Open DevTools, paste the command into the Console tab and press Enter.</li><li>Within 3 seconds, hover over "Books" so the menu drops down, then hold still.</li><li>When time is up, the page pauses (showing <strong class="text-white">Paused in debugger</strong>). The menu is still there.</li><li>Switch to the <strong class="text-white">Elements</strong> tab, press <code class="inline-code">Ctrl + F</code>, then write and verify the locator.</li><li>When done, press <code class="inline-code">F8</code> to resume the page.</li></ol>
+<p>If you need more time, change <code class="inline-code">3000</code> to <code class="inline-code">5000</code>.</p>
+</section>
+<section id="freeze" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">4.2 Press F8 yourself to pause</h3>
+<p><code class="inline-code">F8</code> is the DevTools key that pauses JavaScript. Unlike section 4.1, you choose when to pause.</p>
+<ol class="list-decimal pl-5 space-y-1.5"><li>Open DevTools and click the <strong class="text-white">Sources</strong> tab so the keyboard is controlling DevTools.</li><li>Hover over the element so the tooltip appears.</li><li>Keep the mouse still and press <code class="inline-code">F8</code>.</li><li>Move the mouse back to DevTools. If the page paused in time, the tooltip is still there; switch to the <strong class="text-white">Elements</strong> tab to write the locator.</li><li>Press <code class="inline-code">F8</code> again to resume.</li></ol>
+<p>F8 only pauses when the page runs its next piece of JavaScript. If the tooltip still disappears, use section 4.1.</p>
+</section>
+<section id="force-hover" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">4.3 Force the :hover state</h3>
+<p>Many menus appear thanks to CSS <code class="inline-code">:hover</code>. For these you can tell the browser to "treat the mouse as being over the element", with no need to hover.</p>
+<ol class="list-decimal pl-5 space-y-1.5"><li>In the <strong class="text-white">Elements</strong> tab, select the element you would normally hover over (for example the "Books" item).</li><li>In the <strong class="text-white">Styles</strong> pane, click the <code class="inline-code">:hov</code> button.</li><li>Tick the <code class="inline-code">:hover</code> box. The menu appears and stays.</li><li>Write the locator, then untick it.</li></ol>
+<p>If you tick it and nothing shows, this menu is driven by JavaScript; go back to section 4.1.</p>
+</section>
+<section id="throttle" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">4.4 Catch a loading icon with a slow network</h3>
+<p>A loading icon shows while the page waits for data. Slowing the network makes the wait longer, so the icon stays longer.</p>
+<ol class="list-decimal pl-5 space-y-1.5"><li>Open the <strong class="text-white">Network</strong> tab and in the <strong class="text-white">Throttling</strong> box (default No throttling) choose <strong class="text-white">Slow 4G</strong> or <strong class="text-white">3G</strong>.</li><li>Perform the action that triggers loading, for example click the Login button.</li><li>While the icon is spinning, switch to the <strong class="text-white">Sources</strong> tab and press <code class="inline-code">F8</code> to hold it.</li><li>Switch to the <strong class="text-white">Elements</strong> tab and write the locator.</li><li>Press <code class="inline-code">F8</code> to resume and set it back to <strong class="text-white">No throttling</strong>.</li></ol>
+</section>
+</section>
+<section id="change" class="scroll-mt-20 space-y-6">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">5. When developers change the UI</h2>
+<p>A locator finds an element based on its attributes and position. If a developer changes exactly what the locator relies on, the script can no longer find the element, and the test fails even though the feature still works.</p>
+<p>In this case, first look at <strong class="text-white">what changed</strong>:</p>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Type of change</th><th class="py-3 px-4 font-semibold">Example</th><th class="py-3 px-4 font-semibold">What to fix</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 align-top font-semibold text-white">UI change only</td><td class="py-3 px-4 align-top">The Login button moves elsewhere, or its <code class="inline-code">class</code> changes</td><td class="py-3 px-4 align-top">Fix the locator. The test case stays the same.</td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white">Business logic change</td><td class="py-3 px-4 align-top">Login gains an OTP code entry step</td><td class="py-3 px-4 align-top">Update the test case first, then the steps and locators in the script.</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong class="text-white">To fix locators less often:</strong></p>
+<ul class="list-disc pl-5 space-y-1.5"><li>Prefer <code class="inline-code">id</code> and <code class="inline-code">name</code> because they rarely change.</li><li>Avoid relying on <code class="inline-code">class</code> (often changes with CSS) and positions like <code class="inline-code">div[2]</code> (changes when elements are added or removed).</li></ul>
+<p><strong class="text-white">To learn about changes in advance:</strong> read the tickets and join planning sessions (in Scrum). Testers update tests based on the requirements in the ticket, rather than waiting for a test to fail and then guessing what the developer changed.</p>
+<div class="rounded-lg border border-blue-900/60 bg-blue-950/30 p-4 flex gap-3.5">
+<div class="shrink-0 text-blue-400 mt-0.5"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+<div class="min-w-0 text-sm text-blue-200 space-y-2"><p class="font-bold text-white">Auto-generated attributes</p>
+<p>Some frameworks auto-generate <code class="inline-code">id</code> and <code class="inline-code">class</code> values that change after every build or page load. Do not put the full value in a locator. See <code class="inline-code">starts-with()</code> in the <strong class="text-white">Locator Syntax</strong> lesson.</p></div>
+</div>
+</section>
+<section id="mistakes" class="scroll-mt-20 space-y-6">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">6. Common mistakes</h2>
+<section id="mistakes-xpath" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">6.1 Writing XPath</h3>
+<div class="space-y-3">
+<h4 class="text-base font-bold text-white">Mistake 1: missing comma in contains()</h4>
+<p><code class="inline-code">contains()</code> needs two things separated by a comma: where to search, then what text to find. It does not use <code class="inline-code">=</code>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">XPath</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// sai</span>
+//a[<span class="tok-fn">contains</span>(<span class="tok-fn">text</span>()=<span class="tok-str">'Sign'</span>)]
+<span class="tok-com">// correct</span>
+//a[<span class="tok-fn">contains</span>(<span class="tok-fn">text</span>(),<span class="tok-str">'Sign'</span>)]</code></pre>
+</div>
+</div>
+<div class="space-y-3">
+<h4 class="text-base font-bold text-white">Mistake 2: @ in the wrong place</h4>
+<p><code class="inline-code">@</code> goes only before an attribute (<code class="inline-code">title</code>), not before a function (<code class="inline-code">contains</code>).</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">XPath</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// sai</span>
+//a[@<span class="tok-fn">contains</span>(title,<span class="tok-str">'Sign'</span>)]
+<span class="tok-com">// correct</span>
+//a[<span class="tok-fn">contains</span>(@title,<span class="tok-str">'Sign'</span>)]</code></pre>
+</div>
+</div>
+<div class="space-y-3">
+<h4 class="text-base font-bold text-white">Mistake 3: text with extra whitespace</h4>
+<p>The HTML is <code class="inline-code">&lt;a&gt;   Sign up   &lt;/a&gt;</code>. <code class="inline-code">text()=</code> requires an exact character-for-character match, so it does not match. <code class="inline-code">normalize-space()</code> trims leading and trailing whitespace before comparing.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">XPath</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// sai</span>
+//a[<span class="tok-fn">text</span>()=<span class="tok-str">'Sign up'</span>]
+<span class="tok-com">// correct</span>
+//a[<span class="tok-fn">normalize-space</span>()=<span class="tok-str">'Sign up'</span>]</code></pre>
+</div>
+</div>
+<div class="space-y-3">
+<h4 class="text-base font-bold text-white">Mistake 4: using text() for words inside an attribute</h4>
+<p>The HTML is <code class="inline-code">&lt;img alt=&quot;Logo&quot;&gt;</code>. The word "Logo" is in the <code class="inline-code">alt</code> attribute, not in text (see section 1.5).</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">XPath</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// sai</span>
+//img[<span class="tok-fn">text</span>()=<span class="tok-str">'Logo'</span>]
+<span class="tok-com">// correct</span>
+//img[@alt=<span class="tok-str">'Logo'</span>]</code></pre>
+</div>
+</div>
+</section>
+<section id="mistakes-css" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">6.2 Writing CSS selectors</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Wrong</th><th class="py-3 px-4 font-semibold">Correct</th><th class="py-3 px-4 font-semibold">Reason</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">input[@id='email']</code></td><td class="py-3 px-4 align-top"><code class="inline-code">input[id='email']</code></td><td class="py-3 px-4 align-top">CSS does not use <code class="inline-code">@</code></td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">div.col-1 new-users</code></td><td class="py-3 px-4 align-top"><code class="inline-code">div.col-1.new-users</code></td><td class="py-3 px-4 align-top">A space means descendant</td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">input.not([type='password'])</code></td><td class="py-3 px-4 align-top"><code class="inline-code">input:not([type='password'])</code></td><td class="py-3 px-4 align-top"><code class="inline-code">not</code> takes a colon</td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">form &gt; input</code> when the input is deeply nested</td><td class="py-3 px-4 align-top"><code class="inline-code">form input</code></td><td class="py-3 px-4 align-top"><code class="inline-code">&gt;</code> goes only one level</td></tr>
+</tbody>
+</table>
+</div>
+<div class="rounded-lg border border-blue-900/60 bg-blue-950/30 p-4 flex gap-3.5">
+<div class="shrink-0 text-blue-400 mt-0.5"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+<div class="min-w-0 text-sm text-blue-200 space-y-2"><p class="font-bold text-white">A note on Firefox DevTools</p>
+<p>Some Firefox versions show suggestions when you type <code class="inline-code">'</code> or <code class="inline-code">]</code>, and pressing Enter replaces your selector. Add a space at the end before pressing Enter, or use Chrome.</p></div>
+</div>
+</section>
+<section id="mistakes-devtools" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">6.3 Using DevTools</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Wrong</th><th class="py-3 px-4 font-semibold">Correct</th><th class="py-3 px-4 font-semibold">Reason</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 align-top font-semibold text-white">Pressing <code class="inline-code">F8</code> while focus is on the page</td><td class="py-3 px-4 align-top">Be in the Sources tab</td><td class="py-3 px-4 align-top">The shortcut belongs to DevTools</td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white">Reading an input with <code class="inline-code">textContent</code></td><td class="py-3 px-4 align-top">Read <code class="inline-code">value</code></td><td class="py-3 px-4 align-top">The entered value is not text</td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white"><code class="inline-code">document.querySelector</code> with XPath</td><td class="py-3 px-4 align-top"><code class="inline-code">$x()</code></td><td class="py-3 px-4 align-top"><code class="inline-code">querySelector</code> accepts only CSS</td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white">Copying a tool’s locator as is</td><td class="py-3 px-4 align-top">Rewrite it yourself and check for <code class="inline-code">1 of 1</code></td><td class="py-3 px-4 align-top">Index-based locators break easily</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+</article>
+        </main>
+        </div>
+    </div>
+
+    <script src="../lessons.js"></script>
+    <script src="../lesson-nav.js"></script>
+    <script>
+        function copyCode(button) {
+            const pre = button.closest('.code-box').querySelector('pre');
+            const text = pre.innerText;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                const original = button.innerText;
+                button.innerText = 'Copied!';
+                button.classList.add('text-green-600', 'font-medium');
+                setTimeout(() => {
+                    button.innerText = original;
+                    button.classList.remove('text-green-600', 'font-medium');
+                }, 1500);
+            } catch (err) {
+                button.innerText = 'Copy failed';
+            }
+            document.body.removeChild(textarea);
+        }
+
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        const drawerBackdrop = document.getElementById('drawerBackdrop');
+        const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+
+        function toggleDrawer(show) {
+            mobileDrawer.classList.toggle('hidden', !show);
+        }
+        mobileMenuBtn.addEventListener('click', () => toggleDrawer(true));
+        drawerBackdrop.addEventListener('click', () => toggleDrawer(false));
+        closeDrawerBtn.addEventListener('click', () => toggleDrawer(false));
+        document.querySelectorAll('.drawer-link').forEach(link => {
+            link.addEventListener('click', () => toggleDrawer(false));
+        });
+
+        document.querySelectorAll('.sidebar-link').forEach(link => {
+            link.addEventListener('click', (event) => {
+                if (!link.classList.contains('active')) return;
+                event.preventDefault();
+                window.scrollTo({ top: 0 });
+            });
+        });
+
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        function setSidebarCollapsed(collapsed) {
+            document.documentElement.classList.toggle('sidebar-collapsed', collapsed);
+            const label = collapsed ? 'Expand menu' : 'Collapse menu';
+            sidebarToggle.setAttribute('aria-expanded', String(!collapsed));
+            sidebarToggle.setAttribute('aria-label', label);
+            sidebarToggle.title = label;
+            try { localStorage.setItem('automation-sidebar-collapsed', collapsed ? '1' : ''); } catch (e) {}
+        }
+        sidebarToggle.addEventListener('click', () => {
+            setSidebarCollapsed(!document.documentElement.classList.contains('sidebar-collapsed'));
+        });
+        try { setSidebarCollapsed(localStorage.getItem('automation-sidebar-collapsed') === '1'); } catch (e) {}
+    </script>
+</body>
+</html>

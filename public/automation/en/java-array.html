@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arrays in Java</title>
+    <meta name="claude:search" content="A lesson on arrays in Java: declaration, index, length, iteration, two-dimensional arrays, the Arrays class, object arrays and exercises.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #121417;
+            color: #d1d5db;
+        }
+        code, pre {
+            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        }
+        /* Highlighting tokens similar to One Dark / screenshot */
+        .tok-kw { color: #c678dd; font-weight: 500; } /* Keyword */
+        .tok-str { color: #98c379; } /* String */
+        .tok-com { color: #6e7681; font-style: italic; } /* Comment */
+        .tok-fn { color: #e5c07b; font-weight: 500; } /* Method/Function */
+        .tok-num { color: #d19a66; } /* Number */
+        .tok-type { color: #61afef; } /* Class/Type */
+        
+        .inline-code {
+            background-color: #21252b;
+            color: #e5e7eb;
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.875em;
+            border: 1px solid #30363d;
+        }
+        /* Style Codelearn inline badge - Dark Mode */
+        .inline-code-pink {
+            background-color: rgba(244, 63, 94, 0.15);
+            color: #fb7185;
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+            font-weight: 500;
+            border: 1px solid rgba(244, 63, 94, 0.3);
+        }
+        /* Dark theme code block */
+        .dark-code-block {
+            background-color: #16191d;
+            color: #e5e7eb;
+            border: 1px solid #2b313a;
+            border-radius: 8px;
+        }
+        .dk-kw { color: #c678dd; }
+        .dk-type { color: #61afef; }
+        .dk-fn { color: #e5c07b; }
+        .dk-str { color: #98c379; }
+        .dk-num { color: #d19a66; }
+        .dk-op { color: #56b6c2; }
+        .dk-com { color: #6e7681; font-style: italic; }
+        .sidebar-link.active {
+            color: #ff7b72;
+            font-weight: 600;
+            border-left-color: #ff7b72;
+            background-color: rgba(255, 123, 114, 0.1);
+        }
+        /* Thẻ bài tập: Gợi ý / Code mẫu bấm để mở */
+        .exercise summary {
+            cursor: pointer;
+            color: #f1f5f9;
+            font-weight: 500;
+            width: 100%;
+            padding: 0.25rem 0;
+        }
+        .exercise summary:hover { color: #ffffff; }
+        .exercise summary:focus-visible { outline: 2px solid #61afef; outline-offset: 4px; border-radius: 4px; }
+        /* Menu trái: nhóm bài học 2 cấp, thu gọn/mở rộng được */
+        html { color-scheme: dark; }
+        .course-group summary { cursor: pointer; list-style: none; }
+        .course-group summary::-webkit-details-marker { display: none; }
+        .course-group .chevron { transition: transform .15s; }
+        .course-group[open] .chevron { transform: rotate(90deg); }
+        @media (min-width: 1024px) {
+            #sidebar { width: 15rem; padding-left: 0.75rem; padding-right: 0.75rem; }
+            html.sidebar-collapsed #sidebar { width: 3rem; padding-left: 0.375rem; padding-right: 0.375rem; }
+            html.sidebar-collapsed #sidebar .sidebar-body { display: none; }
+            html.sidebar-collapsed #sidebar .sidebar-head { justify-content: center; }
+            html.sidebar-collapsed #sidebarToggle svg { transform: rotate(180deg); }
+        }
+        /* Tóm tắt lý thuyết của một phương thức: Trả về + Lưu ý */
+        .method-info {
+            display: grid;
+            grid-template-columns: 7.5rem minmax(0, 1fr);
+            gap: 0.5rem 0.75rem;
+            font-size: 0.9375rem;
+        }
+        @media (max-width: 639px) {
+            .method-info { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+            .method-info dd { margin-bottom: 0.5rem; overflow-wrap: anywhere; }
+        }
+        .method-info dt { color: #8b949e; font-weight: 600; }
+        .method-info ul { list-style: disc; padding-left: 1.1rem; }
+        .method-info li + li { margin-top: 0.35rem; }
+        :is(#java-compare, #java-search, #java-clean, #java-info) .inline-code { border-color: transparent; padding: 0.05rem 0.3rem; }
+        .method-info li::marker { color: #6e7681; }
+        /* Bảng lỗi hay gặp: code dài tự xuống dòng thay vì đẩy bảng tràn ngang */
+        #mistakes table { table-layout: fixed; }
+        #mistakes th, #mistakes td { overflow-wrap: anywhere; }
+        /* Thanh tìm chữ trong bài: góc phải (mobile nằm trong header) */
+        #searchBar { position: sticky; top: 0; z-index: 30; display: flex; justify-content: flex-end; align-items: center; height: 3.5rem; padding: 0 1rem; background: #121417; }
+        @media (max-width: 1023px) {
+            #searchBar { position: fixed; right: 0; left: 3.75rem; z-index: 45; padding: 0 0.75rem 0 0; background: transparent; }
+        }
+        #searchBox { display: flex; align-items: center; gap: 0.25rem; width: 22rem; max-width: 100%; padding: 0.25rem 0.375rem 0.25rem 0.75rem; border: 1px solid #2b313a; border-radius: 8px; background: #16191d; }
+        #searchBox:focus-within { border-color: #61afef; }
+        #searchInput { flex: 1; min-width: 0; background: transparent; outline: none; font-size: 0.875rem; color: #e5e7eb; }
+        #searchInput::-webkit-search-cancel-button { display: none; }
+        #searchCount { font-size: 0.75rem; color: #8b949e; white-space: nowrap; }
+        #searchBox button { display: flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border-radius: 6px; color: #94a3b8; }
+        #searchBox button:hover:not(:disabled) { background: #21252b; color: #fff; }
+        #searchBox button:disabled { opacity: 0.35; }
+        #searchResults { position: absolute; top: calc(100% - 0.25rem); right: 1rem; width: 30rem; max-width: calc(100% - 1rem); max-height: 70vh; overflow-y: auto; padding: 0.375rem; border: 1px solid #2b313a; border-radius: 8px; background: #16191d; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5); font-size: 0.8125rem; }
+        @media (max-width: 1023px) { #searchResults { right: 0.75rem; } }
+        .search-heading { padding: 0.5rem 0.75rem 0.25rem; font-weight: 600; color: #e5e7eb; }
+        .search-row { display: block; width: 100%; padding: 0.375rem 0.75rem; border-radius: 6px; text-align: left; color: #cbd5e1; }
+        .search-row:hover, .search-row:focus-visible { background: #21252b; }
+        .search-mark { background: #5c4a12; color: #fff; border-radius: 2px; }
+        ::highlight(search) { background-color: #5c4a12; color: #fff; }
+        ::highlight(search-current) { background-color: #fbbf24; color: #111; }
+    </style>
+    <link rel="stylesheet" href="../lesson-titles.css">
+</head>
+<body class="antialiased selection:bg-amber-500/30 selection:text-white">
+
+    <!-- Top Header -->
+    <header class="lg:hidden sticky top-0 z-40 bg-[#121417]/95 backdrop-blur border-b border-[#2b313a]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-md text-slate-400 hover:bg-[#21252b] hover:text-white" aria-label="Open table of contents">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="px-4 sm:px-6 lg:px-0 flex flex-col lg:flex-row">
+        
+        <!-- Sidebar TOC -->
+        <aside id="sidebar" class="hidden lg:block lg:shrink-0 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto py-4 border-r border-[#2b313a]">
+            <div class="sidebar-head flex items-center justify-between gap-2 mb-3">
+                <span class="sidebar-body px-3 text-xs font-bold uppercase tracking-wider text-slate-500">Lessons</span>
+                <button id="sidebarToggle" type="button" class="p-1.5 rounded-md text-slate-400 hover:bg-[#21252b] hover:text-white" aria-expanded="true" aria-label="Collapse menu" title="Collapse menu">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/></svg>
+                </button>
+            </div>
+            <div class="sidebar-body">
+                <nav class="text-sm" aria-label="Lessons menu" data-lesson-menu="sidebar"></nav>
+            </div>
+        </aside>
+
+        <!-- Mobile Drawer Overlay -->
+        <div id="mobileDrawer" class="fixed inset-0 z-50 hidden lg:hidden">
+            <div class="fixed inset-0 bg-black/70 backdrop-blur-sm" id="drawerBackdrop"></div>
+            <div class="fixed inset-y-0 left-0 w-72 bg-[#16191d] border-r border-[#2b313a] shadow-xl p-6 overflow-y-auto">
+                <div class="flex items-center justify-between mb-6">
+                    <span class="font-bold text-white">Lesson contents</span>
+                    <button id="closeDrawerBtn" class="p-1.5 rounded-md text-slate-400 hover:bg-[#21252b] hover:text-white">✕</button>
+                </div>
+                <nav class="text-sm" aria-label="Lessons menu" data-lesson-menu="drawer"></nav>
+            </div>
+        </div>
+
+        <!-- Cột nội dung: thanh tìm kiếm + bài viết -->
+        <div class="flex-1 min-w-0">
+        <div id="searchBar" role="search">
+            <div id="searchBox">
+                <input id="searchInput" type="search" placeholder="Search this lesson..." aria-label="Search this lesson" autocomplete="off" spellcheck="false">
+                <span id="searchCount" aria-live="polite"></span>
+                <button id="searchPrev" type="button" aria-label="Previous result" title="Previous result (Shift+Enter)" disabled>&uarr;</button>
+                <button id="searchNext" type="button" aria-label="Next result" title="Next result (Enter)" disabled>&darr;</button>
+                <button id="searchClear" type="button" aria-label="Clear search" title="Clear (Esc)">&times;</button>
+            </div>
+            <div id="searchResults" hidden></div>
+        </div>
+
+        <!-- Article Content -->
+        <main class="min-w-0 py-8 lg:pt-2 lg:px-10 max-w-4xl lg:mx-auto">
+            <article class="space-y-12 text-[16px] leading-relaxed text-slate-300">
+<div>
+<h1 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Arrays in Java</h1>
+</div>
+
+<section id="concept" class="scroll-mt-20 space-y-10">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">1. Concepts</h2>
+<section id="array-what" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">1.1 What is an array</h3>
+<p>An <strong class="text-white">array</strong> stores multiple values of the <strong class="text-white">same data type</strong> under one variable name. Instead of declaring 100 variables for 100 numbers, you declare one array of 100 elements and process it with a loop.</p>
+<p>An array is a <strong class="text-white">reference data type</strong>. Its elements can be of a primitive type (<code class="inline-code">int</code>, <code class="inline-code">double</code>) or an object type (<code class="inline-code">String</code>, <code class="inline-code">Student</code>).</p>
+</section>
+<section id="array-index" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">1.2 Index</h3>
+<p>Every element has an index, <strong class="text-white">starting at 0</strong>. In an array of <code class="inline-code">n</code> elements the last index is <code class="inline-code">n - 1</code>.</p>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Index</th><th class="py-3 px-4 font-semibold">0</th><th class="py-3 px-4 font-semibold">1</th><th class="py-3 px-4 font-semibold">2</th><th class="py-3 px-4 font-semibold">3</th><th class="py-3 px-4 font-semibold">4</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 font-semibold text-white">Value</td><td class="py-3 px-4">2</td><td class="py-3 px-4">6</td><td class="py-3 px-4">7</td><td class="py-3 px-4">9</td><td class="py-3 px-4">11</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="array-fixed" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">1.3 Fixed size</h3>
+<p>The number of elements is fixed when the array is created, and <strong class="text-white">you cannot add or remove</strong> elements at run time. In return, access by index is very fast.</p>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Situation</th><th class="py-3 px-4 font-semibold">Use</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 font-semibold text-white">The exact count is known and never changes during the program</td><td class="py-3 px-4">Array</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">The count can grow or shrink at run time</td><td class="py-3 px-4"><code class="inline-code">ArrayList</code></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+
+<section id="usage" class="scroll-mt-20 space-y-10">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">2. Usage</h2>
+<section id="array-declare" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.1 Declaration and initialization</h3>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// Way 1: assign the values up front (most common)</span>
+<span class="tok-kw">int</span>[] numbers = {<span class="tok-num">5</span>, <span class="tok-num">10</span>, <span class="tok-num">12</span>, <span class="tok-num">56</span>, <span class="tok-num">15</span>};
+
+<span class="tok-com">// Also valid: put [] after the variable name</span>
+<span class="tok-kw">int</span> prices[] = {<span class="tok-num">100</span>, <span class="tok-num">200</span>};
+
+<span class="tok-com">// Way 2: fix the number of elements first, assign values later</span>
+<span class="tok-kw">int</span>[] scores = <span class="tok-kw">new</span> <span class="tok-kw">int</span>[<span class="tok-num">5</span>];
+scores[<span class="tok-num">0</span>] = <span class="tok-num">1</span>;
+scores[<span class="tok-num">1</span>] = <span class="tok-num">10</span>;
+
+<span class="tok-type">String</span>[] names = {<span class="tok-str">"Nam"</span>, <span class="tok-str">"Long"</span>, <span class="tok-str">"An"</span>};</code></pre>
+</div>
+<div class="rounded-lg border border-blue-900/60 bg-blue-950/30 p-4 flex gap-3.5">
+<div class="shrink-0 text-blue-400 mt-0.5"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+<div class="text-sm text-blue-200 space-y-1"><p class="font-bold text-white">Default values</p><p>An unassigned element of <code class="inline-code">new int[5]</code> is <code class="inline-code">0</code>, of <code class="inline-code">new boolean[5]</code> is <code class="inline-code">false</code>, and of <code class="inline-code">new String[5]</code> is <code class="inline-code">null</code>.</p></div>
+</div>
+</section>
+<section id="array-access" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.2 Accessing elements and length</h3>
+<p>Get or set an element with <code class="inline-code">arrayName[index]</code>. The <code class="inline-code">length</code> property gives the number of elements (no parentheses).</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">int</span>[] numbers = {<span class="tok-num">5</span>, <span class="tok-num">10</span>, <span class="tok-num">12</span>, <span class="tok-num">56</span>, <span class="tok-num">15</span>};
+
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(numbers[<span class="tok-num">0</span>]);                   <span class="tok-com">// 5  (first element)</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(numbers[numbers.length - <span class="tok-num">1</span>]);  <span class="tok-com">// 15 (last element)</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(numbers.length);               <span class="tok-com">// 5</span>
+
+numbers[<span class="tok-num">1</span>] = <span class="tok-num">99</span>;                                  <span class="tok-com">// overwrites the old value</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(numbers[<span class="tok-num">1</span>]);                   <span class="tok-com">// 99</span></code></pre>
+</div>
+<div class="rounded-lg border border-[#5c4918] bg-[#2c2410] p-4 sm:p-5 flex gap-3.5">
+<div class="shrink-0 text-amber-400 mt-0.5"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg></div>
+<div class="text-sm text-[#f3e5ab] space-y-1"><p class="font-bold text-white">ArrayIndexOutOfBoundsException</p><p>A 5-element array only has indexes <code class="inline-code">0</code> to <code class="inline-code">4</code>. Accessing <code class="inline-code">numbers[6]</code> or <code class="inline-code">numbers[5]</code> stops the program with this error.</p></div>
+</div>
+</section>
+<section id="array-loop" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.3 Iterating over an array</h3>
+<p>Use <code class="inline-code">for</code> when you need the index, and <code class="inline-code">for-each</code> when you only need the values.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">int</span>[] numbers = {<span class="tok-num">5</span>, <span class="tok-num">10</span>, <span class="tok-num">12</span>};
+
+<span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">0</span>; i &lt; numbers.length; i++) {
+    <span class="tok-kw">if</span> (i == <span class="tok-num">2</span>) {                       <span class="tok-com">// the index is available to check</span>
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(numbers[i]); <span class="tok-com">// 12</span>
+    }
+}
+
+<span class="tok-kw">for</span> (<span class="tok-kw">int</span> number : numbers) {
+    <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(number);         <span class="tok-com">// 5 10 12</span>
+}</code></pre>
+</div>
+<p><code class="inline-code">for-each</code> is shorter but has <strong class="text-white">no index</strong>. To stop at a particular position you have to count with an extra variable and <code class="inline-code">break</code>, so <code class="inline-code">for</code> is clearer in that case.</p>
+</section>
+<section id="array-2d" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.4 Two-dimensional arrays</h3>
+<p>A multidimensional array is an array of arrays. A two-dimensional array is like a table: <code class="inline-code">table[row][column]</code>, with both indexes starting at 0. It is used less often than a one-dimensional array.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">int</span>[][] table = {
+    {<span class="tok-num">1</span>, <span class="tok-num">2</span>, <span class="tok-num">3</span>},
+    {<span class="tok-num">4</span>, <span class="tok-num">5</span>, <span class="tok-num">6</span>}
+};
+
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(table[<span class="tok-num">0</span>][<span class="tok-num">1</span>]);       <span class="tok-com">// 2 (row 0, column 1)</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(table.length);      <span class="tok-com">// 2 rows</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(table[<span class="tok-num">0</span>].length);   <span class="tok-com">// 3 columns</span>
+
+<span class="tok-kw">for</span> (<span class="tok-kw">int</span> row = <span class="tok-num">0</span>; row &lt; table.length; row++) {
+    <span class="tok-kw">for</span> (<span class="tok-kw">int</span> col = <span class="tok-num">0</span>; col &lt; table[row].length; col++) {
+        <span class="tok-type">System</span>.out.<span class="tok-fn">print</span>(table[row][col] + <span class="tok-str">" "</span>);
+    }
+    <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>();
+}</code></pre>
+</div>
+</section>
+<section id="array-utils" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.5 The Arrays class</h3>
+<p><code class="inline-code">java.util.Arrays</code> has ready-made methods to print, sort, fill and compare arrays, so you don’t need to write the loops yourself.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// Requires import java.util.Arrays;</span>
+<span class="tok-kw">int</span>[] numbers = {<span class="tok-num">9</span>, <span class="tok-num">2</span>, <span class="tok-num">6</span>, <span class="tok-num">2</span>};
+
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-type">Arrays</span>.<span class="tok-fn">toString</span>(numbers));   <span class="tok-com">// [9, 2, 6, 2]</span>
+
+<span class="tok-type">Arrays</span>.<span class="tok-fn">sort</span>(numbers);                           <span class="tok-com">// sorts in ascending order</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-type">Arrays</span>.<span class="tok-fn">toString</span>(numbers));   <span class="tok-com">// [2, 2, 6, 9]</span>
+
+<span class="tok-kw">int</span>[] unique = <span class="tok-type">Arrays</span>.<span class="tok-fn">stream</span>(numbers).<span class="tok-fn">distinct</span>().<span class="tok-fn">toArray</span>();
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-type">Arrays</span>.<span class="tok-fn">toString</span>(unique));    <span class="tok-com">// [2, 6, 9]  (duplicates removed)</span>
+
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-type">Arrays</span>.<span class="tok-fn">equals</span>(numbers, unique));   <span class="tok-com">// false</span>
+
+<span class="tok-kw">int</span>[] fees = <span class="tok-kw">new</span> <span class="tok-kw">int</span>[<span class="tok-num">5</span>];
+<span class="tok-type">Arrays</span>.<span class="tok-fn">fill</span>(fees, <span class="tok-num">100</span>);                         <span class="tok-com">// assigns 100 to every element</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-type">Arrays</span>.<span class="tok-fn">toString</span>(fees));      <span class="tok-com">// [100, 100, 100, 100, 100]</span></code></pre>
+</div>
+</section>
+<section id="array-list" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.6 Arrays and List</h3>
+<p>When you need to add or remove elements, use a <strong class="text-white">List</strong>. <code class="inline-code">List</code> is an interface, usually instantiated with <code class="inline-code">ArrayList</code>. An array can be converted to a <code class="inline-code">List</code>:</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// Requires import java.util.ArrayList; java.util.Arrays; java.util.List;</span>
+<span class="tok-type">String</span>[] cityArray = {<span class="tok-str">"Hanoi"</span>, <span class="tok-str">"Da Nang"</span>};
+
+<span class="tok-type">List</span>&lt;<span class="tok-type">String</span>&gt; cities = <span class="tok-kw">new</span> <span class="tok-type">ArrayList</span>&lt;&gt;(<span class="tok-type">Arrays</span>.<span class="tok-fn">asList</span>(cityArray));
+cities.<span class="tok-fn">add</span>(<span class="tok-str">"Hue"</span>);
+cities.<span class="tok-fn">remove</span>(<span class="tok-str">"Da Nang"</span>);
+
+<span class="tok-kw">for</span> (<span class="tok-type">String</span> city : cities) {
+    <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(city);       <span class="tok-com">// Hanoi, Hue</span>
+}
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(cities.<span class="tok-fn">size</span>());  <span class="tok-com">// 2</span></code></pre>
+</div>
+<div class="rounded-lg border border-[#5c4918] bg-[#2c2410] p-4 sm:p-5 flex gap-3.5">
+<div class="shrink-0 text-amber-400 mt-0.5"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg></div>
+<div class="text-sm text-[#f3e5ab] space-y-1"><p class="font-bold text-white">Don’t add or remove during a for-each</p><p>Calling <code class="inline-code">cities.add()</code> or <code class="inline-code">cities.remove()</code> inside a <code class="inline-code">for-each</code> over <code class="inline-code">cities</code> itself can throw <code class="inline-code">ConcurrentModificationException</code>.</p></div>
+</div>
+</section>
+<section id="array-object" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.7 Arrays of objects</h3>
+<p>Array elements can be objects. This is useful for managing a small list with several pieces of information per entry, such as a list of students. Classes and constructors are covered in detail in the object-oriented section.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">class</span> <span class="tok-type">Student</span> {
+    <span class="tok-type">String</span> name;
+    <span class="tok-kw">int</span> age;
+
+    <span class="tok-type">Student</span>(<span class="tok-type">String</span> name, <span class="tok-kw">int</span> age) {   <span class="tok-com">// constructor</span>
+        <span class="tok-kw">this</span>.name = name;
+        <span class="tok-kw">this</span>.age = age;
+    }
+}
+
+<span class="tok-type">Student</span>[] students = {
+    <span class="tok-kw">new</span> <span class="tok-type">Student</span>(<span class="tok-str">"Nam"</span>, <span class="tok-num">20</span>),
+    <span class="tok-kw">new</span> <span class="tok-type">Student</span>(<span class="tok-str">"An"</span>, <span class="tok-num">22</span>)
+};
+
+<span class="tok-kw">for</span> (<span class="tok-type">Student</span> student : students) {
+    <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(student.name + <span class="tok-str">" - "</span> + student.age);
+}</code></pre>
+</div>
+</section>
+</section>
+
+<section id="application" class="scroll-mt-20 space-y-4">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">3. Use in Automation</h2>
+<p class="text-slate-500">(No content yet; it will be added later.)</p>
+</section>
+
+<section id="mistakes" class="scroll-mt-20 space-y-4">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">4. Common mistakes</h2>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead><tr class="border-b border-[#2b313a] text-slate-400"><th class="py-3 pr-4 font-semibold">Wrong</th><th class="py-3 px-4 font-semibold">Correct</th><th class="py-3 pl-4 font-semibold">Reason</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a] text-slate-200">
+<tr><td class="py-3 pr-4 font-mono text-[#ff7b72]">numbers[numbers.length]</td><td class="py-3 px-4 font-mono text-emerald-400">numbers[numbers.length - 1]</td><td class="py-3 pl-4">The last index is <code class="inline-code">length - 1</code></td></tr>
+<tr><td class="py-3 pr-4 font-mono text-[#ff7b72]">i &lt;= numbers.length</td><td class="py-3 px-4 font-mono text-emerald-400">i &lt; numbers.length</td><td class="py-3 pl-4">Using <code class="inline-code">&lt;=</code> goes past the end of the array</td></tr>
+<tr><td class="py-3 pr-4 font-mono text-[#ff7b72]">numbers.length()</td><td class="py-3 px-4 font-mono text-emerald-400">numbers.length</td><td class="py-3 pl-4">Arrays use the <code class="inline-code">length</code> property; <code class="inline-code">length()</code> belongs to <code class="inline-code">String</code></td></tr>
+<tr><td class="py-3 pr-4 font-mono text-[#ff7b72]">System.out.println(numbers);</td><td class="py-3 px-4 font-mono text-emerald-400">System.out.println(Arrays.toString(numbers));</td><td class="py-3 pl-4">Printing it directly only shows an address code such as <code class="inline-code">[I@1b6d3586</code></td></tr>
+<tr><td class="py-3 pr-4 font-mono text-[#ff7b72]">Arrays.asList(cityArray).add("Hue")</td><td class="py-3 px-4 font-mono text-emerald-400">new ArrayList&lt;&gt;(Arrays.asList(cityArray)).add("Hue")</td><td class="py-3 pl-4">The List returned by <code class="inline-code">asList</code> has a fixed size</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="reference" class="scroll-mt-20 space-y-8">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">5. Quick reference</h2>
+<div id="ref-syntax" data-spy class="scroll-mt-20 space-y-3">
+<h3 class="text-xl font-bold text-white">5.1 Syntax</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Task</th><th class="py-3 px-4 font-semibold">Syntax</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 font-semibold text-white">Create an array with values</td><td class="py-3 px-4"><code class="inline-code">int[] a = {1, 2, 3};</code></td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">Create an array by size</td><td class="py-3 px-4"><code class="inline-code">int[] a = new int[5];</code></td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">Get an element</td><td class="py-3 px-4"><code class="inline-code">a[i]</code></td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">Number of elements</td><td class="py-3 px-4"><code class="inline-code">a.length</code></td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">Two-dimensional array</td><td class="py-3 px-4"><code class="inline-code">int[][] b = new int[2][3];</code></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="ref-keywords" data-spy class="scroll-mt-20 space-y-3">
+<h3 class="text-xl font-bold text-white">5.2 Common methods</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Method</th><th class="py-3 px-4 font-semibold">Meaning</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">Arrays.toString(a)</code></td><td class="py-3 px-4">Convert an array to a string for printing</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">Arrays.sort(a)</code></td><td class="py-3 px-4">Sort in ascending order</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">Arrays.fill(a, x)</code></td><td class="py-3 px-4">Assign <code class="inline-code">x</code> to every element</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">Arrays.equals(a, b)</code></td><td class="py-3 px-4">Compare two arrays</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">Arrays.asList(a)</code></td><td class="py-3 px-4">View an object array as a List</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">list.size()</code></td><td class="py-3 px-4">Number of elements in a List</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">list.get(i)</code></td><td class="py-3 px-4">Get the element at position <code class="inline-code">i</code> of a List</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="practice" class="scroll-mt-20 space-y-6">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">6. Exercises</h2>
+<div id="exercise-1" data-spy class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7">
+<h3 class="text-lg font-bold text-white">Exercise 1: Find the largest number <span class="ml-1 text-sm font-normal text-slate-400">Easy</span></h3>
+<p class="mt-3">Given the array <code class="inline-code">{2, 6, 8, 5, 9, 3}</code>, find and print the largest number.</p>
+<pre class="mt-3 rounded-lg bg-[#2b2d31] text-slate-100 px-5 py-4 overflow-x-auto text-sm leading-7">Largest number: 9</pre>
+<details class="mt-5 pt-4 border-t border-[#2b313a]">
+<summary>Hint</summary>
+<ul class="mt-3 pl-9 space-y-2 list-disc"><li>Initialize <code class="inline-code">max</code> with the first element, not with <code class="inline-code">0</code> (that fails for an all-negative array).</li><li>When an element is larger than <code class="inline-code">max</code>, reassign it.</li></ul>
+</details>
+<details class="mt-4 pt-4 border-t border-[#2b313a]">
+<summary>Sample code</summary>
+<div class="mt-5"><div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono">Bai1.java</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">public</span> <span class="tok-kw">class</span> <span class="tok-type">Bai1</span> {
+    <span class="tok-kw">public</span> <span class="tok-kw">static</span> <span class="tok-kw">void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {
+        <span class="tok-kw">int</span>[] numbers = {<span class="tok-num">2</span>, <span class="tok-num">6</span>, <span class="tok-num">8</span>, <span class="tok-num">5</span>, <span class="tok-num">9</span>, <span class="tok-num">3</span>};
+
+        <span class="tok-kw">int</span> max = numbers[<span class="tok-num">0</span>];
+        <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">1</span>; i &lt; numbers.length; i++) {
+            <span class="tok-kw">if</span> (numbers[i] &gt; max) {
+                max = numbers[i];
+            }
+        }
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">"Largest number: "</span> + max);
+    }
+}</code></pre>
+</div>
+</div>
+</details>
+</div>
+<div id="exercise-2" data-spy class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7">
+<h3 class="text-lg font-bold text-white">Exercise 2: Sum of the first and last elements <span class="ml-1 text-sm font-normal text-slate-400">Easy</span></h3>
+<p class="mt-3">Given the array <code class="inline-code">{5, 2, 7, 60, 10}</code>, calculate the sum of the first and last elements.</p>
+<pre class="mt-3 rounded-lg bg-[#2b2d31] text-slate-100 px-5 py-4 overflow-x-auto text-sm leading-7">Sum: 15</pre>
+<details class="mt-5 pt-4 border-t border-[#2b313a]">
+<summary>Hint</summary>
+<ul class="mt-3 pl-9 space-y-2 list-disc"><li>The first element is <code class="inline-code">numbers[0]</code>.</li><li>The last element is <code class="inline-code">numbers[numbers.length - 1]</code>. No loop is needed.</li></ul>
+</details>
+<details class="mt-4 pt-4 border-t border-[#2b313a]">
+<summary>Sample code</summary>
+<div class="mt-5"><div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono">Bai2.java</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">public</span> <span class="tok-kw">class</span> <span class="tok-type">Bai2</span> {
+    <span class="tok-kw">public</span> <span class="tok-kw">static</span> <span class="tok-kw">void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {
+        <span class="tok-kw">int</span>[] numbers = {<span class="tok-num">5</span>, <span class="tok-num">2</span>, <span class="tok-num">7</span>, <span class="tok-num">60</span>, <span class="tok-num">10</span>};
+
+        <span class="tok-kw">int</span> sum = numbers[<span class="tok-num">0</span>] + numbers[numbers.length - <span class="tok-num">1</span>];
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">"Sum: "</span> + sum);
+    }
+}</code></pre>
+</div>
+</div>
+</details>
+</div>
+<div id="exercise-3" data-spy class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7">
+<h3 class="text-lg font-bold text-white">Exercise 3: Print the even numbers in an array <span class="ml-1 text-sm font-normal text-slate-400">Easy</span></h3>
+<p class="mt-3">Given the array <code class="inline-code">{5, 8, 15, 60, 7, 10}</code>, print the even numbers.</p>
+<pre class="mt-3 rounded-lg bg-[#2b2d31] text-slate-100 px-5 py-4 overflow-x-auto text-sm leading-7">8 60 10</pre>
+<details class="mt-5 pt-4 border-t border-[#2b313a]">
+<summary>Hint</summary>
+<ul class="mt-3 pl-9 space-y-2 list-disc"><li>Check each element with <code class="inline-code">number % 2 == 0</code>.</li></ul>
+</details>
+<details class="mt-4 pt-4 border-t border-[#2b313a]">
+<summary>Sample code</summary>
+<div class="mt-5"><div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono">Bai3.java</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">public</span> <span class="tok-kw">class</span> <span class="tok-type">Bai3</span> {
+    <span class="tok-kw">public</span> <span class="tok-kw">static</span> <span class="tok-kw">void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {
+        <span class="tok-kw">int</span>[] numbers = {<span class="tok-num">5</span>, <span class="tok-num">8</span>, <span class="tok-num">15</span>, <span class="tok-num">60</span>, <span class="tok-num">7</span>, <span class="tok-num">10</span>};
+
+        <span class="tok-kw">for</span> (<span class="tok-kw">int</span> number : numbers) {
+            <span class="tok-kw">if</span> (number % <span class="tok-num">2</span> == <span class="tok-num">0</span>) {
+                <span class="tok-type">System</span>.out.<span class="tok-fn">print</span>(number + <span class="tok-str">" "</span>);
+            }
+        }
+    }
+}</code></pre>
+</div>
+</div>
+</details>
+</div>
+<div id="exercise-4" data-spy class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7">
+<h3 class="text-lg font-bold text-white">Exercise 4: Print the numbers between 0 and 10 <span class="ml-1 text-sm font-normal text-slate-400">Easy</span></h3>
+<p class="mt-3">Given the array <code class="inline-code">{-7, 5, 12, 10, 0, 3}</code>, print the numbers <strong class="text-white">greater than 0</strong> and <strong class="text-white">less than or equal to 10</strong>.</p>
+<pre class="mt-3 rounded-lg bg-[#2b2d31] text-slate-100 px-5 py-4 overflow-x-auto text-sm leading-7">5 10 3</pre>
+<details class="mt-5 pt-4 border-t border-[#2b313a]">
+<summary>Hint</summary>
+<ul class="mt-3 pl-9 space-y-2 list-disc"><li>Join the two conditions with <code class="inline-code">&amp;&amp;</code>.</li></ul>
+</details>
+<details class="mt-4 pt-4 border-t border-[#2b313a]">
+<summary>Sample code</summary>
+<div class="mt-5"><div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono">Bai4.java</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">public</span> <span class="tok-kw">class</span> <span class="tok-type">Bai4</span> {
+    <span class="tok-kw">public</span> <span class="tok-kw">static</span> <span class="tok-kw">void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {
+        <span class="tok-kw">int</span>[] numbers = {-<span class="tok-num">7</span>, <span class="tok-num">5</span>, <span class="tok-num">12</span>, <span class="tok-num">10</span>, <span class="tok-num">0</span>, <span class="tok-num">3</span>};
+
+        <span class="tok-kw">for</span> (<span class="tok-kw">int</span> number : numbers) {
+            <span class="tok-kw">if</span> (number &gt; <span class="tok-num">0</span> &amp;&amp; number &lt;= <span class="tok-num">10</span>) {
+                <span class="tok-type">System</span>.out.<span class="tok-fn">print</span>(number + <span class="tok-str">" "</span>);
+            }
+        }
+    }
+}</code></pre>
+</div>
+</div>
+</details>
+</div>
+<div id="exercise-5" data-spy class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7">
+<h3 class="text-lg font-bold text-white">Exercise 5: Sum and average <span class="ml-1 text-sm font-normal text-slate-400">Medium</span></h3>
+<p class="mt-3">Given the array <code class="inline-code">{3, 4, 5, 8, 10}</code>, calculate the sum and the average of its elements.</p>
+<pre class="mt-3 rounded-lg bg-[#2b2d31] text-slate-100 px-5 py-4 overflow-x-auto text-sm leading-7">Sum: 30
+Average: 6.0</pre>
+<details class="mt-5 pt-4 border-t border-[#2b313a]">
+<summary>Hint</summary>
+<ul class="mt-3 pl-9 space-y-2 list-disc"><li>Accumulate into the <code class="inline-code">sum</code> variable in a loop.</li><li>Cast <code class="inline-code">(double) sum</code> before dividing; otherwise integer division drops the fractional part.</li></ul>
+</details>
+<details class="mt-4 pt-4 border-t border-[#2b313a]">
+<summary>Sample code</summary>
+<div class="mt-5"><div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono">Bai5.java</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">public</span> <span class="tok-kw">class</span> <span class="tok-type">Bai5</span> {
+    <span class="tok-kw">public</span> <span class="tok-kw">static</span> <span class="tok-kw">void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {
+        <span class="tok-kw">int</span>[] numbers = {<span class="tok-num">3</span>, <span class="tok-num">4</span>, <span class="tok-num">5</span>, <span class="tok-num">8</span>, <span class="tok-num">10</span>};
+
+        <span class="tok-kw">int</span> sum = <span class="tok-num">0</span>;
+        <span class="tok-kw">for</span> (<span class="tok-kw">int</span> number : numbers) {
+            sum += number;
+        }
+        <span class="tok-kw">double</span> average = (<span class="tok-kw">double</span>) sum / numbers.length;
+
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">"Sum: "</span> + sum);
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">"Average: "</span> + average);
+    }
+}</code></pre>
+</div>
+</div>
+</details>
+</div>
+<div id="exercise-6" data-spy class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7">
+<h3 class="text-lg font-bold text-white">Exercise 6: Student list <span class="ml-1 text-sm font-normal text-slate-400">Medium</span></h3>
+<p class="mt-3">Create a <code class="inline-code">Student</code> class with <code class="inline-code">id</code>, <code class="inline-code">name</code>, <code class="inline-code">age</code>, <code class="inline-code">score</code>, a constructor and a <code class="inline-code">display()</code> method. Create an array of 2 students and display their information.</p>
+<pre class="mt-3 rounded-lg bg-[#2b2d31] text-slate-100 px-5 py-4 overflow-x-auto text-sm leading-7">1 - Nam - 20 - 8.5
+2 - An - 22 - 7.0</pre>
+<details class="mt-5 pt-4 border-t border-[#2b313a]">
+<summary>Hint</summary>
+<ul class="mt-3 pl-9 space-y-2 list-disc"><li>The constructor assigns values with <code class="inline-code">this.fieldName = parameter</code>.</li><li>Loop over the array and call <code class="inline-code">display()</code> for each student.</li></ul>
+</details>
+<details class="mt-4 pt-4 border-t border-[#2b313a]">
+<summary>Sample code</summary>
+<div class="mt-5"><div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono">Bai6.java</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">class</span> <span class="tok-type">Student</span> {
+    <span class="tok-kw">int</span> id;
+    <span class="tok-type">String</span> name;
+    <span class="tok-kw">int</span> age;
+    <span class="tok-kw">double</span> score;
+
+    <span class="tok-type">Student</span>(<span class="tok-kw">int</span> id, <span class="tok-type">String</span> name, <span class="tok-kw">int</span> age, <span class="tok-kw">double</span> score) {
+        <span class="tok-kw">this</span>.id = id;
+        <span class="tok-kw">this</span>.name = name;
+        <span class="tok-kw">this</span>.age = age;
+        <span class="tok-kw">this</span>.score = score;
+    }
+
+    <span class="tok-kw">void</span> <span class="tok-fn">display</span>() {
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(id + <span class="tok-str">" - "</span> + name + <span class="tok-str">" - "</span> + age + <span class="tok-str">" - "</span> + score);
+    }
+}
+
+<span class="tok-kw">public</span> <span class="tok-kw">class</span> <span class="tok-type">Bai6</span> {
+    <span class="tok-kw">public</span> <span class="tok-kw">static</span> <span class="tok-kw">void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {
+        <span class="tok-type">Student</span>[] students = {
+            <span class="tok-kw">new</span> <span class="tok-type">Student</span>(<span class="tok-num">1</span>, <span class="tok-str">"Nam"</span>, <span class="tok-num">20</span>, <span class="tok-num">8.5</span>),
+            <span class="tok-kw">new</span> <span class="tok-type">Student</span>(<span class="tok-num">2</span>, <span class="tok-str">"An"</span>, <span class="tok-num">22</span>, <span class="tok-num">7.0</span>)
+        };
+
+        <span class="tok-kw">for</span> (<span class="tok-type">Student</span> student : students) {
+            student.<span class="tok-fn">display</span>();
+        }
+    }
+}</code></pre>
+</div>
+</div>
+</details>
+</div>
+</section>
+
+<footer class="pt-8 border-t border-[#2b313a] text-sm text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">
+<p>Java Basic: Array &rarr; ArrayList</p>
+<p>Happy studying!</p>
+</footer>
+</article>
+        </main>
+        </div>
+    </div>
+
+    <script src="../lessons.js"></script>
+    <script src="../lesson-nav.js"></script>
+    <script>
+        function copyCode(button) {
+            const pre = button.closest('.code-box').querySelector('pre');
+            const text = pre.innerText;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                const original = button.innerText;
+                button.innerText = 'Copied!';
+                button.classList.add('text-green-600', 'font-medium');
+                setTimeout(() => {
+                    button.innerText = original;
+                    button.classList.remove('text-green-600', 'font-medium');
+                }, 1500);
+            } catch (err) {
+                button.innerText = 'Copy failed';
+            }
+            document.body.removeChild(textarea);
+        }
+
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        const drawerBackdrop = document.getElementById('drawerBackdrop');
+        const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+
+        function toggleDrawer(show) {
+            mobileDrawer.classList.toggle('hidden', !show);
+        }
+        mobileMenuBtn.addEventListener('click', () => toggleDrawer(true));
+        drawerBackdrop.addEventListener('click', () => toggleDrawer(false));
+        closeDrawerBtn.addEventListener('click', () => toggleDrawer(false));
+        document.querySelectorAll('.drawer-link').forEach(link => {
+            link.addEventListener('click', () => toggleDrawer(false));
+        });
+
+        document.querySelectorAll('.sidebar-link').forEach(link => {
+            link.addEventListener('click', (event) => {
+                if (!link.classList.contains('active')) return;
+                event.preventDefault();
+                window.scrollTo({ top: 0 });
+            });
+        });
+
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        function setSidebarCollapsed(collapsed) {
+            document.documentElement.classList.toggle('sidebar-collapsed', collapsed);
+            const label = collapsed ? 'Expand menu' : 'Collapse menu';
+            sidebarToggle.setAttribute('aria-expanded', String(!collapsed));
+            sidebarToggle.setAttribute('aria-label', label);
+            sidebarToggle.title = label;
+            try { localStorage.setItem('automation-sidebar-collapsed', collapsed ? '1' : ''); } catch (e) {}
+        }
+        sidebarToggle.addEventListener('click', () => {
+            setSidebarCollapsed(!document.documentElement.classList.contains('sidebar-collapsed'));
+        });
+        try { setSidebarCollapsed(localStorage.getItem('automation-sidebar-collapsed') === '1'); } catch (e) {}
+    </script>
+</body>
+</html>

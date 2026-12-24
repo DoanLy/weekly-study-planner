@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>While and Do-While Loops in Java</title>
+    <meta name="claude:search" content="An English lesson on while and do-while loops in Java: syntax, comparison with for, infinite loops, break, continue and exercises.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #121417;
+            color: #d1d5db;
+        }
+        code, pre {
+            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        }
+        /* Highlighting tokens similar to One Dark / screenshot */
+        .tok-kw { color: #c678dd; font-weight: 500; } /* Keyword */
+        .tok-str { color: #98c379; } /* String */
+        .tok-com { color: #6e7681; font-style: italic; } /* Comment */
+        .tok-fn { color: #e5c07b; font-weight: 500; } /* Method/Function */
+        .tok-num { color: #d19a66; } /* Number */
+        .tok-type { color: #61afef; } /* Class/Type */
+        
+        .inline-code {
+            background-color: #21252b;
+            color: #e5e7eb;
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.875em;
+            border: 1px solid #30363d;
+        }
+        /* Style Codelearn inline badge - Dark Mode */
+        .inline-code-pink {
+            background-color: rgba(244, 63, 94, 0.15);
+            color: #fb7185;
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+            font-weight: 500;
+            border: 1px solid rgba(244, 63, 94, 0.3);
+        }
+        /* Dark theme code block */
+        .dark-code-block {
+            background-color: #16191d;
+            color: #e5e7eb;
+            border: 1px solid #2b313a;
+            border-radius: 8px;
+        }
+        .dk-kw { color: #c678dd; }
+        .dk-type { color: #61afef; }
+        .dk-fn { color: #e5c07b; }
+        .dk-str { color: #98c379; }
+        .dk-num { color: #d19a66; }
+        .dk-op { color: #56b6c2; }
+        .dk-com { color: #6e7681; font-style: italic; }
+        .sidebar-link.active {
+            color: #ff7b72;
+            font-weight: 600;
+            border-left-color: #ff7b72;
+            background-color: rgba(255, 123, 114, 0.1);
+        }
+        /* Thẻ bài tập: Gợi ý / Code mẫu bấm để mở */
+        .exercise summary {
+            cursor: pointer;
+            color: #f1f5f9;
+            font-weight: 500;
+            width: 100%;
+            padding: 0.25rem 0;
+        }
+        .exercise summary:hover { color: #ffffff; }
+        .exercise summary:focus-visible { outline: 2px solid #61afef; outline-offset: 4px; border-radius: 4px; }
+        /* Menu trái: nhóm bài học 2 cấp, thu gọn/mở rộng được */
+        html { color-scheme: dark; }
+        .course-group summary { cursor: pointer; list-style: none; }
+        .course-group summary::-webkit-details-marker { display: none; }
+        .course-group .chevron { transition: transform .15s; }
+        .course-group[open] .chevron { transform: rotate(90deg); }
+        @media (min-width: 1024px) {
+            #sidebar { width: 15rem; padding-left: 0.75rem; padding-right: 0.75rem; }
+            html.sidebar-collapsed #sidebar { width: 3rem; padding-left: 0.375rem; padding-right: 0.375rem; }
+            html.sidebar-collapsed #sidebar .sidebar-body { display: none; }
+            html.sidebar-collapsed #sidebar .sidebar-head { justify-content: center; }
+            html.sidebar-collapsed #sidebarToggle svg { transform: rotate(180deg); }
+        }
+        /* Tóm tắt lý thuyết của một phương thức: Trả về + Lưu ý */
+        .method-info {
+            display: grid;
+            grid-template-columns: 7.5rem minmax(0, 1fr);
+            gap: 0.5rem 0.75rem;
+            font-size: 0.9375rem;
+        }
+        @media (max-width: 639px) {
+            .method-info { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+            .method-info dd { margin-bottom: 0.5rem; overflow-wrap: anywhere; }
+        }
+        .method-info dt { color: #8b949e; font-weight: 600; }
+        .method-info ul { list-style: disc; padding-left: 1.1rem; }
+        .method-info li + li { margin-top: 0.35rem; }
+        :is(#java-compare, #java-search, #java-clean, #java-info) .inline-code { border-color: transparent; padding: 0.05rem 0.3rem; }
+        .method-info li::marker { color: #6e7681; }
+        /* Bảng lỗi hay gặp: code dài tự xuống dòng thay vì đẩy bảng tràn ngang */
+        #mistakes table { table-layout: fixed; }
+        #mistakes th, #mistakes td { overflow-wrap: anywhere; }
+        /* Thanh tìm chữ trong bài: góc phải (mobile nằm trong header) */
+        #searchBar { position: sticky; top: 0; z-index: 30; display: flex; justify-content: flex-end; align-items: center; height: 3.5rem; padding: 0 1rem; background: #121417; }
+        @media (max-width: 1023px) {
+            #searchBar { position: fixed; right: 0; left: 3.75rem; z-index: 45; padding: 0 0.75rem 0 0; background: transparent; }
+        }
+        #searchBox { display: flex; align-items: center; gap: 0.25rem; width: 22rem; max-width: 100%; padding: 0.25rem 0.375rem 0.25rem 0.75rem; border: 1px solid #2b313a; border-radius: 8px; background: #16191d; }
+        #searchBox:focus-within { border-color: #61afef; }
+        #searchInput { flex: 1; min-width: 0; background: transparent; outline: none; font-size: 0.875rem; color: #e5e7eb; }
+        #searchInput::-webkit-search-cancel-button { display: none; }
+        #searchCount { font-size: 0.75rem; color: #8b949e; white-space: nowrap; }
+        #searchBox button { display: flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border-radius: 6px; color: #94a3b8; }
+        #searchBox button:hover:not(:disabled) { background: #21252b; color: #fff; }
+        #searchBox button:disabled { opacity: 0.35; }
+        #searchResults { position: absolute; top: calc(100% - 0.25rem); right: 1rem; width: 30rem; max-width: calc(100% - 1rem); max-height: 70vh; overflow-y: auto; padding: 0.375rem; border: 1px solid #2b313a; border-radius: 8px; background: #16191d; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5); font-size: 0.8125rem; }
+        @media (max-width: 1023px) { #searchResults { right: 0.75rem; } }
+        .search-heading { padding: 0.5rem 0.75rem 0.25rem; font-weight: 600; color: #e5e7eb; }
+        .search-row { display: block; width: 100%; padding: 0.375rem 0.75rem; border-radius: 6px; text-align: left; color: #cbd5e1; }
+        .search-row:hover, .search-row:focus-visible { background: #21252b; }
+        .search-mark { background: #5c4a12; color: #fff; border-radius: 2px; }
+        ::highlight(search) { background-color: #5c4a12; color: #fff; }
+        ::highlight(search-current) { background-color: #fbbf24; color: #111; }
+    </style>
+    <link rel="stylesheet" href="../lesson-titles.css">
+</head>
+<body class="antialiased selection:bg-amber-500/30 selection:text-white">
+
+    <!-- Top Header -->
+    <header class="lg:hidden sticky top-0 z-40 bg-[#121417]/95 backdrop-blur border-b border-[#2b313a]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-md text-slate-400 hover:bg-[#21252b] hover:text-white" aria-label="Open table of contents">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="px-4 sm:px-6 lg:px-0 flex flex-col lg:flex-row">
+        
+        <!-- Sidebar TOC -->
+        <aside id="sidebar" class="hidden lg:block lg:shrink-0 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto py-4 border-r border-[#2b313a]">
+            <div class="sidebar-head flex items-center justify-between gap-2 mb-3">
+                <span class="sidebar-body px-3 text-xs font-bold uppercase tracking-wider text-slate-500">Lessons</span>
+                <button id="sidebarToggle" type="button" class="p-1.5 rounded-md text-slate-400 hover:bg-[#21252b] hover:text-white" aria-expanded="true" aria-label="Collapse menu" title="Collapse menu">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/></svg>
+                </button>
+            </div>
+            <div class="sidebar-body">
+                <nav class="text-sm" aria-label="Lessons menu" data-lesson-menu="sidebar"></nav>
+            </div>
+        </aside>
+
+        <!-- Mobile Drawer Overlay -->
+        <div id="mobileDrawer" class="fixed inset-0 z-50 hidden lg:hidden">
+            <div class="fixed inset-0 bg-black/70 backdrop-blur-sm" id="drawerBackdrop"></div>
+            <div class="fixed inset-y-0 left-0 w-72 bg-[#16191d] border-r border-[#2b313a] shadow-xl p-6 overflow-y-auto">
+                <div class="flex items-center justify-between mb-6">
+                    <span class="font-bold text-white">Lesson contents</span>
+                    <button id="closeDrawerBtn" class="p-1.5 rounded-md text-slate-400 hover:bg-[#21252b] hover:text-white">✕</button>
+                </div>
+                <nav class="text-sm" aria-label="Lessons menu" data-lesson-menu="drawer"></nav>
+            </div>
+        </div>
+
+        <!-- Cột nội dung: thanh tìm kiếm + bài viết -->
+        <div class="flex-1 min-w-0">
+        <div id="searchBar" role="search">
+            <div id="searchBox">
+                <input id="searchInput" type="search" placeholder="Search this lesson..." aria-label="Search this lesson" autocomplete="off" spellcheck="false">
+                <span id="searchCount" aria-live="polite"></span>
+                <button id="searchPrev" type="button" aria-label="Previous result" title="Previous result (Shift+Enter)" disabled>&uarr;</button>
+                <button id="searchNext" type="button" aria-label="Next result" title="Next result (Enter)" disabled>&darr;</button>
+                <button id="searchClear" type="button" aria-label="Clear search" title="Clear (Esc)">&times;</button>
+            </div>
+            <div id="searchResults" hidden></div>
+        </div>
+
+        <!-- Article Content -->
+        <main class="min-w-0 py-8 lg:pt-2 lg:px-10 max-w-4xl lg:mx-auto">
+            <article class="space-y-12 text-[16px] leading-relaxed text-slate-300">
+<div>
+<h1 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">While and Do-While Loops in Java</h1>
+</div>
+
+<section id="concept" class="scroll-mt-20 space-y-10">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">1. Concepts</h2>
+<section id="while-what" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">1.1 The while loop</h3>
+<p><code class="inline-code">while</code> repeats a block of code <strong class="text-white">as long as the condition is true</strong>. The condition is checked <strong class="text-white">first</strong>, so if it is false from the start the loop body never runs.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">while</span> (condition) {
+    <span class="tok-com">// statements that are repeated</span>
+}</code></pre>
+</div>
+</section>
+<section id="dowhile-what" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">1.2 The do ... while loop</h3>
+<p><code class="inline-code">do ... while</code> runs the loop body <strong class="text-white">first</strong> and checks the condition afterwards. The body therefore <strong class="text-white">always runs at least once</strong>, even when the condition is false.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">do</span> {
+    <span class="tok-com">// statements that are repeated</span>
+} <span class="tok-kw">while</span> (condition);   <span class="tok-com">// note the ; at the end</span></code></pre>
+</div>
+</section>
+<section id="while-compare" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">1.3 Comparing for, while and do ... while</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Criterion</th><th class="py-3 px-4 font-semibold"><code class="inline-code">for</code></th><th class="py-3 px-4 font-semibold"><code class="inline-code">while</code></th><th class="py-3 px-4 font-semibold"><code class="inline-code">do ... while</code></th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 font-semibold text-white">Condition checked</td><td class="py-3 px-4">Before</td><td class="py-3 px-4">Before</td><td class="py-3 px-4">After</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">Minimum number of runs</td><td class="py-3 px-4">0</td><td class="py-3 px-4">0</td><td class="py-3 px-4">1</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">Counter declared</td><td class="py-3 px-4">Inside the <code class="inline-code">for</code> parentheses</td><td class="py-3 px-4">Before the loop</td><td class="py-3 px-4">Before the loop</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">Use when</td><td class="py-3 px-4">The number of iterations is known</td><td class="py-3 px-4">The number of iterations is unknown</td><td class="py-3 px-4">It must run at least once</td></tr>
+</tbody>
+</table>
+</div>
+<div class="rounded-lg border border-blue-900/60 bg-blue-950/30 p-4 flex gap-3.5">
+<div class="shrink-0 text-blue-400 mt-0.5"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+<div class="text-sm text-blue-200 space-y-1"><p class="font-bold text-white">Which one to prefer</p><p><code class="inline-code">for</code> is used most, followed by <code class="inline-code">while</code>. <code class="inline-code">do ... while</code> is reserved for special cases because it is easy to misjudge how many times it runs.</p></div>
+</div>
+</section>
+</section>
+
+<section id="usage" class="scroll-mt-20 space-y-10">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">2. Usage</h2>
+<section id="while-use" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.1 Using while</h3>
+<p>Declare the variable before the loop, check it in the condition and <strong class="text-white">change it in the loop body</strong>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">int</span> i = <span class="tok-num">0</span>;                    <span class="tok-com">// declared before the loop</span>
+<span class="tok-kw">while</span> (i &lt; <span class="tok-num">5</span>) {
+    <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(i);    <span class="tok-com">// 0 1 2 3 4 (one number per line)</span>
+    i++;                      <span class="tok-com">// without this line the loop is infinite</span>
+}
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(i);        <span class="tok-com">// 5: the variable is still usable after the loop</span></code></pre>
+</div>
+</section>
+<section id="dowhile-use" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.2 Using do ... while</h3>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">int</span> i = <span class="tok-num">0</span>;
+<span class="tok-kw">do</span> {
+    <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(i);    <span class="tok-com">// 0 1 2 3 4</span>
+    i++;
+} <span class="tok-kw">while</span> (i &lt; <span class="tok-num">5</span>);</code></pre>
+</div>
+<p>With the data above, the result is identical to <code class="inline-code">while</code>. The difference only shows when the <strong class="text-white">condition is false from the start</strong>:</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">int</span> y = <span class="tok-num">5</span>;
+<span class="tok-kw">while</span> (y &lt; <span class="tok-num">5</span>) {
+    <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">"while: "</span> + y);   <span class="tok-com">// prints nothing</span>
+}
+
+<span class="tok-kw">do</span> {
+    <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">"do: "</span> + y);      <span class="tok-com">// in "do: 5"</span>
+    y++;                                 <span class="tok-com">// y = 6</span>
+} <span class="tok-kw">while</span> (y &lt; <span class="tok-num">5</span>);                         <span class="tok-com">// 6 &lt; 5 is false, stop</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(y);                   <span class="tok-com">// 6</span></code></pre>
+</div>
+</section>
+<section id="while-infinite" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.3 Infinite loops</h3>
+<p>If the condition is always true, the loop never stops. A statement placed after a <code class="inline-code">while (true)</code> loop with no <code class="inline-code">break</code> causes an <code class="inline-code">unreachable statement</code> compile error.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">int</span> i = <span class="tok-num">0</span>;
+<span class="tok-kw">while</span> (<span class="tok-kw">true</span>) {
+    <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(i);
+    i++;                      <span class="tok-com">// keeps increasing, never stops</span>
+}</code></pre>
+</div>
+<div class="rounded-lg border border-[#5c4918] bg-[#2c2410] p-4 sm:p-5 flex gap-3.5">
+<div class="shrink-0 text-amber-400 mt-0.5"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg></div>
+<div class="text-sm text-[#f3e5ab] space-y-1"><p class="font-bold text-white">How to stop it</p><p>Click the <strong class="text-white">Stop</strong> button in the IDE, then check the condition and the line that changes the variable.</p></div>
+</div>
+</section>
+<section id="while-step" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.4 Where to put the increment</h3>
+<p>The increment line must run on <strong class="text-white">every iteration</strong>. If you put it inside an <code class="inline-code">if</code>, then when that <code class="inline-code">if</code> condition is false the variable stays put and the loop runs forever.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Wrong</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">int</span> number = <span class="tok-num">15</span>;
+<span class="tok-kw">while</span> (number &lt;= <span class="tok-num">100</span>) {
+    <span class="tok-kw">if</span> (number % <span class="tok-num">3</span> == <span class="tok-num">0</span> &amp;&amp; number % <span class="tok-num">5</span> == <span class="tok-num">0</span>) {
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(number);
+        number++;             <span class="tok-com">// WRONG: stops increasing at number = 16</span>
+    }
+}</code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Correct</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">int</span> number = <span class="tok-num">15</span>;
+<span class="tok-kw">while</span> (number &lt;= <span class="tok-num">100</span>) {
+    <span class="tok-kw">if</span> (number % <span class="tok-num">3</span> == <span class="tok-num">0</span> &amp;&amp; number % <span class="tok-num">5</span> == <span class="tok-num">0</span>) {
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(number);   <span class="tok-com">// 15 30 45 60 75 90</span>
+    }
+    number++;                 <span class="tok-com">// CORRECT: always increases</span>
+}</code></pre>
+</div>
+</section>
+<section id="while-break" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.5 break and continue</h3>
+<p><code class="inline-code">break</code> exits the loop entirely; <code class="inline-code">continue</code> skips the rest of the current iteration. Both work in <code class="inline-code">for</code>, <code class="inline-code">while</code> and <code class="inline-code">do ... while</code>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span>Example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">int</span> i = <span class="tok-num">0</span>;
+<span class="tok-kw">while</span> (i &lt; <span class="tok-num">10</span>) {
+    i++;                      <span class="tok-com">// increment first so continue cannot stall the loop</span>
+    <span class="tok-kw">if</span> (i == <span class="tok-num">3</span>) {
+        <span class="tok-kw">continue</span>;             <span class="tok-com">// skips the number 3</span>
+    }
+    <span class="tok-kw">if</span> (i == <span class="tok-num">6</span>) {
+        <span class="tok-kw">break</span>;                <span class="tok-com">// stops completely at 6</span>
+    }
+    <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(i);    <span class="tok-com">// 1 2 4 5</span>
+}</code></pre>
+</div>
+</section>
+</section>
+
+<section id="application" class="scroll-mt-20 space-y-4">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">3. Use in Automation</h2>
+<p class="text-slate-500">(No content yet; it will be added later.)</p>
+</section>
+
+<section id="mistakes" class="scroll-mt-20 space-y-4">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">4. Common mistakes</h2>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead><tr class="border-b border-[#2b313a] text-slate-400"><th class="py-3 pr-4 font-semibold">Wrong</th><th class="py-3 px-4 font-semibold">Correct</th><th class="py-3 pl-4 font-semibold">Reason</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a] text-slate-200">
+<tr><td class="py-3 pr-4 font-mono text-[#ff7b72]">while (i &lt; 5) { print(i); }</td><td class="py-3 px-4 font-mono text-emerald-400">while (i &lt; 5) { print(i); i++; }</td><td class="py-3 pl-4">Not changing the condition variable causes an infinite loop</td></tr>
+<tr><td class="py-3 pr-4 font-mono text-[#ff7b72]">if (...) { print(i); i++; }</td><td class="py-3 px-4 font-mono text-emerald-400">if (...) { print(i); } i++;</td><td class="py-3 pl-4">The increment line must be outside the <code class="inline-code">if</code></td></tr>
+<tr><td class="py-3 pr-4 font-mono text-[#ff7b72]">while (i &lt; 5); { i++; }</td><td class="py-3 px-4 font-mono text-emerald-400">while (i &lt; 5) { i++; }</td><td class="py-3 pl-4">The <code class="inline-code">;</code> makes the loop empty, so it never stops</td></tr>
+<tr><td class="py-3 pr-4 font-mono text-[#ff7b72]">do { } while (i &lt; 5)</td><td class="py-3 px-4 font-mono text-emerald-400">do { } while (i &lt; 5);</td><td class="py-3 pl-4">A missing <code class="inline-code">;</code> causes a compile error</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="reference" class="scroll-mt-20 space-y-8">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">5. Quick reference</h2>
+<div id="ref-syntax" data-spy class="scroll-mt-20 space-y-3">
+<h3 class="text-xl font-bold text-white">5.1 Syntax</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Loop</th><th class="py-3 px-4 font-semibold">Syntax</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">while</code></td><td class="py-3 px-4"><code class="inline-code">while (dk) { }</code></td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">do ... while</code></td><td class="py-3 px-4"><code class="inline-code">do { } while (dk);</code></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="ref-keywords" data-spy class="scroll-mt-20 space-y-3">
+<h3 class="text-xl font-bold text-white">5.2 Common keywords and operators</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Name</th><th class="py-3 px-4 font-semibold">Meaning</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">break</code></td><td class="py-3 px-4">Exits the loop entirely</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">continue</code></td><td class="py-3 px-4">Skips the current iteration</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">n % 2 == 0</code></td><td class="py-3 px-4">n is even</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white"><code class="inline-code">n % 3 == 0 &amp;&amp; n % 5 == 0</code></td><td class="py-3 px-4">n is divisible by both 3 and 5</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="practice" class="scroll-mt-20 space-y-6">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">6. Exercises</h2>
+<div id="exercise-1" data-spy class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7">
+<h3 class="text-lg font-bold text-white">Exercise 1: Print the even numbers from n to 100 <span class="ml-1 text-sm font-normal text-slate-400">Easy</span></h3>
+<p class="mt-3">Read an integer <code class="inline-code">n</code> (no greater than 100) and print the even numbers from <code class="inline-code">n</code> to <code class="inline-code">100</code>.</p>
+<pre class="mt-3 rounded-lg bg-[#2b2d31] text-slate-100 px-5 py-4 overflow-x-auto text-sm leading-7">Enter n: 90
+90 92 94 96 98 100</pre>
+<details class="mt-5 pt-4 border-t border-[#2b313a]">
+<summary>Hint</summary>
+<ul class="mt-3 pl-9 space-y-2 list-disc"><li>An even number satisfies <code class="inline-code">n % 2 == 0</code>.</li><li>Put the increment line outside the <code class="inline-code">if</code>.</li></ul>
+</details>
+<details class="mt-4 pt-4 border-t border-[#2b313a]">
+<summary>Sample code</summary>
+<div class="mt-5"><div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono">Bai1.java</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">import</span> java.util.<span class="tok-type">Scanner</span>;
+
+<span class="tok-kw">public</span> <span class="tok-kw">class</span> <span class="tok-type">Bai1</span> {
+    <span class="tok-kw">public</span> <span class="tok-kw">static</span> <span class="tok-kw">void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {
+        <span class="tok-type">Scanner</span> scanner = <span class="tok-kw">new</span> <span class="tok-type">Scanner</span>(<span class="tok-type">System</span>.in);
+        <span class="tok-type">System</span>.out.<span class="tok-fn">print</span>(<span class="tok-str">"Enter n: "</span>);
+        <span class="tok-kw">int</span> number = scanner.<span class="tok-fn">nextInt</span>();
+
+        <span class="tok-kw">while</span> (number &lt;= <span class="tok-num">100</span>) {
+            <span class="tok-kw">if</span> (number % <span class="tok-num">2</span> == <span class="tok-num">0</span>) {
+                <span class="tok-type">System</span>.out.<span class="tok-fn">print</span>(number + <span class="tok-str">" "</span>);
+            }
+            number++;
+        }
+        scanner.<span class="tok-fn">close</span>();
+    }
+}</code></pre>
+</div>
+</div>
+</details>
+</div>
+<div id="exercise-2" data-spy class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7">
+<h3 class="text-lg font-bold text-white">Exercise 2: Numbers divisible by both 3 and 5 from a to b <span class="ml-1 text-sm font-normal text-slate-400">Medium</span></h3>
+<p class="mt-3">Read two numbers <code class="inline-code">a</code> and <code class="inline-code">b</code> with <code class="inline-code">a &lt; b</code>, and print the numbers from <code class="inline-code">a</code> to <code class="inline-code">b</code> divisible by both <code class="inline-code">3</code> and <code class="inline-code">5</code>.</p>
+<pre class="mt-3 rounded-lg bg-[#2b2d31] text-slate-100 px-5 py-4 overflow-x-auto text-sm leading-7">Enter a: 10
+Enter b: 100
+15 30 45 60 75 90</pre>
+<details class="mt-5 pt-4 border-t border-[#2b313a]">
+<summary>Hint</summary>
+<ul class="mt-3 pl-9 space-y-2 list-disc"><li>Join the two conditions with <code class="inline-code">&amp;&amp;</code>.</li><li>Check the <code class="inline-code">a++</code> line carefully: placing it inside the <code class="inline-code">if</code> causes an infinite loop.</li></ul>
+</details>
+<details class="mt-4 pt-4 border-t border-[#2b313a]">
+<summary>Sample code</summary>
+<div class="mt-5"><div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono">Bai2.java</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">import</span> java.util.<span class="tok-type">Scanner</span>;
+
+<span class="tok-kw">public</span> <span class="tok-kw">class</span> <span class="tok-type">Bai2</span> {
+    <span class="tok-kw">public</span> <span class="tok-kw">static</span> <span class="tok-kw">void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {
+        <span class="tok-type">Scanner</span> scanner = <span class="tok-kw">new</span> <span class="tok-type">Scanner</span>(<span class="tok-type">System</span>.in);
+        <span class="tok-type">System</span>.out.<span class="tok-fn">print</span>(<span class="tok-str">"Enter a: "</span>);
+        <span class="tok-kw">int</span> a = scanner.<span class="tok-fn">nextInt</span>();
+        <span class="tok-type">System</span>.out.<span class="tok-fn">print</span>(<span class="tok-str">"Enter b: "</span>);
+        <span class="tok-kw">int</span> b = scanner.<span class="tok-fn">nextInt</span>();
+
+        <span class="tok-kw">while</span> (a &lt;= b) {
+            <span class="tok-kw">if</span> (a % <span class="tok-num">3</span> == <span class="tok-num">0</span> &amp;&amp; a % <span class="tok-num">5</span> == <span class="tok-num">0</span>) {
+                <span class="tok-type">System</span>.out.<span class="tok-fn">print</span>(a + <span class="tok-str">" "</span>);
+            }
+            a++;
+        }
+        scanner.<span class="tok-fn">close</span>();
+    }
+}</code></pre>
+</div>
+</div>
+</details>
+</div>
+<div id="exercise-3" data-spy class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7">
+<h3 class="text-lg font-bold text-white">Exercise 3: Sum of the odd numbers from 0 to n <span class="ml-1 text-sm font-normal text-slate-400">Medium</span></h3>
+<p class="mt-3">Read a natural number <code class="inline-code">n</code> and calculate the sum of the odd numbers from <code class="inline-code">0</code> to <code class="inline-code">n</code>.</p>
+<pre class="mt-3 rounded-lg bg-[#2b2d31] text-slate-100 px-5 py-4 overflow-x-auto text-sm leading-7">Enter n: 10
+Sum: 25</pre>
+<details class="mt-5 pt-4 border-t border-[#2b313a]">
+<summary>Hint</summary>
+<ul class="mt-3 pl-9 space-y-2 list-disc"><li>Declare <code class="inline-code">sum = 0</code> <strong class="text-white">outside</strong> the loop.</li><li>You can count down from <code class="inline-code">n</code> to <code class="inline-code">0</code>.</li></ul>
+</details>
+<details class="mt-4 pt-4 border-t border-[#2b313a]">
+<summary>Sample code</summary>
+<div class="mt-5"><div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono">Bai3.java</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">import</span> java.util.<span class="tok-type">Scanner</span>;
+
+<span class="tok-kw">public</span> <span class="tok-kw">class</span> <span class="tok-type">Bai3</span> {
+    <span class="tok-kw">public</span> <span class="tok-kw">static</span> <span class="tok-kw">void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {
+        <span class="tok-type">Scanner</span> scanner = <span class="tok-kw">new</span> <span class="tok-type">Scanner</span>(<span class="tok-type">System</span>.in);
+        <span class="tok-type">System</span>.out.<span class="tok-fn">print</span>(<span class="tok-str">"Enter n: "</span>);
+        <span class="tok-kw">int</span> n = scanner.<span class="tok-fn">nextInt</span>();
+
+        <span class="tok-kw">int</span> sum = <span class="tok-num">0</span>;
+        <span class="tok-kw">while</span> (n &gt; <span class="tok-num">0</span>) {
+            <span class="tok-kw">if</span> (n % <span class="tok-num">2</span> != <span class="tok-num">0</span>) {
+                sum += n;
+            }
+            n--;
+        }
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">"Sum: "</span> + sum);
+        scanner.<span class="tok-fn">close</span>();
+    }
+}</code></pre>
+</div>
+</div>
+</details>
+</div>
+<div id="exercise-4" data-spy class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7">
+<h3 class="text-lg font-bold text-white">Exercise 4: Factorial <span class="ml-1 text-sm font-normal text-slate-400">Medium</span></h3>
+<p class="mt-3">Read a natural number <code class="inline-code">n</code> (from <code class="inline-code">0</code> to <code class="inline-code">12</code>) and calculate <code class="inline-code">n! = 1 x 2 x ... x n</code>.</p>
+<pre class="mt-3 rounded-lg bg-[#2b2d31] text-slate-100 px-5 py-4 overflow-x-auto text-sm leading-7">Enter n: 5
+5! = 120</pre>
+<details class="mt-5 pt-4 border-t border-[#2b313a]">
+<summary>Hint</summary>
+<ul class="mt-3 pl-9 space-y-2 list-disc"><li>The product variable must start at <code class="inline-code">1</code>, not <code class="inline-code">0</code>.</li><li>For numbers greater than <code class="inline-code">12</code>, the result overflows the <code class="inline-code">int</code> type.</li></ul>
+</details>
+<details class="mt-4 pt-4 border-t border-[#2b313a]">
+<summary>Sample code</summary>
+<div class="mt-5"><div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono">Bai4.java</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">import</span> java.util.<span class="tok-type">Scanner</span>;
+
+<span class="tok-kw">public</span> <span class="tok-kw">class</span> <span class="tok-type">Bai4</span> {
+    <span class="tok-kw">public</span> <span class="tok-kw">static</span> <span class="tok-kw">void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {
+        <span class="tok-type">Scanner</span> scanner = <span class="tok-kw">new</span> <span class="tok-type">Scanner</span>(<span class="tok-type">System</span>.in);
+        <span class="tok-type">System</span>.out.<span class="tok-fn">print</span>(<span class="tok-str">"Enter n: "</span>);
+        <span class="tok-kw">int</span> n = scanner.<span class="tok-fn">nextInt</span>();
+
+        <span class="tok-kw">int</span> result = <span class="tok-num">1</span>;
+        <span class="tok-kw">int</span> i = <span class="tok-num">1</span>;
+        <span class="tok-kw">while</span> (i &lt;= n) {
+            result *= i;
+            i++;
+        }
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(n + <span class="tok-str">"! = "</span> + result);
+        scanner.<span class="tok-fn">close</span>();
+    }
+}</code></pre>
+</div>
+</div>
+</details>
+</div>
+<div id="exercise-5" data-spy class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7">
+<h3 class="text-lg font-bold text-white">Exercise 5: Re-prompt until the input is valid <span class="ml-1 text-sm font-normal text-slate-400">Easy</span></h3>
+<p class="mt-3">Ask for a number from <code class="inline-code">2</code> to <code class="inline-code">9</code>; ask again if the input is invalid.</p>
+<pre class="mt-3 rounded-lg bg-[#2b2d31] text-slate-100 px-5 py-4 overflow-x-auto text-sm leading-7">Enter a number: 15
+Enter a number: 1
+Enter a number: 5
+You chose: 5</pre>
+<details class="mt-5 pt-4 border-t border-[#2b313a]">
+<summary>Hint</summary>
+<ul class="mt-3 pl-9 space-y-2 list-disc"><li>You must ask at least once, so use <code class="inline-code">do ... while</code>.</li><li>The loop condition is the <strong class="text-white">invalid</strong> condition.</li></ul>
+</details>
+<details class="mt-4 pt-4 border-t border-[#2b313a]">
+<summary>Sample code</summary>
+<div class="mt-5"><div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono">Bai5.java</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">import</span> java.util.<span class="tok-type">Scanner</span>;
+
+<span class="tok-kw">public</span> <span class="tok-kw">class</span> <span class="tok-type">Bai5</span> {
+    <span class="tok-kw">public</span> <span class="tok-kw">static</span> <span class="tok-kw">void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {
+        <span class="tok-type">Scanner</span> scanner = <span class="tok-kw">new</span> <span class="tok-type">Scanner</span>(<span class="tok-type">System</span>.in);
+        <span class="tok-kw">int</span> number;
+
+        <span class="tok-kw">do</span> {
+            <span class="tok-type">System</span>.out.<span class="tok-fn">print</span>(<span class="tok-str">"Enter a number: "</span>);
+            number = scanner.<span class="tok-fn">nextInt</span>();
+        } <span class="tok-kw">while</span> (number &lt; <span class="tok-num">2</span> || number &gt; <span class="tok-num">9</span>);
+
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">"You chose: "</span> + number);
+        scanner.<span class="tok-fn">close</span>();
+    }
+}</code></pre>
+</div>
+</div>
+</details>
+</div>
+</section>
+
+<footer class="pt-8 border-t border-[#2b313a] text-sm text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">
+<p>Java Basic: while &rarr; do ... while</p>
+<p>Happy studying!</p>
+</footer>
+</article>
+        </main>
+        </div>
+    </div>
+
+    <script src="../lessons.js"></script>
+    <script src="../lesson-nav.js"></script>
+    <script>
+        function copyCode(button) {
+            const pre = button.closest('.code-box').querySelector('pre');
+            const text = pre.innerText;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                const original = button.innerText;
+                button.innerText = 'Copied!';
+                button.classList.add('text-green-600', 'font-medium');
+                setTimeout(() => {
+                    button.innerText = original;
+                    button.classList.remove('text-green-600', 'font-medium');
+                }, 1500);
+            } catch (err) {
+                button.innerText = 'Copy failed';
+            }
+            document.body.removeChild(textarea);
+        }
+
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        const drawerBackdrop = document.getElementById('drawerBackdrop');
+        const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+
+        function toggleDrawer(show) {
+            mobileDrawer.classList.toggle('hidden', !show);
+        }
+        mobileMenuBtn.addEventListener('click', () => toggleDrawer(true));
+        drawerBackdrop.addEventListener('click', () => toggleDrawer(false));
+        closeDrawerBtn.addEventListener('click', () => toggleDrawer(false));
+        document.querySelectorAll('.drawer-link').forEach(link => {
+            link.addEventListener('click', () => toggleDrawer(false));
+        });
+
+        document.querySelectorAll('.sidebar-link').forEach(link => {
+            link.addEventListener('click', (event) => {
+                if (!link.classList.contains('active')) return;
+                event.preventDefault();
+                window.scrollTo({ top: 0 });
+            });
+        });
+
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        function setSidebarCollapsed(collapsed) {
+            document.documentElement.classList.toggle('sidebar-collapsed', collapsed);
+            const label = collapsed ? 'Expand menu' : 'Collapse menu';
+            sidebarToggle.setAttribute('aria-expanded', String(!collapsed));
+            sidebarToggle.setAttribute('aria-label', label);
+            sidebarToggle.title = label;
+            try { localStorage.setItem('automation-sidebar-collapsed', collapsed ? '1' : ''); } catch (e) {}
+        }
+        sidebarToggle.addEventListener('click', () => {
+            setSidebarCollapsed(!document.documentElement.classList.contains('sidebar-collapsed'));
+        });
+        try { setSidebarCollapsed(localStorage.getItem('automation-sidebar-collapsed') === '1'); } catch (e) {}
+    </script>
+</body>
+</html>

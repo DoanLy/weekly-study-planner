@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Character trong Java & Selenium — Lộ trình từ gốc đến thực chiến</title>
+    <meta name="claude:search" content="Bài học tiếng Việt về char và lớp Character trong Java, cách áp dụng vào Selenium WebDriver: ví dụ code, bảng tra cứu hàm và bài tập.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #121417;
+            color: #d1d5db;
+        }
+        code, pre {
+            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        }
+        /* Highlighting tokens similar to One Dark / screenshot */
+        .tok-kw { color: #c678dd; font-weight: 500; } /* Keyword */
+        .tok-str { color: #98c379; } /* String */
+        .tok-com { color: #6e7681; font-style: italic; } /* Comment */
+        .tok-fn { color: #e5c07b; font-weight: 500; } /* Method/Function */
+        .tok-num { color: #d19a66; } /* Number */
+        .tok-type { color: #61afef; } /* Class/Type */
+        
+        .inline-code {
+            background-color: #21252b;
+            color: #e5e7eb;
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.875em;
+            border: 1px solid #30363d;
+        }
+        /* Style Codelearn inline badge - Dark Mode */
+        .inline-code-pink {
+            background-color: rgba(244, 63, 94, 0.15);
+            color: #fb7185;
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+            font-weight: 500;
+            border: 1px solid rgba(244, 63, 94, 0.3);
+        }
+        /* Dark theme code block */
+        .dark-code-block {
+            background-color: #16191d;
+            color: #e5e7eb;
+            border: 1px solid #2b313a;
+            border-radius: 8px;
+        }
+        .dk-kw { color: #c678dd; }
+        .dk-type { color: #61afef; }
+        .dk-fn { color: #e5c07b; }
+        .dk-str { color: #98c379; }
+        .dk-num { color: #d19a66; }
+        .dk-op { color: #56b6c2; }
+        .dk-com { color: #6e7681; font-style: italic; }
+        .sidebar-link.active {
+            color: #ff7b72;
+            font-weight: 600;
+            border-left-color: #ff7b72;
+            background-color: rgba(255, 123, 114, 0.1);
+        }
+        /* Thẻ bài tập: Gợi ý / Code mẫu bấm để mở */
+        .exercise summary {
+            cursor: pointer;
+            color: #f1f5f9;
+            font-weight: 500;
+            width: 100%;
+            padding: 0.25rem 0;
+        }
+        .exercise summary:hover { color: #ffffff; }
+        .exercise summary:focus-visible { outline: 2px solid #61afef; outline-offset: 4px; border-radius: 4px; }
+        /* Menu trái: nhóm bài học 2 cấp, thu gọn/mở rộng được */
+        html { color-scheme: dark; }
+        .course-group summary { cursor: pointer; list-style: none; }
+        .course-group summary::-webkit-details-marker { display: none; }
+        .course-group .chevron { transition: transform .15s; }
+        .course-group[open] .chevron { transform: rotate(90deg); }
+        @media (min-width: 1024px) {
+            #sidebar { width: 15rem; padding-left: 0.75rem; padding-right: 0.75rem; }
+            html.sidebar-collapsed #sidebar { width: 3rem; padding-left: 0.375rem; padding-right: 0.375rem; }
+            html.sidebar-collapsed #sidebar .sidebar-body { display: none; }
+            html.sidebar-collapsed #sidebar .sidebar-head { justify-content: center; }
+            html.sidebar-collapsed #sidebarToggle svg { transform: rotate(180deg); }
+        }
+        /* Tóm tắt lý thuyết của một phương thức: Trả về + Lưu ý */
+        .method-info {
+            display: grid;
+            grid-template-columns: 7.5rem minmax(0, 1fr);
+            gap: 0.5rem 0.75rem;
+            font-size: 0.9375rem;
+        }
+        @media (max-width: 639px) {
+            .method-info { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+            .method-info dd { margin-bottom: 0.5rem; overflow-wrap: anywhere; }
+        }
+        .method-info dt { color: #8b949e; font-weight: 600; }
+        .method-info ul { list-style: disc; padding-left: 1.1rem; }
+        .method-info li + li { margin-top: 0.35rem; }
+        :is(#java-check, #java-convert) .inline-code { border-color: transparent; padding: 0.05rem 0.3rem; }
+        .method-info li::marker { color: #6e7681; }
+        /* Bảng lỗi hay gặp: code dài tự xuống dòng thay vì đẩy bảng tràn ngang */
+        #mistakes table { table-layout: fixed; }
+        #mistakes th, #mistakes td { overflow-wrap: anywhere; }
+        /* Thanh tìm chữ trong bài: góc phải (mobile nằm trong header) */
+        #searchBar { position: sticky; top: 0; z-index: 30; display: flex; justify-content: flex-end; align-items: center; height: 3.5rem; padding: 0 1rem; background: #121417; }
+        @media (max-width: 1023px) {
+            #searchBar { position: fixed; right: 0; left: 3.75rem; z-index: 45; padding: 0 0.75rem 0 0; background: transparent; }
+        }
+        #searchBox { display: flex; align-items: center; gap: 0.25rem; width: 22rem; max-width: 100%; padding: 0.25rem 0.375rem 0.25rem 0.75rem; border: 1px solid #2b313a; border-radius: 8px; background: #16191d; }
+        #searchBox:focus-within { border-color: #61afef; }
+        #searchInput { flex: 1; min-width: 0; background: transparent; outline: none; font-size: 0.875rem; color: #e5e7eb; }
+        #searchInput::-webkit-search-cancel-button { display: none; }
+        #searchCount { font-size: 0.75rem; color: #8b949e; white-space: nowrap; }
+        #searchBox button { display: flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border-radius: 6px; color: #94a3b8; }
+        #searchBox button:hover:not(:disabled) { background: #21252b; color: #fff; }
+        #searchBox button:disabled { opacity: 0.35; }
+        #searchResults { position: absolute; top: calc(100% - 0.25rem); right: 1rem; width: 30rem; max-width: calc(100% - 1rem); max-height: 70vh; overflow-y: auto; padding: 0.375rem; border: 1px solid #2b313a; border-radius: 8px; background: #16191d; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5); font-size: 0.8125rem; }
+        @media (max-width: 1023px) { #searchResults { right: 0.75rem; } }
+        .search-heading { padding: 0.5rem 0.75rem 0.25rem; font-weight: 600; color: #e5e7eb; }
+        .search-row { display: block; width: 100%; padding: 0.375rem 0.75rem; border-radius: 6px; text-align: left; color: #cbd5e1; }
+        .search-row:hover, .search-row:focus-visible { background: #21252b; }
+        .search-mark { background: #5c4a12; color: #fff; border-radius: 2px; }
+        ::highlight(search) { background-color: #5c4a12; color: #fff; }
+        ::highlight(search-current) { background-color: #fbbf24; color: #111; }
+    </style>
+    <link rel="stylesheet" href="lesson-titles.css">
+</head>
+<body class="antialiased selection:bg-amber-500/30 selection:text-white">
+
+    <!-- Top Header -->
+    <header class="lg:hidden sticky top-0 z-40 bg-[#121417]/95 backdrop-blur border-b border-[#2b313a]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-md text-slate-400 hover:bg-[#21252b] hover:text-white" aria-label="Mở mục lục">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="px-4 sm:px-6 lg:px-0 flex flex-col lg:flex-row">
+        
+        <!-- Sidebar TOC -->
+        <aside id="sidebar" class="hidden lg:block lg:shrink-0 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto py-4 border-r border-[#2b313a]">
+            <div class="sidebar-head flex items-center justify-between gap-2 mb-3">
+                <span class="sidebar-body px-3 text-xs font-bold uppercase tracking-wider text-slate-500">Bài học</span>
+                <button id="sidebarToggle" type="button" class="p-1.5 rounded-md text-slate-400 hover:bg-[#21252b] hover:text-white" aria-expanded="true" aria-label="Thu hẹp menu" title="Thu hẹp menu">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/></svg>
+                </button>
+            </div>
+            <div class="sidebar-body">
+                <nav class="text-sm" aria-label="Menu bài học" data-lesson-menu="sidebar"></nav>
+            </div>
+        </aside>
+
+        <!-- Mobile Drawer Overlay -->
+        <div id="mobileDrawer" class="fixed inset-0 z-50 hidden lg:hidden">
+            <div class="fixed inset-0 bg-black/70 backdrop-blur-sm" id="drawerBackdrop"></div>
+            <div class="fixed inset-y-0 left-0 w-72 bg-[#16191d] border-r border-[#2b313a] shadow-xl p-6 overflow-y-auto">
+                <div class="flex items-center justify-between mb-6">
+                    <span class="font-bold text-white">Mục lục bài học</span>
+                    <button id="closeDrawerBtn" class="p-1.5 rounded-md text-slate-400 hover:bg-[#21252b] hover:text-white">✕</button>
+                </div>
+                <nav class="text-sm" aria-label="Menu bài học" data-lesson-menu="drawer"></nav>
+            </div>
+        </div>
+
+        <!-- Cột nội dung: thanh tìm kiếm + bài viết -->
+        <div class="flex-1 min-w-0">
+        <div id="searchBar" role="search">
+            <div id="searchBox">
+                <input id="searchInput" type="search" placeholder="Tìm trong bài..." aria-label="Tìm trong bài" autocomplete="off" spellcheck="false">
+                <span id="searchCount" aria-live="polite"></span>
+                <button id="searchPrev" type="button" aria-label="Kết quả trước" title="Kết quả trước (Shift+Enter)" disabled>&uarr;</button>
+                <button id="searchNext" type="button" aria-label="Kết quả sau" title="Kết quả sau (Enter)" disabled>&darr;</button>
+                <button id="searchClear" type="button" aria-label="Xóa tìm kiếm" title="Xóa (Esc)">&times;</button>
+            </div>
+            <div id="searchResults" hidden></div>
+        </div>
+
+        <!-- Article Content -->
+        <main class="min-w-0 py-8 lg:pt-2 lg:px-10 max-w-4xl lg:mx-auto">
+            <article class="space-y-12 text-[16px] leading-relaxed text-slate-300">
+                
+                <!-- Title -->
+<div><h1 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Character trong Java & Selenium</h1></div>
+
+<section id="concept" class="scroll-mt-20 space-y-10">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">1. Khái niệm</h2>
+<section id="java-intro" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">1.1 char và Character</h3>
+<p><code class="inline-code">char</code> là <strong class="text-white">kiểu dữ liệu nguyên thủy</strong> lưu đúng <strong class="text-white">một ký tự</strong>: chữ cái, chữ số, dấu câu hoặc khoảng trắng. <code class="inline-code">Character</code> là <strong class="text-white">lớp bao (wrapper class)</strong> của <code class="inline-code">char</code>, cung cấp các hàm kiểm tra và biến đổi ký tự.</p>
+<div class="overflow-x-auto"><table class="w-full text-left text-sm border-collapse"><thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Tiêu chí</th><th class="py-3 px-4 font-semibold">char</th><th class="py-3 px-4 font-semibold">Character</th><th class="py-3 px-4 font-semibold">String</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 ">Là gì</td><td class="py-3 px-4 ">Kiểu nguyên thủy</td><td class="py-3 px-4 ">Lớp (đối tượng)</td><td class="py-3 px-4 ">Lớp (đối tượng)</td></tr>
+<tr><td class="py-3 px-4 ">Chứa</td><td class="py-3 px-4 ">Đúng 1 ký tự</td><td class="py-3 px-4 ">Đúng 1 ký tự</td><td class="py-3 px-4 ">Chuỗi 0 hoặc nhiều ký tự</td></tr>
+<tr><td class="py-3 px-4 ">Dấu nháy</td><td class="py-3 px-4 "><code class="inline-code">'A'</code></td><td class="py-3 px-4 "><code class="inline-code">'A'</code></td><td class="py-3 px-4 "><code class="inline-code">"A"</code></td></tr>
+<tr><td class="py-3 px-4 ">Gán <code class="inline-code">null</code></td><td class="py-3 px-4 ">Không</td><td class="py-3 px-4 ">Được</td><td class="py-3 px-4 ">Được</td></tr>
+<tr><td class="py-3 px-4 ">So sánh</td><td class="py-3 px-4 "><code class="inline-code">==</code></td><td class="py-3 px-4 "><code class="inline-code">equals()</code></td><td class="py-3 px-4 "><code class="inline-code">equals()</code></td></tr>
+</tbody></table></div>
+<div class="rounded-lg border border-[#5c4918] bg-[#2c2410] p-4 sm:p-5 text-sm text-[#f3e5ab] space-y-1"><p class="font-bold text-white">Nháy đơn và nháy kép khác nhau</p><p><code class="inline-code">'A'</code> là một <code class="inline-code">char</code>, còn <code class="inline-code">"A"</code> là một <code class="inline-code">String</code>. Viết <code class="inline-code">char c = "A";</code> sẽ báo lỗi biên dịch, và <code class="inline-code">'AB'</code> cũng không hợp lệ.</p></div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400"><span>Ví dụ</span><button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button></div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">char</span> grade = <span class="tok-str">'A'</span>;
+<span class="tok-type">Character</span> boxed = grade;   <span class="tok-com">// autoboxing: char -&gt; Character</span>
+<span class="tok-kw">char</span> back = boxed;         <span class="tok-com">// unboxing: Character -&gt; char</span></code></pre>
+</div>
+</section>
+<section id="java-unicode" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">1.2 Mỗi ký tự là một con số</h3>
+<p>Java lưu <code class="inline-code">char</code> bằng mã <strong class="text-white">Unicode</strong> 16 bit (từ 0 đến 65535). Vì vậy <code class="inline-code">char</code> có thể so sánh lớn nhỏ và cộng trừ như số nguyên.</p>
+<div class="overflow-x-auto"><table class="w-full text-left text-sm border-collapse"><thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Ký tự</th><th class="py-3 px-4 font-semibold">Mã</th><th class="py-3 px-4 font-semibold">Khoảng liên tiếp</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 "><code class="inline-code">'0'</code></td><td class="py-3 px-4 ">48</td><td class="py-3 px-4 "><code class="inline-code">'0'</code> đến <code class="inline-code">'9'</code>: 48 đến 57</td></tr>
+<tr><td class="py-3 px-4 "><code class="inline-code">'A'</code></td><td class="py-3 px-4 ">65</td><td class="py-3 px-4 "><code class="inline-code">'A'</code> đến <code class="inline-code">'Z'</code>: 65 đến 90</td></tr>
+<tr><td class="py-3 px-4 "><code class="inline-code">'a'</code></td><td class="py-3 px-4 ">97</td><td class="py-3 px-4 "><code class="inline-code">'a'</code> đến <code class="inline-code">'z'</code>: 97 đến 122</td></tr>
+<tr><td class="py-3 px-4 ">khoảng trắng</td><td class="py-3 px-4 ">32</td><td class="py-3 px-4 "></td></tr>
+</tbody></table></div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400"><span>Ví dụ</span><button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button></div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">char</span> c = <span class="tok-str">'A'</span>;
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>((<span class="tok-kw">int</span>) c);          <span class="tok-com">// 65</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(c + <span class="tok-num">1</span>);            <span class="tok-com">// 66  (kết quả là int)</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>((<span class="tok-kw">char</span>) (c + <span class="tok-num">1</span>));   <span class="tok-com">// B</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">'7'</span> - <span class="tok-str">'0'</span>);        <span class="tok-com">// 7   (đổi chữ số thành số)</span></code></pre>
+</div>
+</section>
+<section id="java-string-char" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">1.3 Lấy ký tự từ String</h3>
+<p>Trong automation, dữ liệu lấy từ trang web là <code class="inline-code">String</code>. Muốn xét từng ký tự, dùng <code class="inline-code">charAt(i)</code> hoặc <code class="inline-code">toCharArray()</code>. Index chạy từ <code class="inline-code">0</code> đến <code class="inline-code">length() - 1</code>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400"><span>Ví dụ</span><button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button></div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">String</span> text = <span class="tok-str">"Java 17"</span>;
+
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(text.<span class="tok-fn">charAt</span>(<span class="tok-num">0</span>));      <span class="tok-com">// J</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(text.<span class="tok-fn">charAt</span>(<span class="tok-num">5</span>));      <span class="tok-com">// 1</span>
+
+<span class="tok-kw">for</span> (<span class="tok-kw">char</span> c : text.<span class="tok-fn">toCharArray</span>()) {
+    <span class="tok-type">System</span>.out.<span class="tok-fn">print</span>(<span class="tok-str">"["</span> + c + <span class="tok-str">"]"</span>);     <span class="tok-com">// [J][a][v][a][ ][1][7]</span>
+}</code></pre>
+</div>
+</section>
+</section>
+
+<section id="usage" class="scroll-mt-20 space-y-10">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">2. Cách dùng</h2>
+<section id="java-check" class="scroll-mt-20 space-y-5">
+<h3 class="text-xl font-bold text-white">2.1 Phương thức kiểm tra ký tự</h3>
+<div class="rounded-lg border border-[#5c4918] bg-[#2c2410] p-4 sm:p-5 text-sm text-[#f3e5ab] space-y-1"><p class="font-bold text-white">Đều là hàm static</p><p>Gọi qua tên lớp <code class="inline-code">Character</code> và truyền ký tự vào: <code class="inline-code">Character.isDigit(c)</code>, không viết <code class="inline-code">c.isDigit()</code>.</p></div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h4 class="font-mono font-semibold text-[#ff7b72]">isDigit()</h4>
+<p>Kiểm tra ký tự có phải chữ số không.</p>
+<dl class="method-info"><dt>Trả về</dt><dd><code class="inline-code">true</code> hoặc <code class="inline-code">false</code>.</dd><dt>Lưu ý</dt><dd><ul><li>Chỉ xét <strong class="text-white">một</strong> ký tự. Muốn kiểm tra cả chuỗi là số thì phải lặp qua từng ký tự.</li><li>Dấu <code class="inline-code">-</code> và <code class="inline-code">.</code> không phải chữ số.</li></ul></dd></dl>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400"><span>Ví dụ</span><button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button></div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-type">Character</span>.<span class="tok-fn">isDigit</span>(<span class="tok-str">'5'</span>));   <span class="tok-com">// true</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-type">Character</span>.<span class="tok-fn">isDigit</span>(<span class="tok-str">'a'</span>));   <span class="tok-com">// false</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-type">Character</span>.<span class="tok-fn">isDigit</span>(<span class="tok-str">'.'</span>));   <span class="tok-com">// false</span></code></pre>
+</div>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h4 class="font-mono font-semibold text-[#ff7b72]">isLetter()</h4>
+<p>Kiểm tra ký tự có phải chữ cái không.</p>
+<dl class="method-info"><dt>Trả về</dt><dd><code class="inline-code">true</code> hoặc <code class="inline-code">false</code>.</dd><dt>Lưu ý</dt><dd><ul><li>Chữ có dấu như <code class="inline-code">'đ'</code>, <code class="inline-code">'ô'</code> cũng được tính là chữ cái.</li></ul></dd></dl>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400"><span>Ví dụ</span><button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button></div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-type">Character</span>.<span class="tok-fn">isLetter</span>(<span class="tok-str">'a'</span>));   <span class="tok-com">// true</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-type">Character</span>.<span class="tok-fn">isLetter</span>(<span class="tok-str">'đ'</span>));   <span class="tok-com">// true</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-type">Character</span>.<span class="tok-fn">isLetter</span>(<span class="tok-str">'9'</span>));   <span class="tok-com">// false</span></code></pre>
+</div>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h4 class="font-mono font-semibold text-[#ff7b72]">isLetterOrDigit()</h4>
+<p>Kiểm tra ký tự là chữ cái hoặc chữ số.</p>
+<dl class="method-info"><dt>Trả về</dt><dd><code class="inline-code">true</code> hoặc <code class="inline-code">false</code>.</dd><dt>Lưu ý</dt><dd><ul><li>Hay dùng để tìm <strong class="text-white">ký tự đặc biệt</strong>: ký tự đặc biệt là khi hàm trả về <code class="inline-code">false</code> và không phải khoảng trắng.</li></ul></dd></dl>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400"><span>Ví dụ</span><button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button></div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-type">Character</span>.<span class="tok-fn">isLetterOrDigit</span>(<span class="tok-str">'a'</span>));   <span class="tok-com">// true</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-type">Character</span>.<span class="tok-fn">isLetterOrDigit</span>(<span class="tok-str">'3'</span>));   <span class="tok-com">// true</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-type">Character</span>.<span class="tok-fn">isLetterOrDigit</span>(<span class="tok-str">'@'</span>));   <span class="tok-com">// false</span></code></pre>
+</div>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h4 class="font-mono font-semibold text-[#ff7b72]">isUpperCase() / isLowerCase()</h4>
+<p>Kiểm tra chữ in hoa hoặc in thường.</p>
+<dl class="method-info"><dt>Trả về</dt><dd><code class="inline-code">true</code> hoặc <code class="inline-code">false</code>.</dd><dt>Lưu ý</dt><dd><ul><li>Chữ số và ký hiệu không phải hoa cũng không phải thường.</li></ul></dd></dl>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400"><span>Ví dụ</span><button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button></div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-type">Character</span>.<span class="tok-fn">isUpperCase</span>(<span class="tok-str">'A'</span>));   <span class="tok-com">// true</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-type">Character</span>.<span class="tok-fn">isLowerCase</span>(<span class="tok-str">'a'</span>));   <span class="tok-com">// true</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-type">Character</span>.<span class="tok-fn">isUpperCase</span>(<span class="tok-str">'1'</span>));   <span class="tok-com">// false</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-type">Character</span>.<span class="tok-fn">isLowerCase</span>(<span class="tok-str">'1'</span>));   <span class="tok-com">// false</span></code></pre>
+</div>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h4 class="font-mono font-semibold text-[#ff7b72]">isWhitespace()</h4>
+<p>Kiểm tra khoảng trắng, gồm dấu cách, tab và xuống dòng.</p>
+<dl class="method-info"><dt>Trả về</dt><dd><code class="inline-code">true</code> hoặc <code class="inline-code">false</code>.</dd><dt>Lưu ý</dt><dd><ul><li>Khoảng trắng không ngắt <code class="inline-code">\u00A0</code> (thẻ <code class="inline-code">&amp;nbsp;</code> trên web) <strong class="text-white">không</strong> được tính. Dùng <code class="inline-code">Character.isSpaceChar()</code> cho trường hợp này.</li></ul></dd></dl>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400"><span>Ví dụ</span><button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button></div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-type">Character</span>.<span class="tok-fn">isWhitespace</span>(<span class="tok-str">' '</span>));         <span class="tok-com">// true</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-type">Character</span>.<span class="tok-fn">isWhitespace</span>(<span class="tok-str">'\n'</span>));        <span class="tok-com">// true</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-type">Character</span>.<span class="tok-fn">isWhitespace</span>(<span class="tok-str">'\u00A0'</span>));    <span class="tok-com">// false</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-type">Character</span>.<span class="tok-fn">isSpaceChar</span>(<span class="tok-str">'\u00A0'</span>));     <span class="tok-com">// true</span></code></pre>
+</div>
+</div>
+</section>
+<section id="java-convert" class="scroll-mt-20 space-y-5">
+<h3 class="text-xl font-bold text-white">2.2 Phương thức biến đổi</h3>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h4 class="font-mono font-semibold text-[#ff7b72]">toUpperCase() / toLowerCase()</h4>
+<p>Đổi một ký tự sang in hoa hoặc in thường.</p>
+<dl class="method-info"><dt>Trả về</dt><dd>Một <code class="inline-code">char</code> mới.</dd><dt>Lưu ý</dt><dd><ul><li>Phải gán lại nếu muốn lưu kết quả.</li><li>Ký tự không có dạng hoa/thường được giữ nguyên.</li></ul></dd></dl>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400"><span>Ví dụ</span><button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button></div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">char</span> c = <span class="tok-type">Character</span>.<span class="tok-fn">toUpperCase</span>(<span class="tok-str">'a'</span>);
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(c);                              <span class="tok-com">// A</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-type">Character</span>.<span class="tok-fn">toLowerCase</span>(<span class="tok-str">'B'</span>));     <span class="tok-com">// b</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-type">Character</span>.<span class="tok-fn">toUpperCase</span>(<span class="tok-str">'5'</span>));     <span class="tok-com">// 5</span></code></pre>
+</div>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h4 class="font-mono font-semibold text-[#ff7b72]">toString() / String.valueOf()</h4>
+<p>Đổi <code class="inline-code">char</code> thành <code class="inline-code">String</code>.</p>
+<dl class="method-info"><dt>Trả về</dt><dd>Một <code class="inline-code">String</code> dài 1 ký tự.</dd><dt>Lưu ý</dt><dd><ul><li>Cần đổi khi muốn gọi hàm của <code class="inline-code">String</code> hoặc truyền vào <code class="inline-code">sendKeys()</code> (hàm này không nhận <code class="inline-code">char</code> trực tiếp).</li></ul></dd></dl>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400"><span>Ví dụ</span><button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button></div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">String</span> a = <span class="tok-type">Character</span>.<span class="tok-fn">toString</span>(<span class="tok-str">'x'</span>);
+<span class="tok-type">String</span> b = <span class="tok-type">String</span>.<span class="tok-fn">valueOf</span>(<span class="tok-str">'x'</span>);
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(a.<span class="tok-fn">equals</span>(b));   <span class="tok-com">// true</span></code></pre>
+</div>
+</div>
+</section>
+</section>
+
+<section id="application" class="scroll-mt-20 space-y-4">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">3. Ứng dụng trong Automation</h2>
+<p><code class="inline-code">Character</code> thường dùng khi cần xét <strong class="text-white">từng ký tự</strong> của text lấy từ trang web hoặc khi tạo dữ liệu test.</p>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h3 class="text-lg font-bold text-white">Lấy số tiền từ chuỗi giá</h3>
+<p>Giữ lại các chữ số, bỏ ký hiệu tiền tệ và dấu phân cách. Cách này hợp với giá là số nguyên, vì nó bỏ cả dấu thập phân.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400"><span>Ví dụ</span><button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button></div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">String</span> priceText = driver.<span class="tok-fn">findElement</span>(<span class="tok-type">By</span>.<span class="tok-fn">cssSelector</span>(<span class="tok-str">".price"</span>)).<span class="tok-fn">getText</span>();   <span class="tok-com">// "1.250.000 ₫"</span>
+<span class="tok-type">StringBuilder</span> digits = <span class="tok-kw">new</span> <span class="tok-fn">StringBuilder</span>();
+<span class="tok-kw">for</span> (<span class="tok-kw">char</span> c : priceText.<span class="tok-fn">toCharArray</span>()) {
+    <span class="tok-kw">if</span> (<span class="tok-type">Character</span>.<span class="tok-fn">isDigit</span>(c)) {
+        digits.<span class="tok-fn">append</span>(c);
+    }
+}
+<span class="tok-kw">int</span> price = <span class="tok-type">Integer</span>.<span class="tok-fn">parseInt</span>(digits.<span class="tok-fn">toString</span>());   <span class="tok-com">// 1250000</span></code></pre>
+</div>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h3 class="text-lg font-bold text-white">Kiểm tra quy tắc mật khẩu</h3>
+<p>Xác nhận dữ liệu test thỏa điều kiện của form đăng ký trước khi nhập.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400"><span>Ví dụ</span><button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button></div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">String</span> password = <span class="tok-str">"Auto@2026"</span>;
+<span class="tok-kw">boolean</span> hasUpper = <span class="tok-kw">false</span>, hasLower = <span class="tok-kw">false</span>, hasDigit = <span class="tok-kw">false</span>, hasSpecial = <span class="tok-kw">false</span>;
+<span class="tok-kw">for</span> (<span class="tok-kw">char</span> c : password.<span class="tok-fn">toCharArray</span>()) {
+    <span class="tok-kw">if</span> (<span class="tok-type">Character</span>.<span class="tok-fn">isUpperCase</span>(c)) hasUpper = <span class="tok-kw">true</span>;
+    <span class="tok-kw">else</span> <span class="tok-kw">if</span> (<span class="tok-type">Character</span>.<span class="tok-fn">isLowerCase</span>(c)) hasLower = <span class="tok-kw">true</span>;
+    <span class="tok-kw">else</span> <span class="tok-kw">if</span> (<span class="tok-type">Character</span>.<span class="tok-fn">isDigit</span>(c)) hasDigit = <span class="tok-kw">true</span>;
+    <span class="tok-kw">else</span> <span class="tok-kw">if</span> (!<span class="tok-type">Character</span>.<span class="tok-fn">isWhitespace</span>(c)) hasSpecial = <span class="tok-kw">true</span>;
+}
+<span class="tok-type">Assert</span>.<span class="tok-fn">assertTrue</span>(hasUpper &amp;&amp; hasLower &amp;&amp; hasDigit &amp;&amp; hasSpecial);</code></pre>
+</div>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h3 class="text-lg font-bold text-white">Kiểm tra ô chỉ cho nhập số</h3>
+<p>Nhập cả chữ lẫn số rồi xác nhận ô chỉ giữ lại chữ số.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400"><span>Ví dụ</span><button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button></div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">WebElement</span> phone = driver.<span class="tok-fn">findElement</span>(<span class="tok-type">By</span>.<span class="tok-fn">id</span>(<span class="tok-str">"phone"</span>));
+phone.<span class="tok-fn">sendKeys</span>(<span class="tok-str">"09ab12"</span>);
+<span class="tok-type">String</span> value = phone.<span class="tok-fn">getAttribute</span>(<span class="tok-str">"value"</span>);
+<span class="tok-kw">for</span> (<span class="tok-kw">char</span> c : value.<span class="tok-fn">toCharArray</span>()) {
+    <span class="tok-type">Assert</span>.<span class="tok-fn">assertTrue</span>(<span class="tok-type">Character</span>.<span class="tok-fn">isDigit</span>(c), <span class="tok-str">"Có ký tự không phải số: "</span> + c);
+}</code></pre>
+</div>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h3 class="text-lg font-bold text-white">Gõ từng ký tự</h3>
+<p>Dùng cho ô gợi ý (autocomplete) cần sự kiện gõ lần lượt. <code class="inline-code">sendKeys()</code> nhận chuỗi nên phải đổi <code class="inline-code">char</code> sang <code class="inline-code">String</code>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400"><span>Ví dụ</span><button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button></div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">WebElement</span> search = driver.<span class="tok-fn">findElement</span>(<span class="tok-type">By</span>.<span class="tok-fn">name</span>(<span class="tok-str">"q"</span>));
+<span class="tok-kw">for</span> (<span class="tok-kw">char</span> c : <span class="tok-str">"selenium"</span>.<span class="tok-fn">toCharArray</span>()) {
+    search.<span class="tok-fn">sendKeys</span>(<span class="tok-type">String</span>.<span class="tok-fn">valueOf</span>(c));
+}</code></pre>
+</div>
+</div>
+</section>
+
+<section id="mistakes" class="scroll-mt-20 space-y-4">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">4. Lỗi hay gặp</h2>
+<div class="overflow-x-auto"><table class="w-full text-left text-sm border-collapse"><thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Sai</th><th class="py-3 px-4 font-semibold">Đúng</th><th class="py-3 px-4 font-semibold">Lý do</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 "><code class="inline-code">char c = "A";</code></td><td class="py-3 px-4 "><code class="inline-code">char c = 'A';</code></td><td class="py-3 px-4 ">Nháy kép là <code class="inline-code">String</code></td></tr>
+<tr><td class="py-3 px-4 "><code class="inline-code">c.isDigit()</code></td><td class="py-3 px-4 "><code class="inline-code">Character.isDigit(c)</code></td><td class="py-3 px-4 "><code class="inline-code">char</code> nguyên thủy không có hàm</td></tr>
+<tr><td class="py-3 px-4 "><code class="inline-code">int n = '7';</code></td><td class="py-3 px-4 "><code class="inline-code">int n = '7' - '0';</code></td><td class="py-3 px-4 ">Gán thẳng sẽ được mã Unicode là 55</td></tr>
+<tr><td class="py-3 px-4 "><code class="inline-code">char next = c + 1;</code></td><td class="py-3 px-4 "><code class="inline-code">char next = (char) (c + 1);</code></td><td class="py-3 px-4 "><code class="inline-code">c + 1</code> là <code class="inline-code">int</code>, phải ép kiểu</td></tr>
+<tr><td class="py-3 px-4 "><code class="inline-code">text.charAt(i) == "a"</code></td><td class="py-3 px-4 "><code class="inline-code">text.charAt(i) == 'a'</code></td><td class="py-3 px-4 ">Không so sánh được <code class="inline-code">char</code> với <code class="inline-code">String</code></td></tr>
+<tr><td class="py-3 px-4 "><code class="inline-code">boxed1 == boxed2</code></td><td class="py-3 px-4 "><code class="inline-code">boxed1.equals(boxed2)</code></td><td class="py-3 px-4 "><code class="inline-code">==</code> trên hai <code class="inline-code">Character</code> so sánh địa chỉ</td></tr>
+<tr><td class="py-3 px-4 "><code class="inline-code">Character.toUpperCase(c);</code></td><td class="py-3 px-4 "><code class="inline-code">c = Character.toUpperCase(c);</code></td><td class="py-3 px-4 ">Hàm trả về giá trị mới, không sửa biến</td></tr>
+<tr><td class="py-3 px-4 "><code class="inline-code">'a' + 'b' // mong ra "ab"</code></td><td class="py-3 px-4 "><code class="inline-code">"" + 'a' + 'b'</code></td><td class="py-3 px-4 ">Cộng hai <code class="inline-code">char</code> là cộng mã số, ra 195</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="reference" class="scroll-mt-20 space-y-4">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">5. Bảng tra cứu hàm</h2>
+<h3 class="text-xl font-bold text-white">5.1 Kiểm tra</h3>
+<div class="overflow-x-auto"><table class="w-full text-left text-sm border-collapse"><thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Hàm</th><th class="py-3 px-4 font-semibold">Dùng để</th><th class="py-3 px-4 font-semibold">Ví dụ</th><th class="py-3 px-4 font-semibold">Kết quả</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 font-mono text-[#ff7b72]">isDigit(c)</td><td class="py-3 px-4 ">Là chữ số</td><td class="py-3 px-4 "><code class="inline-code">Character.isDigit('5')</code></td><td class="py-3 px-4 "><code class="inline-code">true</code></td></tr>
+<tr><td class="py-3 px-4 font-mono text-[#ff7b72]">isLetter(c)</td><td class="py-3 px-4 ">Là chữ cái</td><td class="py-3 px-4 "><code class="inline-code">Character.isLetter('5')</code></td><td class="py-3 px-4 "><code class="inline-code">false</code></td></tr>
+<tr><td class="py-3 px-4 font-mono text-[#ff7b72]">isLetterOrDigit(c)</td><td class="py-3 px-4 ">Là chữ hoặc số</td><td class="py-3 px-4 "><code class="inline-code">Character.isLetterOrDigit('#')</code></td><td class="py-3 px-4 "><code class="inline-code">false</code></td></tr>
+<tr><td class="py-3 px-4 font-mono text-[#ff7b72]">isUpperCase(c)</td><td class="py-3 px-4 ">Là chữ hoa</td><td class="py-3 px-4 "><code class="inline-code">Character.isUpperCase('A')</code></td><td class="py-3 px-4 "><code class="inline-code">true</code></td></tr>
+<tr><td class="py-3 px-4 font-mono text-[#ff7b72]">isLowerCase(c)</td><td class="py-3 px-4 ">Là chữ thường</td><td class="py-3 px-4 "><code class="inline-code">Character.isLowerCase('A')</code></td><td class="py-3 px-4 "><code class="inline-code">false</code></td></tr>
+<tr><td class="py-3 px-4 font-mono text-[#ff7b72]">isWhitespace(c)</td><td class="py-3 px-4 ">Là khoảng trắng</td><td class="py-3 px-4 "><code class="inline-code">Character.isWhitespace(' ')</code></td><td class="py-3 px-4 "><code class="inline-code">true</code></td></tr>
+</tbody></table></div>
+<h3 class="text-xl font-bold text-white">5.2 Biến đổi</h3>
+<div class="overflow-x-auto"><table class="w-full text-left text-sm border-collapse"><thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Hàm</th><th class="py-3 px-4 font-semibold">Dùng để</th><th class="py-3 px-4 font-semibold">Ví dụ</th><th class="py-3 px-4 font-semibold">Kết quả</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 font-mono text-[#ff7b72]">toUpperCase(c)</td><td class="py-3 px-4 ">Đổi sang hoa</td><td class="py-3 px-4 "><code class="inline-code">Character.toUpperCase('a')</code></td><td class="py-3 px-4 "><code class="inline-code">'A'</code></td></tr>
+<tr><td class="py-3 px-4 font-mono text-[#ff7b72]">toLowerCase(c)</td><td class="py-3 px-4 ">Đổi sang thường</td><td class="py-3 px-4 "><code class="inline-code">Character.toLowerCase('A')</code></td><td class="py-3 px-4 "><code class="inline-code">'a'</code></td></tr>
+<tr><td class="py-3 px-4 font-mono text-[#ff7b72]">toString(c)</td><td class="py-3 px-4 ">Đổi sang <code class="inline-code">String</code></td><td class="py-3 px-4 "><code class="inline-code">Character.toString('a')</code></td><td class="py-3 px-4 "><code class="inline-code">"a"</code></td></tr>
+<tr><td class="py-3 px-4 font-mono text-[#ff7b72]">valueOf(c)</td><td class="py-3 px-4 ">Đổi <code class="inline-code">char</code> thành <code class="inline-code">Character</code></td><td class="py-3 px-4 "><code class="inline-code">Character.valueOf('a')</code></td><td class="py-3 px-4 "><code class="inline-code">'a'</code></td></tr>
+</tbody></table></div>
+</section>
+
+<section id="practice" class="scroll-mt-20 space-y-6">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">6. Bài tập</h2>
+<div id="exercise-1" data-spy class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7">
+<h3 class="text-lg font-bold text-white">Bài 1: Phân loại ký tự <span class="ml-1 text-sm font-normal text-slate-400">Dễ</span></h3>
+<p class="mt-3">Cho chuỗi <code class="inline-code">"Selenium 4.0 @ 2026"</code>, đếm số chữ cái, chữ số, khoảng trắng và ký tự đặc biệt.</p>
+<pre class="mt-3 rounded-lg bg-[#2b2d31] text-slate-100 px-5 py-4 overflow-x-auto text-sm leading-7">Chữ cái: 8, chữ số: 6, khoảng trắng: 3, đặc biệt: 2</pre>
+<details class="mt-5 pt-4 border-t border-[#2b313a]">
+<summary>Gợi ý</summary>
+<ul class="mt-3 pl-9 space-y-2 list-disc"><li>Duyệt bằng <code class="inline-code">toCharArray()</code>.</li><li>Dùng <code class="inline-code">isLetter()</code>, <code class="inline-code">isDigit()</code>, <code class="inline-code">isWhitespace()</code>; phần còn lại là ký tự đặc biệt.</li></ul>
+</details>
+<details class="mt-4 pt-4 border-t border-[#2b313a]">
+<summary>Code mẫu</summary>
+<div class="mt-5"><div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400"><span>Bai1.java</span><button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button></div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">public</span> <span class="tok-kw">class</span> <span class="tok-type">Bai1</span> {
+    <span class="tok-kw">public</span> <span class="tok-kw">static</span> <span class="tok-kw">void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {
+        <span class="tok-type">String</span> text = <span class="tok-str">"Selenium 4.0 @ 2026"</span>;
+        <span class="tok-kw">int</span> letters = <span class="tok-num">0</span>, digits = <span class="tok-num">0</span>, spaces = <span class="tok-num">0</span>, specials = <span class="tok-num">0</span>;
+
+        <span class="tok-kw">for</span> (<span class="tok-kw">char</span> c : text.<span class="tok-fn">toCharArray</span>()) {
+            <span class="tok-kw">if</span> (<span class="tok-type">Character</span>.<span class="tok-fn">isLetter</span>(c)) letters++;
+            <span class="tok-kw">else</span> <span class="tok-kw">if</span> (<span class="tok-type">Character</span>.<span class="tok-fn">isDigit</span>(c)) digits++;
+            <span class="tok-kw">else</span> <span class="tok-kw">if</span> (<span class="tok-type">Character</span>.<span class="tok-fn">isWhitespace</span>(c)) spaces++;
+            <span class="tok-kw">else</span> specials++;
+        }
+
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">"Chữ cái: "</span> + letters + <span class="tok-str">", chữ số: "</span> + digits
+                + <span class="tok-str">", khoảng trắng: "</span> + spaces + <span class="tok-str">", đặc biệt: "</span> + specials);
+    }
+}</code></pre>
+</div></div>
+</details>
+</div>
+<div id="exercise-2" data-spy class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7">
+<h3 class="text-lg font-bold text-white">Bài 2: Đảo hoa thường <span class="ml-1 text-sm font-normal text-slate-400">Dễ</span></h3>
+<p class="mt-3">Đổi mọi chữ hoa thành chữ thường và ngược lại, các ký tự khác giữ nguyên.</p>
+<pre class="mt-3 rounded-lg bg-[#2b2d31] text-slate-100 px-5 py-4 overflow-x-auto text-sm leading-7">Nhập: "Java Web 17"
+Xuất: "jAVA wEB 17"</pre>
+<details class="mt-5 pt-4 border-t border-[#2b313a]">
+<summary>Gợi ý</summary>
+<ul class="mt-3 pl-9 space-y-2 list-disc"><li>Dùng <code class="inline-code">isUpperCase()</code> để chọn <code class="inline-code">toLowerCase()</code> hay <code class="inline-code">toUpperCase()</code>.</li><li>Ghép kết quả bằng <code class="inline-code">StringBuilder</code>.</li></ul>
+</details>
+<details class="mt-4 pt-4 border-t border-[#2b313a]">
+<summary>Code mẫu</summary>
+<div class="mt-5"><div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400"><span>Bai2.java</span><button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button></div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">public</span> <span class="tok-kw">class</span> <span class="tok-type">Bai2</span> {
+    <span class="tok-kw">public</span> <span class="tok-kw">static</span> <span class="tok-kw">void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {
+        <span class="tok-type">String</span> text = <span class="tok-str">"Java Web 17"</span>;
+        <span class="tok-type">StringBuilder</span> result = <span class="tok-kw">new</span> <span class="tok-fn">StringBuilder</span>();
+
+        <span class="tok-kw">for</span> (<span class="tok-kw">char</span> c : text.<span class="tok-fn">toCharArray</span>()) {
+            <span class="tok-kw">if</span> (<span class="tok-type">Character</span>.<span class="tok-fn">isUpperCase</span>(c)) {
+                result.<span class="tok-fn">append</span>(<span class="tok-type">Character</span>.<span class="tok-fn">toLowerCase</span>(c));
+            } <span class="tok-kw">else</span> {
+                result.<span class="tok-fn">append</span>(<span class="tok-type">Character</span>.<span class="tok-fn">toUpperCase</span>(c));
+            }
+        }
+
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(result);   <span class="tok-com">// jAVA wEB 17</span>
+    }
+}</code></pre>
+</div></div>
+</details>
+</div>
+<div id="exercise-3" data-spy class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7">
+<h3 class="text-lg font-bold text-white">Bài 3: Tổng các chữ số <span class="ml-1 text-sm font-normal text-slate-400">Trung bình</span></h3>
+<p class="mt-3">Tính tổng tất cả chữ số xuất hiện trong chuỗi.</p>
+<pre class="mt-3 rounded-lg bg-[#2b2d31] text-slate-100 px-5 py-4 overflow-x-auto text-sm leading-7">Nhập: "Order A12-B305"
+Xuất: 11</pre>
+<details class="mt-5 pt-4 border-t border-[#2b313a]">
+<summary>Gợi ý</summary>
+<ul class="mt-3 pl-9 space-y-2 list-disc"><li>Lọc bằng <code class="inline-code">isDigit()</code>.</li><li>Đổi ký tự thành số bằng <code class="inline-code">c - '0'</code>.</li></ul>
+</details>
+<details class="mt-4 pt-4 border-t border-[#2b313a]">
+<summary>Code mẫu</summary>
+<div class="mt-5"><div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400"><span>Bai3.java</span><button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button></div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">public</span> <span class="tok-kw">class</span> <span class="tok-type">Bai3</span> {
+    <span class="tok-kw">public</span> <span class="tok-kw">static</span> <span class="tok-kw">void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {
+        <span class="tok-type">String</span> text = <span class="tok-str">"Order A12-B305"</span>;
+        <span class="tok-kw">int</span> sum = <span class="tok-num">0</span>;
+
+        <span class="tok-kw">for</span> (<span class="tok-kw">char</span> c : text.<span class="tok-fn">toCharArray</span>()) {
+            <span class="tok-kw">if</span> (<span class="tok-type">Character</span>.<span class="tok-fn">isDigit</span>(c)) {
+                sum += c - <span class="tok-str">'0'</span>;
+            }
+        }
+
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(sum);   <span class="tok-com">// 11</span>
+    }
+}</code></pre>
+</div></div>
+</details>
+</div>
+<div id="exercise-4" data-spy class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7">
+<h3 class="text-lg font-bold text-white">Bài 4: Đếm một ký tự <span class="ml-1 text-sm font-normal text-slate-400">Trung bình</span></h3>
+<p class="mt-3">Đếm số lần ký tự <code class="inline-code">'a'</code> xuất hiện, không phân biệt hoa thường.</p>
+<pre class="mt-3 rounded-lg bg-[#2b2d31] text-slate-100 px-5 py-4 overflow-x-auto text-sm leading-7">Nhập: "Automation Advanced"
+Xuất: 4</pre>
+<details class="mt-5 pt-4 border-t border-[#2b313a]">
+<summary>Gợi ý</summary>
+<ul class="mt-3 pl-9 space-y-2 list-disc"><li>Đưa từng ký tự về chữ thường bằng <code class="inline-code">Character.toLowerCase()</code> rồi so sánh với <code class="inline-code">'a'</code> bằng <code class="inline-code">==</code>.</li></ul>
+</details>
+<details class="mt-4 pt-4 border-t border-[#2b313a]">
+<summary>Code mẫu</summary>
+<div class="mt-5"><div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400"><span>Bai4.java</span><button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Sao chép</button></div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">public</span> <span class="tok-kw">class</span> <span class="tok-type">Bai4</span> {
+    <span class="tok-kw">public</span> <span class="tok-kw">static</span> <span class="tok-kw">void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {
+        <span class="tok-type">String</span> text = <span class="tok-str">"Automation Advanced"</span>;
+        <span class="tok-kw">int</span> count = <span class="tok-num">0</span>;
+
+        <span class="tok-kw">for</span> (<span class="tok-kw">char</span> c : text.<span class="tok-fn">toCharArray</span>()) {
+            <span class="tok-kw">if</span> (<span class="tok-type">Character</span>.<span class="tok-fn">toLowerCase</span>(c) == <span class="tok-str">'a'</span>) {
+                count++;
+            }
+        }
+
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(count);   <span class="tok-com">// 4</span>
+    }
+}</code></pre>
+</div></div>
+</details>
+</div>
+</section>
+
+<!-- Footer -->
+<footer class="pt-8 border-t border-[#2b313a] text-sm text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2"><p>Cẩm nang học tập Character: Java &rarr; Selenium &rarr; Thực hành</p><p>Chúc bạn ôn tập hiệu quả!</p></footer>
+            </article>
+        </main>
+        </div>
+    </div>
+
+    <script src="lessons.js"></script>
+    <script src="lesson-nav.js"></script>
+    <script>
+        function copyCode(button) {
+            const pre = button.closest('.code-box').querySelector('pre');
+            const text = pre.innerText;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                const original = button.innerText;
+                button.innerText = 'Đã chép!';
+                button.classList.add('text-green-600', 'font-medium');
+                setTimeout(() => {
+                    button.innerText = original;
+                    button.classList.remove('text-green-600', 'font-medium');
+                }, 1500);
+            } catch (err) {
+                button.innerText = 'Lỗi copy';
+            }
+            document.body.removeChild(textarea);
+        }
+
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        const drawerBackdrop = document.getElementById('drawerBackdrop');
+        const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+
+        function toggleDrawer(show) {
+            mobileDrawer.classList.toggle('hidden', !show);
+        }
+        mobileMenuBtn.addEventListener('click', () => toggleDrawer(true));
+        drawerBackdrop.addEventListener('click', () => toggleDrawer(false));
+        closeDrawerBtn.addEventListener('click', () => toggleDrawer(false));
+        document.querySelectorAll('.drawer-link').forEach(link => {
+            link.addEventListener('click', () => toggleDrawer(false));
+        });
+
+        document.querySelectorAll('.sidebar-link').forEach(link => {
+            link.addEventListener('click', (event) => {
+                if (!link.classList.contains('active')) return;
+                event.preventDefault();
+                window.scrollTo({ top: 0 });
+            });
+        });
+
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        function setSidebarCollapsed(collapsed) {
+            document.documentElement.classList.toggle('sidebar-collapsed', collapsed);
+            const label = collapsed ? 'Mở rộng menu' : 'Thu hẹp menu';
+            sidebarToggle.setAttribute('aria-expanded', String(!collapsed));
+            sidebarToggle.setAttribute('aria-label', label);
+            sidebarToggle.title = label;
+            try { localStorage.setItem('automation-sidebar-collapsed', collapsed ? '1' : ''); } catch (e) {}
+        }
+        sidebarToggle.addEventListener('click', () => {
+            setSidebarCollapsed(!document.documentElement.classList.contains('sidebar-collapsed'));
+        });
+        try { setSidebarCollapsed(localStorage.getItem('automation-sidebar-collapsed') === '1'); } catch (e) {}
+    </script>
+</body>
+</html>

@@ -3,6 +3,23 @@
     const lessons = window.AUTOMATION_LESSONS || [];
     const currentFile = location.pathname.split('/').pop();
 
+    // ---- Ngôn ngữ: bản gốc tiếng Việt, bản tiếng Anh nằm trong thư mục en/ (sinh bằng scripts/i18n/build.py)
+    const isEnglish = document.documentElement.lang === 'en';
+    const t = (vi, en) => (isEnglish ? en : vi);
+    const LANG_KEY = 'automation-lang';
+    const PLACE_KEY = 'automation-place';
+    const urlFor = (lang) => {
+        const file = currentFile || 'java-string.html';
+        const path = lang === 'en' ? (isEnglish ? file : 'en/' + file) : (isEnglish ? '../' + file : file);
+        return path + location.search + location.hash;
+    };
+    // Đã chọn English thì trang mở mặc định (bản tiếng Việt) chuyển sang bản tiếng Anh
+    try {
+        if (!isEnglish && localStorage.getItem(LANG_KEY) === 'en') return location.replace(urlFor('en'));
+    } catch (e) {}
+
+    const titleOf = (lesson) => (isEnglish && lesson.titleEn) || lesson.title;
+
     // ---- Menu bên trái (desktop và ngăn kéo mobile)
     document.querySelectorAll('[data-lesson-menu]').forEach((nav) => {
         const inDrawer = nav.dataset.lessonMenu === 'drawer';
@@ -21,14 +38,14 @@
             if (!lesson.file) {
                 const empty = document.createElement('span');
                 empty.className = 'block py-1.5 pr-3 pl-6 text-slate-500 italic';
-                empty.textContent = 'Chưa có bài';
+                empty.textContent = t('Chưa có bài', 'No lessons yet');
                 groups.get(lesson.group).appendChild(empty);
                 return;
             }
             const link = document.createElement('a');
             const active = lesson.file === currentFile;
             link.href = lesson.file;
-            link.textContent = lesson.title;
+            link.textContent = titleOf(lesson);
             link.className = 'sidebar-link' + (inDrawer ? ' drawer-link' : '') + (active ? ' active' : '') +
                 ' block py-1.5 pr-3 pl-6 border-l-2 border-transparent rounded-r';
             if (active) link.setAttribute('aria-current', 'page');
@@ -183,8 +200,8 @@
         panel.replaceChildren();
         results.forEach(({ lesson, text, hits, failed }) => {
             if (!hits.length && !failed) return;
-            const heading = make('div', 'search-heading', lesson.group + ' › ' + lesson.title);
-            heading.append(make('span', 'ml-2 font-normal text-slate-500', failed ? 'không tải được' : hits.length + ' kết quả'));
+            const heading = make('div', 'search-heading', lesson.group + ' › ' + titleOf(lesson));
+            heading.append(make('span', 'ml-2 font-normal text-slate-500', failed ? t('không tải được', 'failed to load') : hits.length + t(' kết quả', ' results')));
             panel.append(heading);
             hits.slice(0, PER_LESSON).forEach((at, index) => {
                 const row = make('button', 'search-row');
@@ -198,7 +215,7 @@
                 panel.append(row);
             });
             if (hits.length > PER_LESSON) {
-                const more = make('button', 'search-row text-slate-400', 'Còn ' + (hits.length - PER_LESSON) + ' kết quả nữa, bấm để xem tiếp');
+                const more = make('button', 'search-row text-slate-400', t('Còn ', '') + (hits.length - PER_LESSON) + t(' kết quả nữa, bấm để xem tiếp', ' more results, click to continue'));
                 more.type = 'button';
                 more.addEventListener('click', () => {
                     panel.hidden = true;
@@ -208,7 +225,7 @@
                 panel.append(more);
             }
         });
-        if (!panel.childElementCount) panel.append(make('div', 'px-3 py-2 text-slate-400', 'Không thấy trong bài nào'));
+        if (!panel.childElementCount) panel.append(make('div', 'px-3 py-2 text-slate-400', t('Không thấy trong bài nào', 'Nothing found in any lesson')));
         panel.hidden = false;
     }
 
@@ -253,6 +270,62 @@
     document.getElementById('searchClear').addEventListener('click', clear);
     document.addEventListener('pointerdown', (event) => {
         if (!bar.contains(event.target)) { latest++; panel.hidden = true; }
+    });
+
+    // ---- Nút đổi ngôn ngữ, góc trên bên phải cạnh ô tìm kiếm
+    const style = document.createElement('style');
+    style.textContent = `
+        #searchBar { gap: 0.75rem; }
+        #searchBox { min-width: 0; }
+        #langSwitch { display: flex; flex-shrink: 0; align-items: center; gap: 0.125rem; padding: 0.1875rem; border: 1px solid #2b313a; border-radius: 8px; background: #16191d; font-size: 0.8125rem; }
+        #langSwitch svg { width: 1rem; height: 1rem; margin: 0 0.25rem 0 0.375rem; color: #8b949e; }
+        #langSwitch button { padding: 0.3125rem 0.625rem; border-radius: 6px; color: #94a3b8; white-space: nowrap; }
+        #langSwitch button:hover { color: #fff; }
+        #langSwitch button[aria-pressed="true"] { background: #2b313a; color: #fff; font-weight: 600; }
+        #langSwitch button:focus-visible { outline: 2px solid #61afef; outline-offset: 1px; }
+        #langSwitch .short { display: none; }
+        @media (max-width: 639px) {
+            #searchBar { gap: 0.5rem; }
+            #langSwitch svg, #langSwitch .full { display: none; }
+            #langSwitch .short { display: inline; }
+            #langSwitch button { padding: 0.3125rem 0.5rem; }
+        }`;
+    document.head.appendChild(style);
+    const switcher = document.createElement('div');
+    switcher.id = 'langSwitch';
+    switcher.setAttribute('role', 'group');
+    switcher.setAttribute('aria-label', 'Ngôn ngữ / Language');
+    switcher.innerHTML = '<svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>';
+    [['vi', 'Tiếng Việt', 'VI'], ['en', 'English', 'EN']].forEach(([lang, name, short]) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.lang = lang;
+        button.setAttribute('aria-label', name);
+        button.setAttribute('aria-pressed', String((lang === 'en') === isEnglish));
+        button.innerHTML = '<span class="full">' + name + '</span><span class="short">' + short + '</span>';
+        button.addEventListener('click', () => {
+            if ((lang === 'en') === isEnglish) return;
+            try {
+                localStorage.setItem(LANG_KEY, lang);
+                // Nhớ mục đang đọc (id giống nhau ở hai bản) để mở bản kia đúng chỗ
+                const above = [...article.querySelectorAll('[id]')].filter((el) => el.getBoundingClientRect().top <= 80).pop();
+                if (above && window.scrollY > 0) {
+                    sessionStorage.setItem(PLACE_KEY, JSON.stringify({ file: currentFile, id: above.id, top: above.getBoundingClientRect().top }));
+                }
+            } catch (e) {}
+            location.href = urlFor(lang);
+        });
+        switcher.appendChild(button);
+    });
+    bar.append(switcher); // ngoài cùng bên phải, đúng chỗ người dùng quen tìm
+
+    window.addEventListener('load', () => {
+        try {
+            const place = JSON.parse(sessionStorage.getItem(PLACE_KEY));
+            sessionStorage.removeItem(PLACE_KEY);
+            const el = place && place.file === currentFile && document.getElementById(place.id);
+            if (el) window.scrollBy({ top: el.getBoundingClientRect().top - place.top, behavior: 'instant' });
+        } catch (e) {}
     });
 
     // Mở từ kết quả tìm kiếm của bài khác: ?q=từ khóa&hit=số thứ tự

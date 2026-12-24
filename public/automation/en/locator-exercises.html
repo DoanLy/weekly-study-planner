@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Locator exercises</title>
+    <meta name="claude:search" content="30 locator exercises common in automation testing interviews: type your own XPath or CSS and get graded instantly.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #121417;
+            color: #d1d5db;
+        }
+        code, pre {
+            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        }
+        /* Highlighting tokens similar to One Dark / screenshot */
+        .tok-kw { color: #c678dd; font-weight: 500; } /* Keyword */
+        .tok-str { color: #98c379; } /* String */
+        .tok-com { color: #6e7681; font-style: italic; } /* Comment */
+        .tok-fn { color: #e5c07b; font-weight: 500; } /* Method/Function */
+        .tok-num { color: #d19a66; } /* Number */
+        .tok-type { color: #61afef; } /* Class/Type */
+        
+        .inline-code {
+            background-color: #21252b;
+            color: #e5e7eb;
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.875em;
+            border: 1px solid #30363d;
+        }
+        /* Style Codelearn inline badge - Dark Mode */
+        .inline-code-pink {
+            background-color: rgba(244, 63, 94, 0.15);
+            color: #fb7185;
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+            font-weight: 500;
+            border: 1px solid rgba(244, 63, 94, 0.3);
+        }
+        /* Dark theme code block */
+        .dark-code-block {
+            background-color: #16191d;
+            color: #e5e7eb;
+            border: 1px solid #2b313a;
+            border-radius: 8px;
+        }
+        .dk-kw { color: #c678dd; }
+        .dk-type { color: #61afef; }
+        .dk-fn { color: #e5c07b; }
+        .dk-str { color: #98c379; }
+        .dk-num { color: #d19a66; }
+        .dk-op { color: #56b6c2; }
+        .dk-com { color: #6e7681; font-style: italic; }
+        .sidebar-link.active {
+            color: #ff7b72;
+            font-weight: 600;
+            border-left-color: #ff7b72;
+            background-color: rgba(255, 123, 114, 0.1);
+        }
+        /* Thẻ bài tập: Gợi ý / Code mẫu bấm để mở */
+        .exercise summary {
+            cursor: pointer;
+            color: #f1f5f9;
+            font-weight: 500;
+            width: 100%;
+            padding: 0.25rem 0;
+        }
+        .exercise summary:hover { color: #ffffff; }
+        .exercise summary:focus-visible { outline: 2px solid #61afef; outline-offset: 4px; border-radius: 4px; }
+        /* Menu trái: nhóm bài học 2 cấp, thu gọn/mở rộng được */
+        html { color-scheme: dark; }
+        .course-group summary { cursor: pointer; list-style: none; }
+        .course-group summary::-webkit-details-marker { display: none; }
+        .course-group .chevron { transition: transform .15s; }
+        .course-group[open] .chevron { transform: rotate(90deg); }
+        @media (min-width: 1024px) {
+            #sidebar { width: 15rem; padding-left: 0.75rem; padding-right: 0.75rem; }
+            html.sidebar-collapsed #sidebar { width: 3rem; padding-left: 0.375rem; padding-right: 0.375rem; }
+            html.sidebar-collapsed #sidebar .sidebar-body { display: none; }
+            html.sidebar-collapsed #sidebar .sidebar-head { justify-content: center; }
+            html.sidebar-collapsed #sidebarToggle svg { transform: rotate(180deg); }
+        }
+        /* Tóm tắt lý thuyết của một phương thức: Trả về + Lưu ý */
+        .method-info {
+            display: grid;
+            grid-template-columns: 7.5rem minmax(0, 1fr);
+            gap: 0.5rem 0.75rem;
+            font-size: 0.9375rem;
+        }
+        @media (max-width: 639px) {
+            .method-info { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+            .method-info dd { margin-bottom: 0.5rem; overflow-wrap: anywhere; }
+        }
+        .method-info dt { color: #8b949e; font-weight: 600; }
+        .method-info ul { list-style: disc; padding-left: 1.1rem; }
+        .method-info li + li { margin-top: 0.35rem; }
+        :is(#java-compare, #java-search, #java-clean, #java-info) .inline-code { border-color: transparent; padding: 0.05rem 0.3rem; }
+        .method-info li::marker { color: #6e7681; }
+        /* Thanh tìm chữ trong bài: góc phải (mobile nằm trong header) */
+        #searchBar { position: sticky; top: 0; z-index: 30; display: flex; justify-content: flex-end; align-items: center; height: 3.5rem; padding: 0 1rem; background: #121417; }
+        @media (max-width: 1023px) {
+            #searchBar { position: fixed; right: 0; left: 3.75rem; z-index: 45; padding: 0 0.75rem 0 0; background: transparent; }
+        }
+        #searchBox { display: flex; align-items: center; gap: 0.25rem; width: 22rem; max-width: 100%; padding: 0.25rem 0.375rem 0.25rem 0.75rem; border: 1px solid #2b313a; border-radius: 8px; background: #16191d; }
+        #searchBox:focus-within { border-color: #61afef; }
+        #searchInput { flex: 1; min-width: 0; background: transparent; outline: none; font-size: 0.875rem; color: #e5e7eb; }
+        #searchInput::-webkit-search-cancel-button { display: none; }
+        #searchCount { font-size: 0.75rem; color: #8b949e; white-space: nowrap; }
+        #searchBox button { display: flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border-radius: 6px; color: #94a3b8; }
+        #searchBox button:hover:not(:disabled) { background: #21252b; color: #fff; }
+        #searchBox button:disabled { opacity: 0.35; }
+        #searchResults { position: absolute; top: calc(100% - 0.25rem); right: 1rem; width: 30rem; max-width: calc(100% - 1rem); max-height: 70vh; overflow-y: auto; padding: 0.375rem; border: 1px solid #2b313a; border-radius: 8px; background: #16191d; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5); font-size: 0.8125rem; }
+        @media (max-width: 1023px) { #searchResults { right: 0.75rem; } }
+        .search-heading { padding: 0.5rem 0.75rem 0.25rem; font-weight: 600; color: #e5e7eb; }
+        .search-row { display: block; width: 100%; padding: 0.375rem 0.75rem; border-radius: 6px; text-align: left; color: #cbd5e1; }
+        .search-row:hover, .search-row:focus-visible { background: #21252b; }
+        .search-mark { background: #5c4a12; color: #fff; border-radius: 2px; }
+        ::highlight(search) { background-color: #5c4a12; color: #fff; }
+        ::highlight(search-current) { background-color: #fbbf24; color: #111; }
+        .exercise { scroll-margin-top: 4rem; }
+     .level { font-size: 0.75rem; font-weight: 600; color: #8b949e; border: 1px solid #30363d; border-radius: 999px; padding: 0.1rem 0.5rem; margin-left: 0.5rem; vertical-align: middle; }
+        .answer-row { display: flex; gap: 0.5rem; }
+        .answer { flex: 1; min-width: 0; background: #16191d; border: 1px solid #2b313a; border-radius: 8px; padding: 0.6rem 0.75rem; font: 0.875rem 'JetBrains Mono', monospace; color: #e5e7eb; }
+        .answer:focus { outline: none; border-color: #61afef; }
+        .check { border-radius: 8px; padding: 0 1rem; background: #61afef; color: #0b1220; font-weight: 600; white-space: nowrap; }
+        .result { border-radius: 8px; padding: 0.6rem 0.75rem; border: 1px solid; }
+        .result[data-state="ok"] { color: #b5e890; border-color: #3f6b2a; background: rgba(152, 195, 121, 0.12); }
+        .result[data-state="warn"] { color: #f0d08a; border-color: #7a6030; background: rgba(229, 192, 123, 0.12); }
+        .result[data-state="bad"] { color: #ff9d94; border-color: #7a3732; background: rgba(255, 123, 114, 0.12); }
+    </style>
+    <link rel="stylesheet" href="../lesson-titles.css">
+</head>
+<body class="antialiased selection:bg-amber-500/30 selection:text-white">
+
+    <!-- Top Header -->
+    <header class="lg:hidden sticky top-0 z-40 bg-[#121417]/95 backdrop-blur border-b border-[#2b313a]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-md text-slate-400 hover:bg-[#21252b] hover:text-white" aria-label="Open table of contents">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="px-4 sm:px-6 lg:px-0 flex flex-col lg:flex-row">
+        
+        <!-- Sidebar TOC -->
+        <aside id="sidebar" class="hidden lg:block lg:shrink-0 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto py-4 border-r border-[#2b313a]">
+            <div class="sidebar-head flex items-center justify-between gap-2 mb-3">
+                <span class="sidebar-body px-3 text-xs font-bold uppercase tracking-wider text-slate-500">Lessons</span>
+                <button id="sidebarToggle" type="button" class="p-1.5 rounded-md text-slate-400 hover:bg-[#21252b] hover:text-white" aria-expanded="true" aria-label="Collapse menu" title="Collapse menu">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/></svg>
+                </button>
+            </div>
+            <div class="sidebar-body">
+                <nav class="text-sm" aria-label="Lessons menu" data-lesson-menu="sidebar"></nav>
+            </div>
+        </aside>
+
+        <!-- Mobile Drawer Overlay -->
+        <div id="mobileDrawer" class="fixed inset-0 z-50 hidden lg:hidden">
+            <div class="fixed inset-0 bg-black/70 backdrop-blur-sm" id="drawerBackdrop"></div>
+            <div class="fixed inset-y-0 left-0 w-72 bg-[#16191d] border-r border-[#2b313a] shadow-xl p-6 overflow-y-auto">
+                <div class="flex items-center justify-between mb-6">
+                    <span class="font-bold text-white">Lesson contents</span>
+                    <button id="closeDrawerBtn" class="p-1.5 rounded-md text-slate-400 hover:bg-[#21252b] hover:text-white">✕</button>
+                </div>
+                <nav class="text-sm" aria-label="Lessons menu" data-lesson-menu="drawer"></nav>
+            </div>
+        </div>
+
+        <!-- Cột nội dung: thanh tìm kiếm + bài viết -->
+        <div class="flex-1 min-w-0">
+        <div id="searchBar" role="search">
+            <div id="searchBox">
+                <input id="searchInput" type="search" placeholder="Search this lesson..." aria-label="Search this lesson" autocomplete="off" spellcheck="false">
+                <span id="searchCount" aria-live="polite"></span>
+                <button id="searchPrev" type="button" aria-label="Previous result" title="Previous result (Shift+Enter)" disabled>&uarr;</button>
+                <button id="searchNext" type="button" aria-label="Next result" title="Next result (Enter)" disabled>&darr;</button>
+                <button id="searchClear" type="button" aria-label="Clear search" title="Clear (Esc)">&times;</button>
+            </div>
+            <div id="searchResults" hidden></div>
+        </div>
+
+        <!-- Article Content -->
+        <main class="min-w-0 py-8 lg:pt-2 lg:px-10 max-w-4xl lg:mx-auto">
+            <article class="space-y-12 text-[16px] leading-relaxed text-slate-300">
+<div>
+<h1 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Locator exercises</h1>
+<p class="mt-3">Read the HTML, type your own <strong class="text-white">XPath</strong> or <strong class="text-white">CSS selector</strong>, then click <strong class="text-white">Check</strong>. The page grades it against the exercise HTML, then tries it again on a changed version of the UI. You pass only when both succeed.</p>
+<p class="mt-2 text-slate-400">Solved: <strong id="score" class="text-white">0</strong>/30</p>
+</div>
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">A. Common interview scenarios</h2>
+<section id="bt1" class="exercise scroll-mt-20 space-y-4" data-change="the page is reloaded, the number in the id changes and a search box is added above">
+<h3 class="text-xl font-bold text-white">Exercise 1. The id changes on every page load <span class="level">Easy</span></h3>
+<p>Find the <strong class="text-white">username</strong> field. The number in the <code class="inline-code">id</code> changes every time the page is reloaded.</p>
+
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;form</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"text"</span> id=<span class="tok-str">"user_83921"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"password"</span> id=<span class="tok-str">"pass_55102"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/form</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><form>
+  <input type="text" id="user_83921" data-t>
+  <input type="password" id="pass_55102">
+</form></script>
+<script type="text/plain" class="alt"><input type="text" id="q_100">
+<form>
+  <input type="text" id="user_20417" data-t>
+  <input type="password" id="pass_90233">
+</form></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator for exercise 1" placeholder="Type an XPath or CSS selector, then press Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Check</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Show answer and explanation</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>//input[starts-with(@id,'user_')]
+input[id^='user_']</code></pre>
+<p>Only the <code class="inline-code">user_</code> prefix is fixed, so match on the prefix. Copying the whole id will break on the next run.</p>
+<p class="text-slate-400"><strong class="text-white">Common follow-up question:</strong> Besides <code class="inline-code">starts-with</code>, how else can you handle dynamic attributes? (<code class="inline-code">contains</code>, <code class="inline-code">$=</code>, relying on the parent element or a neighboring label.)</p>
+</div>
+</details>
+</section>
+<section id="bt2" class="exercise scroll-mt-20 space-y-4" data-change="the order of the links changes">
+<h3 class="text-xl font-bold text-white">Exercise 2. Matching text with extra whitespace <span class="level">Easy</span></h3>
+<p>Find the <strong class="text-white">Log out</strong> link. The link has no id or class.</p>
+
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"#"</span><span class="tok-kw">&gt;</span>Home<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;a</span> href=<span class="tok-str">"#"</span><span class="tok-kw">&gt;</span>
+    Log out
+<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><a href="#">Home</a>
+<a href="#" data-t>
+    Log out
+</a></script>
+<script type="text/plain" class="alt"><a href="#" data-t>
+  Log out  </a>
+<a href="#">Home</a>
+<a href="#">Support</a></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator for exercise 2" placeholder="Type an XPath or CSS selector, then press Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Check</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Show answer and explanation</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>//a[normalize-space()='Log out']</code></pre>
+<p><code class="inline-code">text()=</code> compares whitespace and line breaks too, so it does not match. <code class="inline-code">normalize-space()</code> trims them before comparing. CSS cannot search by text.</p>
+<p class="text-slate-400"><strong class="text-white">Common follow-up question:</strong> How does <code class="inline-code">By.linkText</code> differ from <code class="inline-code">By.partialLinkText</code>? (Exact match of the whole text versus match of a part.)</p>
+</div>
+</details>
+</section>
+<section id="bt3" class="exercise scroll-mt-20 space-y-4" data-change="">
+<h3 class="text-xl font-bold text-white">Exercise 3. Text split across several elements <span class="level">Easy</span></h3>
+<p>Find the <strong class="text-white">Add to cart</strong> button.</p>
+
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;span</span><span class="tok-kw">&gt;</span>Add<span class="tok-kw">&lt;/span</span><span class="tok-kw">&gt;</span> to cart<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;span</span><span class="tok-kw">&gt;</span>Add<span class="tok-kw">&lt;/span</span><span class="tok-kw">&gt;</span> to wishlist<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><button data-t><span>Add</span> to cart</button>
+<button><span>Add</span> to wishlist</button></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator for exercise 3" placeholder="Type an XPath or CSS selector, then press Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Check</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Show answer and explanation</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>//button[normalize-space()='Add to cart']
+//button[contains(.,'to cart')]</code></pre>
+<p>The word "Add" is inside a <code class="inline-code">span</code>, so the <code class="inline-code">button</code>’s <code class="inline-code">text()</code> does not see all of it. The dot <code class="inline-code">.</code> collects the text of child elements too.</p>
+<p class="text-slate-400"><strong class="text-white">Common follow-up question:</strong> What is the difference between <code class="inline-code">text()</code> and <code class="inline-code">.</code>?</p>
+</div>
+</details>
+</section>
+<section id="bt4" class="exercise scroll-mt-20 space-y-4" data-change="the table is re-sorted and one more person is added">
+<h3 class="text-xl font-bold text-white">Exercise 4. Clicking a button in the right table row <span class="level">Medium</span></h3>
+<p>Find the <strong class="text-white">Delete</strong> button for the user <strong class="text-white">Binh</strong>.</p>
+
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;table</span> id=<span class="tok-str">"users"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;tr</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;th</span><span class="tok-kw">&gt;</span>Name<span class="tok-kw">&lt;/th</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;th</span><span class="tok-kw">&gt;</span>Email<span class="tok-kw">&lt;/th</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;th</span><span class="tok-kw">&gt;</span>Actions<span class="tok-kw">&lt;/th</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/tr</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;tr</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span>An<span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span>an@mail.com<span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Edit<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span> <span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Delete<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;/tr</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;tr</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span>Binh<span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span>binh@mail.com<span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Edit<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span> <span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Delete<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;/tr</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;tr</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span>Chi<span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span>chi@mail.com<span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Edit<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span> <span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Delete<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;/tr</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/table</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><table id="users">
+  <tr><th>Name</th><th>Email</th><th>Actions</th></tr>
+  <tr>
+    <td>An</td>
+    <td>an@mail.com</td>
+    <td><button>Edit</button> <button>Delete</button></td>
+  </tr>
+  <tr>
+    <td>Binh</td>
+    <td>binh@mail.com</td>
+    <td><button>Edit</button> <button data-t>Delete</button></td>
+  </tr>
+  <tr>
+    <td>Chi</td>
+    <td>chi@mail.com</td>
+    <td><button>Edit</button> <button>Delete</button></td>
+  </tr>
+</table></script>
+<script type="text/plain" class="alt"><table id="users">
+  <tr><th>Name</th><th>Email</th><th>Actions</th></tr>
+  <tr>
+    <td>Dung</td>
+    <td>dung@mail.com</td>
+    <td><button>Edit</button> <button>Delete</button></td>
+  </tr>
+  <tr>
+    <td>Chi</td>
+    <td>chi@mail.com</td>
+    <td><button>Edit</button> <button>Delete</button></td>
+  </tr>
+  <tr>
+    <td>Binh</td>
+    <td>binh@mail.com</td>
+    <td><button>Edit</button> <button data-t>Delete</button></td>
+  </tr>
+  <tr>
+    <td>An</td>
+    <td>an@mail.com</td>
+    <td><button>Edit</button> <button>Delete</button></td>
+  </tr>
+</table></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator for exercise 4" placeholder="Type an XPath or CSS selector, then press Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Check</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Show answer and explanation</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>//tr[td[text()='Binh']]//button[text()='Delete']
+//td[text()='Binh']/parent::tr//button[text()='Delete']</code></pre>
+<p>Find the <strong class="text-white">row</strong> with the "Binh" cell first, then find the button inside that row. Counting rows, as in <code class="inline-code">tr[3]</code>, will click the wrong person when the table order changes.</p>
+<p class="text-slate-400"><strong class="text-white">Common follow-up question:</strong> How do you get all the names in the first column? (<code class="inline-code">findElements</code> with <code class="inline-code">//table[@id='users']//tr/td[1]</code>.)</p>
+</div>
+</details>
+</section>
+<section id="bt5" class="exercise scroll-mt-20 space-y-4" data-change="Chi changes email and moves to the top of the table, and the table gains a column">
+<h3 class="text-xl font-bold text-white">Exercise 5. Getting the value in the neighboring column <span class="level">Medium</span></h3>
+<p>Find the cell containing <strong class="text-white">Chi’s email</strong>. You must not rely on the email text.</p>
+
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;table</span> id=<span class="tok-str">"users"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;tr</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;th</span><span class="tok-kw">&gt;</span>Name<span class="tok-kw">&lt;/th</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;th</span><span class="tok-kw">&gt;</span>Email<span class="tok-kw">&lt;/th</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;th</span><span class="tok-kw">&gt;</span>Actions<span class="tok-kw">&lt;/th</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/tr</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;tr</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span>An<span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span>an@mail.com<span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Edit<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span> <span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Delete<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;/tr</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;tr</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span>Binh<span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span>binh@mail.com<span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Edit<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span> <span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Delete<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;/tr</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;tr</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span>Chi<span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span>chi@mail.com<span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Edit<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span> <span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Delete<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;/tr</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/table</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><table id="users">
+  <tr><th>Name</th><th>Email</th><th>Actions</th></tr>
+  <tr>
+    <td>An</td>
+    <td>an@mail.com</td>
+    <td><button>Edit</button> <button>Delete</button></td>
+  </tr>
+  <tr>
+    <td>Binh</td>
+    <td>binh@mail.com</td>
+    <td><button>Edit</button> <button>Delete</button></td>
+  </tr>
+  <tr>
+    <td>Chi</td>
+    <td data-t>chi@mail.com</td>
+    <td><button>Edit</button> <button>Delete</button></td>
+  </tr>
+</table></script>
+<script type="text/plain" class="alt"><table id="users">
+  <tr><th>Name</th><th>Email</th><th>Actions</th></tr>
+  <tr>
+    <td>Chi</td>
+    <td data-t>chi.moi@mail.com</td>
+    <td><button>Edit</button> <button>Delete</button></td><td>Active</td>
+  </tr>
+  <tr>
+    <td>An</td>
+    <td>an@mail.com</td>
+    <td><button>Edit</button> <button>Delete</button></td><td>Active</td>
+  </tr>
+  <tr>
+    <td>Dung</td>
+    <td>dung@mail.com</td>
+    <td><button>Edit</button> <button>Delete</button></td><td>Active</td>
+  </tr>
+  <tr>
+    <td>Binh</td>
+    <td>binh@mail.com</td>
+    <td><button>Edit</button> <button>Delete</button></td><td>Active</td>
+  </tr>
+</table></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator for exercise 5" placeholder="Type an XPath or CSS selector, then press Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Check</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Show answer and explanation</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>//td[text()='Chi']/following-sibling::td[1]
+//tr[td[text()='Chi']]/td[2]</code></pre>
+<p>The email is what you need to read, so you cannot use it to search. Use the name cell as the anchor, then move to the next cell.</p>
+<p class="text-slate-400"><strong class="text-white">Common follow-up question:</strong> How does <code class="inline-code">following-sibling</code> differ from <code class="inline-code">following</code>?</p>
+</div>
+</details>
+</section>
+<section id="bt6" class="exercise scroll-mt-20 space-y-4" data-change="the options are reordered and new ones are added">
+<h3 class="text-xl font-bold text-white">Exercise 6. Checkbox placed before its label <span class="level">Medium</span></h3>
+<p>Find the <strong class="text-white">Receive promotional emails</strong> checkbox.</p>
+
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"checkbox"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;label</span><span class="tok-kw">&gt;</span>Remember me<span class="tok-kw">&lt;/label</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"checkbox"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;label</span><span class="tok-kw">&gt;</span>Receive promotional emails<span class="tok-kw">&lt;/label</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"checkbox"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;label</span><span class="tok-kw">&gt;</span>Accept the terms<span class="tok-kw">&lt;/label</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><div>
+  <input type="checkbox">
+  <label>Remember me</label>
+</div>
+<div>
+  <input type="checkbox" data-t>
+  <label>Receive promotional emails</label>
+</div>
+<div>
+  <input type="checkbox">
+  <label>Accept the terms</label>
+</div></script>
+<script type="text/plain" class="alt"><div>
+  <input type="checkbox">
+  <label>Receive SMS</label>
+</div>
+<div>
+  <input type="checkbox">
+  <label>Accept the terms</label>
+</div>
+<div>
+  <input type="checkbox" data-t>
+  <label>Receive promotional emails</label>
+</div></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator for exercise 6" placeholder="Type an XPath or CSS selector, then press Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Check</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Show answer and explanation</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>//label[text()='Receive promotional emails']/preceding-sibling::input
+//div[label[text()='Receive promotional emails']]/input</code></pre>
+<p>The checkbox has nothing to identify it, but the label has text. Go from the label <strong class="text-white">back up</strong> to the checkbox. CSS cannot go backward.</p>
+<p class="text-slate-400"><strong class="text-white">Common follow-up question:</strong> Which method checks whether a checkbox is selected? (<code class="inline-code">isSelected()</code>.)</p>
+</div>
+</details>
+</section>
+<section id="bt7" class="exercise scroll-mt-20 space-y-4" data-change="the form gains new fields and changes their order">
+<h3 class="text-xl font-bold text-white">Exercise 7. An input with no attributes <span class="level">Medium</span></h3>
+<p>Find the <strong class="text-white">Phone number</strong> input.</p>
+
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;div</span> class=<span class="tok-str">"row"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;label</span><span class="tok-kw">&gt;</span>Full name<span class="tok-kw">&lt;/label</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;input</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span> class=<span class="tok-str">"row"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;label</span><span class="tok-kw">&gt;</span>Phone number<span class="tok-kw">&lt;/label</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;input</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span> class=<span class="tok-str">"row"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;label</span><span class="tok-kw">&gt;</span>Address<span class="tok-kw">&lt;/label</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;input</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><div class="row">
+  <label>Full name</label>
+  <div><input></div>
+</div>
+<div class="row">
+  <label>Phone number</label>
+  <div><input data-t></div>
+</div>
+<div class="row">
+  <label>Address</label>
+  <div><input></div>
+</div></script>
+<script type="text/plain" class="alt"><div class="row">
+  <label>Full name</label>
+  <div><input></div>
+</div>
+<div class="row">
+  <label>Date of birth</label>
+  <div><input></div>
+</div>
+<div class="row">
+  <label>Address</label>
+  <div><input></div>
+</div>
+<div class="row">
+  <label>Phone number</label>
+  <div><input data-t></div>
+</div></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator for exercise 7" placeholder="Type an XPath or CSS selector, then press Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Check</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Show answer and explanation</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>//div[label[text()='Phone number']]//input
+//label[text()='Phone number']/following::input[1]</code></pre>
+<p>Use the label as the anchor. The input is not a sibling of the label because it sits inside another <code class="inline-code">div</code>, so <code class="inline-code">following-sibling::input</code> returns 0 results.</p>
+<p class="text-slate-400"><strong class="text-white">Common follow-up question:</strong> Can Selenium 4 locate elements by their visual position? (Relative Locator: <code class="inline-code">with(By.tagName("input")).below(...)</code>.)</p>
+</div>
+</details>
+</section>
+<section id="bt8" class="exercise scroll-mt-20 space-y-4" data-change="the page gains one more form and the forms swap places">
+<h3 class="text-xl font-bold text-white">Exercise 8. Two identical buttons <span class="level">Easy</span></h3>
+<p>Find the <strong class="text-white">Submit</strong> button of the <strong class="text-white">newsletter signup</strong> form (<code class="inline-code">newsletter</code>).</p>
+
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;form</span> id=<span class="tok-str">"contact"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"submit"</span><span class="tok-kw">&gt;</span>Submit<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/form</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;form</span> id=<span class="tok-str">"newsletter"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"submit"</span><span class="tok-kw">&gt;</span>Submit<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/form</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><form id="contact">
+  <input type="email">
+  <button type="submit">Submit</button>
+</form>
+<form id="newsletter">
+  <input type="email">
+  <button type="submit" data-t>Submit</button>
+</form></script>
+<script type="text/plain" class="alt"><form id="search">
+  <input type="email">
+  <button type="submit">Submit</button>
+</form>
+<form id="newsletter">
+  <input type="email">
+  <button type="submit" data-t>Submit</button>
+</form>
+<form id="contact">
+  <input type="email">
+  <button type="submit">Submit</button>
+</form></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator for exercise 8" placeholder="Type an XPath or CSS selector, then press Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Check</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Show answer and explanation</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>#newsletter button[type='submit']
+//form[@id='newsletter']//button</code></pre>
+<p>The two buttons are exactly the same; only the parent differs. Narrow the scope by the form’s <code class="inline-code">id</code> first, then find the button.</p>
+<p class="text-slate-400"><strong class="text-white">Common follow-up question:</strong> If a locator matches 2 elements, what does <code class="inline-code">findElement</code> do? (It takes the first one without raising an error.)</p>
+</div>
+</details>
+</section>
+<section id="bt9" class="exercise scroll-mt-20 space-y-4" data-change="the product list is reordered and more products are added">
+<h3 class="text-xl font-bold text-white">Exercise 9. The button of the right product <span class="level">Hard</span></h3>
+<p>Find the <strong class="text-white">Add to cart</strong> button of the <strong class="text-white">iPhone 15</strong> product (not the Pro model).</p>
+
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;div</span> class=<span class="tok-str">"product"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;div</span> class=<span class="tok-str">"info"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;h3</span><span class="tok-kw">&gt;</span>iPhone 15 Pro<span class="tok-kw">&lt;/h3</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;div</span> class=<span class="tok-str">"actions"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Add to cart<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span> class=<span class="tok-str">"product"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;div</span> class=<span class="tok-str">"info"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;h3</span><span class="tok-kw">&gt;</span>iPhone 15<span class="tok-kw">&lt;/h3</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;div</span> class=<span class="tok-str">"actions"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Add to cart<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span> class=<span class="tok-str">"product"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;div</span> class=<span class="tok-str">"info"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;h3</span><span class="tok-kw">&gt;</span>Galaxy S24<span class="tok-kw">&lt;/h3</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;div</span> class=<span class="tok-str">"actions"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Add to cart<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><div class="product">
+  <div class="info"><h3>iPhone 15 Pro</h3></div>
+  <div class="actions"><button>Add to cart</button></div>
+</div>
+<div class="product">
+  <div class="info"><h3>iPhone 15</h3></div>
+  <div class="actions"><button data-t>Add to cart</button></div>
+</div>
+<div class="product">
+  <div class="info"><h3>Galaxy S24</h3></div>
+  <div class="actions"><button>Add to cart</button></div>
+</div></script>
+<script type="text/plain" class="alt"><div class="product">
+  <div class="info"><h3>Galaxy S24</h3></div>
+  <div class="actions"><button>Add to cart</button></div>
+</div>
+<div class="product">
+  <div class="info"><h3>iPhone 15</h3></div>
+  <div class="actions"><button data-t>Add to cart</button></div>
+</div>
+<div class="product">
+  <div class="info"><h3>Pixel 9</h3></div>
+  <div class="actions"><button>Add to cart</button></div>
+</div>
+<div class="product">
+  <div class="info"><h3>iPhone 15 Pro</h3></div>
+  <div class="actions"><button>Add to cart</button></div>
+</div></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator for exercise 9" placeholder="Type an XPath or CSS selector, then press Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Check</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Show answer and explanation</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>//h3[text()='iPhone 15']/ancestor::div[@class='product']//button
+//div[@class='product'][.//h3[text()='iPhone 15']]//button</code></pre>
+<p>From the product name, <strong class="text-white">go up</strong> to the <code class="inline-code">product</code> container, then <strong class="text-white">go down</strong> to the button. Using <code class="inline-code">contains</code> with "iPhone 15" would also match the Pro model.</p>
+<p class="text-slate-400"><strong class="text-white">Common follow-up question:</strong> How does <code class="inline-code">parent</code> differ from <code class="inline-code">ancestor</code>?</p>
+</div>
+</details>
+</section>
+<section id="bt10" class="exercise scroll-mt-20 space-y-4" data-change="the form gains a phone number field">
+<h3 class="text-xl font-bold text-white">Exercise 10. Excluding hidden and disabled inputs <span class="level">Hard</span></h3>
+<p>Find <strong class="text-white">all</strong> inputs the user can type into: not hidden, not disabled.</p>
+
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;form</span> id=<span class="tok-str">"register"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"hidden"</span> name=<span class="tok-str">"token"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"text"</span> name=<span class="tok-str">"name"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"text"</span> name=<span class="tok-str">"code"</span> disabled<span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> name=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/form</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><form id="register">
+  <input type="hidden" name="token">
+  <input type="text" name="name" data-t>
+  <input type="text" name="code" disabled>
+  <input type="email" name="email" data-t>
+</form></script>
+<script type="text/plain" class="alt"><form id="register">
+  <input type="text" name="name" data-t>
+  <input type="hidden" name="token">
+  <input type="email" name="email" data-t>
+  <input type="tel" name="phone" data-t>
+  <input type="text" name="ref" disabled>
+</form></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator for exercise 10" placeholder="Type an XPath or CSS selector, then press Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Check</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Show answer and explanation</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>#register input:not([type='hidden']):not([disabled])
+//form[@id='register']//input[not(@type='hidden') and not(@disabled)]</code></pre>
+<p>Describing what to <strong class="text-white">exclude</strong> is shorter and more robust than listing each input you want. This exercise uses <code class="inline-code">findElements</code>.</p>
+<p class="text-slate-400"><strong class="text-white">Common follow-up question:</strong> What is the difference between <code class="inline-code">isDisplayed()</code> and <code class="inline-code">isEnabled()</code>?</p>
+</div>
+</details>
+</section>
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">B. CSS selector syntax practice</h2>
+<section id="bt11" class="exercise scroll-mt-20 space-y-4" data-change="" data-kind="css" data-need="#">
+<h3 class="text-xl font-bold text-white">Exercise 11. By id <span class="level">Easy</span></h3>
+<p>Find the <strong class="text-white">email</strong> field by its id.</p>
+<p class="text-slate-400">Requirement: write it as a <strong class="text-white">CSS selector</strong>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> id=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;input</span> type=<span class="tok-str">"password"</span> id=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><input type="email" id="email" data-t>
+<input type="password" id="pass"></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator for exercise 11" placeholder="Type an XPath or CSS selector, then press Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Check</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Show answer and explanation</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>#email
+input#email</code></pre>
+<p><code class="inline-code">#</code> goes before the id value.</p>
+
+</div>
+</details>
+</section>
+<section id="bt12" class="exercise scroll-mt-20 space-y-4" data-change="" data-kind="css" data-need="\.[\w-]+\.[\w-]+">
+<h3 class="text-xl font-bold text-white">Exercise 12. Both classes <span class="level">Easy</span></h3>
+<p>Find the <strong class="text-white">Save</strong> button using both classes.</p>
+<p class="text-slate-400">Requirement: write it as a <strong class="text-white">CSS selector</strong>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;button</span> class=<span class="tok-str">"btn primary"</span><span class="tok-kw">&gt;</span>Save<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;button</span> class=<span class="tok-str">"btn"</span><span class="tok-kw">&gt;</span>Cancel<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;a</span> class=<span class="tok-str">"primary"</span><span class="tok-kw">&gt;</span>Help<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><button class="btn primary" data-t>Save</button>
+<button class="btn">Cancel</button>
+<a class="primary">Help</a></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator for exercise 12" placeholder="Type an XPath or CSS selector, then press Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Check</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Show answer and explanation</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>.btn.primary
+button.btn.primary</code></pre>
+<p>Write the two <code class="inline-code">.</code> parts back to back, with no space.</p>
+
+</div>
+</details>
+</section>
+<section id="bt13" class="exercise scroll-mt-20 space-y-4" data-change="" data-kind="css" data-need="\[">
+<h3 class="text-xl font-bold text-white">Exercise 13. By attribute <span class="level">Easy</span></h3>
+<p>Find the <strong class="text-white">phone number</strong> field by its <code class="inline-code">name</code> attribute.</p>
+<p class="text-slate-400">Requirement: write it as a <strong class="text-white">CSS selector</strong>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;input</span> name=<span class="tok-str">"fullname"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;input</span> name=<span class="tok-str">"phone"</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><input name="fullname">
+<input name="phone" data-t></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator for exercise 13" placeholder="Type an XPath or CSS selector, then press Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Check</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Show answer and explanation</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>input[name='phone']
+[name='phone']</code></pre>
+<p>The syntax is <code class="inline-code">[attribute='value']</code>.</p>
+
+</div>
+</details>
+</section>
+<section id="bt14" class="exercise scroll-mt-20 space-y-4" data-change="" data-kind="css" data-need="\^=">
+<h3 class="text-xl font-bold text-white">Exercise 14. Value starts with <span class="level">Easy</span></h3>
+<p>Find the link whose <code class="inline-code">href</code> <strong class="text-white">starts</strong> with <code class="inline-code">https</code>.</p>
+<p class="text-slate-400">Requirement: write it as a <strong class="text-white">CSS selector</strong>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/home"</span><span class="tok-kw">&gt;</span>Home<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;a</span> href=<span class="tok-str">"https://example.com"</span><span class="tok-kw">&gt;</span>Partner<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/docs/https"</span><span class="tok-kw">&gt;</span>Docs<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><a href="/home">Home</a>
+<a href="https://example.com" data-t>Partner</a>
+<a href="/docs/https">Docs</a></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator for exercise 14" placeholder="Type an XPath or CSS selector, then press Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Check</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Show answer and explanation</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>a[href^='https']</code></pre>
+<p><code class="inline-code">^=</code> means starts with.</p>
+
+</div>
+</details>
+</section>
+<section id="bt15" class="exercise scroll-mt-20 space-y-4" data-change="" data-kind="css" data-need="\$=">
+<h3 class="text-xl font-bold text-white">Exercise 15. Value ends with <span class="level">Easy</span></h3>
+<p>Find the <strong class="text-white">PDF</strong> download link by the ending of its <code class="inline-code">href</code>.</p>
+<p class="text-slate-400">Requirement: write it as a <strong class="text-white">CSS selector</strong>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/files/pdf-guide.docx"</span><span class="tok-kw">&gt;</span>Guide<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/files/report.pdf"</span><span class="tok-kw">&gt;</span>Report<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><a href="/files/pdf-guide.docx">Guide</a>
+<a href="/files/report.pdf" data-t>Report</a></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator for exercise 15" placeholder="Type an XPath or CSS selector, then press Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Check</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Show answer and explanation</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>a[href$='.pdf']</code></pre>
+<p><code class="inline-code">$=</code> means ends with.</p>
+
+</div>
+</details>
+</section>
+<section id="bt16" class="exercise scroll-mt-20 space-y-4" data-change="" data-kind="css" data-need="\*=">
+<h3 class="text-xl font-bold text-white">Exercise 16. Value contains <span class="level">Easy</span></h3>
+<p>Find the field whose <code class="inline-code">placeholder</code> <strong class="text-white">contains</strong> the word <code class="inline-code">email</code>.</p>
+<p class="text-slate-400">Requirement: write it as a <strong class="text-white">CSS selector</strong>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;input</span> placeholder=<span class="tok-str">"Enter your email"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;input</span> placeholder=<span class="tok-str">"Enter your password"</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><input placeholder="Enter your email" data-t>
+<input placeholder="Enter your password"></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator for exercise 16" placeholder="Type an XPath or CSS selector, then press Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Check</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Show answer and explanation</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>input[placeholder*='email']</code></pre>
+<p><code class="inline-code">*=</code> means contains.</p>
+
+</div>
+</details>
+</section>
+<section id="bt17" class="exercise scroll-mt-20 space-y-4" data-change="" data-kind="css" data-need="&gt;">
+<h3 class="text-xl font-bold text-white">Exercise 17. Direct child <span class="level">Easy</span></h3>
+<p>Find the <strong class="text-white">two top-level items</strong> of the menu, without the sub-items.</p>
+<p class="text-slate-400">Requirement: write it as a <strong class="text-white">CSS selector</strong>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;ul</span> id=<span class="tok-str">"menu"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span>Shirts
+    <span class="tok-kw">&lt;ul</span><span class="tok-kw">&gt;</span>
+      <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span>T-shirts<span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;/ul</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span>Pants<span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/ul</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><ul id="menu">
+  <li data-t>Shirts
+    <ul>
+      <li>T-shirts</li>
+    </ul>
+  </li>
+  <li data-t>Pants</li>
+</ul></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator for exercise 17" placeholder="Type an XPath or CSS selector, then press Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Check</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Show answer and explanation</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>#menu &gt; li</code></pre>
+<p><code class="inline-code">&gt;</code> goes down exactly one level.</p>
+
+</div>
+</details>
+</section>
+<section id="bt18" class="exercise scroll-mt-20 space-y-4" data-change="" data-kind="css" data-need="\+">
+<h3 class="text-xl font-bold text-white">Exercise 18. The immediately following element <span class="level">Medium</span></h3>
+<p>Find the input that comes <strong class="text-white">right after</strong> the <code class="inline-code">for="city"</code> label.</p>
+<p class="text-slate-400">Requirement: write it as a <strong class="text-white">CSS selector</strong>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;label</span> for=<span class="tok-str">"name"</span><span class="tok-kw">&gt;</span>Name<span class="tok-kw">&lt;/label</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;input</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;label</span> for=<span class="tok-str">"city"</span><span class="tok-kw">&gt;</span>City<span class="tok-kw">&lt;/label</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;input</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;input</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><label for="name">Name</label>
+<input>
+<label for="city">City</label>
+<input data-t>
+<input></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator for exercise 18" placeholder="Type an XPath or CSS selector, then press Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Check</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Show answer and explanation</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>label[for='city'] + input</code></pre>
+<p><code class="inline-code">+</code> selects the immediately following sibling.</p>
+
+</div>
+</details>
+</section>
+<section id="bt19" class="exercise scroll-mt-20 space-y-4" data-change="" data-kind="css" data-need=":nth-">
+<h3 class="text-xl font-bold text-white">Exercise 19. By position <span class="level">Easy</span></h3>
+<p>Find the <strong class="text-white">third</strong> item of the list by position.</p>
+<p class="text-slate-400">Requirement: write it as a <strong class="text-white">CSS selector</strong>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;ul</span> id=<span class="tok-str">"steps"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span>Select items<span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span>Address<span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span>Payment<span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span>Xong<span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/ul</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><ul id="steps">
+  <li>Select items</li>
+  <li>Address</li>
+  <li data-t>Payment</li>
+  <li>Done</li>
+</ul></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator for exercise 19" placeholder="Type an XPath or CSS selector, then press Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Check</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Show answer and explanation</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>#steps li:nth-child(3)
+#steps li:nth-of-type(3)</code></pre>
+<p>Counting starts at 1.</p>
+
+</div>
+</details>
+</section>
+<section id="bt20" class="exercise scroll-mt-20 space-y-4" data-change="" data-kind="css" data-need=":not\(">
+<h3 class="text-xl font-bold text-white">Exercise 20. Exclusion <span class="level">Medium</span></h3>
+<p>Find the tabs that do <strong class="text-white">not</strong> have the class <code class="inline-code">active</code>.</p>
+<p class="text-slate-400">Requirement: write it as a <strong class="text-white">CSS selector</strong>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;div</span> id=<span class="tok-str">"tabs"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> class=<span class="tok-str">"active"</span><span class="tok-kw">&gt;</span>Description<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Reviews<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>FAQ<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><div id="tabs">
+  <button class="active">Description</button>
+  <button data-t>Reviews</button>
+  <button data-t>FAQ</button>
+</div></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator for exercise 20" placeholder="Type an XPath or CSS selector, then press Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Check</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Show answer and explanation</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>#tabs button:not(.active)</code></pre>
+<p><code class="inline-code">:not(...)</code> drops the elements that match the condition in the parentheses.</p>
+
+</div>
+</details>
+</section>
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">C. XPath syntax practice</h2>
+<section id="bt21" class="exercise scroll-mt-20 space-y-4" data-change="" data-kind="xpath" data-need="@">
+<h3 class="text-xl font-bold text-white">Exercise 21. By attribute <span class="level">Easy</span></h3>
+<p>Find the button whose <code class="inline-code">type</code> is <strong class="text-white">submit</strong>.</p>
+<p class="text-slate-400">Requirement: write it as <strong class="text-white">XPath</strong>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;button</span> type=<span class="tok-str">"button"</span><span class="tok-kw">&gt;</span>Back<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;button</span> type=<span class="tok-str">"submit"</span><span class="tok-kw">&gt;</span>Submit<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><button type="button">Back</button>
+<button type="submit" data-t>Submit</button></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator for exercise 21" placeholder="Type an XPath or CSS selector, then press Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Check</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Show answer and explanation</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>//button[@type='submit']</code></pre>
+<p>Attribute names in XPath are prefixed with <code class="inline-code">@</code>.</p>
+
+</div>
+</details>
+</section>
+<section id="bt22" class="exercise scroll-mt-20 space-y-4" data-change="" data-kind="xpath" data-need="text\(\)">
+<h3 class="text-xl font-bold text-white">Exercise 22. Exact text <span class="level">Easy</span></h3>
+<p>Find the link whose text is exactly <strong class="text-white">Cart</strong>, by its text content.</p>
+<p class="text-slate-400">Requirement: write it as <strong class="text-white">XPath</strong>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;a</span><span class="tok-kw">&gt;</span>Cart for later<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;a</span><span class="tok-kw">&gt;</span>Cart<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><a>Cart for later</a>
+<a data-t>Cart</a></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator for exercise 22" placeholder="Type an XPath or CSS selector, then press Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Check</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Show answer and explanation</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>//a[text()='Cart']</code></pre>
+<p><code class="inline-code">text()=</code> requires the whole text to match.</p>
+
+</div>
+</details>
+</section>
+<section id="bt23" class="exercise scroll-mt-20 space-y-4" data-change="" data-kind="xpath" data-need="contains\(">
+<h3 class="text-xl font-bold text-white">Exercise 23. Text contains <span class="level">Easy</span></h3>
+<p>Find the error message that <strong class="text-white">contains</strong> the word <code class="inline-code">password</code>.</p>
+<p class="text-slate-400">Requirement: write it as <strong class="text-white">XPath</strong>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;p</span><span class="tok-kw">&gt;</span>Login failed<span class="tok-kw">&lt;/p</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;p</span><span class="tok-kw">&gt;</span>Wrong password, 2 attempts left<span class="tok-kw">&lt;/p</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><p>Login failed</p>
+<p data-t>Wrong password, 2 attempts left</p></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator for exercise 23" placeholder="Type an XPath or CSS selector, then press Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Check</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Show answer and explanation</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>//p[contains(text(),'password')]</code></pre>
+<p><code class="inline-code">contains(where-to-search, substring)</code>.</p>
+
+</div>
+</details>
+</section>
+<section id="bt24" class="exercise scroll-mt-20 space-y-4" data-change="" data-kind="xpath" data-need="starts-with\(">
+<h3 class="text-xl font-bold text-white">Exercise 24. Value starts with <span class="level">Easy</span></h3>
+<p>Find the <strong class="text-white">two</strong> order rows, whose <code class="inline-code">id</code> starts with <code class="inline-code">order-</code>.</p>
+<p class="text-slate-400">Requirement: write it as <strong class="text-white">XPath</strong>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;div</span> id=<span class="tok-str">"header-order"</span><span class="tok-kw">&gt;</span>Title<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span> id=<span class="tok-str">"order-101"</span><span class="tok-kw">&gt;</span>Order 101<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span> id=<span class="tok-str">"order-102"</span><span class="tok-kw">&gt;</span>Order 102<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><div id="header-order">Title</div>
+<div id="order-101" data-t>Order 101</div>
+<div id="order-102" data-t>Order 102</div></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator for exercise 24" placeholder="Type an XPath or CSS selector, then press Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Check</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Show answer and explanation</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>//div[starts-with(@id,'order-')]</code></pre>
+<p>The substring must be at the start of the value.</p>
+
+</div>
+</details>
+</section>
+<section id="bt25" class="exercise scroll-mt-20 space-y-4" data-change="" data-kind="xpath" data-need="\s(and|or)\s">
+<h3 class="text-xl font-bold text-white">Exercise 25. Two conditions at once <span class="level">Easy</span></h3>
+<p>Find the input with <code class="inline-code">type="text"</code> <strong class="text-white">and</strong> <code class="inline-code">name="code"</code>.</p>
+<p class="text-slate-400">Requirement: write it as <strong class="text-white">XPath</strong>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;input</span> type=<span class="tok-str">"text"</span> name=<span class="tok-str">"name"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;input</span> type=<span class="tok-str">"text"</span> name=<span class="tok-str">"code"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;input</span> type=<span class="tok-str">"hidden"</span> name=<span class="tok-str">"code"</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><input type="text" name="name">
+<input type="text" name="code" data-t>
+<input type="hidden" name="code"></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator for exercise 25" placeholder="Type an XPath or CSS selector, then press Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Check</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Show answer and explanation</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>//input[@type='text' and @name='code']</code></pre>
+<p><code class="inline-code">and</code> requires both to be true.</p>
+
+</div>
+</details>
+</section>
+<section id="bt26" class="exercise scroll-mt-20 space-y-4" data-change="" data-kind="xpath" data-need="last\(\)">
+<h3 class="text-xl font-bold text-white">Exercise 26. The last element <span class="level">Easy</span></h3>
+<p>Find the <strong class="text-white">last row</strong> of the table without counting the rows.</p>
+<p class="text-slate-400">Requirement: write it as <strong class="text-white">XPath</strong>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;table</span> id=<span class="tok-str">"log"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;tr</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span>08:00<span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/tr</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;tr</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span>09:00<span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/tr</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;tr</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;td</span><span class="tok-kw">&gt;</span>10:00<span class="tok-kw">&lt;/td</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/tr</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/table</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><table id="log">
+  <tr><td>08:00</td></tr>
+  <tr><td>09:00</td></tr>
+  <tr data-t><td>10:00</td></tr>
+</table></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator for exercise 26" placeholder="Type an XPath or CSS selector, then press Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Check</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Show answer and explanation</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>//table[@id='log']//tr[last()]</code></pre>
+<p><code class="inline-code">last()</code> is the last position.</p>
+
+</div>
+</details>
+</section>
+<section id="bt27" class="exercise scroll-mt-20 space-y-4" data-change="" data-kind="xpath" data-need="^\(.*\)\[\d+\]">
+<h3 class="text-xl font-bold text-white">Exercise 27. The nth one on the whole page <span class="level">Medium</span></h3>
+<p>Find the second <strong class="text-white">Buy</strong> button counted across the <strong class="text-white">whole page</strong>.</p>
+<p class="text-slate-400">Requirement: write it as <strong class="text-white">XPath</strong>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Buy<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Buy<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Buy<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><div><button>Buy</button></div>
+<div><button data-t>Buy</button></div>
+<div><button>Buy</button></div></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator for exercise 27" placeholder="Type an XPath or CSS selector, then press Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Check</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Show answer and explanation</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>(//button[text()='Buy'])[2]
+(//button)[2]</code></pre>
+<p>You must wrap it in <code class="inline-code">( )</code>. Writing <code class="inline-code">//button[2]</code> means the 2nd button within the same parent, which does not exist here.</p>
+
+</div>
+</details>
+</section>
+<section id="bt28" class="exercise scroll-mt-20 space-y-4" data-change="" data-kind="xpath" data-need="parent::|ancestor::|/\.\.">
+<h3 class="text-xl font-bold text-white">Exercise 28. Going up to the parent <span class="level">Medium</span></h3>
+<p>Starting from the text <strong class="text-white">Out of stock</strong>, find the <code class="inline-code">li</code> element that contains it.</p>
+<p class="text-slate-400">Requirement: write it as <strong class="text-white">XPath</strong>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;ul</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;span</span><span class="tok-kw">&gt;</span>In stock<span class="tok-kw">&lt;/span</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;span</span><span class="tok-kw">&gt;</span>Out of stock<span class="tok-kw">&lt;/span</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/ul</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><ul>
+  <li><span>In stock</span></li>
+  <li data-t><span>Out of stock</span></li>
+</ul></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator for exercise 28" placeholder="Type an XPath or CSS selector, then press Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Check</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Show answer and explanation</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>//span[text()='Out of stock']/parent::li
+//span[text()='Out of stock']/..</code></pre>
+<p><code class="inline-code">parent::</code> or <code class="inline-code">/..</code> goes up one level.</p>
+
+</div>
+</details>
+</section>
+<section id="bt29" class="exercise scroll-mt-20 space-y-4" data-change="" data-kind="xpath" data-need="following-sibling::">
+<h3 class="text-xl font-bold text-white">Exercise 29. Following siblings <span class="level">Medium</span></h3>
+<p>Find the value that follows the <strong class="text-white">Total</strong> label.</p>
+<p class="text-slate-400">Requirement: write it as <strong class="text-white">XPath</strong>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;dl</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;dt</span><span class="tok-kw">&gt;</span>Shipping fee<span class="tok-kw">&lt;/dt</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;dd</span><span class="tok-kw">&gt;</span>30.000<span class="tok-kw">&lt;/dd</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;dt</span><span class="tok-kw">&gt;</span>Total<span class="tok-kw">&lt;/dt</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;dd</span><span class="tok-kw">&gt;</span>530.000<span class="tok-kw">&lt;/dd</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/dl</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><dl>
+  <dt>Shipping fee</dt>
+  <dd>30.000</dd>
+  <dt>Total</dt>
+  <dd data-t>530.000</dd>
+</dl></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator for exercise 29" placeholder="Type an XPath or CSS selector, then press Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Check</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Show answer and explanation</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>//dt[text()='Total']/following-sibling::dd[1]</code></pre>
+<p><code class="inline-code">[1]</code> takes the one closest to the anchor.</p>
+
+</div>
+</details>
+</section>
+<section id="bt30" class="exercise scroll-mt-20 space-y-4" data-change="" data-kind="xpath" data-need="preceding-sibling::">
+<h3 class="text-xl font-bold text-white">Exercise 30. Preceding siblings <span class="level">Medium</span></h3>
+<p>From the <strong class="text-white">Delete</strong> button, find the quantity dropdown that comes <strong class="text-white">before</strong> it.</p>
+<p class="text-slate-400">Requirement: write it as <strong class="text-white">XPath</strong>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400 font-mono font-medium">HTML</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;span</span><span class="tok-kw">&gt;</span>Ballpoint pen<span class="tok-kw">&lt;/span</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;select</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/select</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Delete<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<script type="text/plain" class="src"><div>
+  <span>Ballpoint pen</span>
+  <select data-t></select>
+  <button>Delete</button>
+</div></script>
+<div class="answer-row">
+<input type="text" class="answer" aria-label="Locator for exercise 30" placeholder="Type an XPath or CSS selector, then press Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="check">Check</button>
+</div>
+<p class="result" role="status" hidden></p>
+<details>
+<summary>Show answer and explanation</summary>
+<div class="mt-3 space-y-3">
+<pre class="dark-code-block p-4 overflow-x-auto text-sm leading-6"><code>//button[text()='Delete']/preceding-sibling::select</code></pre>
+<p>CSS cannot go backward; XPath uses <code class="inline-code">preceding-sibling::</code>.</p>
+
+</div>
+</details>
+</section>
+</article>
+        </main>
+        </div>
+    </div>
+
+    <script src="../lessons.js"></script>
+    <script src="../lesson-nav.js"></script>
+    <script>
+        function copyCode(button) {
+            const pre = button.closest('.code-box').querySelector('pre');
+            const text = pre.innerText;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                const original = button.innerText;
+                button.innerText = 'Copied!';
+                button.classList.add('text-green-600', 'font-medium');
+                setTimeout(() => {
+                    button.innerText = original;
+                    button.classList.remove('text-green-600', 'font-medium');
+                }, 1500);
+            } catch (err) {
+                button.innerText = 'Copy failed';
+            }
+            document.body.removeChild(textarea);
+        }
+
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        const drawerBackdrop = document.getElementById('drawerBackdrop');
+        const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+
+        function toggleDrawer(show) {
+            mobileDrawer.classList.toggle('hidden', !show);
+        }
+        mobileMenuBtn.addEventListener('click', () => toggleDrawer(true));
+        drawerBackdrop.addEventListener('click', () => toggleDrawer(false));
+        closeDrawerBtn.addEventListener('click', () => toggleDrawer(false));
+        document.querySelectorAll('.drawer-link').forEach(link => {
+            link.addEventListener('click', () => toggleDrawer(false));
+        });
+
+        document.querySelectorAll('.sidebar-link').forEach(link => {
+            link.addEventListener('click', (event) => {
+                if (!link.classList.contains('active')) return;
+                event.preventDefault();
+                window.scrollTo({ top: 0 });
+            });
+        });
+
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        function setSidebarCollapsed(collapsed) {
+            document.documentElement.classList.toggle('sidebar-collapsed', collapsed);
+            const label = collapsed ? 'Expand menu' : 'Collapse menu';
+            sidebarToggle.setAttribute('aria-expanded', String(!collapsed));
+            sidebarToggle.setAttribute('aria-label', label);
+            sidebarToggle.title = label;
+            try { localStorage.setItem('automation-sidebar-collapsed', collapsed ? '1' : ''); } catch (e) {}
+        }
+        sidebarToggle.addEventListener('click', () => {
+            setSidebarCollapsed(!document.documentElement.classList.contains('sidebar-collapsed'));
+        });
+        try { setSidebarCollapsed(localStorage.getItem('automation-sidebar-collapsed') === '1'); } catch (e) {}
+    </script>
+    <script>
+        (() => {
+            const solved = new Set();
+            const isXPath = (q) => /^(\/|\(|\.\/)/.test(q);
+            // Trả về danh sách element khớp, hoặc null nếu viết sai cú pháp
+            function query(source, q) {
+                const doc = new DOMParser().parseFromString(source, 'text/html');
+                const targets = [...doc.querySelectorAll('[data-t]')];
+                targets.forEach((el) => el.removeAttribute('data-t'));
+                try {
+                    let found;
+                    if (isXPath(q)) {
+                        const r = doc.evaluate(q, doc, null, XPathResult.ORDERED_NODE_SNAPSHOT_TYPE, null);
+                        found = Array.from({ length: r.snapshotLength }, (_, i) => r.snapshotItem(i));
+                    } else {
+                        found = [...doc.querySelectorAll(q)];
+                    }
+                    const ok = found.length === targets.length && targets.every((el) => found.includes(el));
+                    return { ok, count: found.length, hit: targets.some((el) => found.includes(el)), want: targets.length };
+                } catch (e) {
+                    return null;
+                }
+            }
+            document.querySelectorAll('section.exercise').forEach((box) => {
+                const input = box.querySelector('.answer');
+                const result = box.querySelector('.result');
+                const show = (state, text) => {
+                    result.hidden = false;
+                    result.dataset.state = state;
+                    result.textContent = text;
+                    if (state === 'ok') solved.add(box.id); else solved.delete(box.id);
+                    document.getElementById('score').textContent = solved.size;
+                };
+                const check = () => {
+                    const q = input.value.trim();
+                    if (!q) return show('bad', 'You have not typed a locator yet.');
+                    const kind = isXPath(q) ? 'XPath' : 'CSS selector';
+                    const now = query(box.querySelector('.src').textContent, q);
+                    if (!now) return show('bad', `Invalid ${kind} syntax. Check your brackets and quotes.`);
+                    if (!now.ok) {
+                        if (!now.count) return show('bad', `Not correct: this ${kind} matches no elements.`);
+                        if (now.hit && now.count > now.want) return show('bad', `Not correct: matched ${now.count} element(s), expected ${now.want}. Add a condition to narrow it down.`);
+                        return show('bad', `Not correct: matched ${now.count} element(s), but not ${now.want > 1 ? 'all the elements' : 'the element'} you need.`);
+                    }
+                    const alt = box.querySelector('.alt');
+                    if (alt && !query(alt.textContent, q).ok) {
+                        return show('warn', `Correct on this HTML, but it breaks when ${box.dataset.change}. Try an approach that does not depend on positions or values that change.`);
+                    }
+                    const { kind: want, need } = box.dataset;
+                    if (want && (want === 'xpath') !== isXPath(q)) {
+                        return show('warn', `It finds the right element, but this exercise practices ${want === 'xpath' ? 'XPath' : 'CSS selector'}.`);
+                    }
+                    if (need && !new RegExp(need).test(q)) {
+                        return show('warn', 'It finds the right element, but does not use the syntax this exercise practices. Reread the exercise title and try another way.');
+                    }
+                    show('ok', `Correct! This ${kind} finds the right target${alt ? ', even when ' + box.dataset.change : ''}.`);
+                };
+                box.querySelector('.check').addEventListener('click', check);
+                input.addEventListener('keydown', (event) => { if (event.key === 'Enter') check(); });
+            });
+        })();
+    </script>
+</body>
+</html>

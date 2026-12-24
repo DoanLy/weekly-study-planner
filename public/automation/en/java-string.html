@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>String in Java & Selenium — A roadmap from basics to real-world practice</title>
+    <meta name="claude:search" content="An English lesson on String in Java and how to apply it in Selenium WebDriver. Dark-themed page with a left-side table of contents, copyable code examples, a method reference table and exercise cards with click-to-open Hint and Sample code sections.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #121417;
+            color: #d1d5db;
+        }
+        code, pre {
+            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        }
+        /* Highlighting tokens similar to One Dark / screenshot */
+        .tok-kw { color: #c678dd; font-weight: 500; } /* Keyword */
+        .tok-str { color: #98c379; } /* String */
+        .tok-com { color: #6e7681; font-style: italic; } /* Comment */
+        .tok-fn { color: #e5c07b; font-weight: 500; } /* Method/Function */
+        .tok-num { color: #d19a66; } /* Number */
+        .tok-type { color: #61afef; } /* Class/Type */
+        
+        .inline-code {
+            background-color: #21252b;
+            color: #e5e7eb;
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.875em;
+            border: 1px solid #30363d;
+        }
+        /* Style Codelearn inline badge - Dark Mode */
+        .inline-code-pink {
+            background-color: rgba(244, 63, 94, 0.15);
+            color: #fb7185;
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+            font-weight: 500;
+            border: 1px solid rgba(244, 63, 94, 0.3);
+        }
+        /* Dark theme code block */
+        .dark-code-block {
+            background-color: #16191d;
+            color: #e5e7eb;
+            border: 1px solid #2b313a;
+            border-radius: 8px;
+        }
+        .dk-kw { color: #c678dd; }
+        .dk-type { color: #61afef; }
+        .dk-fn { color: #e5c07b; }
+        .dk-str { color: #98c379; }
+        .dk-num { color: #d19a66; }
+        .dk-op { color: #56b6c2; }
+        .dk-com { color: #6e7681; font-style: italic; }
+        .sidebar-link.active {
+            color: #ff7b72;
+            font-weight: 600;
+            border-left-color: #ff7b72;
+            background-color: rgba(255, 123, 114, 0.1);
+        }
+        /* Thẻ bài tập: Gợi ý / Code mẫu bấm để mở */
+        .exercise summary {
+            cursor: pointer;
+            color: #f1f5f9;
+            font-weight: 500;
+            width: 100%;
+            padding: 0.25rem 0;
+        }
+        .exercise summary:hover { color: #ffffff; }
+        .exercise summary:focus-visible { outline: 2px solid #61afef; outline-offset: 4px; border-radius: 4px; }
+        /* Menu trái: nhóm bài học 2 cấp, thu gọn/mở rộng được */
+        html { color-scheme: dark; }
+        .course-group summary { cursor: pointer; list-style: none; }
+        .course-group summary::-webkit-details-marker { display: none; }
+        .course-group .chevron { transition: transform .15s; }
+        .course-group[open] .chevron { transform: rotate(90deg); }
+        @media (min-width: 1024px) {
+            #sidebar { width: 15rem; padding-left: 0.75rem; padding-right: 0.75rem; }
+            html.sidebar-collapsed #sidebar { width: 3rem; padding-left: 0.375rem; padding-right: 0.375rem; }
+            html.sidebar-collapsed #sidebar .sidebar-body { display: none; }
+            html.sidebar-collapsed #sidebar .sidebar-head { justify-content: center; }
+            html.sidebar-collapsed #sidebarToggle svg { transform: rotate(180deg); }
+        }
+        /* Tóm tắt lý thuyết của một phương thức: Trả về + Lưu ý */
+        .method-info {
+            display: grid;
+            grid-template-columns: 7.5rem minmax(0, 1fr);
+            gap: 0.5rem 0.75rem;
+            font-size: 0.9375rem;
+        }
+        @media (max-width: 639px) {
+            .method-info { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+            .method-info dd { margin-bottom: 0.5rem; overflow-wrap: anywhere; }
+        }
+        .method-info dt { color: #8b949e; font-weight: 600; }
+        .method-info ul { list-style: disc; padding-left: 1.1rem; }
+        .method-info li + li { margin-top: 0.35rem; }
+        :is(#java-compare, #java-search, #java-clean, #java-info) .inline-code { border-color: transparent; padding: 0.05rem 0.3rem; }
+        .method-info li::marker { color: #6e7681; }
+        /* Bảng lỗi hay gặp: code dài tự xuống dòng thay vì đẩy bảng tràn ngang */
+        #mistakes table { table-layout: fixed; }
+        #mistakes th, #mistakes td { overflow-wrap: anywhere; }
+        /* Thanh tìm chữ trong bài: góc phải (mobile nằm trong header) */
+        #searchBar { position: sticky; top: 0; z-index: 30; display: flex; justify-content: flex-end; align-items: center; height: 3.5rem; padding: 0 1rem; background: #121417; }
+        @media (max-width: 1023px) {
+            #searchBar { position: fixed; right: 0; left: 3.75rem; z-index: 45; padding: 0 0.75rem 0 0; background: transparent; }
+        }
+        #searchBox { display: flex; align-items: center; gap: 0.25rem; width: 22rem; max-width: 100%; padding: 0.25rem 0.375rem 0.25rem 0.75rem; border: 1px solid #2b313a; border-radius: 8px; background: #16191d; }
+        #searchBox:focus-within { border-color: #61afef; }
+        #searchInput { flex: 1; min-width: 0; background: transparent; outline: none; font-size: 0.875rem; color: #e5e7eb; }
+        #searchInput::-webkit-search-cancel-button { display: none; }
+        #searchCount { font-size: 0.75rem; color: #8b949e; white-space: nowrap; }
+        #searchBox button { display: flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border-radius: 6px; color: #94a3b8; }
+        #searchBox button:hover:not(:disabled) { background: #21252b; color: #fff; }
+        #searchBox button:disabled { opacity: 0.35; }
+        #searchResults { position: absolute; top: calc(100% - 0.25rem); right: 1rem; width: 30rem; max-width: calc(100% - 1rem); max-height: 70vh; overflow-y: auto; padding: 0.375rem; border: 1px solid #2b313a; border-radius: 8px; background: #16191d; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5); font-size: 0.8125rem; }
+        @media (max-width: 1023px) { #searchResults { right: 0.75rem; } }
+        .search-heading { padding: 0.5rem 0.75rem 0.25rem; font-weight: 600; color: #e5e7eb; }
+        .search-row { display: block; width: 100%; padding: 0.375rem 0.75rem; border-radius: 6px; text-align: left; color: #cbd5e1; }
+        .search-row:hover, .search-row:focus-visible { background: #21252b; }
+        .search-mark { background: #5c4a12; color: #fff; border-radius: 2px; }
+        ::highlight(search) { background-color: #5c4a12; color: #fff; }
+        ::highlight(search-current) { background-color: #fbbf24; color: #111; }
+    </style>
+    <link rel="stylesheet" href="../lesson-titles.css">
+</head>
+<body class="antialiased selection:bg-amber-500/30 selection:text-white">
+
+    <!-- Top Header -->
+    <header class="lg:hidden sticky top-0 z-40 bg-[#121417]/95 backdrop-blur border-b border-[#2b313a]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-md text-slate-400 hover:bg-[#21252b] hover:text-white" aria-label="Open table of contents">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="px-4 sm:px-6 lg:px-0 flex flex-col lg:flex-row">
+        
+        <!-- Sidebar TOC -->
+        <aside id="sidebar" class="hidden lg:block lg:shrink-0 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto py-4 border-r border-[#2b313a]">
+            <div class="sidebar-head flex items-center justify-between gap-2 mb-3">
+                <span class="sidebar-body px-3 text-xs font-bold uppercase tracking-wider text-slate-500">Lessons</span>
+                <button id="sidebarToggle" type="button" class="p-1.5 rounded-md text-slate-400 hover:bg-[#21252b] hover:text-white" aria-expanded="true" aria-label="Collapse menu" title="Collapse menu">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/></svg>
+                </button>
+            </div>
+            <div class="sidebar-body">
+                <nav class="text-sm" aria-label="Lessons menu" data-lesson-menu="sidebar"></nav>
+            </div>
+        </aside>
+
+        <!-- Mobile Drawer Overlay -->
+        <div id="mobileDrawer" class="fixed inset-0 z-50 hidden lg:hidden">
+            <div class="fixed inset-0 bg-black/70 backdrop-blur-sm" id="drawerBackdrop"></div>
+            <div class="fixed inset-y-0 left-0 w-72 bg-[#16191d] border-r border-[#2b313a] shadow-xl p-6 overflow-y-auto">
+                <div class="flex items-center justify-between mb-6">
+                    <span class="font-bold text-white">Lesson contents</span>
+                    <button id="closeDrawerBtn" class="p-1.5 rounded-md text-slate-400 hover:bg-[#21252b] hover:text-white">✕</button>
+                </div>
+                <nav class="text-sm" aria-label="Lessons menu" data-lesson-menu="drawer"></nav>
+            </div>
+        </div>
+
+        <!-- Cột nội dung: thanh tìm kiếm + bài viết -->
+        <div class="flex-1 min-w-0">
+        <div id="searchBar" role="search">
+            <div id="searchBox">
+                <input id="searchInput" type="search" placeholder="Search this lesson..." aria-label="Search this lesson" autocomplete="off" spellcheck="false">
+                <span id="searchCount" aria-live="polite"></span>
+                <button id="searchPrev" type="button" aria-label="Previous result" title="Previous result (Shift+Enter)" disabled>&uarr;</button>
+                <button id="searchNext" type="button" aria-label="Next result" title="Next result (Enter)" disabled>&darr;</button>
+                <button id="searchClear" type="button" aria-label="Clear search" title="Clear (Esc)">&times;</button>
+            </div>
+            <div id="searchResults" hidden></div>
+        </div>
+
+        <!-- Article Content -->
+        <main class="min-w-0 py-8 lg:pt-2 lg:px-10 max-w-4xl lg:mx-auto">
+            <article class="space-y-12 text-[16px] leading-relaxed text-slate-300">
+                
+                <!-- Title -->
+                <div>
+                    <h1 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">String in Java & Selenium</h1>
+                </div>
+
+                <!-- 1. Khái niệm -->
+                <section id="concept" class="scroll-mt-20 space-y-10">
+                    <h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">1. Concepts</h2>
+
+                <section id="java-intro" class="scroll-mt-20 space-y-4">
+                    <h3 class="text-xl font-bold text-white">1.1 The nature of String</h3>
+                    <p>
+                        Unlike primitive data types (<code class="inline-code">int</code>, <code class="inline-code">boolean</code>), <code class="inline-code">String</code> is a <strong class="text-white">class (Class / Object)</strong>. The most important property of <code class="inline-code">String</code> is that it is <strong class="text-white">immutable</strong>.
+                    </p>
+
+                    <div class="rounded-lg border border-[#5c4918] bg-[#2c2410] p-4 sm:p-5 flex gap-3.5">
+                        <div class="shrink-0 text-amber-400 mt-0.5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                            </svg>
+                        </div>
+                        <div class="text-sm text-[#f3e5ab] space-y-1">
+                            <p class="font-bold text-white">String is immutable</p>
+                            <p>When you call methods such as <code class="inline-code">trim()</code> or <code class="inline-code">replace()</code>, the original string is <strong class="text-white">not changed at all</strong>. Java creates a new string and returns it. So you must always <strong class="text-white">reassign</strong> it to a variable if you want to keep the result.</p>
+                        </div>
+                    </div>
+
+                    <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+                        <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-xs text-slate-400">
+                            <span class="font-mono font-medium">ImmutableExample.java</span>
+                            <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+                        </div>
+                        <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">String</span> text = <span class="tok-str">"  Hello Java  "</span>;
+
+text.<span class="tok-fn">trim</span>();            <span class="tok-com">// Wrong: text is still "  Hello Java  "</span>
+text = text.<span class="tok-fn">trim</span>();     <span class="tok-com">// Right: text is now "Hello Java"</span></code></pre>
+                    </div>
+                </section>
+
+                <section id="java-memory" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">1.2 Memory: String Pool and Heap</h3>
+<p>There are two ways to declare a String, and each stores it in a different place. This is why <code class="inline-code">==</code> and <code class="inline-code">.equals()</code> give different results.</p>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Criterion</th><th class="py-3 px-4 font-semibold">Literal declaration</th><th class="py-3 px-4 font-semibold">Using <code class="inline-code">new</code></th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 font-semibold text-white">Syntax</td><td class="py-3 px-4"><code class="inline-code">String s1 = "Cat";</code></td><td class="py-3 px-4"><code class="inline-code">String s3 = new String("Cat");</code></td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">Stored in</td><td class="py-3 px-4">String Pool</td><td class="py-3 px-4">A new, separate memory area on the Heap</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">When values are equal</td><td class="py-3 px-4">Share one memory area</td><td class="py-3 px-4">Always creates a new memory area</td></tr>
+<tr><td class="py-3 px-4 font-semibold text-white">Typical usage</td><td class="py-3 px-4">Most common: concise and saves memory</td><td class="py-3 px-4">Rarely used</td></tr>
+</tbody>
+</table>
+</div>
+<pre class="rounded-lg border border-[#2b313a] bg-[#16191d] p-4 overflow-x-auto text-sm leading-6 text-slate-200">s1 ──┐
+     ├──&gt; "Cat"  (String Pool)
+s2 ──┘
+
+s3 ─────&gt; "Cat"  (Heap, its own memory area)</pre>
+<p class="text-xs text-slate-400">Since Java 7, the String Pool also lives in the Heap, but as a separate area for sharing strings.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+    <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+        <span>Example</span>
+        <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+    </div>
+    <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">String</span> s1 = <span class="tok-str">"Cat"</span>;
+<span class="tok-type">String</span> s2 = <span class="tok-str">"Cat"</span>;
+<span class="tok-type">String</span> s3 = <span class="tok-kw">new</span> <span class="tok-type">String</span>(<span class="tok-str">"Cat"</span>);
+
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(s1 == s2);      <span class="tok-com">// true</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(s1 == s3);      <span class="tok-com">// false</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(s1.<span class="tok-fn">equals</span>(s3)); <span class="tok-com">// true</span></code></pre>
+</div>
+</section>
+
+                <section id="java-indexing" class="scroll-mt-20 space-y-4">
+                    <h3 class="text-xl font-bold text-white">1.3 Character indexing</h3>
+                    <p>
+                        Each character in a <code class="inline-code">String</code> has a position (index) numbered from <code class="inline-code">0</code>. See the visual illustration with the string <code class="inline-code">"Selenium"</code>:
+                    </p>
+
+                    <div class="overflow-x-auto py-2">
+                        <table class="w-full max-w-md border-collapse text-center font-mono text-sm rounded-lg overflow-hidden border border-[#2b313a]">
+                            <thead>
+                                <tr class="bg-[#1c2026] text-slate-400 text-xs">
+                                    <th class="border border-[#2b313a] py-2 px-3 font-medium">Index</th>
+                                    <th class="border border-[#2b313a] py-2 px-3">0</th>
+                                    <th class="border border-[#2b313a] py-2 px-3">1</th>
+                                    <th class="border border-[#2b313a] py-2 px-3">2</th>
+                                    <th class="border border-[#2b313a] py-2 px-3">3</th>
+                                    <th class="border border-[#2b313a] py-2 px-3">4</th>
+                                    <th class="border border-[#2b313a] py-2 px-3">5</th>
+                                    <th class="border border-[#2b313a] py-2 px-3">6</th>
+                                    <th class="border border-[#2b313a] py-2 px-3">7</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="bg-[#16191d] text-white font-semibold text-base">
+                                    <td class="border border-[#2b313a] py-2.5 px-3 bg-[#1c2026] text-slate-400 text-xs font-medium">Character</td>
+                                    <td class="border border-[#2b313a] py-2.5 px-3 bg-blue-900/40 text-blue-300">S</td>
+                                    <td class="border border-[#2b313a] py-2.5 px-3 bg-blue-900/40 text-blue-300">e</td>
+                                    <td class="border border-[#2b313a] py-2.5 px-3 bg-blue-900/40 text-blue-300">l</td>
+                                    <td class="border border-[#2b313a] py-2.5 px-3 bg-blue-900/40 text-blue-300">e</td>
+                                    <td class="border border-[#2b313a] py-2.5 px-3">n</td>
+                                    <td class="border border-[#2b313a] py-2.5 px-3">i</td>
+                                    <td class="border border-[#2b313a] py-2.5 px-3">u</td>
+                                    <td class="border border-[#2b313a] py-2.5 px-3">m</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p class="text-xs text-slate-400 mt-2">
+                            The blue highlighted area is the result of <code class="inline-code">"Selenium".substring(0, 4)</code> &rarr; <code class="inline-code">"Sele"</code> (taken from index 0 to 4 - 1).
+                        </p>
+<p class="mt-3">The index runs from <code class="inline-code">0</code> to <code class="inline-code">length() - 1</code>: <code class="inline-code">"Selenium"</code> has a <code class="inline-code">length()</code> of 8, but the last index is 7.</p>
+                    </div>
+                </section>
+                </section>
+
+                <!-- 2. Cách dùng -->
+                <section id="usage" class="scroll-mt-20 space-y-10">
+                    <h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">2. Usage</h2>
+
+                <section id="java-compare" class="scroll-mt-20 space-y-5">
+                    <h3 class="text-xl font-bold text-white">2.1 Comparison methods</h3>
+                    
+                    <div class="rounded-lg border border-blue-900/60 bg-blue-950/30 p-4 flex gap-3.5 text-sm text-blue-200">
+                        <div class="shrink-0 text-blue-400 mt-0.5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="font-bold text-white">The golden rule in Java</p>
+                            <p>Always use <code class="inline-code">.equals()</code> to compare the content of two strings. <strong class="text-white">Do not use the <code class="inline-code">==</code> operator</strong>, because <code class="inline-code">==</code> only compares the memory addresses of the two objects.</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 pt-5 border-t border-[#2b313a]">
+                        <h4 class="font-mono font-semibold text-[#ff7b72]">equals()</h4>
+                        <p>The <code class="inline-code">equals()</code> method of the <code class="inline-code">String</code> class compares the content of two strings.</p>
+                        <dl class="method-info">
+                            <dt>Returns</dt>
+                            <dd>Java compares them character by character. The result is <code class="inline-code">true</code> when both strings have the same length and all characters match; otherwise it is <code class="inline-code">false</code>.</dd>
+                            <dt>Note</dt>
+                            <dd><ul>
+                                    <li>This method is case-sensitive and counts whitespace: <code class="inline-code">"Java"</code> differs from <code class="inline-code">"java"</code> and from <code class="inline-code">"Java "</code>.</li>
+                                    <li>If the variable calling the method is <code class="inline-code">null</code>, you get a <code class="inline-code">NullPointerException</code>. Writing <code class="inline-code">"Java".equals(text)</code> is safer than <code class="inline-code">text.equals("Java")</code>, because when <code class="inline-code">text</code> is <code class="inline-code">null</code> the result is simply <code class="inline-code">false</code>.</li>
+                                </ul></dd>
+                        </dl>
+                        <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+                            <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+                                <span>Example</span>
+                                <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+                            </div>
+                            <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">String</span> a = <span class="tok-str">"Java"</span>;
+<span class="tok-type">String</span> b = <span class="tok-str">"java"</span>;
+
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(a.<span class="tok-fn">equals</span>(<span class="tok-str">"Java"</span>));  <span class="tok-com">// true</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(a.<span class="tok-fn">equals</span>(b));       <span class="tok-com">// false</span></code></pre>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 pt-5 border-t border-[#2b313a]">
+                        <h4 class="font-mono font-semibold text-[#ff7b72]">equalsIgnoreCase()</h4>
+                        <p>The <code class="inline-code">equalsIgnoreCase()</code> method compares the content of two strings like <code class="inline-code">equals()</code>, but treats uppercase and lowercase letters as the same.</p>
+                        <dl class="method-info">
+                            <dt>Returns</dt>
+                            <dd>The result is also <code class="inline-code">true</code> or <code class="inline-code">false</code>.</dd>
+                            <dt>Use when</dt>
+                            <dd>This method fits when you care only about the content, not the capitalization, for example when a button label of either <code class="inline-code">"LOGIN"</code> or <code class="inline-code">"Login"</code> is acceptable.</dd>
+                            <dt>Note</dt>
+                            <dd><ul>
+                                    <li>This method ignores only letter case, not whitespace: <code class="inline-code">"Java"</code> and <code class="inline-code">" java"</code> are still different. Call <code class="inline-code">trim()</code> first if the string may contain extra spaces.</li>
+                                    <li>If the test requirement includes exact capitalization, use <code class="inline-code">equals()</code> so you don’t miss a bug.</li>
+                                </ul></dd>
+                        </dl>
+                        <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+                            <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+                                <span>Example</span>
+                                <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+                            </div>
+                            <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">String</span> a = <span class="tok-str">"Java"</span>;
+<span class="tok-type">String</span> b = <span class="tok-str">"java"</span>;
+
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(a.<span class="tok-fn">equalsIgnoreCase</span>(b));  <span class="tok-com">// true</span></code></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="java-search" class="scroll-mt-20 space-y-4">
+                    <h3 class="text-xl font-bold text-white">2.2 Content checking methods</h3>
+
+                    <div class="space-y-3 pt-5 border-t border-[#2b313a]">
+                        <h4 class="font-mono font-semibold text-[#ff7b72]">contains()</h4>
+                        <p>The <code class="inline-code">contains()</code> method checks whether a string contains a substring.</p>
+                        <dl class="method-info">
+                            <dt>Returns</dt>
+                            <dd>The substring can be at any position, but its characters must be contiguous and in order. The result is <code class="inline-code">true</code> if found, otherwise <code class="inline-code">false</code>.</dd>
+                            <dt>Note</dt>
+                            <dd><ul>
+                                    <li>This method is case-sensitive. To ignore case, convert the string to lowercase first: <code class="inline-code">url.toLowerCase().contains("selenium")</code>.</li>
+                                    <li>The empty string <code class="inline-code">""</code> is always considered part of every string, so <code class="inline-code">url.contains("")</code> is always <code class="inline-code">true</code>. If the expected data is empty, the test passes incorrectly.</li>
+                                </ul></dd>
+                        </dl>
+                        <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+                            <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+                                <span>Example</span>
+                                <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+                            </div>
+                            <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">String</span> url = <span class="tok-str">"https://selenium.dev/docs"</span>;
+
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(url.<span class="tok-fn">contains</span>(<span class="tok-str">"selenium"</span>));  <span class="tok-com">// true</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(url.<span class="tok-fn">contains</span>(<span class="tok-str">"Selenium"</span>));  <span class="tok-com">// false</span></code></pre>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 pt-5 border-t border-[#2b313a]">
+                        <h4 class="font-mono font-semibold text-[#ff7b72]">startsWith()</h4>
+                        <p>The <code class="inline-code">startsWith()</code> method checks whether a string begins with a given string (called a prefix).</p>
+                        <dl class="method-info">
+                            <dt>Returns</dt>
+                            <dd>Java compares from the first character, at position <code class="inline-code">0</code>. The result is <code class="inline-code">true</code> if the beginning of the string matches the prefix exactly.</dd>
+                            <dt>Note</dt>
+                            <dd><ul>
+                                    <li>This method is case-sensitive.</li>
+                                    <li>Leading whitespace also counts: <code class="inline-code">" https://"</code> does not start with <code class="inline-code">"https://"</code>. Call <code class="inline-code">trim()</code> first if needed.</li>
+                                </ul></dd>
+                        </dl>
+                        <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+                            <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+                                <span>Example</span>
+                                <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+                            </div>
+                            <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">String</span> url = <span class="tok-str">"https://selenium.dev/docs"</span>;
+
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(url.<span class="tok-fn">startsWith</span>(<span class="tok-str">"https://"</span>));  <span class="tok-com">// true</span></code></pre>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 pt-5 border-t border-[#2b313a]">
+                        <h4 class="font-mono font-semibold text-[#ff7b72]">endsWith()</h4>
+                        <p>The <code class="inline-code">endsWith()</code> method checks whether a string ends with a given string (called a suffix).</p>
+                        <dl class="method-info">
+                            <dt>Returns</dt>
+                            <dd>The result is <code class="inline-code">true</code> if the end of the string matches the suffix exactly, otherwise <code class="inline-code">false</code>.</dd>
+                            <dt>Use when</dt>
+                            <dd>This method is often used to check the end of a URL or a file extension, for example <code class="inline-code">".pdf"</code>.</dd>
+                            <dt>Note</dt>
+                            <dd><ul>
+                                    <li>This method is case-sensitive: <code class="inline-code">"report.PDF"</code> does not end with <code class="inline-code">".pdf"</code>.</li>
+                                    <li>When checking a URL, watch out for a trailing <code class="inline-code">/</code>: <code class="inline-code">"https://selenium.dev/docs/"</code> does not end with <code class="inline-code">"/docs"</code>.</li>
+                                </ul></dd>
+                        </dl>
+                        <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+                            <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+                                <span>Example</span>
+                                <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+                            </div>
+                            <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">String</span> url = <span class="tok-str">"https://selenium.dev/docs"</span>;
+
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(url.<span class="tok-fn">endsWith</span>(<span class="tok-str">"/docs"</span>));  <span class="tok-com">// true</span></code></pre>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 pt-5 border-t border-[#2b313a]">
+                        <h4 class="font-mono font-semibold text-[#ff7b72]">isEmpty()</h4>
+                        <p>The <code class="inline-code">isEmpty()</code> method checks whether a string is empty.</p>
+                        <dl class="method-info">
+                            <dt>Returns</dt>
+                            <dd>An empty string has no characters, meaning its <code class="inline-code">length()</code> is <code class="inline-code">0</code>. The result is <code class="inline-code">true</code> if the string is empty, otherwise <code class="inline-code">false</code>.</dd>
+                            <dt>Note</dt>
+                            <dd><ul>
+                                    <li>A space is also a character, so <code class="inline-code">" ".isEmpty()</code> is <code class="inline-code">false</code>. To treat a whitespace-only string as empty, use <code class="inline-code">isBlank()</code>.</li>
+                                    <li>The empty string <code class="inline-code">""</code> is different from <code class="inline-code">null</code>. Calling <code class="inline-code">isEmpty()</code> on a <code class="inline-code">null</code> variable throws a <code class="inline-code">NullPointerException</code>.</li>
+                                </ul></dd>
+                        </dl>
+                        <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+                            <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+                                <span>Example</span>
+                                <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+                            </div>
+                            <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">""</span>.<span class="tok-fn">isEmpty</span>());     <span class="tok-com">// true</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">"   "</span>.<span class="tok-fn">isEmpty</span>());  <span class="tok-com">// false</span></code></pre>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 pt-5 border-t border-[#2b313a]">
+                        <h4 class="font-mono font-semibold text-[#ff7b72]">isBlank()</h4>
+                        <p>The <code class="inline-code">isBlank()</code> method checks whether a string is blank.</p>
+                        <dl class="method-info">
+                            <dt>Returns</dt>
+                            <dd>The result is <code class="inline-code">true</code> if the string is empty or contains only whitespace, including spaces, tabs <code class="inline-code">\t</code> and newlines <code class="inline-code">\n</code>. A single other character makes the result <code class="inline-code">false</code>.</dd>
+                            <dt>Note</dt>
+                            <dd><ul>
+                                    <li>This method is available only from Java 11. On older Java versions, use <code class="inline-code">text.trim().isEmpty()</code> instead.</li>
+                                    <li>Calling <code class="inline-code">isBlank()</code> on a <code class="inline-code">null</code> variable throws a <code class="inline-code">NullPointerException</code>.</li>
+                                </ul></dd>
+                        </dl>
+                        <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+                            <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+                                <span>Example</span>
+                                <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+                            </div>
+                            <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">"   "</span>.<span class="tok-fn">isBlank</span>());   <span class="tok-com">// true</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">" Hi "</span>.<span class="tok-fn">isBlank</span>());  <span class="tok-com">// false</span></code></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="java-clean" class="scroll-mt-20 space-y-4">
+                    <h3 class="text-xl font-bold text-white">2.3 Cleaning & cutting methods</h3>
+
+                    <div class="space-y-3 pt-5 border-t border-[#2b313a]">
+                        <h4 class="font-mono font-semibold text-[#ff7b72]">trim()</h4>
+                        <p>The <code class="inline-code">trim()</code> method of the <code class="inline-code">String</code> class removes all whitespace at the start and end of a string.</p>
+                        <dl class="method-info">
+                            <dt>How it works</dt>
+                            <dd>Specifically, it removes characters with a Unicode code less than or equal to <code class="inline-code">\u0020</code> at both ends of the string, such as spaces, tabs <code class="inline-code">\t</code>, newlines <code class="inline-code">\n</code> and <code class="inline-code">\r</code>.</dd>
+                            <dt>Returns</dt>
+                            <dd><code class="inline-code">trim()</code> does not change the original string but returns a new one, so you must reassign it: <code class="inline-code">s = s.trim();</code>.</dd>
+                            <dt>Note</dt>
+                            <dd><ul>
+                                    <li>Whitespace in the middle of the string is kept.</li>
+                                    <li><code class="inline-code">trim()</code> also cannot remove the special space <code class="inline-code">\u00A0</code>, which is <code class="inline-code">&amp;nbsp;</code> in HTML. If you encounter it, turn it into a normal space first: <code class="inline-code">s.replace("\u00A0", " ").trim()</code>.</li>
+                                </ul></dd>
+                        </dl>
+                        <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+                            <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+                                <span>Example</span>
+                                <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+                            </div>
+                            <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">String</span> s = <span class="tok-str">"  Hello Java  "</span>;
+
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">"["</span> + s + <span class="tok-str">"]"</span>);         <span class="tok-com">// [  Hello Java  ]</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">"["</span> + s.<span class="tok-fn">trim</span>() + <span class="tok-str">"]"</span>);  <span class="tok-com">// [Hello Java]</span></code></pre>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 pt-5 border-t border-[#2b313a]">
+                        <h4 class="font-mono font-semibold text-[#ff7b72]">replace()</h4>
+                        <p>The <code class="inline-code">replace()</code> method replaces one part of a string with another. You pass two parameters in order: the old text to find, then the new text to put in.</p>
+                        <dl class="method-info">
+                            <dt>How it works</dt>
+                            <dd>Java replaces every match of the old text, not just the first one. Passing <code class="inline-code">""</code> as the new text deletes that part.</dd>
+                            <dt>Returns</dt>
+                            <dd><code class="inline-code">replace()</code> does not change the original string but returns a new one, so you must reassign it to a variable.</dd>
+                            <dt>Note</dt>
+                            <dd><ul>
+                                    <li>This method is case-sensitive. If the old text is not found, the content stays the same and Java reports no error.</li>
+                                    <li>Don’t confuse it with <code class="inline-code">replaceAll()</code>: that method treats the first parameter as a regular expression (regex), so characters such as the dot have a special meaning.</li>
+                                </ul></dd>
+                        </dl>
+                        <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+                            <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+                                <span>Example</span>
+                                <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+                            </div>
+                            <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">String</span> price = <span class="tok-str">"1,500,000"</span>;
+
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(price.<span class="tok-fn">replace</span>(<span class="tok-str">","</span>, <span class="tok-str">""</span>));  <span class="tok-com">// 1500000</span></code></pre>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 pt-5 border-t border-[#2b313a]">
+                        <h4 class="font-mono font-semibold text-[#ff7b72]">split()</h4>
+                        <p>The <code class="inline-code">split()</code> method breaks a string into several parts and returns a <code class="inline-code">String[]</code> array.</p>
+                        <dl class="method-info">
+                            <dt>How it works</dt>
+                            <dd>The string is cut at every occurrence of the delimiter, and the delimiter is not included in the result. The first part has index <code class="inline-code">0</code>, the second has index <code class="inline-code">1</code>.</dd>
+                            <dt>Parameter</dt>
+                            <dd>The parameter is the delimiter, which Java interprets as a regular expression (regex). Special characters such as <code class="inline-code">.</code> or <code class="inline-code">|</code> need <code class="inline-code">\\</code> in front: <code class="inline-code">split("\\.")</code>, <code class="inline-code">split("\\|")</code>.</dd>
+                            <dt>Note</dt>
+                            <dd><ul>
+                                    <li>If the delimiter is not found, the array has only one element, the original string. Reading <code class="inline-code">parts[1]</code> then throws an <code class="inline-code">ArrayIndexOutOfBoundsException</code>.</li>
+                                    <li>Trailing empty parts are dropped: <code class="inline-code">"a,b,,".split(",")</code> has only 2 elements.</li>
+                                </ul></dd>
+                        </dl>
+                        <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+                            <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+                                <span>Example</span>
+                                <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+                            </div>
+                            <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">String</span>[] parts = <span class="tok-str">"Order ID: DH9876"</span>.<span class="tok-fn">split</span>(<span class="tok-str">": "</span>);
+
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(parts[<span class="tok-num">0</span>]);  <span class="tok-com">// Order ID</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(parts[<span class="tok-num">1</span>]);  <span class="tok-com">// DH9876</span></code></pre>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 pt-5 border-t border-[#2b313a]">
+                        <h4 class="font-mono font-semibold text-[#ff7b72]">substring()</h4>
+                        <p>The <code class="inline-code">substring()</code> method cuts out part of a string based on character positions.</p>
+                        <dl class="method-info">
+                            <dt>How to call it</dt>
+                            <dd>There are two forms. <code class="inline-code">substring(start)</code> takes from <code class="inline-code">start</code> to the end of the string. <code class="inline-code">substring(start, end)</code> takes from <code class="inline-code">start</code> to <code class="inline-code">end - 1</code>, so the number of characters returned is <code class="inline-code">end - start</code>.</dd>
+                            <dt>Note</dt>
+                            <dd><ul>
+                                    <li>The character at <code class="inline-code">start</code> is included; the character at <code class="inline-code">end</code> is not.</li>
+                                    <li>If <code class="inline-code">start</code> is negative, <code class="inline-code">end</code> exceeds the string length or <code class="inline-code">start</code> is greater than <code class="inline-code">end</code>, Java throws a <code class="inline-code">StringIndexOutOfBoundsException</code>.</li>
+                                </ul></dd>
+                            <dt>Returns</dt>
+                            <dd><code class="inline-code">substring()</code> does not change the original string but returns a new one.</dd>
+                        </dl>
+                        <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+                            <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+                                <span>Example</span>
+                                <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+                            </div>
+                            <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">String</span> s = <span class="tok-str">"Selenium"</span>;
+
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(s.<span class="tok-fn">substring</span>(<span class="tok-num">0</span>, <span class="tok-num">4</span>));  <span class="tok-com">// Sele</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(s.<span class="tok-fn">substring</span>(<span class="tok-num">4</span>));     <span class="tok-com">// nium</span></code></pre>
+                        </div>
+                    </div>
+                <div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h4 class="font-mono font-semibold text-[#ff7b72]">concat()</h4>
+<p>The <code class="inline-code">concat()</code> method joins two strings together.</p>
+<dl class="method-info">
+<dt>Returns</dt>
+<dd>A new <code class="inline-code">String</code>.</dd>
+<dt>Note</dt>
+<dd><ul><li>It does not add a space in between.</li><li>In practice, the <code class="inline-code">+</code> operator is usually used because it is quicker.</li></ul></dd>
+</dl>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+    <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+        <span>Example</span>
+        <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+    </div>
+    <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">"Selenium"</span>.<span class="tok-fn">concat</span>(<span class="tok-str">"Java"</span>)); <span class="tok-com">// SeleniumJava</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">"Selenium"</span> + <span class="tok-str">" "</span> + <span class="tok-str">"Java"</span>); <span class="tok-com">// Selenium Java</span></code></pre>
+</div>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h4 class="font-mono font-semibold text-[#ff7b72]">toCharArray()</h4>
+<p>The <code class="inline-code">toCharArray()</code> method splits a string into an array of characters.</p>
+<dl class="method-info">
+<dt>Returns</dt>
+<dd>A <code class="inline-code">char[]</code> array.</dd>
+<dt>Use when</dt>
+<dd>You need to loop over and compare individual characters, for example <code class="inline-code">c &gt;= 'A' &amp;&amp; c &lt;= 'Z'</code>.</dd>
+<dt>Note</dt>
+<dd><code class="inline-code">split("")</code> returns a <code class="inline-code">String[]</code>, so you can’t compare character ranges this way.</dd>
+</dl>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+    <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+        <span>Example</span>
+        <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+    </div>
+    <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">char</span>[] chars = <span class="tok-str">"Java"</span>.<span class="tok-fn">toCharArray</span>();
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(chars[<span class="tok-num">0</span>]);     <span class="tok-com">// J</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(chars.length); <span class="tok-com">// 4</span></code></pre>
+</div>
+</div>
+</section>
+
+                <section id="java-info" class="scroll-mt-20 space-y-4">
+                    <h3 class="text-xl font-bold text-white">2.4 Information & conversion methods</h3>
+
+                    <div class="space-y-3 pt-5 border-t border-[#2b313a]">
+                        <h4 class="font-mono font-semibold text-[#ff7b72]">length()</h4>
+                        <p>The <code class="inline-code">length()</code> method returns the length of a string, that is, the number of characters in it, as an <code class="inline-code">int</code>.</p>
+                        <dl class="method-info">
+                            <dt>How it works</dt>
+                            <dd>Every character counts, including letters, digits, punctuation and whitespace. An empty string has a length of <code class="inline-code">0</code>.</dd>
+                            <dt>Note</dt>
+                            <dd><ul>
+                                    <li>The index starts at <code class="inline-code">0</code>, so the last character is at position <code class="inline-code">length() - 1</code>, not <code class="inline-code">length()</code>.</li>
+                                    <li>A string needs parentheses: <code class="inline-code">text.length()</code>. An array does not: <code class="inline-code">parts.length</code>.</li>
+                                    <li>An emoji usually counts as 2 or more, for example <code class="inline-code">"😀".length()</code> is <code class="inline-code">2</code>. Keep this in mind when testing the character limit of an input field.</li>
+                                </ul></dd>
+                        </dl>
+                        <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+                            <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+                                <span>Example</span>
+                                <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+                            </div>
+                            <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">String</span> code = <span class="tok-str">"VN123"</span>;
+
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(code.<span class="tok-fn">length</span>());  <span class="tok-com">// 5</span></code></pre>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 pt-5 border-t border-[#2b313a]">
+                        <h4 class="font-mono font-semibold text-[#ff7b72]">charAt()</h4>
+                        <p>The <code class="inline-code">charAt()</code> method gets the character at position <code class="inline-code">index</code> in a string.</p>
+                        <dl class="method-info">
+                            <dt>Returns</dt>
+                            <dd>The result is a <code class="inline-code">char</code>, not a <code class="inline-code">String</code>. This method is often paired with a <code class="inline-code">for</code> loop to go through each character.</dd>
+                            <dt>Note</dt>
+                            <dd><ul>
+                                    <li>A valid <code class="inline-code">index</code> ranges from <code class="inline-code">0</code> to <code class="inline-code">length() - 1</code>. Outside this range, Java throws a <code class="inline-code">StringIndexOutOfBoundsException</code>.</li>
+                                    <li>Because <code class="inline-code">char</code> is a primitive type, you compare with <code class="inline-code">==</code> and use single quotes: <code class="inline-code">code.charAt(0) == 'V'</code>.</li>
+                                </ul></dd>
+                        </dl>
+                        <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+                            <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+                                <span>Example</span>
+                                <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+                            </div>
+                            <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">String</span> code = <span class="tok-str">"VN123"</span>;
+
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(code.<span class="tok-fn">charAt</span>(<span class="tok-num">0</span>));                  <span class="tok-com">// V</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(code.<span class="tok-fn">charAt</span>(code.<span class="tok-fn">length</span>() - <span class="tok-num">1</span>));  <span class="tok-com">// 3</span></code></pre>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 pt-5 border-t border-[#2b313a]">
+                        <h4 class="font-mono font-semibold text-[#ff7b72]">indexOf()</h4>
+                        <p>The <code class="inline-code">indexOf()</code> method finds the position of a substring within a string.</p>
+                        <dl class="method-info">
+                            <dt>Returns</dt>
+                            <dd>Java searches from left to right and returns an <code class="inline-code">int</code>, the index of the first character of the first occurrence. If not found, the result is <code class="inline-code">-1</code>.</dd>
+                            <dt>Note</dt>
+                            <dd><ul>
+                                    <li>This method is case-sensitive: <code class="inline-code">"Hello Java".indexOf("java")</code> is <code class="inline-code">-1</code>.</li>
+                                    <li>Check that the result is not <code class="inline-code">-1</code> before passing it to <code class="inline-code">substring()</code>; otherwise you may get an error or cut in the wrong place.</li>
+                                    <li>To find the last occurrence, use <code class="inline-code">lastIndexOf()</code>.</li>
+                                </ul></dd>
+                        </dl>
+                        <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+                            <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+                                <span>Example</span>
+                                <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+                            </div>
+                            <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">String</span> s = <span class="tok-str">"Hello Java"</span>;
+
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(s.<span class="tok-fn">indexOf</span>(<span class="tok-str">"Java"</span>));    <span class="tok-com">// 6</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(s.<span class="tok-fn">indexOf</span>(<span class="tok-str">"Python"</span>));  <span class="tok-com">// -1</span></code></pre>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 pt-5 border-t border-[#2b313a]">
+                        <h4 class="font-mono font-semibold text-[#ff7b72]">toLowerCase()</h4>
+                        <p>The <code class="inline-code">toLowerCase()</code> method converts all letters in a string to lowercase.</p>
+                        <dl class="method-info">
+                            <dt>How it works</dt>
+                            <dd>Digits, whitespace and special characters are unchanged. Vietnamese letters with diacritics are also converted correctly, for example <code class="inline-code">"ĐƠN HÀNG"</code> becomes <code class="inline-code">"đơn hàng"</code>.</dd>
+                            <dt>Returns</dt>
+                            <dd><code class="inline-code">toLowerCase()</code> does not change the original string but returns a new one, so you must reassign it to a variable.</dd>
+                            <dt>Note</dt>
+                            <dd>When doing a case-insensitive check with <code class="inline-code">contains()</code> or <code class="inline-code">startsWith()</code>, the search text must also be written in lowercase.</dd>
+                        </dl>
+                        <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+                            <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+                                <span>Example</span>
+                                <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+                            </div>
+                            <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">String</span> code = <span class="tok-str">"VN123"</span>;
+
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(code.<span class="tok-fn">toLowerCase</span>());  <span class="tok-com">// vn123</span></code></pre>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 pt-5 border-t border-[#2b313a]">
+                        <h4 class="font-mono font-semibold text-[#ff7b72]">toUpperCase()</h4>
+                        <p>The <code class="inline-code">toUpperCase()</code> method converts all letters in a string to uppercase.</p>
+                        <dl class="method-info">
+                            <dt>How it works</dt>
+                            <dd>Digits, whitespace and special characters are unchanged. Vietnamese letters with diacritics are also converted correctly, for example <code class="inline-code">"đơn hàng"</code> becomes <code class="inline-code">"ĐƠN HÀNG"</code>.</dd>
+                            <dt>Returns</dt>
+                            <dd><code class="inline-code">toUpperCase()</code> does not change the original string but returns a new one, so you must reassign it to a variable.</dd>
+                        </dl>
+                        <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+                            <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+                                <span>Example</span>
+                                <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+                            </div>
+                            <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">String</span> code = <span class="tok-str">"vn123"</span>;
+
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(code.<span class="tok-fn">toUpperCase</span>());  <span class="tok-com">// VN123</span></code></pre>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 pt-5 border-t border-[#2b313a]">
+                        <h4 class="font-mono font-semibold text-[#ff7b72]">Integer.parseInt()</h4>
+                        <p>The <code class="inline-code">parseInt()</code> method converts a string containing a whole number into an <code class="inline-code">int</code>, so you can calculate with it or compare magnitudes.</p>
+                        <dl class="method-info">
+                            <dt>How to call it</dt>
+                            <dd>It is a <code class="inline-code">static</code> method of the <code class="inline-code">Integer</code> class, not of <code class="inline-code">String</code>, so you call it through the class name: <code class="inline-code">Integer.parseInt(...)</code>.</dd>
+                            <dt>Note</dt>
+                            <dd><ul>
+                                    <li>The string may contain only digits, optionally with a leading <code class="inline-code">-</code> or <code class="inline-code">+</code>. Strings such as <code class="inline-code">""</code>, <code class="inline-code">" 25"</code>, <code class="inline-code">"1,500"</code> or <code class="inline-code">"25.5"</code> all throw a <code class="inline-code">NumberFormatException</code>.</li>
+                                    <li>For prices taken from a web page, remove separators, currency symbols and whitespace before converting.</li>
+                                    <li>An <code class="inline-code">int</code> holds values only up to about 2.1 billion. For larger numbers, use <code class="inline-code">Long.parseLong()</code>.</li>
+                                </ul></dd>
+                        </dl>
+                        <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+                            <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+                                <span>Example</span>
+                                <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+                            </div>
+                            <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">int</span> num = <span class="tok-type">Integer</span>.<span class="tok-fn">parseInt</span>(<span class="tok-str">"25"</span>);
+
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(num + <span class="tok-num">5</span>);  <span class="tok-com">// 30</span></code></pre>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h4 class="font-mono font-semibold text-[#ff7b72]">Float.parseFloat(), Double.parseDouble()</h4>
+<p>These two methods convert a string holding a decimal number into a numeric type, for calculating or sorting.</p>
+<dl class="method-info">
+<dt>Returns</dt>
+<dd><code class="inline-code">float</code> and <code class="inline-code">double</code> respectively.</dd>
+<dt>Note</dt>
+<dd>A string that still has extra characters such as <code class="inline-code">$</code> or <code class="inline-code">,</code> throws a <code class="inline-code">NumberFormatException</code>, so clean it first.</dd>
+</dl>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+    <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+        <span>Example</span>
+        <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+    </div>
+    <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-type">Float</span>.<span class="tok-fn">parseFloat</span>(<span class="tok-str">"99.50"</span>));     <span class="tok-com">// 99.5</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-type">Double</span>.<span class="tok-fn">parseDouble</span>(<span class="tok-str">"1299.00"</span>)); <span class="tok-com">// 1299.0</span></code></pre>
+</div>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h4 class="font-mono font-semibold text-[#ff7b72]">String.format()</h4>
+<p>The <code class="inline-code">String.format()</code> method inserts arguments into a template string.</p>
+<dl class="method-info">
+<dt>Parameter</dt>
+<dd><code class="inline-code">%s</code> for strings, <code class="inline-code">%d</code> for integers.</dd>
+<dt>Returns</dt>
+<dd>A new <code class="inline-code">String</code>.</dd>
+<dt>Use when</dt>
+<dd>Building dynamic locators.</dd>
+</dl>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+    <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+        <span>Example</span>
+        <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+    </div>
+    <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-type">String</span>.<span class="tok-fn">format</span>(<span class="tok-str">"//button[@id='%s']"</span>, <span class="tok-str">"login"</span>)); <span class="tok-com">// //button[@id='login']</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-type">String</span>.<span class="tok-fn">format</span>(<span class="tok-str">"Trang %d"</span>, <span class="tok-num">3</span>));                 <span class="tok-com">// Trang 3</span></code></pre>
+</div>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+                        <h4 class="font-mono font-semibold text-[#ff7b72]">String.valueOf()</h4>
+                        <p>The <code class="inline-code">String.valueOf()</code> method converts a value of another type into a string.</p>
+                        <dl class="method-info">
+                            <dt>Parameter</dt>
+                            <dd>The parameter can be an <code class="inline-code">int</code>, <code class="inline-code">double</code>, <code class="inline-code">boolean</code>, <code class="inline-code">char</code> and many other types. It is a <code class="inline-code">static</code> method, so you call it directly through the <code class="inline-code">String</code> class name.</dd>
+                            <dt>Note</dt>
+                            <dd><ul>
+                                    <li>After conversion, <code class="inline-code">+</code> concatenates strings instead of adding numbers: <code class="inline-code">"25" + 5</code> gives <code class="inline-code">"255"</code>.</li>
+                                    <li>If you pass an object variable that is <code class="inline-code">null</code>, the result is the 4-character string <code class="inline-code">"null"</code>, not an error.</li>
+                                </ul></dd>
+                        </dl>
+                        <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+                            <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+                                <span>Example</span>
+                                <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+                            </div>
+                            <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">String</span> str = <span class="tok-type">String</span>.<span class="tok-fn">valueOf</span>(<span class="tok-num">25</span>);
+
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(str + <span class="tok-num">5</span>);  <span class="tok-com">// 255</span></code></pre>
+                        </div>
+                    </div>
+                </section>
+                </section>
+
+                <!-- 3. Ứng dụng trong Automation -->
+                <section id="application" class="scroll-mt-20 space-y-4">
+                    <h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">3. Use in Automation</h2>
+                    <div class="space-y-2">
+                        <p>All text taken from a web page is a <code class="inline-code">String</code>, including prices. So a test usually follows three steps: get the string, clean it, then use <code class="inline-code">Assert</code> to compare it with the expected result.</p>
+                    </div>
+
+                    <div class="space-y-3 pt-5 border-t border-[#2b313a]">
+                        <h3 class="text-lg font-bold text-white">Checking the URL</h3>
+                        <div class="space-y-2">
+                            <p>Used to confirm the browser has moved to the right page. Choose <code class="inline-code">contains()</code> over <code class="inline-code">equals()</code> because URLs usually have varying parts, such as the domain of each test environment.</p>
+                            <p>Check a piece of text unique to the target page: <code class="inline-code">/login?next=dashboard</code> also contains <code class="inline-code">"dashboard"</code> even though you are still on the login page.</p>
+                        </div>
+                        <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+                            <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+                                <span>Example</span>
+                                <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+                            </div>
+                            <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">String</span> currentUrl = driver.<span class="tok-fn">getCurrentUrl</span>();
+<span class="tok-type">Assert</span>.<span class="tok-fn">assertTrue</span>(currentUrl.<span class="tok-fn">startsWith</span>(<span class="tok-str">"https://"</span>));
+<span class="tok-type">Assert</span>.<span class="tok-fn">assertTrue</span>(currentUrl.<span class="tok-fn">contains</span>(<span class="tok-str">"dashboard"</span>));</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 pt-5 border-t border-[#2b313a]">
+                        <h3 class="text-lg font-bold text-white">Checking message content</h3>
+                        <div class="space-y-2">
+                            <p><code class="inline-code">getText()</code> gets the displayed text, and <code class="inline-code">trim()</code> removes extra spaces at both ends. <code class="inline-code">equalsIgnoreCase()</code> keeps the test from failing just because of capitalization; if exact case is required, use <code class="inline-code">equals()</code>.</p>
+                        </div>
+                        <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+                            <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+                                <span>Example</span>
+                                <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+                            </div>
+                            <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">String</span> msg = driver.<span class="tok-fn">findElement</span>(<span class="tok-type">By</span>.<span class="tok-fn">cssSelector</span>(<span class="tok-str">".alert"</span>)).<span class="tok-fn">getText</span>().<span class="tok-fn">trim</span>();
+<span class="tok-type">Assert</span>.<span class="tok-fn">assertTrue</span>(msg.<span class="tok-fn">equalsIgnoreCase</span>(<span class="tok-str">"Login successful"</span>));</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 pt-5 border-t border-[#2b313a]">
+                        <h3 class="text-lg font-bold text-white">Converting a price to a number</h3>
+                        <div class="space-y-2">
+                            <p><code class="inline-code">Integer.parseInt()</code> accepts only digits, so first remove the commas, the <code class="inline-code">đ</code> symbol and spaces: <code class="inline-code">"1,500,000 đ"</code> becomes <code class="inline-code">1500000</code>. <code class="inline-code">trim()</code> goes last, because the trailing space remains only after the <code class="inline-code">đ</code> is removed.</p>
+                        </div>
+                        <div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+                            <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+                                <span>Example</span>
+                                <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+                            </div>
+                            <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">String</span> priceStr = driver.<span class="tok-fn">findElement</span>(<span class="tok-type">By</span>.<span class="tok-fn">id</span>(<span class="tok-str">"total"</span>)).<span class="tok-fn">getText</span>();
+<span class="tok-kw">int</span> price = <span class="tok-type">Integer</span>.<span class="tok-fn">parseInt</span>(priceStr.<span class="tok-fn">replace</span>(<span class="tok-str">","</span>, <span class="tok-str">""</span>).<span class="tok-fn">replace</span>(<span class="tok-str">"đ"</span>, <span class="tok-str">""</span>).<span class="tok-fn">trim</span>());</code></pre>
+                        </div>
+                    </div>
+                <div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h3 class="text-lg font-bold text-white">Extracting a number from a message</h3>
+<div class="space-y-2"><p>Used to pull out just the product count from a sentence such as <code class="inline-code">"48 of 132 results"</code>. The result of <code class="inline-code">split()</code> is still a String, so you must convert the type to compare it with a number.</p></div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+    <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+        <span>Example</span>
+        <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+    </div>
+    <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">String</span> text = driver.<span class="tok-fn">findElement</span>(<span class="tok-type">By</span>.<span class="tok-fn">id</span>(<span class="tok-str">"result-count"</span>)).<span class="tok-fn">getText</span>(); <span class="tok-com">// "48 of 132 results"</span>
+<span class="tok-kw">int</span> expectedCount = <span class="tok-type">Integer</span>.<span class="tok-fn">parseInt</span>(text.<span class="tok-fn">split</span>(<span class="tok-str">" "</span>)[<span class="tok-num">0</span>]);          <span class="tok-com">// 48</span>
+
+<span class="tok-kw">int</span> actualCount = driver.<span class="tok-fn">findElements</span>(<span class="tok-type">By</span>.<span class="tok-fn">cssSelector</span>(<span class="tok-str">".product-item"</span>)).<span class="tok-fn">size</span>();
+<span class="tok-type">Assert</span>.<span class="tok-fn">assertEquals</span>(actualCount, expectedCount);</code></pre>
+</div>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h3 class="text-lg font-bold text-white">Handling an Authentication Alert</h3>
+<div class="space-y-2"><p>Used to embed the username and password in the URL when a page opens the browser’s login dialog. Split the URL with <code class="inline-code">split("//")</code>, then rebuild it in the form <code class="inline-code">https://username:password@domain</code>.</p></div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+    <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+        <span>Example</span>
+        <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+    </div>
+    <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">String</span> url = <span class="tok-str">"https://the-internet.herokuapp.com/basic_auth"</span>;
+<span class="tok-type">String</span>[] parts = url.<span class="tok-fn">split</span>(<span class="tok-str">"//"</span>); <span class="tok-com">// "https:" and "the-internet.herokuapp.com/basic_auth"</span>
+
+driver.<span class="tok-fn">get</span>(parts[<span class="tok-num">0</span>] + <span class="tok-str">"//"</span> + <span class="tok-str">"admin"</span> + <span class="tok-str">":"</span> + <span class="tok-str">"admin"</span> + <span class="tok-str">"@"</span> + parts[<span class="tok-num">1</span>]);
+
+<span class="tok-type">String</span> message = driver.<span class="tok-fn">findElement</span>(<span class="tok-type">By</span>.<span class="tok-fn">cssSelector</span>(<span class="tok-str">".example p"</span>)).<span class="tok-fn">getText</span>();
+<span class="tok-type">Assert</span>.<span class="tok-fn">assertTrue</span>(message.<span class="tok-fn">contains</span>(<span class="tok-str">"Congratulations"</span>));</code></pre>
+</div>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h3 class="text-lg font-bold text-white">Checking ascending price sorting</h3>
+<div class="space-y-2"><p>Used to test the Sort by price feature. Convert the prices to numbers before comparing, because String sorting puts <code class="inline-code">"$100"</code> before <code class="inline-code">"$99"</code>.</p></div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+    <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+        <span>Example</span>
+        <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+    </div>
+    <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">List</span>&lt;<span class="tok-type">Float</span>&gt; actualPrices = <span class="tok-kw">new</span> <span class="tok-type">ArrayList</span>&lt;&gt;();
+<span class="tok-kw">for</span> (<span class="tok-type">WebElement</span> item : driver.<span class="tok-fn">findElements</span>(<span class="tok-type">By</span>.<span class="tok-fn">cssSelector</span>(<span class="tok-str">".price"</span>))) {
+    <span class="tok-type">String</span> price = item.<span class="tok-fn">getText</span>().<span class="tok-fn">replace</span>(<span class="tok-str">"$"</span>, <span class="tok-str">""</span>).<span class="tok-fn">replace</span>(<span class="tok-str">","</span>, <span class="tok-str">""</span>); <span class="tok-com">// "$1,299.00" -&gt; "1299.00"</span>
+    actualPrices.<span class="tok-fn">add</span>(<span class="tok-type">Float</span>.<span class="tok-fn">parseFloat</span>(price));
+}
+
+<span class="tok-type">List</span>&lt;<span class="tok-type">Float</span>&gt; expectedPrices = <span class="tok-kw">new</span> <span class="tok-type">ArrayList</span>&lt;&gt;(actualPrices);
+<span class="tok-type">Collections</span>.<span class="tok-fn">sort</span>(expectedPrices);
+<span class="tok-type">Assert</span>.<span class="tok-fn">assertEquals</span>(actualPrices, expectedPrices);</code></pre>
+</div>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h3 class="text-lg font-bold text-white">Cleaning text taken from HTML</h3>
+<div class="space-y-2"><p>Used to remove newlines, tabs and extra spaces at both ends before comparing. Most common when getting text with <code class="inline-code">getAttribute("textContent")</code>, since <code class="inline-code">getText()</code> usually trims both ends already.</p></div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+    <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+        <span>Example</span>
+        <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+    </div>
+    <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">String</span> rawText = driver.<span class="tok-fn">findElement</span>(<span class="tok-type">By</span>.<span class="tok-fn">tagName</span>(<span class="tok-str">"h1"</span>)).<span class="tok-fn">getAttribute</span>(<span class="tok-str">"textContent"</span>); <span class="tok-com">// "\n   My Account  "</span>
+<span class="tok-type">Assert</span>.<span class="tok-fn">assertEquals</span>(rawText.<span class="tok-fn">trim</span>(), <span class="tok-str">"My Account"</span>);</code></pre>
+</div>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h3 class="text-lg font-bold text-white">Running on multiple operating systems</h3>
+<div class="space-y-2"><p>Used to automatically choose the <code class="inline-code">CONTROL</code> key on Windows or <code class="inline-code">COMMAND</code> on macOS. Convert to lowercase before calling <code class="inline-code">contains()</code>.</p></div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+    <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+        <span>Example</span>
+        <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+    </div>
+    <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">String</span> osName = <span class="tok-type">System</span>.<span class="tok-fn">getProperty</span>(<span class="tok-str">"os.name"</span>).<span class="tok-fn">toLowerCase</span>();
+<span class="tok-type">Keys</span> key = osName.<span class="tok-fn">contains</span>(<span class="tok-str">"mac"</span>) ? <span class="tok-type">Keys</span>.<span class="tok-type">COMMAND</span> : <span class="tok-type">Keys</span>.<span class="tok-type">CONTROL</span>;
+
+<span class="tok-type">WebElement</span> searchBox = driver.<span class="tok-fn">findElement</span>(<span class="tok-type">By</span>.<span class="tok-fn">id</span>(<span class="tok-str">"search"</span>));
+searchBox.<span class="tok-fn">sendKeys</span>(<span class="tok-str">"Selenium"</span>);
+searchBox.<span class="tok-fn">sendKeys</span>(<span class="tok-type">Keys</span>.<span class="tok-fn">chord</span>(key, <span class="tok-str">"a"</span>), <span class="tok-type">Keys</span>.<span class="tok-type">DELETE</span>); <span class="tok-com">// select all, then delete</span>
+<span class="tok-type">Assert</span>.<span class="tok-fn">assertTrue</span>(searchBox.<span class="tok-fn">getAttribute</span>(<span class="tok-str">"value"</span>).<span class="tok-fn">isEmpty</span>());</code></pre>
+</div>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h3 class="text-lg font-bold text-white">Running on multiple browsers</h3>
+<div class="space-y-2"><p>Used to normalize the browser name passed in, or to detect the running browser and handle it separately (extra wait time, killing the background driver process). Whoever runs the test may pass <code class="inline-code">"Chrome"</code>, <code class="inline-code">"CHROME"</code> or <code class="inline-code">"chrome"</code>, so use <code class="inline-code">equalsIgnoreCase()</code>.</p></div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+    <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+        <span>Example</span>
+        <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+    </div>
+    <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">String</span> browserName = <span class="tok-str">"CHROME"</span>;
+<span class="tok-type">WebDriver</span> driver;
+<span class="tok-kw">if</span> (browserName.<span class="tok-fn">equalsIgnoreCase</span>(<span class="tok-str">"chrome"</span>)) {
+    driver = <span class="tok-kw">new</span> <span class="tok-type">ChromeDriver</span>();
+} <span class="tok-kw">else</span> <span class="tok-kw">if</span> (browserName.<span class="tok-fn">equalsIgnoreCase</span>(<span class="tok-str">"firefox"</span>)) {
+    driver = <span class="tok-kw">new</span> <span class="tok-type">FirefoxDriver</span>();
+} <span class="tok-kw">else</span> {
+    <span class="tok-kw">throw</span> <span class="tok-kw">new</span> <span class="tok-type">IllegalArgumentException</span>(<span class="tok-str">"Unsupported browser: "</span> + browserName);
+}
+
+<span class="tok-type">String</span> driverInfo = driver.<span class="tok-fn">toString</span>().<span class="tok-fn">toLowerCase</span>(); <span class="tok-com">// "chromedriver: chrome on ..."</span>
+<span class="tok-type">Assert</span>.<span class="tok-fn">assertTrue</span>(driverInfo.<span class="tok-fn">contains</span>(<span class="tok-str">"chrome"</span>));</code></pre>
+</div>
+</div>
+<div class="space-y-3 pt-5 border-t border-[#2b313a]">
+<h3 class="text-lg font-bold text-white">Dynamic Locator</h3>
+<div class="space-y-2"><p>Used to replace dozens of similar XPaths with a single template and pass in parameters. The number of arguments must be enough for the number of <code class="inline-code">%s</code> in the template.</p></div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+    <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+        <span>Example</span>
+        <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+    </div>
+    <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">String</span> dynamicButtonXpath = <span class="tok-str">"//button[@id='%s']"</span>;
+
+<span class="tok-type">String</span> loginButton = <span class="tok-type">String</span>.<span class="tok-fn">format</span>(dynamicButtonXpath, <span class="tok-str">"login"</span>);       <span class="tok-com">// //button[@id='login']</span>
+<span class="tok-type">String</span> registerButton = <span class="tok-type">String</span>.<span class="tok-fn">format</span>(dynamicButtonXpath, <span class="tok-str">"register"</span>); <span class="tok-com">// //button[@id='register']</span>
+
+<span class="tok-type">Assert</span>.<span class="tok-fn">assertTrue</span>(driver.<span class="tok-fn">findElement</span>(<span class="tok-type">By</span>.<span class="tok-fn">xpath</span>(loginButton)).<span class="tok-fn">isDisplayed</span>());
+<span class="tok-type">Assert</span>.<span class="tok-fn">assertTrue</span>(driver.<span class="tok-fn">findElement</span>(<span class="tok-type">By</span>.<span class="tok-fn">xpath</span>(registerButton)).<span class="tok-fn">isDisplayed</span>());</code></pre>
+</div>
+</div>
+</section>
+
+                <!-- 4. Lỗi hay gặp -->
+                <section id="mistakes" class="scroll-mt-20 space-y-4">
+                    <h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">4. Common mistakes</h2>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm border-collapse">
+                            <thead>
+                                <tr class="border-b border-[#2b313a] text-slate-400">
+                                    <th class="py-3 pr-4 font-semibold">Wrong</th>
+                                    <th class="py-3 px-4 font-semibold">Correct</th>
+                                    <th class="py-3 pl-4 font-semibold">Reason</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-[#2b313a] text-slate-200">
+                                <tr>
+                                    <td class="py-3 pr-4 font-mono text-[#ff7b72]">a == b</td>
+                                    <td class="py-3 px-4 font-mono text-emerald-400">a.equals(b)</td>
+                                    <td class="py-3 pl-4">== does not compare content</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 pr-4 font-mono text-[#ff7b72]">s.toUpperCase();</td>
+                                    <td class="py-3 px-4 font-mono text-emerald-400">s = s.toUpperCase();</td>
+                                    <td class="py-3 pl-4">The original string is unchanged; reassign it</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 pr-4 font-mono text-[#ff7b72]">s.charAt(s.length())</td>
+                                    <td class="py-3 px-4 font-mono text-emerald-400">s.charAt(s.length() - 1)</td>
+                                    <td class="py-3 pl-4">Past the last index, so it throws an error</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 pr-4 font-mono text-[#ff7b72]">String c = 'A';</td>
+                                    <td class="py-3 px-4 font-mono text-emerald-400">String c = "A";</td>
+                                    <td class="py-3 pl-4">' ' is for <code class="inline-code">char</code>, " " is for <code class="inline-code">String</code></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 pr-4 font-mono text-[#ff7b72]">s.length() when s == null</td>
+                                    <td class="py-3 px-4 font-mono text-emerald-400">if (s != null)</td>
+                                    <td class="py-3 pl-4">Calling a method on <code class="inline-code">null</code> throws a NullPointerException</td>
+                                </tr>
+                            <tr>
+<td class="py-3 pr-4 font-mono text-[#ff7b72]">text.length</td>
+<td class="py-3 px-4 font-mono text-emerald-400">text.length()</td>
+<td class="py-3 pl-4">String uses a method; only arrays use the <code class="inline-code">.length</code> property</td>
+</tr>
+<tr>
+<td class="py-3 pr-4 font-mono text-[#ff7b72]">Float.parseFloat("$99.50")</td>
+<td class="py-3 px-4 font-mono text-emerald-400">Float.parseFloat("$99.50".replace("$", ""))</td>
+<td class="py-3 pl-4">A leftover currency symbol throws <code class="inline-code">NumberFormatException</code></td>
+</tr>
+<tr>
+<td class="py-3 pr-4 font-mono text-[#ff7b72]">Sorting prices while they are still Strings</td>
+<td class="py-3 px-4 font-mono text-emerald-400">Convert to numbers, then sort</td>
+<td class="py-3 pl-4">Strings sort character by character, not by numeric value</td>
+</tr>
+<tr>
+<td class="py-3 pr-4 font-mono text-[#ff7b72]">"   ".isEmpty() to catch a whitespace-only field</td>
+<td class="py-3 px-4 font-mono text-emerald-400">"   ".isBlank()</td>
+<td class="py-3 pl-4"><code class="inline-code">isEmpty()</code> is true only when the length is 0</td>
+</tr>
+<tr>
+<td class="py-3 pr-4 font-mono text-[#ff7b72]">osName.contains("windows")</td>
+<td class="py-3 px-4 font-mono text-emerald-400">osName.toLowerCase().contains("windows")</td>
+<td class="py-3 pl-4"><code class="inline-code">contains()</code> is case-sensitive; the actual value is <code class="inline-code">"Windows 11"</code></td>
+</tr>
+</tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 5. Bảng tra cứu -->
+                <section id="reference" class="scroll-mt-20 space-y-8">
+                    <div class="space-y-2 pb-2 border-b border-[#2b313a]">
+                        <h2 class="text-2xl font-bold text-white">5. Method reference</h2>
+                        <p class="text-slate-400 text-sm">
+                            A summary of the most commonly used methods with <code class="inline-code font-mono">String s = "Hello Java";</code>
+                        </p>
+                    </div>
+
+                    <!-- Group 1: Lấy thông tin -->
+                    <div id="ref-info" data-spy class="scroll-mt-20 space-y-3">
+                        <h3 class="text-xl font-bold text-white">5.1 Getting information</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm border-collapse">
+                                <thead class="text-slate-400 border-b border-[#2b313a]">
+                                    <tr>
+                                        <th class="py-3 pr-4 font-semibold w-1/4">Method</th>
+                                        <th class="py-3 px-4 font-semibold w-1/3">Purpose</th>
+                                        <th class="py-3 px-4 font-semibold w-1/4">Example</th>
+                                        <th class="py-3 pl-4 font-semibold">Result</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-[#2b313a]">
+                                    <tr class="hover:bg-[#1c2026]/60">
+                                        <td class="py-3 pr-4 font-mono font-medium text-[#ff7b72]">length()</td>
+                                        <td class="py-3 px-4 text-slate-200">Counts characters, including whitespace</td>
+                                        <td class="py-3 px-4 font-mono text-slate-200">s.length()</td>
+                                        <td class="py-3 pl-4 font-mono text-slate-200">10</td>
+                                    </tr>
+                                    <tr class="hover:bg-[#1c2026]/60">
+                                        <td class="py-3 pr-4 font-mono font-medium text-[#ff7b72]">charAt(i)</td>
+                                        <td class="py-3 px-4 text-slate-200">Gets the character at position i</td>
+                                        <td class="py-3 px-4 font-mono text-slate-200">s.charAt(0)</td>
+                                        <td class="py-3 pl-4 font-mono text-slate-200">'H'</td>
+                                    </tr>
+                                    <tr class="hover:bg-[#1c2026]/60">
+                                        <td class="py-3 pr-4 font-mono font-medium text-[#ff7b72]">indexOf()</td>
+                                        <td class="py-3 px-4 text-slate-200">Finds the position of the first occurrence; returns -1 if not found</td>
+                                        <td class="py-3 px-4 font-mono text-slate-200">s.indexOf("Java")</td>
+                                        <td class="py-3 pl-4 font-mono text-slate-200">6</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Group 2: Kiểm tra và so sánh -->
+                    <div id="ref-check" data-spy class="scroll-mt-20 space-y-3">
+                        <h3 class="text-xl font-bold text-white">5.2 Checking and comparing</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm border-collapse">
+                                <thead class="text-slate-400 border-b border-[#2b313a]">
+                                    <tr>
+                                        <th class="py-3 pr-4 font-semibold w-1/4">Method</th>
+                                        <th class="py-3 px-4 font-semibold w-1/3">Purpose</th>
+                                        <th class="py-3 px-4 font-semibold w-1/4">Example</th>
+                                        <th class="py-3 pl-4 font-semibold">Result</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-[#2b313a]">
+                                    <tr class="hover:bg-[#1c2026]/60">
+                                        <td class="py-3 pr-4 font-mono font-medium text-[#ff7b72]">equals()</td>
+                                        <td class="py-3 px-4 text-slate-200">Compare, case-sensitive</td>
+                                        <td class="py-3 px-4 font-mono text-slate-200">s.equals("hello java")</td>
+                                        <td class="py-3 pl-4 font-mono text-slate-200">false</td>
+                                    </tr>
+                                    <tr class="hover:bg-[#1c2026]/60">
+                                        <td class="py-3 pr-4 font-mono font-medium text-[#ff7b72]">equalsIgnoreCase()</td>
+                                        <td class="py-3 px-4 text-slate-200">Compare, ignoring case</td>
+                                        <td class="py-3 px-4 font-mono text-slate-200">s.equalsIgnoreCase("hello java")</td>
+                                        <td class="py-3 pl-4 font-mono text-slate-200">true</td>
+                                    </tr>
+                                    <tr class="hover:bg-[#1c2026]/60">
+                                        <td class="py-3 pr-4 font-mono font-medium text-[#ff7b72]">contains()</td>
+                                        <td class="py-3 px-4 text-slate-200">Whether it contains the substring</td>
+                                        <td class="py-3 px-4 font-mono text-slate-200">s.contains("Java")</td>
+                                        <td class="py-3 pl-4 font-mono text-slate-200">true</td>
+                                    </tr>
+                                    <tr class="hover:bg-[#1c2026]/60">
+                                        <td class="py-3 pr-4 font-mono font-medium text-[#ff7b72]">startsWith()</td>
+                                        <td class="py-3 px-4 text-slate-200">Whether it starts with this string</td>
+                                        <td class="py-3 px-4 font-mono text-slate-200">s.startsWith("Hello")</td>
+                                        <td class="py-3 pl-4 font-mono text-slate-200">true</td>
+                                    </tr>
+                                    <tr class="hover:bg-[#1c2026]/60">
+                                        <td class="py-3 pr-4 font-mono font-medium text-[#ff7b72]">endsWith()</td>
+                                        <td class="py-3 px-4 text-slate-200">Whether it ends with this string</td>
+                                        <td class="py-3 px-4 font-mono text-slate-200">s.endsWith("Java")</td>
+                                        <td class="py-3 pl-4 font-mono text-slate-200">true</td>
+                                    </tr>
+                                    <tr class="hover:bg-[#1c2026]/60">
+                                        <td class="py-3 pr-4 font-mono font-medium text-[#ff7b72]">isEmpty()</td>
+                                        <td class="py-3 px-4 text-slate-200">Whether it is empty (length 0)</td>
+                                        <td class="py-3 px-4 font-mono text-slate-200">" ".isEmpty()</td>
+                                        <td class="py-3 pl-4 font-mono text-slate-200">false</td>
+                                    </tr>
+                                    <tr class="hover:bg-[#1c2026]/60">
+                                        <td class="py-3 pr-4 font-mono font-medium text-[#ff7b72]">isBlank()</td>
+                                        <td class="py-3 px-4 text-slate-200">Empty or only whitespace (since Java 11)</td>
+                                        <td class="py-3 px-4 font-mono text-slate-200">" ".isBlank()</td>
+                                        <td class="py-3 pl-4 font-mono text-slate-200">true</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Group 3: Cắt và biến đổi -->
+                    <div id="ref-transform" data-spy class="scroll-mt-20 space-y-3">
+                        <h3 class="text-xl font-bold text-white">5.3 Cutting and transforming</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm border-collapse">
+                                <thead class="text-slate-400 border-b border-[#2b313a]">
+                                    <tr>
+                                        <th class="py-3 pr-4 font-semibold w-1/4">Method</th>
+                                        <th class="py-3 px-4 font-semibold w-1/3">Purpose</th>
+                                        <th class="py-3 px-4 font-semibold w-1/4">Example</th>
+                                        <th class="py-3 pl-4 font-semibold">Result</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-[#2b313a]">
+                                    <tr class="hover:bg-[#1c2026]/60">
+                                        <td class="py-3 pr-4 font-mono font-medium text-[#ff7b72]">substring(a)</td>
+                                        <td class="py-3 px-4 text-slate-200">Cut from a to the end</td>
+                                        <td class="py-3 px-4 font-mono text-slate-200">s.substring(6)</td>
+                                        <td class="py-3 pl-4 font-mono text-slate-200">"Java"</td>
+                                    </tr>
+                                    <tr class="hover:bg-[#1c2026]/60">
+                                        <td class="py-3 pr-4 font-mono font-medium text-[#ff7b72]">substring(a, b)</td>
+                                        <td class="py-3 px-4 text-slate-200">Cut from a up to before b</td>
+                                        <td class="py-3 px-4 font-mono text-slate-200">s.substring(0, 5)</td>
+                                        <td class="py-3 pl-4 font-mono text-slate-200">"Hello"</td>
+                                    </tr>
+                                    <tr class="hover:bg-[#1c2026]/60">
+                                        <td class="py-3 pr-4 font-mono font-medium text-[#ff7b72]">replace()</td>
+                                        <td class="py-3 px-4 text-slate-200">Replace</td>
+                                        <td class="py-3 px-4 font-mono text-slate-200">s.replace("Java", "World")</td>
+                                        <td class="py-3 pl-4 font-mono text-slate-200">"Hello World"</td>
+                                    </tr>
+                                    <tr class="hover:bg-[#1c2026]/60">
+                                        <td class="py-3 pr-4 font-mono font-medium text-[#ff7b72]">toUpperCase()</td>
+                                        <td class="py-3 px-4 text-slate-200">Convert to uppercase</td>
+                                        <td class="py-3 px-4 font-mono text-slate-200">s.toUpperCase()</td>
+                                        <td class="py-3 pl-4 font-mono text-slate-200">"HELLO JAVA"</td>
+                                    </tr>
+                                    <tr class="hover:bg-[#1c2026]/60">
+                                        <td class="py-3 pr-4 font-mono font-medium text-[#ff7b72]">toLowerCase()</td>
+                                        <td class="py-3 px-4 text-slate-200">Convert to lowercase</td>
+                                        <td class="py-3 px-4 font-mono text-slate-200">s.toLowerCase()</td>
+                                        <td class="py-3 pl-4 font-mono text-slate-200">"hello java"</td>
+                                    </tr>
+                                    <tr class="hover:bg-[#1c2026]/60">
+                                        <td class="py-3 pr-4 font-mono font-medium text-[#ff7b72]">trim()</td>
+                                        <td class="py-3 px-4 text-slate-200">Remove whitespace at both ends</td>
+                                        <td class="py-3 px-4 font-mono text-slate-200">" Hi ".trim()</td>
+                                        <td class="py-3 pl-4 font-mono text-slate-200">"Hi"</td>
+                                    </tr>
+                                    <tr class="hover:bg-[#1c2026]/60">
+                                        <td class="py-3 pr-4 font-mono font-medium text-[#ff7b72]">split()</td>
+                                        <td class="py-3 px-4 text-slate-200">Split into an array</td>
+                                        <td class="py-3 px-4 font-mono text-slate-200">s.split(" ")</td>
+                                        <td class="py-3 pl-4 font-mono text-slate-200">{"Hello", "Java"}</td>
+                                    </tr>
+                                <tr class="hover:bg-[#1c2026]/60">
+<td class="py-3 pr-4 font-mono font-medium text-[#ff7b72]">toCharArray()</td>
+<td class="py-3 px-4 text-slate-200">Split into a char[] array</td>
+<td class="py-3 px-4 font-mono text-slate-200">s.toCharArray()</td>
+<td class="py-3 pl-4 font-mono text-slate-200">{'H', 'e', ..., 'a'}</td>
+</tr>
+<tr class="hover:bg-[#1c2026]/60">
+<td class="py-3 pr-4 font-mono font-medium text-[#ff7b72]">concat()</td>
+<td class="py-3 px-4 text-slate-200">Concatenate strings</td>
+<td class="py-3 px-4 font-mono text-slate-200">s.concat("!")</td>
+<td class="py-3 pl-4 font-mono text-slate-200">"Hello Java!"</td>
+</tr>
+<tr class="hover:bg-[#1c2026]/60">
+<td class="py-3 pr-4 font-mono font-medium text-[#ff7b72]">String.format()</td>
+<td class="py-3 px-4 text-slate-200">Insert arguments into a template</td>
+<td class="py-3 px-4 font-mono text-slate-200">String.format("id=%s", "login")</td>
+<td class="py-3 pl-4 font-mono text-slate-200">"id=login"</td>
+</tr>
+</tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Group 4: Chuyển kiểu -->
+                    <div id="ref-convert" data-spy class="scroll-mt-20 space-y-3">
+                        <h3 class="text-xl font-bold text-white">5.4 Type conversion</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm border-collapse">
+                                <thead class="text-slate-400 border-b border-[#2b313a]">
+                                    <tr>
+                                        <th class="py-3 pr-4 font-semibold w-1/4">Method</th>
+                                        <th class="py-3 px-4 font-semibold w-1/3">Purpose</th>
+                                        <th class="py-3 px-4 font-semibold w-1/4">Example</th>
+                                        <th class="py-3 pl-4 font-semibold">Result</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-[#2b313a]">
+                                    <tr class="hover:bg-[#1c2026]/60">
+                                        <td class="py-3 pr-4 font-mono font-medium text-[#ff7b72]">Integer.parseInt()</td>
+                                        <td class="py-3 px-4 text-slate-200">String to number</td>
+                                        <td class="py-3 px-4 font-mono text-slate-200">Integer.parseInt("25")</td>
+                                        <td class="py-3 pl-4 font-mono text-slate-200">25</td>
+                                    </tr>
+                                    <tr class="hover:bg-[#1c2026]/60">
+                                        <td class="py-3 pr-4 font-mono font-medium text-[#ff7b72]">String.valueOf()</td>
+                                        <td class="py-3 px-4 text-slate-200">Number to string</td>
+                                        <td class="py-3 px-4 font-mono text-slate-200">String.valueOf(25)</td>
+                                        <td class="py-3 pl-4 font-mono text-slate-200">"25"</td>
+                                    </tr>
+                                <tr class="hover:bg-[#1c2026]/60">
+<td class="py-3 pr-4 font-mono font-medium text-[#ff7b72]">Float.parseFloat()</td>
+<td class="py-3 px-4 text-slate-200">String to float</td>
+<td class="py-3 px-4 font-mono text-slate-200">Float.parseFloat("99.5")</td>
+<td class="py-3 pl-4 font-mono text-slate-200">99.5</td>
+</tr>
+<tr class="hover:bg-[#1c2026]/60">
+<td class="py-3 pr-4 font-mono font-medium text-[#ff7b72]">Double.parseDouble()</td>
+<td class="py-3 px-4 text-slate-200">String to double</td>
+<td class="py-3 px-4 font-mono text-slate-200">Double.parseDouble("99.5")</td>
+<td class="py-3 pl-4 font-mono text-slate-200">99.5</td>
+</tr>
+</tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6. Bài tập -->
+                <section id="practice" class="scroll-mt-20 space-y-6">
+                    <h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">6. Exercises</h2>
+
+                    <div id="exercise-1" data-spy class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7">
+                        <h3 class="text-lg font-bold text-white">Exercise 1: Count uppercase characters <span class="ml-1 text-sm font-normal text-slate-400">Medium</span></h3>
+                        <p class="mt-3">Read a string from the keyboard and print the number of uppercase characters in it.</p>
+                        <p class="mt-4">Example 1: the string has 3 uppercase characters: A, F and C.</p>
+                        <pre class="mt-3 rounded-lg bg-[#2b2d31] text-slate-100 px-5 py-4 overflow-x-auto text-sm leading-7">Enter a string: Automation FC
+Number of uppercase characters: 3</pre>
+                        <p class="mt-4">Example 2:</p>
+                        <pre class="mt-3 rounded-lg bg-[#2b2d31] text-slate-100 px-5 py-4 overflow-x-auto text-sm leading-7">Enter a string: Automation Testing Advanced Online
+Number of uppercase characters: 4</pre>
+
+                        <details class="mt-5 pt-4 border-t border-[#2b313a]">
+                            <summary>Hint</summary>
+                            <ul class="mt-3 pl-9 space-y-2 list-disc">
+                                <li>Use <code class="inline-code">Scanner</code> and <code class="inline-code">nextLine()</code> to read the whole line, including spaces.</li>
+                                <li>Use a <code class="inline-code">for</code> loop from <code class="inline-code">0</code> to <code class="inline-code">length() - 1</code>, getting each character with <code class="inline-code">charAt(i)</code>.</li>
+                                <li><code class="inline-code">Character.isUpperCase()</code> returns <code class="inline-code">true</code> if the character is an uppercase letter.</li>
+                            </ul>
+                        </details>
+
+                        <details class="mt-4 pt-4 border-t border-[#2b313a]">
+                            <summary>Sample code</summary>
+                            <div class="code-box mt-5 rounded-lg border border-[#2b313a] bg-[#1c2025] overflow-hidden">
+                                <div class="flex items-center justify-between px-5 py-3 border-b border-[#2b313a] text-sm text-slate-400">
+                                    <span class="font-mono">Bai1.java</span>
+                                    <button onclick="copyCode(this)" class="copy-btn text-slate-200 hover:text-white transition font-medium">Copy</button>
+                                </div>
+                                <pre class="px-5 py-4 overflow-x-auto text-sm leading-7 text-slate-200"><code><span class="tok-kw">import</span> java.util.<span class="tok-type">Scanner</span>;
+
+<span class="tok-kw">public</span> <span class="tok-kw">class</span> <span class="tok-type">Bai1</span> {
+    <span class="tok-kw">public</span> <span class="tok-kw">static</span> <span class="tok-kw">void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {
+        <span class="tok-type">Scanner</span> scanner = <span class="tok-kw">new</span> <span class="tok-type">Scanner</span>(<span class="tok-type">System</span>.in);
+        <span class="tok-type">System</span>.out.<span class="tok-fn">print</span>(<span class="tok-str">"Enter a string: "</span>);
+        <span class="tok-type">String</span> text = scanner.<span class="tok-fn">nextLine</span>();
+
+        <span class="tok-kw">int</span> count = <span class="tok-num">0</span>;
+        <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">0</span>; i &lt; text.<span class="tok-fn">length</span>(); i++) {
+            <span class="tok-com">// Increment the counter on each uppercase character</span>
+            <span class="tok-kw">if</span> (<span class="tok-type">Character</span>.<span class="tok-fn">isUpperCase</span>(text.<span class="tok-fn">charAt</span>(i))) {
+                count++;
+            }
+        }
+
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-str">"Number of uppercase characters: "</span> + count);
+        scanner.<span class="tok-fn">close</span>();
+    }
+}</code></pre>
+                            </div>
+                        </details>
+                    </div>
+
+                    <div id="exercise-2" data-spy class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7">
+                        <h3 class="text-lg font-bold text-white">Exercise 2: String operations <span class="ml-1 text-sm font-normal text-slate-400">Medium</span></h3>
+                        <p class="mt-3">Given the string <code class="inline-code">"Automation Testing 345 Tutorials Online 789"</code>. Write a program that performs the following operations in turn and prints the results:</p>
+                        <ol class="mt-4 pl-6 space-y-5 list-decimal">
+                            <li>Count the <code class="inline-code">'a'</code> characters in the string, ignoring case.<div class="mt-2 flex rounded-lg bg-[#2b2d31] overflow-hidden text-sm leading-7"><span class="shrink-0 select-none px-3 py-2 text-slate-400 border-r border-[#3d4047]">Output</span><pre class="min-w-0 flex-1 px-4 py-2 overflow-x-auto text-slate-100">3</pre></div></li>
+                            <li>Check whether the string contains the word <code class="inline-code">"Testing"</code>.<div class="mt-2 flex rounded-lg bg-[#2b2d31] overflow-hidden text-sm leading-7"><span class="shrink-0 select-none px-3 py-2 text-slate-400 border-r border-[#3d4047]">Output</span><pre class="min-w-0 flex-1 px-4 py-2 overflow-x-auto text-slate-100">true</pre></div></li>
+                            <li>Check whether the string starts with the word <code class="inline-code">"Automation"</code>.<div class="mt-2 flex rounded-lg bg-[#2b2d31] overflow-hidden text-sm leading-7"><span class="shrink-0 select-none px-3 py-2 text-slate-400 border-r border-[#3d4047]">Output</span><pre class="min-w-0 flex-1 px-4 py-2 overflow-x-auto text-slate-100">true</pre></div></li>
+                            <li>Check whether the string ends with the word <code class="inline-code">"Online"</code>.<div class="mt-2 flex rounded-lg bg-[#2b2d31] overflow-hidden text-sm leading-7"><span class="shrink-0 select-none px-3 py-2 text-slate-400 border-r border-[#3d4047]">Output</span><pre class="min-w-0 flex-1 px-4 py-2 overflow-x-auto text-slate-100">false</pre></div></li>
+                            <li>Get the position of the word <code class="inline-code">"Tutorials"</code> in the string.<div class="mt-2 flex rounded-lg bg-[#2b2d31] overflow-hidden text-sm leading-7"><span class="shrink-0 select-none px-3 py-2 text-slate-400 border-r border-[#3d4047]">Output</span><pre class="min-w-0 flex-1 px-4 py-2 overflow-x-auto text-slate-100">23</pre></div></li>
+                            <li>Replace the word <code class="inline-code">"Online"</code> with <code class="inline-code">"Offline"</code>.<div class="mt-2 flex rounded-lg bg-[#2b2d31] overflow-hidden text-sm leading-7"><span class="shrink-0 select-none px-3 py-2 text-slate-400 border-r border-[#3d4047]">Output</span><pre class="min-w-0 flex-1 px-4 py-2 overflow-x-auto text-slate-100">Automation Testing 345 Tutorials Offline 789</pre></div></li>
+                        </ol>
+
+                        <details class="mt-5 pt-4 border-t border-[#2b313a]">
+                            <summary>Hint</summary>
+                            <ul class="mt-3 pl-9 space-y-2 list-disc">
+                                <li>Task 1: convert the string to lowercase with <code class="inline-code">toLowerCase()</code> before counting, so the <code class="inline-code">A</code> in <code class="inline-code">"Automation"</code> is included.</li>
+                                <li>Tasks 2, 3, 4: use <code class="inline-code">contains()</code>, <code class="inline-code">startsWith()</code> and <code class="inline-code">endsWith()</code>.</li>
+                                <li>Task 5: <code class="inline-code">indexOf()</code> returns the position of the first character of the word you search for. Remember to count from 0 and include spaces.</li>
+                                <li>Task 6: use <code class="inline-code">replace()</code>.</li>
+                            </ul>
+                        </details>
+
+                        <details class="mt-4 pt-4 border-t border-[#2b313a]">
+                            <summary>Sample code</summary>
+                            <div class="code-box mt-5 rounded-lg border border-[#2b313a] bg-[#1c2025] overflow-hidden">
+                                <div class="flex items-center justify-between px-5 py-3 border-b border-[#2b313a] text-sm text-slate-400">
+                                    <span class="font-mono">Bai2.java</span>
+                                    <button onclick="copyCode(this)" class="copy-btn text-slate-200 hover:text-white transition font-medium">Copy</button>
+                                </div>
+                                <pre class="px-5 py-4 overflow-x-auto text-sm leading-7 text-slate-200"><code><span class="tok-kw">public</span> <span class="tok-kw">class</span> <span class="tok-type">Bai2</span> {
+    <span class="tok-kw">public</span> <span class="tok-kw">static</span> <span class="tok-kw">void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {
+        <span class="tok-type">String</span> text = <span class="tok-str">"Automation Testing 345 Tutorials Online 789"</span>;
+
+        <span class="tok-com">// 1. Count the 'a' characters, ignoring case</span>
+        <span class="tok-type">String</span> lower = text.<span class="tok-fn">toLowerCase</span>();
+        <span class="tok-kw">int</span> count = <span class="tok-num">0</span>;
+        <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">0</span>; i &lt; lower.<span class="tok-fn">length</span>(); i++) {
+            <span class="tok-kw">if</span> (lower.<span class="tok-fn">charAt</span>(i) == <span class="tok-str">'a'</span>) {
+                count++;
+            }
+        }
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(count);
+
+        <span class="tok-com">// 2. Does it contain the word "Testing"?</span>
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(text.<span class="tok-fn">contains</span>(<span class="tok-str">"Testing"</span>));
+
+        <span class="tok-com">// 3. Does it start with the word "Automation"?</span>
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(text.<span class="tok-fn">startsWith</span>(<span class="tok-str">"Automation"</span>));
+
+        <span class="tok-com">// 4. Does it end with the word "Online"?</span>
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(text.<span class="tok-fn">endsWith</span>(<span class="tok-str">"Online"</span>));
+
+        <span class="tok-com">// 5. Position of the word "Tutorials"</span>
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(text.<span class="tok-fn">indexOf</span>(<span class="tok-str">"Tutorials"</span>));
+
+        <span class="tok-com">// 6. Replace the word "Online" with "Offline"</span>
+        <span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(text.<span class="tok-fn">replace</span>(<span class="tok-str">"Online"</span>, <span class="tok-str">"Offline"</span>));
+    }
+}</code></pre>
+                            </div>
+                        </details>
+                    </div>
+                <div id="exercise-3" data-spy class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7">
+<h3 class="text-lg font-bold text-white">Exercise 3: Count uppercase, lowercase and digits <span class="ml-1 text-sm font-normal text-slate-400">Easy</span></h3>
+<p class="mt-3">Given a string, count the uppercase letters, lowercase letters and digits.</p>
+<pre class="mt-3 rounded-lg bg-[#2b2d31] text-slate-100 px-5 py-4 overflow-x-auto text-sm leading-7">Input: "Automation Testing 2021"
+Output: Uppercase: 2, lowercase: 15, digits: 4</pre>
+<details class="mt-5 pt-4 border-t border-[#2b313a]">
+<summary>Hint</summary>
+<ul class="mt-3 pl-9 space-y-2 list-disc"><li>Use <code class="inline-code">toCharArray()</code> to split the string into individual characters.</li><li>Compare characters by range: <code class="inline-code">'A'</code> to <code class="inline-code">'Z'</code>, <code class="inline-code">'a'</code> to <code class="inline-code">'z'</code>, <code class="inline-code">'0'</code> to <code class="inline-code">'9'</code>.</li><li>Each digit is counted separately, so "2021" counts as 4.</li></ul>
+</details>
+<details class="mt-4 pt-4 border-t border-[#2b313a]">
+<summary>Sample code</summary>
+<div class="mt-5"><div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+    <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+        <span>Bai3.java</span>
+        <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+    </div>
+    <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">String</span> courseName = <span class="tok-str">"Automation Testing 2021"</span>;
+<span class="tok-kw">int</span> countUpper = <span class="tok-num">0</span>;
+<span class="tok-kw">int</span> countLower = <span class="tok-num">0</span>;
+<span class="tok-kw">int</span> countNumber = <span class="tok-num">0</span>;
+
+<span class="tok-kw">for</span> (<span class="tok-kw">char</span> c : courseName.<span class="tok-fn">toCharArray</span>()) {
+    <span class="tok-kw">if</span> (c &gt;= <span class="tok-str">'A'</span> &amp;&amp; c &lt;= <span class="tok-str">'Z'</span>) {
+        countUpper++;
+    } <span class="tok-kw">else</span> <span class="tok-kw">if</span> (c &gt;= <span class="tok-str">'a'</span> &amp;&amp; c &lt;= <span class="tok-str">'z'</span>) {
+        countLower++;
+    } <span class="tok-kw">else</span> <span class="tok-kw">if</span> (c &gt;= <span class="tok-str">'0'</span> &amp;&amp; c &lt;= <span class="tok-str">'9'</span>) {
+        countNumber++;
+    }
+}
+
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(countUpper);  <span class="tok-com">// 2</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(countLower);  <span class="tok-com">// 15</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(countNumber); <span class="tok-com">// 4</span></code></pre>
+</div></div>
+</details>
+</div>
+<div id="exercise-4" data-spy class="exercise scroll-mt-20 rounded-xl border border-[#2b313a] bg-[#16181c] p-5 sm:p-7">
+<h3 class="text-lg font-bold text-white">Exercise 4: Reverse a string <span class="ml-1 text-sm font-normal text-slate-400">Medium</span></h3>
+<p class="mt-3">Given a string, print it in reverse order.</p>
+<pre class="mt-3 rounded-lg bg-[#2b2d31] text-slate-100 px-5 py-4 overflow-x-auto text-sm leading-7">Input: "Testing"
+Output: "gnitseT"</pre>
+<details class="mt-5 pt-4 border-t border-[#2b313a]">
+<summary>Hint</summary>
+<ul class="mt-3 pl-9 space-y-2 list-disc"><li>Approach 1: use a <code class="inline-code">for</code> loop running from <code class="inline-code">length - 1</code> down to <code class="inline-code">0</code>.</li><li>Approach 2: use <code class="inline-code">StringBuilder</code>, which has a built-in <code class="inline-code">reverse()</code> method; this is the shortest.</li><li>Approach 3: split with <code class="inline-code">split("")</code>, put the parts into a <code class="inline-code">List</code>, then call <code class="inline-code">Collections.reverse()</code>.</li></ul>
+</details>
+<details class="mt-4 pt-4 border-t border-[#2b313a]">
+<summary>Sample code</summary>
+<div class="mt-5"><div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+    <div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+        <span>Bai4.java</span>
+        <button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+    </div>
+    <pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-type">String</span> text = <span class="tok-str">"Testing"</span>;
+
+<span class="tok-com">// Approach 1: for loop</span>
+<span class="tok-kw">char</span>[] chars = text.<span class="tok-fn">toCharArray</span>();
+<span class="tok-type">String</span> result = <span class="tok-str">""</span>;
+<span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = chars.length - <span class="tok-num">1</span>; i &gt;= <span class="tok-num">0</span>; i--) {
+    result = result + chars[i];
+}
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(result); <span class="tok-com">// gnitseT</span>
+
+<span class="tok-com">// Approach 2: StringBuilder</span>
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-kw">new</span> <span class="tok-type">StringBuilder</span>(text).<span class="tok-fn">reverse</span>().<span class="tok-fn">toString</span>()); <span class="tok-com">// gnitseT</span>
+
+<span class="tok-com">// Approach 3: Collections.reverse()</span>
+<span class="tok-type">List</span>&lt;<span class="tok-type">String</span>&gt; letters = <span class="tok-type">Arrays</span>.<span class="tok-fn">asList</span>(text.<span class="tok-fn">split</span>(<span class="tok-str">""</span>));
+<span class="tok-type">Collections</span>.<span class="tok-fn">reverse</span>(letters);
+<span class="tok-type">System</span>.out.<span class="tok-fn">println</span>(<span class="tok-type">String</span>.<span class="tok-fn">join</span>(<span class="tok-str">""</span>, letters)); <span class="tok-com">// gnitseT</span></code></pre>
+</div></div>
+</details>
+</div>
+</section>
+
+                <!-- Footer -->
+                <footer class="pt-8 border-t border-[#2b313a] text-sm text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">
+                    <p>String study guide: Java &rarr; Selenium &rarr; Practice</p>
+                    <p>Happy studying!</p>
+                </footer>
+            </article>
+        </main>
+        </div>
+    </div>
+
+    <script src="../lessons.js"></script>
+    <script src="../lesson-nav.js"></script>
+    <script>
+        function copyCode(button) {
+            const pre = button.closest('.code-box').querySelector('pre');
+            const text = pre.innerText;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                const original = button.innerText;
+                button.innerText = 'Copied!';
+                button.classList.add('text-green-600', 'font-medium');
+                setTimeout(() => {
+                    button.innerText = original;
+                    button.classList.remove('text-green-600', 'font-medium');
+                }, 1500);
+            } catch (err) {
+                button.innerText = 'Copy failed';
+            }
+            document.body.removeChild(textarea);
+        }
+
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        const drawerBackdrop = document.getElementById('drawerBackdrop');
+        const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+
+        function toggleDrawer(show) {
+            mobileDrawer.classList.toggle('hidden', !show);
+        }
+        mobileMenuBtn.addEventListener('click', () => toggleDrawer(true));
+        drawerBackdrop.addEventListener('click', () => toggleDrawer(false));
+        closeDrawerBtn.addEventListener('click', () => toggleDrawer(false));
+        document.querySelectorAll('.drawer-link').forEach(link => {
+            link.addEventListener('click', () => toggleDrawer(false));
+        });
+
+        document.querySelectorAll('.sidebar-link').forEach(link => {
+            link.addEventListener('click', (event) => {
+                if (!link.classList.contains('active')) return;
+                event.preventDefault();
+                window.scrollTo({ top: 0 });
+            });
+        });
+
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        function setSidebarCollapsed(collapsed) {
+            document.documentElement.classList.toggle('sidebar-collapsed', collapsed);
+            const label = collapsed ? 'Expand menu' : 'Collapse menu';
+            sidebarToggle.setAttribute('aria-expanded', String(!collapsed));
+            sidebarToggle.setAttribute('aria-label', label);
+            sidebarToggle.title = label;
+            try { localStorage.setItem('automation-sidebar-collapsed', collapsed ? '1' : ''); } catch (e) {}
+        }
+        sidebarToggle.addEventListener('click', () => {
+            setSidebarCollapsed(!document.documentElement.classList.contains('sidebar-collapsed'));
+        });
+        try { setSidebarCollapsed(localStorage.getItem('automation-sidebar-collapsed') === '1'); } catch (e) {}
+    </script>
+</body>
+</html>

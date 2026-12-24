@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Locator methods</title>
+    <meta name="claude:search" content="A summary of element locator syntax in Selenium: the 8 By types, CSS selectors, XPath and relative locators, each with examples.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #121417;
+            color: #d1d5db;
+        }
+        code, pre {
+            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        }
+        /* Highlighting tokens similar to One Dark / screenshot */
+        .tok-kw { color: #c678dd; font-weight: 500; } /* Keyword */
+        .tok-str { color: #98c379; } /* String */
+        .tok-com { color: #6e7681; font-style: italic; } /* Comment */
+        .tok-fn { color: #e5c07b; font-weight: 500; } /* Method/Function */
+        .tok-num { color: #d19a66; } /* Number */
+        .tok-type { color: #61afef; } /* Class/Type */
+        
+        .inline-code {
+            background-color: #21252b;
+            color: #e5e7eb;
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.875em;
+            border: 1px solid #30363d;
+        }
+        /* Style Codelearn inline badge - Dark Mode */
+        .inline-code-pink {
+            background-color: rgba(244, 63, 94, 0.15);
+            color: #fb7185;
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+            font-weight: 500;
+            border: 1px solid rgba(244, 63, 94, 0.3);
+        }
+        /* Dark theme code block */
+        .dark-code-block {
+            background-color: #16191d;
+            color: #e5e7eb;
+            border: 1px solid #2b313a;
+            border-radius: 8px;
+        }
+        .dk-kw { color: #c678dd; }
+        .dk-type { color: #61afef; }
+        .dk-fn { color: #e5c07b; }
+        .dk-str { color: #98c379; }
+        .dk-num { color: #d19a66; }
+        .dk-op { color: #56b6c2; }
+        .dk-com { color: #6e7681; font-style: italic; }
+        .sidebar-link.active {
+            color: #ff7b72;
+            font-weight: 600;
+            border-left-color: #ff7b72;
+            background-color: rgba(255, 123, 114, 0.1);
+        }
+        /* Thẻ bài tập: Gợi ý / Code mẫu bấm để mở */
+        .exercise summary {
+            cursor: pointer;
+            color: #f1f5f9;
+            font-weight: 500;
+            width: 100%;
+            padding: 0.25rem 0;
+        }
+        .exercise summary:hover { color: #ffffff; }
+        .exercise summary:focus-visible { outline: 2px solid #61afef; outline-offset: 4px; border-radius: 4px; }
+        /* Menu trái: nhóm bài học 2 cấp, thu gọn/mở rộng được */
+        html { color-scheme: dark; }
+        .course-group summary { cursor: pointer; list-style: none; }
+        .course-group summary::-webkit-details-marker { display: none; }
+        .course-group .chevron { transition: transform .15s; }
+        .course-group[open] .chevron { transform: rotate(90deg); }
+        @media (min-width: 1024px) {
+            #sidebar { width: 15rem; padding-left: 0.75rem; padding-right: 0.75rem; }
+            html.sidebar-collapsed #sidebar { width: 3rem; padding-left: 0.375rem; padding-right: 0.375rem; }
+            html.sidebar-collapsed #sidebar .sidebar-body { display: none; }
+            html.sidebar-collapsed #sidebar .sidebar-head { justify-content: center; }
+            html.sidebar-collapsed #sidebarToggle svg { transform: rotate(180deg); }
+        }
+        /* Tóm tắt lý thuyết của một phương thức: Trả về + Lưu ý */
+        .method-info {
+            display: grid;
+            grid-template-columns: 7.5rem minmax(0, 1fr);
+            gap: 0.5rem 0.75rem;
+            font-size: 0.9375rem;
+        }
+        @media (max-width: 639px) {
+            .method-info { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+            .method-info dd { margin-bottom: 0.5rem; overflow-wrap: anywhere; }
+        }
+        .method-info dt { color: #8b949e; font-weight: 600; }
+        .method-info ul { list-style: disc; padding-left: 1.1rem; }
+        .method-info li + li { margin-top: 0.35rem; }
+        :is(#java-compare, #java-search, #java-clean, #java-info) .inline-code { border-color: transparent; padding: 0.05rem 0.3rem; }
+        .method-info li::marker { color: #6e7681; }
+        /* Bảng lỗi hay gặp: code dài tự xuống dòng thay vì đẩy bảng tràn ngang */
+        #mistakes table { table-layout: fixed; }
+        #mistakes th, #mistakes td { overflow-wrap: anywhere; }
+        /* Thanh tìm chữ trong bài: góc phải (mobile nằm trong header) */
+        #searchBar { position: sticky; top: 0; z-index: 30; display: flex; justify-content: flex-end; align-items: center; height: 3.5rem; padding: 0 1rem; background: #121417; }
+        @media (max-width: 1023px) {
+            #searchBar { position: fixed; right: 0; left: 3.75rem; z-index: 45; padding: 0 0.75rem 0 0; background: transparent; }
+        }
+        #searchBox { display: flex; align-items: center; gap: 0.25rem; width: 22rem; max-width: 100%; padding: 0.25rem 0.375rem 0.25rem 0.75rem; border: 1px solid #2b313a; border-radius: 8px; background: #16191d; }
+        #searchBox:focus-within { border-color: #61afef; }
+        #searchInput { flex: 1; min-width: 0; background: transparent; outline: none; font-size: 0.875rem; color: #e5e7eb; }
+        #searchInput::-webkit-search-cancel-button { display: none; }
+        #searchCount { font-size: 0.75rem; color: #8b949e; white-space: nowrap; }
+        #searchBox button { display: flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border-radius: 6px; color: #94a3b8; }
+        #searchBox button:hover:not(:disabled) { background: #21252b; color: #fff; }
+        #searchBox button:disabled { opacity: 0.35; }
+        #searchResults { position: absolute; top: calc(100% - 0.25rem); right: 1rem; width: 30rem; max-width: calc(100% - 1rem); max-height: 70vh; overflow-y: auto; padding: 0.375rem; border: 1px solid #2b313a; border-radius: 8px; background: #16191d; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5); font-size: 0.8125rem; }
+        @media (max-width: 1023px) { #searchResults { right: 0.75rem; } }
+        .search-heading { padding: 0.5rem 0.75rem 0.25rem; font-weight: 600; color: #e5e7eb; }
+        .search-row { display: block; width: 100%; padding: 0.375rem 0.75rem; border-radius: 6px; text-align: left; color: #cbd5e1; }
+        .search-row:hover, .search-row:focus-visible { background: #21252b; }
+        .search-mark { background: #5c4a12; color: #fff; border-radius: 2px; }
+        ::highlight(search) { background-color: #5c4a12; color: #fff; }
+        ::highlight(search-current) { background-color: #fbbf24; color: #111; }
+    </style>
+    <style id="locator-colors">
+        article p .inline-code { color: #79c0ff; background: rgba(97, 175, 239, 0.12); border-color: rgba(97, 175, 239, 0.3); }
+        article thead.text-slate-400 { color: #ffa657; }
+    </style>
+    <link rel="stylesheet" href="../lesson-titles.css">
+</head>
+<body class="antialiased selection:bg-amber-500/30 selection:text-white">
+
+    <!-- Top Header -->
+    <header class="lg:hidden sticky top-0 z-40 bg-[#121417]/95 backdrop-blur border-b border-[#2b313a]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-md text-slate-400 hover:bg-[#21252b] hover:text-white" aria-label="Open table of contents">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="px-4 sm:px-6 lg:px-0 flex flex-col lg:flex-row">
+        
+        <!-- Sidebar TOC -->
+        <aside id="sidebar" class="hidden lg:block lg:shrink-0 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto py-4 border-r border-[#2b313a]">
+            <div class="sidebar-head flex items-center justify-between gap-2 mb-3">
+                <span class="sidebar-body px-3 text-xs font-bold uppercase tracking-wider text-slate-500">Lessons</span>
+                <button id="sidebarToggle" type="button" class="p-1.5 rounded-md text-slate-400 hover:bg-[#21252b] hover:text-white" aria-expanded="true" aria-label="Collapse menu" title="Collapse menu">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/></svg>
+                </button>
+            </div>
+            <div class="sidebar-body">
+                <nav class="text-sm" aria-label="Lessons menu" data-lesson-menu="sidebar"></nav>
+            </div>
+        </aside>
+
+        <!-- Mobile Drawer Overlay -->
+        <div id="mobileDrawer" class="fixed inset-0 z-50 hidden lg:hidden">
+            <div class="fixed inset-0 bg-black/70 backdrop-blur-sm" id="drawerBackdrop"></div>
+            <div class="fixed inset-y-0 left-0 w-72 bg-[#16191d] border-r border-[#2b313a] shadow-xl p-6 overflow-y-auto">
+                <div class="flex items-center justify-between mb-6">
+                    <span class="font-bold text-white">Lesson contents</span>
+                    <button id="closeDrawerBtn" class="p-1.5 rounded-md text-slate-400 hover:bg-[#21252b] hover:text-white">✕</button>
+                </div>
+                <nav class="text-sm" aria-label="Lessons menu" data-lesson-menu="drawer"></nav>
+            </div>
+        </div>
+
+        <!-- Cột nội dung: thanh tìm kiếm + bài viết -->
+        <div class="flex-1 min-w-0">
+        <div id="searchBar" role="search">
+            <div id="searchBox">
+                <input id="searchInput" type="search" placeholder="Search this lesson..." aria-label="Search this lesson" autocomplete="off" spellcheck="false">
+                <span id="searchCount" aria-live="polite"></span>
+                <button id="searchPrev" type="button" aria-label="Previous result" title="Previous result (Shift+Enter)" disabled>&uarr;</button>
+                <button id="searchNext" type="button" aria-label="Next result" title="Next result (Enter)" disabled>&darr;</button>
+                <button id="searchClear" type="button" aria-label="Clear search" title="Clear (Esc)">&times;</button>
+            </div>
+            <div id="searchResults" hidden></div>
+        </div>
+
+        <!-- Article Content -->
+        <main class="min-w-0 py-8 lg:pt-2 lg:px-10 max-w-4xl lg:mx-auto">
+            <article class="space-y-12 text-[16px] leading-relaxed text-slate-300">
+<div>
+<h1 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Locator methods</h1>
+</div>
+
+<section id="by" class="scroll-mt-20 space-y-6">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">1. The eight locator methods of the By class</h2>
+<section id="by-id" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">1.1 <code class="inline-code">By.id</code></h3>
+<p>Finds an element by the value of its <code class="inline-code">id</code> attribute. In the HTML standard, an <code class="inline-code">id</code> is unique within a page, so this is the fastest and most stable method. Use it first if the element has a fixed <code class="inline-code">id</code>.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Syntax</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-type">By</span>.<span class="dk-fn">id</span>(<span class="tok-str">"id value"</span>)</code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Java example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// HTML: &lt;input type="email" id="email" ...&gt;</span>
+driver.<span class="dk-fn">findElement</span>(<span class="dk-type">By</span>.<span class="dk-fn">id</span>(<span class="tok-str">"email"</span>)).<span class="dk-fn">sendKeys</span>(<span class="tok-str">"test@example.com"</span>);</code></pre>
+</div>
+</section>
+<section id="by-name" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">1.2 <code class="inline-code">By.name</code></h3>
+<p>Finds an element by the value of its <code class="inline-code">name</code> attribute. Common on form inputs. A <code class="inline-code">name</code> can be duplicated (for example a radio button group), in which case <code class="inline-code">findElement</code> returns the first one.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Syntax</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-type">By</span>.<span class="dk-fn">name</span>(<span class="tok-str">"name value"</span>)</code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Java example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// HTML: &lt;input type="password" name="password" ...&gt;</span>
+driver.<span class="dk-fn">findElement</span>(<span class="dk-type">By</span>.<span class="dk-fn">name</span>(<span class="tok-str">"password"</span>)).<span class="dk-fn">sendKeys</span>(<span class="tok-str">"123456"</span>);</code></pre>
+</div>
+</section>
+<section id="by-classname" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">1.3 <code class="inline-code">By.className</code></h3>
+<p>Finds an element by one value in its <code class="inline-code">class</code> attribute. <code class="inline-code">class="btn btn-primary"</code> is two classes: pass only one of them; passing both separated by a space causes an error. A class is usually shared by many elements.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Syntax</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-type">By</span>.<span class="dk-fn">className</span>(<span class="tok-str">"one class name"</span>)</code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Java example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// HTML: &lt;button type="submit" class="btn btn-primary"&gt;</span>
+driver.<span class="dk-fn">findElement</span>(<span class="dk-type">By</span>.<span class="dk-fn">className</span>(<span class="tok-str">"btn-primary"</span>)).<span class="dk-fn">click</span>();
+
+<span class="tok-com">// By.className("btn")              matches 2 buttons, takes the first one</span>
+<span class="tok-com">// By.className("btn btn-primary")  SAI: InvalidSelectorException</span></code></pre>
+</div>
+<p><strong class="text-white">To use both classes</strong> and match more precisely, switch to a CSS selector or XPath:</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Java example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// HTML: &lt;button class="btn btn-primary"&gt;</span>
+<span class="tok-com">// Recommended: CSS, both classes chained, one dot per class</span>
+driver.<span class="dk-fn">findElement</span>(<span class="dk-type">By</span>.<span class="dk-fn">cssSelector</span>(<span class="tok-str">"button.btn.btn-primary"</span>));
+
+<span class="tok-com">// XPath: compares the exact whole class string</span>
+driver.<span class="dk-fn">findElement</span>(<span class="dk-type">By</span>.<span class="dk-fn">xpath</span>(<span class="tok-str">"//button[@class='btn btn-primary']"</span>));</code></pre>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">How it is written</th><th class="py-3 px-4 font-semibold">Swap the order to <code class="inline-code">btn-primary btn</code></th><th class="py-3 px-4 font-semibold">Add a third class</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 align-top"><code class="inline-code">.btn.btn-primary</code></td><td class="py-3 px-4 align-top">Still found</td><td class="py-3 px-4 align-top">Still found</td></tr>
+<tr><td class="py-3 px-4 align-top"><code class="inline-code">@class='btn btn-primary'</code></td><td class="py-3 px-4 align-top">Not found</td><td class="py-3 px-4 align-top">Not found</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="by-tagname" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">1.4 <code class="inline-code">By.tagName</code></h3>
+<p>Finds an element by tag name. A page usually has many tags with the same name, so this is mainly used with <code class="inline-code">findElements</code> to get the whole list.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Syntax</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-type">By</span>.<span class="dk-fn">tagName</span>(<span class="tok-str">"tag name"</span>)</code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Java example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// Count the links on the page</span>
+<span class="dk-kw">int</span> total = driver.<span class="dk-fn">findElements</span>(<span class="dk-type">By</span>.<span class="dk-fn">tagName</span>(<span class="tok-str">"a"</span>)).<span class="dk-fn">size</span>();   <span class="tok-com">// 4</span></code></pre>
+</div>
+</section>
+<section id="by-linktext" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">1.5 <code class="inline-code">By.linkText</code></h3>
+<p>Only for <code class="inline-code">a</code> tags. Finds a link by its entire visible text, which must match exactly.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Syntax</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-type">By</span>.<span class="dk-fn">linkText</span>(<span class="tok-str">"full link text"</span>)</code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Java example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// HTML: &lt;a href="/forgot-password"&gt;Forgot password?&lt;/a&gt;</span>
+driver.<span class="dk-fn">findElement</span>(<span class="dk-type">By</span>.<span class="dk-fn">linkText</span>(<span class="tok-str">"Forgot password?"</span>)).<span class="dk-fn">click</span>();</code></pre>
+</div>
+</section>
+<section id="by-partiallinktext" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">1.6 <code class="inline-code">By.partialLinkText</code></h3>
+<p>Only for <code class="inline-code">a</code> tags. Finds a link by part of its text. Use it when the text is too long or partly changes.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Syntax</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-type">By</span>.<span class="dk-fn">partialLinkText</span>(<span class="tok-str">"part of the link text"</span>)</code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Java example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// HTML: &lt;a href="/forgot-password"&gt;Forgot password?&lt;/a&gt;</span>
+driver.<span class="dk-fn">findElement</span>(<span class="dk-type">By</span>.<span class="dk-fn">partialLinkText</span>(<span class="tok-str">"Forgot"</span>)).<span class="dk-fn">click</span>();</code></pre>
+</div>
+</section>
+<section id="by-css" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">1.7 <code class="inline-code">By.cssSelector</code></h3>
+<p>Finds an element with a CSS selector, which can combine tag name, <code class="inline-code">id</code>, <code class="inline-code">class</code>, attributes and parent-child relationships. Fast and concise, but it cannot search by text or go up to a parent. See section 3 for the syntax.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Syntax</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-type">By</span>.<span class="dk-fn">cssSelector</span>(<span class="tok-str">"css selector"</span>)</code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Java example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code>driver.<span class="dk-fn">findElement</span>(<span class="dk-type">By</span>.<span class="dk-fn">cssSelector</span>(<span class="tok-str">"form#login-form input[name='username']"</span>));</code></pre>
+</div>
+</section>
+<section id="by-xpath" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">1.8 <code class="inline-code">By.xpath</code></h3>
+<p>Finds an element with an XPath expression. The most flexible: it can search by text, go up to parents and move to siblings. The syntax is longer than CSS. See section 4 for the syntax.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Syntax</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-type">By</span>.<span class="dk-fn">xpath</span>(<span class="tok-str">"//tagname[@attribute='value']"</span>)</code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Java example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code>driver.<span class="dk-fn">findElement</span>(<span class="dk-type">By</span>.<span class="dk-fn">xpath</span>(<span class="tok-str">"//input[@id='email']"</span>));</code></pre>
+</div>
+</section>
+</section>
+<section id="css" class="scroll-mt-20 space-y-6">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">2. CSS Selector syntax</h2>
+<p>Used in <code class="inline-code">By.cssSelector("...")</code>.</p>
+<section id="css-id" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.1 By id: <code class="inline-code">#</code></h3>
+<p>The <code class="inline-code">#</code> sign means <code class="inline-code">id</code>. You can put the tag name in front of it.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Syntax</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-fn">#id</span>
+tagname<span class="dk-fn">#id</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Sample HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> id=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">CSS example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-fn">#email</span>
+input<span class="dk-fn">#email</span></code></pre>
+</div>
+</section>
+<section id="css-class" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.2 By class: <code class="inline-code">.</code></h3>
+<p>The <code class="inline-code">.</code> sign means <code class="inline-code">class</code>. Chain several <code class="inline-code">.</code> together to require the element to have all of those classes.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Syntax</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code>tagname<span class="dk-fn">.class</span>
+tagname<span class="dk-fn">.class1</span><span class="dk-fn">.class2</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Sample HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> class=<span class="tok-str">"input-text required"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;button</span> class=<span class="tok-str">"btn btn-primary"</span><span class="tok-kw">&gt;</span>Log in<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">CSS example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code>button<span class="dk-fn">.btn-primary</span>
+input<span class="dk-fn">.input-text</span><span class="dk-fn">.required</span>   <span class="tok-com">// email field</span></code></pre>
+</div>
+</section>
+<section id="css-exactclass" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.3 Matching the whole class string: <code class="inline-code">[class=]</code></h3>
+<p><code class="inline-code">[class='...']</code> compares the entire value of <code class="inline-code">class</code>; every character and the order must match.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Syntax</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code>tagname<span class="dk-op">[</span>class<span class="dk-op">=</span><span class="tok-str">'full value'</span><span class="dk-op">]</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Sample HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;div</span> class=<span class="tok-str">"col-1 new-users"</span><span class="tok-kw">&gt;</span>New customers<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">CSS example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code>div<span class="dk-op">[</span>class<span class="dk-op">=</span><span class="tok-str">'col-1 new-users'</span><span class="dk-op">]</span>   <span class="tok-com">// matches</span>
+div<span class="dk-op">[</span>class<span class="dk-op">=</span><span class="tok-str">'new-users col-1'</span><span class="dk-op">]</span>   <span class="tok-com">// no match: wrong order</span>
+div<span class="dk-fn">.new-users</span><span class="dk-fn">.col-1</span>            <span class="tok-com">// matches, order does not matter</span></code></pre>
+</div>
+</section>
+<section id="css-attr" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.4 By attribute: <code class="inline-code">[ ]</code></h3>
+<p>Works with any attribute. Chain several <code class="inline-code">[ ]</code> pairs to add conditions (and).</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Syntax</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code>tagname<span class="dk-op">[</span>attribute<span class="dk-op">=</span><span class="tok-str">'value'</span><span class="dk-op">]</span>
+tagname<span class="dk-op">[</span>attr1<span class="dk-op">=</span><span class="tok-str">'value1'</span><span class="dk-op">]</span><span class="dk-op">[</span>attr2<span class="dk-op">=</span><span class="tok-str">'value2'</span><span class="dk-op">]</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Sample HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;input</span> type=<span class="tok-str">"text"</span> name=<span class="tok-str">"username"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;button</span> type=<span class="tok-str">"submit"</span> class=<span class="tok-str">"btn btn-primary"</span><span class="tok-kw">&gt;</span>Log in<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">CSS example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code>input<span class="dk-op">[</span>name<span class="dk-op">=</span><span class="tok-str">'username'</span><span class="dk-op">]</span>
+button<span class="dk-op">[</span>type<span class="dk-op">=</span><span class="tok-str">'submit'</span><span class="dk-op">]</span><span class="dk-op">[</span>class<span class="dk-op">~=</span><span class="tok-str">'btn'</span><span class="dk-op">]</span>   <span class="tok-com">// ~= means contains that exact word</span></code></pre>
+</div>
+</section>
+<section id="css-or" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.5 The "or" condition: <code class="inline-code">,</code></h3>
+<p>A comma means <strong class="text-white">or</strong>: write several selectors in the same string, and an element matching <strong class="text-white">any of them</strong> is returned. The browser runs each selector and merges the results.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li><strong class="text-white">findElements</strong> returns all matching elements.</li><li><strong class="text-white">findElement</strong> returns only one element: the one that <strong class="text-white">comes first in the HTML</strong>, not the one matching the selector written first.</li><li>Each side of the comma is a <strong class="text-white">complete</strong> selector. The parent part on the left does not apply to the right side.</li></ul>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Syntax</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code>selector_1, selector_2</code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Sample HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;form</span> id=<span class="tok-str">"login"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> id=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"password"</span> id=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"submit"</span><span class="tok-kw">&gt;</span>Log in<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/form</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> id=<span class="tok-str">"newsletter"</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">CSS example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// Get the password field or the button: 2 elements</span>
+#pass, button[type=<span class="tok-str">'submit'</span>]
+
+<span class="tok-com">// Reversed order: findElement still gets the password field as it comes first in the HTML</span>
+button[type=<span class="tok-str">'submit'</span>], #pass
+
+<span class="tok-com">// Wrong: "#login" applies only to the first selector, so the newsletter field is matched too</span>
+#login input[type=<span class="tok-str">'email'</span>], input[type=<span class="tok-str">'password'</span>], input[type=<span class="tok-str">'email'</span>]
+
+<span class="tok-com">// Right: repeat "#login" in each selector, only the 2 fields in the form</span>
+#login input[type=<span class="tok-str">'email'</span>], #login input[type=<span class="tok-str">'password'</span>]</code></pre>
+</div>
+</section>
+<section id="css-partial" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.6 Partial value match: <code class="inline-code">^=</code> <code class="inline-code">$=</code> <code class="inline-code">*=</code></h3>
+<p><code class="inline-code">^=</code> means starts with, <code class="inline-code">$=</code> means ends with, <code class="inline-code">*=</code> means contains. Use them when part of an attribute value changes.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Syntax</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code>tagname<span class="dk-op">[</span>attribute<span class="dk-op">^=</span><span class="tok-str">'start'</span><span class="dk-op">]</span>
+tagname<span class="dk-op">[</span>attribute<span class="dk-op">$=</span><span class="tok-str">'end'</span><span class="dk-op">]</span>
+tagname<span class="dk-op">[</span>attribute<span class="dk-op">*=</span><span class="tok-str">'middle'</span><span class="dk-op">]</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Sample HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/forgot-password"</span><span class="tok-kw">&gt;</span>Forgot password?<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;input</span> placeholder=<span class="tok-str">"Enter your email"</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">CSS example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code>a<span class="dk-op">[</span>href<span class="dk-op">^=</span><span class="tok-str">'/forgot'</span><span class="dk-op">]</span>
+a<span class="dk-op">[</span>href<span class="dk-op">$=</span><span class="tok-str">'password'</span><span class="dk-op">]</span>
+input<span class="dk-op">[</span>placeholder<span class="dk-op">*=</span><span class="tok-str">'email'</span><span class="dk-op">]</span></code></pre>
+</div>
+</section>
+<section id="css-child" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.7 Children and descendants: <code class="inline-code">&gt;</code> and space</h3>
+<p>HTML tags are nested like a family tree. A tag directly inside is a <strong class="text-white">child</strong>, a tag deeper down (a child of a child) is a <strong class="text-white">grandchild</strong>. Children and grandchildren are together called <strong class="text-white">descendants</strong>.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li><code class="inline-code">parent &gt; child</code>: only matches tags <strong class="text-white">directly inside</strong> the parent tag.</li><li><code class="inline-code">parent child</code> (separated by a space): matches tags <strong class="text-white">inside at any depth</strong>.</li></ul>
+<p>For example, a menu whose “Products” item contains a submenu:</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Syntax</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code>cha <span class="dk-op">&gt;</span> con
+parent descendant</code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Sample HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;ul</span> id=<span class="tok-str">"menu"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span>Home<span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>                <span class="tok-com">&lt;!-- child --&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span>Products                      <span class="tok-com">&lt;!-- child --&gt;</span>
+    <span class="tok-kw">&lt;ul</span><span class="tok-kw">&gt;</span>
+      <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span>Phones<span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>           <span class="tok-com">&lt;!-- grandchild --&gt;</span>
+      <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span>Laptop<span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>               <span class="tok-com">&lt;!-- grandchild --&gt;</span>
+    <span class="tok-kw">&lt;/ul</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span>Contact<span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>                  <span class="tok-com">&lt;!-- child --&gt;</span>
+<span class="tok-kw">&lt;/ul</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">CSS example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// 3 results: Home, Products, Contact</span>
+ul#menu &gt; li
+
+<span class="tok-com">// 5 results: the 3 items above plus Phones, Laptop</span>
+ul#menu li
+
+<span class="tok-com">// 0 results: the child ul is inside an li, not directly under ul#menu</span>
+ul#menu &gt; ul
+
+<span class="tok-com">// 2 results: level by level, only the submenu</span>
+ul#menu &gt; li &gt; ul &gt; li</code></pre>
+</div>
+</section>
+<section id="css-sibling" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.8 Following siblings: <code class="inline-code">+</code> and <code class="inline-code">~</code></h3>
+<p>Tags that sit next to each other and share <strong class="text-white">the same parent</strong> are called <strong class="text-white">siblings</strong>. These two signs are used when the target element is hard to identify but comes after an element that is easy to find (called the <strong class="text-white">anchor</strong>).</p>
+<ul class="list-disc pl-5 space-y-1.5"><li><code class="inline-code">anchor + tag</code>: checks only the <strong class="text-white">one</strong> element <strong class="text-white">immediately after</strong> the anchor. If that element is not the right tag, nothing is found.</li><li><code class="inline-code">anchor ~ tag</code>: gets <strong class="text-white">all</strong> siblings of that tag after the anchor, near or far.</li><li>Both <strong class="text-white">only move forward</strong>. To get an element before the anchor, use XPath <code class="inline-code">preceding-sibling</code> (section 3.17).</li></ul>
+<p>For example, using the selected item “Products” as the anchor:</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Syntax</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code>anchor <span class="dk-op">+</span> next_element
+anchor <span class="dk-op">~</span> following_elements</code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Sample HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;ul</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span>Home<span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>                <span class="tok-com">&lt;!-- before the anchor --&gt;</span>
+  <span class="tok-kw">&lt;li</span> class=<span class="tok-str">"active"</span><span class="tok-kw">&gt;</span>Products<span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>  <span class="tok-com">&lt;!-- anchor --&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span>Promotions<span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>               <span class="tok-com">&lt;!-- immediately after --&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span>Contact<span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>                  <span class="tok-com">&lt;!-- further after --&gt;</span>
+<span class="tok-kw">&lt;/ul</span><span class="tok-kw">&gt;</span>
+
+<span class="tok-kw">&lt;label</span> for=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span>Password<span class="tok-kw">&lt;/label</span><span class="tok-kw">&gt;</span>  <span class="tok-com">&lt;!-- anchor --&gt;</span>
+<span class="tok-kw">&lt;input</span> type=<span class="tok-str">"password"</span> id=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span>   <span class="tok-com">&lt;!-- immediately after --&gt;</span>
+<span class="tok-kw">&lt;button</span> type=<span class="tok-str">"submit"</span><span class="tok-kw">&gt;</span>Log in<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">CSS example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// 1 result: Promotions</span>
+li.active + li
+
+<span class="tok-com">// 2 results: Promotions, Contact</span>
+li.active ~ li
+
+<span class="tok-com">// A field has no text; find it via the label before it</span>
+label[for=<span class="tok-str">'pass'</span>] + input
+
+<span class="tok-com">// 0 results: right after the label is an input, not a button</span>
+label[for=<span class="tok-str">'pass'</span>] + button
+
+<span class="tok-com">// 1 result: ~ skips the input in between and finds the button</span>
+label[for=<span class="tok-str">'pass'</span>] ~ button</code></pre>
+</div>
+</section>
+<section id="css-nth" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.9 By position: <code class="inline-code">:nth-child</code>, <code class="inline-code">:nth-of-type</code></h3>
+<p>Used when several elements look alike and differ only in <strong class="text-white">position</strong> inside the parent. Counting starts at <strong class="text-white">1</strong>. The two differ in <strong class="text-white">what they count</strong>:</p>
+<ul class="list-disc pl-5 space-y-1.5"><li><code class="inline-code">input:nth-child(2)</code>: counts <strong class="text-white">all</strong> child tags. Read it as “the 2nd child of the parent, <strong class="text-white">and</strong> that child must be an input”.</li><li><code class="inline-code">input:nth-of-type(2)</code>: <strong class="text-white">counts only input tags</strong>. Read it as “the 2nd input tag in the parent”.</li><li><code class="inline-code">:first-child</code> and <code class="inline-code">:last-child</code>: the first and last child, counted over all child tags.</li></ul>
+<p>For example, a login box with comments showing both ways of counting each tag:</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Syntax</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code>tagname<span class="dk-kw">:nth-child</span>(n)
+tagname<span class="dk-kw">:nth-of-type</span>(n)
+tagname<span class="dk-kw">:first-child</span>
+tagname<span class="dk-kw">:last-child</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Sample HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;div</span> id=<span class="tok-str">"box"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;h3</span><span class="tok-kw">&gt;</span>Log in<span class="tok-kw">&lt;/h3</span><span class="tok-kw">&gt;</span>      <span class="tok-com">&lt;!-- 1st child, 1st h3 --&gt;</span>
+  <span class="tok-kw">&lt;input</span> id=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>      <span class="tok-com">&lt;!-- 2nd child, 1st input --&gt;</span>
+  <span class="tok-kw">&lt;input</span> id=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span>       <span class="tok-com">&lt;!-- 3rd child, 2nd input --&gt;</span>
+  <span class="tok-kw">&lt;a</span><span class="tok-kw">&gt;</span>Forgot password?<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span>   <span class="tok-com">&lt;!-- 4th child, 1st a --&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">CSS example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// Email field: 2nd child and it is an input</span>
+#box input:nth-child(2)
+
+<span class="tok-com">// Password field: 2nd input</span>
+#box input:nth-of-type(2)
+
+<span class="tok-com">// 0 results: the 1st child is h3, not input</span>
+#box input:nth-child(1)
+
+<span class="tok-com">// Email field: 1st input</span>
+#box input:nth-of-type(1)
+
+<span class="tok-com">// The "Log in" heading (first child) and the link (last child)</span>
+#box &gt; :first-child
+#box &gt; :last-child</code></pre>
+</div>
+</section>
+<section id="css-oftype" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.10 First and last by tag type: <code class="inline-code">:first-of-type</code>, <code class="inline-code">:last-of-type</code></h3>
+<p>Gets the <strong class="text-white">first</strong> or <strong class="text-white">last</strong> tag among the tags <strong class="text-white">with the same name</strong> under one parent. Other tag names are not counted, so you do not need to know how many other tags come before.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li><code class="inline-code">input:first-of-type</code>: among the inputs of one parent, get the first one.</li><li><code class="inline-code">input:last-of-type</code>: among those inputs, get the last one.</li><li>Unlike <code class="inline-code">:first-child</code>: <code class="inline-code">input:first-child</code> requires the input to be the <strong class="text-white">first child</strong> of its parent; if it comes after another tag, it does not match.</li><li>Counting is by <strong class="text-white">tag name</strong>, not by class or attribute. If the page has several parents, <strong class="text-white">each parent</strong> gives one result.</li></ul>
+<p>For example, a login box with a heading at the top:</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Syntax</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code>tagname<span class="dk-kw">:first-of-type</span>
+tagname<span class="dk-kw">:last-of-type</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Sample HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;div</span> id=<span class="tok-str">"box"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;h3</span><span class="tok-kw">&gt;</span>Log in<span class="tok-kw">&lt;/h3</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> id=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>              <span class="tok-com">&lt;!-- first input --&gt;</span>
+  <span class="tok-kw">&lt;input</span> id=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span>               <span class="tok-com">&lt;!-- last input --&gt;</span>
+  <span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Log in<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>      <span class="tok-com">&lt;!-- first button --&gt;</span>
+  <span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Clear<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>            <span class="tok-com">&lt;!-- last button --&gt;</span>
+  <span class="tok-kw">&lt;a</span><span class="tok-kw">&gt;</span>Forgot password?<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">CSS example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// Email field</span>
+#box input:first-of-type
+
+<span class="tok-com">// Password field</span>
+#box input:last-of-type
+
+<span class="tok-com">// The "Clear" button</span>
+#box button:last-of-type
+
+<span class="tok-com">// 0 results: the first child is h3, not input</span>
+#box input:first-child
+
+<span class="tok-com">// 0 results: the last child is a link, not a button</span>
+#box button:last-child</code></pre>
+</div>
+</section>
+<section id="css-not" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">2.11 Exclusion: <code class="inline-code">:not()</code></h3>
+<p><code class="inline-code">:not(...)</code> means <strong class="text-white">“except”</strong>. The browser takes all elements matching the part before it, then <strong class="text-white">removes</strong> those matching the condition in the parentheses. Use it when describing what to exclude is easier than describing what to keep.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li><code class="inline-code">input:not([type=&#39;hidden&#39;])</code>: read it as “every input except hidden inputs”.</li><li>Inside the parentheses you can put a tag, <code class="inline-code">#id</code>, <code class="inline-code">.class</code> or <code class="inline-code">[attribute]</code>.</li><li>To exclude several things, <strong class="text-white">chain</strong> several <code class="inline-code">:not()</code> together.</li><li>Put a tag name or parent tag in front. A bare <code class="inline-code">:not(...)</code> matches almost the whole page.</li></ul>
+<p>For example, a form with both a hidden field and a disabled button:</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Syntax</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code>tagname<span class="dk-kw">:not</span>(condition)</code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Sample HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;form</span> id=<span class="tok-str">"login"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> id=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"password"</span> id=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"hidden"</span> id=<span class="tok-str">"token"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"submit"</span><span class="tok-kw">&gt;</span>Log in<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"reset"</span> disabled<span class="tok-kw">&gt;</span>Clear<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/form</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">CSS example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// Email and password fields: skip the hidden field</span>
+#login input:not([type=<span class="tok-str">'hidden'</span>])
+
+<span class="tok-com">// Email field only: skip the hidden and password fields</span>
+#login input:not([type=<span class="tok-str">'hidden'</span>]):not(#pass)
+
+<span class="tok-com">// The "Log in" button: skip the disabled button</span>
+#login button:not([disabled])
+
+<span class="tok-com">// 2 buttons: every child tag that is not an input</span>
+#login &gt; :not(input)</code></pre>
+</div>
+</section>
+</section>
+<section id="xpath" class="scroll-mt-20 space-y-6">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">3. XPath syntax</h2>
+<p>Used in <code class="inline-code">By.xpath("...")</code>.</p>
+<section id="xp-absolute" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">3.1 Absolute and relative: <code class="inline-code">/</code> and <code class="inline-code">//</code></h3>
+<p>An XPath is a <strong class="text-white">path</strong> to an element in the HTML tree. There are two ways to write the path, differing in the starting point.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li><strong class="text-white">Absolute</strong> starts with a single <code class="inline-code">/</code>: go from the <code class="inline-code">html</code> root and list every level. Adding just one wrapper tag breaks the path.</li><li><strong class="text-white">Relative</strong> starts with <code class="inline-code">//</code>: search anywhere on the page, without knowing what is above. This is the recommended way.</li><li>The same applies in the middle of a path: <code class="inline-code">a/b</code> is a <code class="inline-code">b</code> <strong class="text-white">directly inside</strong> <code class="inline-code">a</code>, while <code class="inline-code">a//b</code> is a <code class="inline-code">b</code> inside <code class="inline-code">a</code> at <strong class="text-white">any depth</strong>.</li></ul>
+<p>For example, a login form whose password field is wrapped in an extra <code class="inline-code">div</code>:</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Syntax</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">/</span>html<span class="dk-op">/</span>body<span class="dk-op">/</span><span class="dk-op">.</span><span class="dk-op">.</span><span class="dk-op">.</span>
+<span class="dk-op">//</span>tagname</code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Sample HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;html</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;body</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;form</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> id=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span>
+      <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"password"</span> id=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span>
+    <span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;/form</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/body</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/html</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">XPath example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// Email field, every level from the root</span>
+<span class="dk-op">/</span>html<span class="dk-op">/</span>body<span class="dk-op">/</span>form<span class="dk-op">/</span>input
+
+<span class="tok-com">// Email and password fields: inputs at any depth in the form</span>
+<span class="dk-op">//</span>form<span class="dk-op">//</span>input
+
+<span class="tok-com">// Email field only: the password field is not directly in the form</span>
+<span class="dk-op">//</span>form<span class="dk-op">/</span>input
+
+<span class="tok-com">// Password field, whatever is above it</span>
+<span class="dk-op">//</span>input<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'pass'</span><span class="dk-op">]</span></code></pre>
+</div>
+</section>
+<section id="xp-attr" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">3.2 By attribute: <code class="inline-code">@</code></h3>
+<p>An attribute is the <code class="inline-code">name="value"</code> part inside the opening tag, for example <code class="inline-code">name="username"</code>. This is the most common way to search.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li><code class="inline-code">//input</code> selects every input tag. The part inside <code class="inline-code">[ ]</code> is the <strong class="text-white">filter condition</strong> for those tags.</li><li><code class="inline-code">@name</code> means “the name attribute”. The value must be <strong class="text-white">identical</strong>, including upper and lower case.</li><li><code class="inline-code">*</code> means “any tag”. Use it only when you really do not know or do not care about the tag name.</li></ul>
+<p>For example:</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Syntax</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>tagname<span class="dk-op">[</span><span class="dk-num">@attribute</span><span class="dk-op">=</span><span class="tok-str">'value'</span><span class="dk-op">]</span>
+<span class="dk-op">//</span><span class="dk-op">*</span><span class="dk-op">[</span><span class="dk-num">@attribute</span><span class="dk-op">=</span><span class="tok-str">'value'</span><span class="dk-op">]</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Sample HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;input</span> type=<span class="tok-str">"text"</span> name=<span class="tok-str">"username"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;ul</span> id=<span class="tok-str">"menu"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/"</span><span class="tok-kw">&gt;</span>Home<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span> class=<span class="tok-str">"active"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/products"</span><span class="tok-kw">&gt;</span>Products<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/contact"</span><span class="tok-kw">&gt;</span>Contact<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/ul</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">XPath example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// Username field</span>
+<span class="dk-op">//</span>input<span class="dk-op">[</span><span class="dk-num">@name</span><span class="dk-op">=</span><span class="tok-str">'username'</span><span class="dk-op">]</span>
+
+<span class="tok-com">// 0 results: wrong capitalization</span>
+<span class="dk-op">//</span>input<span class="dk-op">[</span><span class="dk-num">@name</span><span class="dk-op">=</span><span class="tok-str">'UserName'</span><span class="dk-op">]</span>
+
+<span class="tok-com">// The ul tag, found without naming the tag</span>
+<span class="dk-op">//</span><span class="dk-op">*</span><span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'menu'</span><span class="dk-op">]</span></code></pre>
+</div>
+</section>
+<section id="xp-hasattr" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">3.3 The attribute only needs to exist</h3>
+<p>Sometimes you only need to know whether an element <strong class="text-white">declares</strong> an attribute, whatever its value.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li><code class="inline-code">[@id]</code> without <code class="inline-code">=</code>: matches every tag that has an <code class="inline-code">id</code> attribute, even an empty <code class="inline-code">id=""</code>.</li><li><code class="inline-code">[not(@id)]</code> is the opposite: matches tags without an <code class="inline-code">id</code>.</li><li>Often used to tell real links (with <code class="inline-code">href</code>) apart from <code class="inline-code">a</code> tags used only as anchors on the page.</li></ul>
+<p>For example, two inputs and two <code class="inline-code">a</code> tags:</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Syntax</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>tagname<span class="dk-op">[</span><span class="dk-num">@attribute</span><span class="dk-op">]</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Sample HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;input</span> type=<span class="tok-str">"text"</span> id=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;input</span> type=<span class="tok-str">"text"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/forgot-password"</span><span class="tok-kw">&gt;</span>Forgot password?<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;a</span> name=<span class="tok-str">"top"</span><span class="tok-kw">&gt;</span>Top of page<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">XPath example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// 1 result: the field with an id</span>
+<span class="dk-op">//</span>input<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">]</span>
+
+<span class="tok-com">// 1 result: the field without an id</span>
+<span class="dk-op">//</span>input<span class="dk-op">[</span><span class="dk-fn">not</span>(<span class="dk-num">@id</span>)<span class="dk-op">]</span>
+
+<span class="tok-com">// The "Forgot password?" link, skipping the a tag without href</span>
+<span class="dk-op">//</span>a<span class="dk-op">[</span><span class="dk-num">@href</span><span class="dk-op">]</span></code></pre>
+</div>
+</section>
+<section id="xp-anyattr" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">3.4 Any attribute: <code class="inline-code">@*</code></h3>
+<p><code class="inline-code">@*</code> means “<strong class="text-white">any attribute</strong>”. Use it when you know the value but are not sure whether it is in <code class="inline-code">id</code>, <code class="inline-code">name</code>, <code class="inline-code">class</code> or another attribute.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li><code class="inline-code">[@*='email']</code>: <strong class="text-white">at least one</strong> attribute has exactly the value <code class="inline-code">email</code>.</li><li><code class="inline-code">[@*]</code>: has at least one attribute of any kind.</li><li><code class="inline-code">[not(@*)]</code>: a bare tag with no attributes at all.</li><li>This method easily picks the wrong element; use it only when there is no clearer way.</li></ul>
+<p>For example:</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Syntax</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>tagname<span class="dk-op">[</span><span class="dk-op">@</span><span class="dk-op">*=</span><span class="tok-str">'value'</span><span class="dk-op">]</span>
+<span class="dk-op">//</span>tagname<span class="dk-op">[</span><span class="dk-op">@</span><span class="dk-op">*</span><span class="dk-op">]</span>
+<span class="dk-op">//</span>tagname<span class="dk-op">[</span><span class="dk-fn">not</span>(<span class="dk-op">@</span><span class="dk-op">*</span>)<span class="dk-op">]</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Sample HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span> class=<span class="tok-str">"box"</span><span class="tok-kw">&gt;</span>Div with attribute<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span>Div without<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;span</span><span class="tok-kw">&gt;</span>Span without<span class="tok-kw">&lt;/span</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;span</span> id=<span class="tok-str">"note"</span><span class="tok-kw">&gt;</span>Span with attribute<span class="tok-kw">&lt;/span</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">XPath example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// The input, because type="email"</span>
+<span class="dk-op">//</span><span class="dk-op">*</span><span class="dk-op">[</span><span class="dk-num">@*</span><span class="dk-op">=</span><span class="tok-str">'email'</span><span class="dk-op">]</span>
+
+<span class="tok-com">// 1 result: the div with a class</span>
+<span class="dk-op">//</span>div<span class="dk-op">[</span><span class="dk-num">@*</span><span class="dk-op">]</span>
+
+<span class="tok-com">// 1 result: the span without attributes</span>
+<span class="dk-op">//</span>span<span class="dk-op">[</span><span class="dk-fn">not</span>(<span class="dk-num">@*</span>)<span class="dk-op">]</span></code></pre>
+</div>
+</section>
+<section id="xp-logic" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">3.5 Multiple conditions: <code class="inline-code">and</code>, <code class="inline-code">or</code>, <code class="inline-code">not()</code></h3>
+<p>When one condition is not enough to pinpoint the element, combine several conditions inside <code class="inline-code">[ ]</code>.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li><code class="inline-code">A and B</code>: <strong class="text-white">both</strong> must be true. Writing <code class="inline-code">[A][B]</code> gives the same result.</li><li><code class="inline-code">A or B</code>: <strong class="text-white">either one</strong> being true is enough.</li><li><code class="inline-code">not(A)</code>: <strong class="text-white">negation</strong>, matches elements that do not satisfy A. An element without that attribute also counts as not satisfying it.</li><li><code class="inline-code">and</code>, <code class="inline-code">or</code>, <code class="inline-code">not</code> must be lowercase.</li></ul>
+<p>For example, a form with two inputs and a menu:</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Syntax</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>tagname<span class="dk-op">[</span><span class="dk-num">@a</span><span class="dk-op">=</span><span class="tok-str">'1'</span> <span class="dk-kw">and</span> <span class="dk-num">@b</span><span class="dk-op">=</span><span class="tok-str">'2'</span><span class="dk-op">]</span>
+<span class="dk-op">//</span>tagname<span class="dk-op">[</span><span class="dk-num">@a</span><span class="dk-op">=</span><span class="tok-str">'1'</span> <span class="dk-kw">or</span> <span class="dk-num">@b</span><span class="dk-op">=</span><span class="tok-str">'2'</span><span class="dk-op">]</span>
+<span class="dk-op">//</span>tagname<span class="dk-op">[</span><span class="dk-fn">not</span>(<span class="dk-num">@a</span><span class="dk-op">=</span><span class="tok-str">'1'</span>)<span class="dk-op">]</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Sample HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;form</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> id=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"password"</span> id=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/form</span><span class="tok-kw">&gt;</span>
+
+<span class="tok-kw">&lt;ul</span> id=<span class="tok-str">"menu"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/"</span><span class="tok-kw">&gt;</span>Home<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span> class=<span class="tok-str">"active"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/products"</span><span class="tok-kw">&gt;</span>Products<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/contact"</span><span class="tok-kw">&gt;</span>Contact<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/ul</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">XPath example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// Email field: both type and id match</span>
+<span class="dk-op">//</span>input<span class="dk-op">[</span><span class="dk-num">@type</span><span class="dk-op">=</span><span class="tok-str">'email'</span> and <span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'email'</span><span class="dk-op">]</span>
+
+<span class="tok-com">// 0 results: no field matches both</span>
+<span class="dk-op">//</span>input<span class="dk-op">[</span><span class="dk-num">@type</span><span class="dk-op">=</span><span class="tok-str">'email'</span> and <span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'pass'</span><span class="dk-op">]</span>
+
+<span class="tok-com">// Both inputs</span>
+<span class="dk-op">//</span>input<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'email'</span> or <span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'pass'</span><span class="dk-op">]</span>
+
+<span class="tok-com">// 2 items: Home, Contact (li without a class is matched too)</span>
+<span class="dk-op">//</span>li<span class="dk-op">[</span><span class="dk-fn">not</span>(<span class="dk-num">@class</span><span class="dk-op">=</span><span class="tok-str">'active'</span>)<span class="dk-op">]</span></code></pre>
+</div>
+</section>
+<section id="xp-text" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">3.6 By text: <code class="inline-code">text()</code></h3>
+<p><code class="inline-code">text()</code> is the <strong class="text-white">text written directly between the opening and closing tags</strong>, not an attribute. Use it for links, buttons and headings that have no <code class="inline-code">id</code> or <code class="inline-code">name</code>.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li>Comparing with <code class="inline-code">=</code> requires an <strong class="text-white">exact match</strong>: the same accents, case and whitespace.</li><li>It reads only the text directly inside the tag, not the text in child tags (see 3.8).</li><li>If the text has extra whitespace, use <code class="inline-code">normalize-space()</code> (see 3.10).</li></ul>
+<p>For example:</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Syntax</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>tagname<span class="dk-op">[</span><span class="dk-fn">text</span>()<span class="dk-op">=</span><span class="tok-str">'text'</span><span class="dk-op">]</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Sample HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;h2</span><span class="tok-kw">&gt;</span>Log in<span class="tok-kw">&lt;/h2</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/products"</span><span class="tok-kw">&gt;</span>Products<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">XPath example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// The "Products" link</span>
+<span class="dk-op">//</span>a<span class="dk-op">[</span><span class="dk-fn">text</span>()<span class="dk-op">=</span><span class="tok-str">'Products'</span><span class="dk-op">]</span>
+
+<span class="tok-com">// The "Log in" heading</span>
+<span class="dk-op">//</span>h2<span class="dk-op">[</span><span class="dk-fn">text</span>()<span class="dk-op">=</span><span class="tok-str">'Log in'</span><span class="dk-op">]</span>
+
+<span class="tok-com">// 0 results: letters missing, not identical</span>
+<span class="dk-op">//</span>a<span class="dk-op">[</span><span class="dk-fn">text</span>()<span class="dk-op">=</span><span class="tok-str">'Prod'</span><span class="dk-op">]</span>
+
+<span class="tok-com">// 0 results: wrong capitalization</span>
+<span class="dk-op">//</span>a<span class="dk-op">[</span><span class="dk-fn">text</span>()<span class="dk-op">=</span><span class="tok-str">'products'</span><span class="dk-op">]</span></code></pre>
+</div>
+</section>
+<section id="xp-contains" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">3.7 Partial match: <code class="inline-code">contains()</code></h3>
+<p><code class="inline-code">contains(a, b)</code> answers the question “<strong class="text-white">does a contain b?</strong>”. Use it when the value is long or partly changes and only one piece is fixed.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li>The first argument is where to search (<code class="inline-code">@class</code>, <code class="inline-code">text()</code>), the second is the text it must contain.</li><li>It is case-sensitive.</li><li>Careful: <code class="inline-code">contains(@class,'btn')</code> also matches <code class="inline-code">btn-primary</code> and <code class="inline-code">submit-btn</code>, because it compares <strong class="text-white">character strings</strong>, not individual classes.</li><li><code class="inline-code">contains(text(), ...)</code> checks only the <strong class="text-white">first piece of text</strong> directly inside the tag.</li></ul>
+<p>For example:</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Syntax</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>tagname<span class="dk-op">[</span><span class="dk-fn">contains</span>(<span class="dk-num">@attribute</span>,<span class="tok-str">'part'</span>)<span class="dk-op">]</span>
+<span class="dk-op">//</span>tagname<span class="dk-op">[</span><span class="dk-fn">contains</span>(<span class="dk-fn">text</span>(),<span class="tok-str">'part'</span>)<span class="dk-op">]</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Sample HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> class=<span class="tok-str">"input-text required"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/forgot-password"</span><span class="tok-kw">&gt;</span>Forgot password?<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;button</span> class=<span class="tok-str">"btn"</span><span class="tok-kw">&gt;</span>Cancel<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;button</span> class=<span class="tok-str">"btn-primary"</span><span class="tok-kw">&gt;</span>Send<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">XPath example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// Email field: class contains "required"</span>
+<span class="dk-op">//</span>input<span class="dk-op">[</span><span class="dk-fn">contains</span>(<span class="dk-num">@class</span>,<span class="tok-str">'required'</span>)<span class="dk-op">]</span>
+
+<span class="tok-com">// The "Forgot password?" link</span>
+<span class="dk-op">//</span>a<span class="dk-op">[</span><span class="dk-fn">contains</span>(<span class="dk-fn">text</span>(),<span class="tok-str">'Forgot'</span>)<span class="dk-op">]</span>
+
+<span class="tok-com">// 2 buttons: "btn" is also inside "btn-primary"</span>
+<span class="dk-op">//</span>button<span class="dk-op">[</span><span class="dk-fn">contains</span>(<span class="dk-num">@class</span>,<span class="tok-str">'btn'</span>)<span class="dk-op">]</span></code></pre>
+</div>
+</section>
+<section id="xp-string" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">3.8 Text that is also in child tags: <code class="inline-code">string()</code> and <code class="inline-code">.</code></h3>
+<p>Text seen on screen may be <strong class="text-white">split across several tags</strong>. For example, in <code class="inline-code">&lt;a&gt;&lt;b&gt;Applied&lt;/b&gt; AI&lt;/a&gt;</code> the word “Applied” belongs to the <code class="inline-code">b</code> tag; only “ AI” belongs directly to the <code class="inline-code">a</code> tag.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li><code class="inline-code">text()</code> sees only the direct text, here “ AI”.</li><li><code class="inline-code">.</code> (or <code class="inline-code">string()</code>) collects <strong class="text-white">all the text</strong> of the tag and all its child tags: “Applied AI”.</li><li>Remember to specify the tag name. <code class="inline-code">//*[contains(.,'AI')]</code> also matches every outer parent tag.</li></ul>
+<p>For example:</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Syntax</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>tagname<span class="dk-op">[</span><span class="dk-fn">contains</span>(<span class="dk-fn">string</span>(),<span class="tok-str">'part'</span>)<span class="dk-op">]</span>
+<span class="dk-op">//</span>tagname<span class="dk-op">[</span><span class="dk-fn">contains</span>(<span class="dk-op">.</span>,<span class="tok-str">'part'</span>)<span class="dk-op">]</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Sample HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"#"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;b</span><span class="tok-kw">&gt;</span>Applied<span class="tok-kw">&lt;/b</span><span class="tok-kw">&gt;</span> AI<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">XPath example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// 0 results: text() does not see the text in the b tag</span>
+<span class="dk-op">//</span>a<span class="dk-op">[</span><span class="dk-fn">contains</span>(<span class="dk-fn">text</span>(),<span class="tok-str">'Applied'</span>)<span class="dk-op">]</span>
+
+<span class="tok-com">// 1 result</span>
+<span class="dk-op">//</span>a<span class="dk-op">[</span><span class="dk-fn">contains</span>(.,<span class="tok-str">'Applied AI'</span>)<span class="dk-op">]</span>
+
+<span class="tok-com">// 1 result, another way to write the line above</span>
+<span class="dk-op">//</span>a<span class="dk-op">[</span><span class="dk-fn">contains</span>(<span class="dk-fn">string</span>(),<span class="tok-str">'Applied AI'</span>)<span class="dk-op">]</span></code></pre>
+</div>
+</section>
+<section id="xp-starts" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">3.9 Starts with: <code class="inline-code">starts-with()</code></h3>
+<p><code class="inline-code">starts-with(a, b)</code> is true when a <strong class="text-white">starts</strong> with b. It suits values with a fixed beginning and a changing end, such as <code class="inline-code">id="user_1234"</code> with a different number on each reload.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li>Unlike <code class="inline-code">contains()</code>: the text must be at the <strong class="text-white">beginning</strong>; a match in the middle does not count.</li><li>Works with both attributes and <code class="inline-code">text()</code>.</li><li>The XPath supported by browsers has no <code class="inline-code">ends-with()</code>. To match the end, use CSS <code class="inline-code">[href$='...']</code>.</li></ul>
+<p>For example:</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Syntax</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>tagname<span class="dk-op">[</span><span class="dk-fn">starts-with</span>(<span class="dk-num">@attribute</span>,<span class="tok-str">'start'</span>)<span class="dk-op">]</span>
+<span class="dk-op">//</span>tagname<span class="dk-op">[</span><span class="dk-fn">starts-with</span>(<span class="dk-fn">text</span>(),<span class="tok-str">'start'</span>)<span class="dk-op">]</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Sample HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/forgot-password"</span><span class="tok-kw">&gt;</span>Forgot password?<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> placeholder=<span class="tok-str">"Enter email"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;input</span> type=<span class="tok-str">"password"</span> placeholder=<span class="tok-str">"Enter password"</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">XPath example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// Link whose href starts with /forgot</span>
+<span class="dk-op">//</span>a<span class="dk-op">[</span><span class="dk-fn">starts-with</span>(<span class="dk-num">@href</span>,<span class="tok-str">'/forgot'</span>)<span class="dk-op">]</span>
+
+<span class="tok-com">// 0 results: "password" is at the end, not the start</span>
+<span class="dk-op">//</span>a<span class="dk-op">[</span><span class="dk-fn">starts-with</span>(<span class="dk-num">@href</span>,<span class="tok-str">'password'</span>)<span class="dk-op">]</span>
+
+<span class="tok-com">// 2 inputs whose placeholder starts with "Enter"</span>
+<span class="dk-op">//</span>input<span class="dk-op">[</span><span class="dk-fn">starts-with</span>(<span class="dk-num">@placeholder</span>,<span class="tok-str">'Enter'</span>)<span class="dk-op">]</span></code></pre>
+</div>
+</section>
+<section id="xp-normalize" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">3.10 Removing extra whitespace: <code class="inline-code">normalize-space()</code></h3>
+<p>In HTML, text often has extra spaces or line breaks that are not visible on screen. A <code class="inline-code">text()=</code> comparison fails because of that whitespace.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li><code class="inline-code">normalize-space()</code> <strong class="text-white">trims</strong> leading and trailing whitespace.</li><li>Multiple spaces or line breaks in the middle are <strong class="text-white">collapsed into one</strong> space.</li><li>Empty parentheses mean it applies to the whole text of the current tag.</li></ul>
+<p>For example, a button with extra whitespace:</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Syntax</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>tagname<span class="dk-op">[</span><span class="dk-fn">normalize-space</span>()<span class="dk-op">=</span><span class="tok-str">'text'</span><span class="dk-op">]</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Sample HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>  Log in  <span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">XPath example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// 0 results: the real text has whitespace at both ends</span>
+<span class="dk-op">//</span>button<span class="dk-op">[</span><span class="dk-fn">text</span>()<span class="dk-op">=</span><span class="tok-str">'Log in'</span><span class="dk-op">]</span>
+
+<span class="tok-com">// 1 result</span>
+<span class="dk-op">//</span>button<span class="dk-op">[</span><span class="dk-fn">normalize-space</span>()<span class="dk-op">=</span><span class="tok-str">'Log in'</span><span class="dk-op">]</span></code></pre>
+</div>
+</section>
+<section id="xp-concat" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">3.11 Text with both single and double quotes: <code class="inline-code">concat()</code></h3>
+<p>In XPath, a string is wrapped in single quotes <code class="inline-code">'</code> or double quotes <code class="inline-code">"</code>, and there is <strong class="text-white">no escape character</strong>. When the text contains both kinds of quote, it cannot be wrapped in one go.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li>The solution: <strong class="text-white">split the text into pieces</strong>, wrapping each in a quote type it does not contain.</li><li><code class="inline-code">concat()</code> joins the pieces back into the original string; it needs at least two pieces.</li><li>In the example below: the first piece contains double quotes so it is wrapped in single quotes; the second contains a single quote so it is wrapped in double quotes.</li></ul>
+<p>For example:</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Syntax</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>tagname<span class="dk-op">[</span><span class="dk-fn">text</span>()<span class="dk-op">=</span><span class="dk-fn">concat</span>(<span class="tok-str">'part 1'</span>, <span class="tok-str">"part 2"</span>)<span class="dk-op">]</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Sample HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;span</span><span class="tok-kw">&gt;</span>Hello <span class="tok-str">"World"</span> what's up<span class="tok-kw">&lt;/span</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;p</span><span class="tok-kw">&gt;</span>what's up<span class="tok-kw">&lt;/p</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">XPath example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// 1 result</span>
+<span class="dk-op">//</span>span<span class="dk-op">[</span><span class="dk-fn">text</span>()<span class="dk-op">=</span><span class="dk-fn">concat</span>(<span class="tok-str">'Hello "World"'</span>, <span class="tok-str">" what's up"</span>)<span class="dk-op">]</span>
+
+<span class="tok-com">// Text with only single quotes needs no concat; double quotes are enough</span>
+<span class="dk-op">//</span>p<span class="dk-op">[</span><span class="dk-fn">text</span>()<span class="dk-op">=</span><span class="tok-str">"what's up"</span><span class="dk-op">]</span></code></pre>
+</div>
+</section>
+<section id="xp-index" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">3.12 By position: <code class="inline-code">[n]</code>, <code class="inline-code">last()</code></h3>
+<p>When several elements look alike, you can select by <strong class="text-white">index</strong> inside <code class="inline-code">[ ]</code>. Counting starts at <strong class="text-white">1</strong>, not 0.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li><code class="inline-code">li[2]</code>: the 2nd li tag <strong class="text-white">within the same parent</strong>.</li><li><code class="inline-code">last()</code>: the last element, without knowing how many there are.</li><li><code class="inline-code">//input[1]</code> gets the first input <strong class="text-white">of each parent</strong>, so it can return several results.</li><li><code class="inline-code">(//input)[1]</code> gathers all inputs first and then counts, so it returns exactly one.</li></ul>
+<p>For example, two forms with one input each:</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Syntax</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>cha<span class="dk-op">/</span>con<span class="dk-op">[</span>n<span class="dk-op">]</span>
+<span class="dk-op">//</span>cha<span class="dk-op">/</span>con<span class="dk-op">[</span><span class="dk-fn">last</span>()<span class="dk-op">]</span>
+(<span class="dk-op">//</span>tagname)<span class="dk-op">[</span>n<span class="dk-op">]</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Sample HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;ul</span> id=<span class="tok-str">"menu"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/"</span><span class="tok-kw">&gt;</span>Home<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span> class=<span class="tok-str">"active"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/products"</span><span class="tok-kw">&gt;</span>Products<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/contact"</span><span class="tok-kw">&gt;</span>Contact<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/ul</span><span class="tok-kw">&gt;</span>
+
+<span class="tok-kw">&lt;form</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> id=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/form</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;form</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"password"</span> id=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/form</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">XPath example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// The "Products" item</span>
+<span class="dk-op">//</span>ul<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'menu'</span><span class="dk-op">]</span><span class="dk-op">/</span>li<span class="dk-op">[</span>2<span class="dk-op">]</span>
+
+<span class="tok-com">// The "Contact" item</span>
+<span class="dk-op">//</span>ul<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'menu'</span><span class="dk-op">]</span><span class="dk-op">/</span>li<span class="dk-op">[</span><span class="dk-fn">last</span>()<span class="dk-op">]</span>
+
+<span class="tok-com">// 2 results: the first input of each form</span>
+<span class="dk-op">//</span>form<span class="dk-op">/</span>input<span class="dk-op">[</span>1<span class="dk-op">]</span>
+
+<span class="tok-com">// 1 result: the 2nd input of the whole page (pass)</span>
+(<span class="dk-op">//</span>input)<span class="dk-op">[</span>2<span class="dk-op">]</span></code></pre>
+</div>
+</section>
+<section id="xp-position" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">3.13 Filtering by position: <code class="inline-code">position()</code>, <code class="inline-code">last()-1</code></h3>
+<p><code class="inline-code">position()</code> is the <strong class="text-white">index</strong> of the current element. Because it can be compared (<code class="inline-code">&lt;</code>, <code class="inline-code">&gt;</code>, <code class="inline-code">&lt;=</code>), you can get a whole range, not just one.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li><code class="inline-code">[position()&lt;=2]</code>: the elements from the start up to position 2.</li><li><code class="inline-code">[position()&gt;1]</code>: everything except the first, often used to skip a table header row.</li><li><code class="inline-code">[last()-1]</code>: the second to last. <code class="inline-code">last()</code> is the index of the last one, minus 1.</li></ul>
+<p>For example, a three-item menu:</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Syntax</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>cha<span class="dk-op">/</span>con<span class="dk-op">[</span><span class="dk-fn">position</span>()&lt;<span class="dk-op">=</span>n<span class="dk-op">]</span>
+<span class="dk-op">//</span>cha<span class="dk-op">/</span>con<span class="dk-op">[</span><span class="dk-fn">position</span>()<span class="dk-op">&gt;</span>n<span class="dk-op">]</span>
+<span class="dk-op">//</span>cha<span class="dk-op">/</span>con<span class="dk-op">[</span><span class="dk-fn">last</span>()-<span class="dk-num">1</span><span class="dk-op">]</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Sample HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;ul</span> id=<span class="tok-str">"menu"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/"</span><span class="tok-kw">&gt;</span>Home<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span> class=<span class="tok-str">"active"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/products"</span><span class="tok-kw">&gt;</span>Products<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/contact"</span><span class="tok-kw">&gt;</span>Contact<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/ul</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">XPath example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// 2 results: Home, Products</span>
+<span class="dk-op">//</span>ul<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'menu'</span><span class="dk-op">]</span><span class="dk-op">/</span>li<span class="dk-op">[</span><span class="dk-fn">position</span>()<span class="dk-op">&lt;=</span>2<span class="dk-op">]</span>
+
+<span class="tok-com">// 2 results: Products, Contact</span>
+<span class="dk-op">//</span>ul<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'menu'</span><span class="dk-op">]</span><span class="dk-op">/</span>li<span class="dk-op">[</span><span class="dk-fn">position</span>()<span class="dk-op">&gt;</span>1<span class="dk-op">]</span>
+
+<span class="tok-com">// 1 result: Products</span>
+<span class="dk-op">//</span>ul<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'menu'</span><span class="dk-op">]</span><span class="dk-op">/</span>li<span class="dk-op">[</span><span class="dk-fn">last</span>()-1<span class="dk-op">]</span></code></pre>
+</div>
+</section>
+<section id="xp-parent" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">3.14 Going up: <code class="inline-code">parent</code>, <code class="inline-code">ancestor</code></h3>
+<p>CSS only goes down, while XPath can <strong class="text-white">go back up</strong>. Use it when an easily identified element (for example one with text) sits inside the element you actually need.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li>The form is <code class="inline-code">anchor/axis::tag-name</code>. An “axis” is the direction of travel from the anchor.</li><li><code class="inline-code">parent::</code>: goes up only <strong class="text-white">one level</strong>, to the direct wrapper tag. The short form is <code class="inline-code">/..</code>.</li><li><code class="inline-code">ancestor::</code>: goes up <strong class="text-white">every level</strong>: parent, grandparent, great-grandparent.</li></ul>
+<p>For example, using the “Home” link as the anchor:</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Syntax</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>anchor<span class="dk-op">/</span><span class="dk-kw">parent::</span>tagname
+<span class="dk-op">//</span>anchor<span class="dk-op">/</span><span class="dk-kw">ancestor::</span>tagname</code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Sample HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;ul</span> id=<span class="tok-str">"menu"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/"</span><span class="tok-kw">&gt;</span>Home<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span> class=<span class="tok-str">"active"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/products"</span><span class="tok-kw">&gt;</span>Products<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/contact"</span><span class="tok-kw">&gt;</span>Contact<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/ul</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">XPath example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// The li tag wrapping the link</span>
+<span class="dk-op">//</span>a<span class="dk-op">[</span><span class="dk-fn">text</span>()<span class="dk-op">=</span><span class="tok-str">'Home'</span><span class="dk-op">]</span><span class="dk-op">/</span>parent<span class="dk-op">::</span>li
+
+<span class="tok-com">// 0 results: the direct parent is li, not ul</span>
+<span class="dk-op">//</span>a<span class="dk-op">[</span><span class="dk-fn">text</span>()<span class="dk-op">=</span><span class="tok-str">'Home'</span><span class="dk-op">]</span><span class="dk-op">/</span>parent<span class="dk-op">::</span>ul
+
+<span class="tok-com">// 1 result: ul is the link’s "grandparent"</span>
+<span class="dk-op">//</span>a<span class="dk-op">[</span><span class="dk-fn">text</span>()<span class="dk-op">=</span><span class="tok-str">'Home'</span><span class="dk-op">]</span><span class="dk-op">/</span>ancestor<span class="dk-op">::</span>ul</code></pre>
+</div>
+</section>
+<section id="xp-down" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">3.15 Going down: <code class="inline-code">child</code>, <code class="inline-code">descendant</code></h3>
+<p>This is the <strong class="text-white">downward</strong> direction from the anchor, written as an axis. These two axes are the same as <code class="inline-code">/</code> and <code class="inline-code">//</code> from 3.1.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li><code class="inline-code">child::li</code> is like <code class="inline-code">/li</code>: only li tags <strong class="text-white">directly inside</strong> the anchor.</li><li><code class="inline-code">descendant::a</code> is like <code class="inline-code">//a</code>: a tags at <strong class="text-white">any depth</strong> inside the anchor.</li><li>In practice, <code class="inline-code">/</code> and <code class="inline-code">//</code> are usually written because they are shorter.</li></ul>
+<p>For example:</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Syntax</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>anchor<span class="dk-op">/</span><span class="dk-kw">child::</span>tagname
+<span class="dk-op">//</span>anchor<span class="dk-op">/</span><span class="dk-kw">descendant::</span>tagname</code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Sample HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;ul</span> id=<span class="tok-str">"menu"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/"</span><span class="tok-kw">&gt;</span>Home<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span> class=<span class="tok-str">"active"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/products"</span><span class="tok-kw">&gt;</span>Products<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/contact"</span><span class="tok-kw">&gt;</span>Contact<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/ul</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">XPath example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// 3 results: the three li tags</span>
+<span class="dk-op">//</span>ul<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'menu'</span><span class="dk-op">]</span><span class="dk-op">/</span>child<span class="dk-op">::</span>li
+
+<span class="tok-com">// 0 results: a is not directly inside ul</span>
+<span class="dk-op">//</span>ul<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'menu'</span><span class="dk-op">]</span><span class="dk-op">/</span>child<span class="dk-op">::</span>a
+
+<span class="tok-com">// 3 results: the three links</span>
+<span class="dk-op">//</span>ul<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'menu'</span><span class="dk-op">]</span><span class="dk-op">/</span>descendant<span class="dk-op">::</span>a</code></pre>
+</div>
+</section>
+<section id="xp-scope" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">3.16 Scoping by parent: <code class="inline-code">//parent//child</code></h3>
+<p>A page often has several <strong class="text-white">identical</strong> elements, for example one submit button per form. Searching directly returns several results and <code class="inline-code">findElement</code> picks the wrong first one.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li>Step 1: find a <strong class="text-white">distinguishable parent tag</strong>, usually one with an <code class="inline-code">id</code>.</li><li>Step 2: from there, use <code class="inline-code">//</code> to go down to the target element. The search happens only inside the parent tag.</li></ul>
+<p>For example, two forms:</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Syntax</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>cha<span class="dk-op">[</span><span class="dk-num">@attribute</span><span class="dk-op">=</span><span class="tok-str">'value'</span><span class="dk-op">]</span><span class="dk-op">//</span>con</code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Sample HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;form</span> id=<span class="tok-str">"login-form"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"submit"</span><span class="tok-kw">&gt;</span>Login<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/form</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;form</span> id=<span class="tok-str">"newsletter-form"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"submit"</span><span class="tok-kw">&gt;</span>Subscribe<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/form</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">XPath example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// 2 results: not scoped yet</span>
+<span class="dk-op">//</span>button<span class="dk-op">[</span><span class="dk-num">@type</span><span class="dk-op">=</span><span class="tok-str">'submit'</span><span class="dk-op">]</span>
+
+<span class="tok-com">// 1 result: the Login button</span>
+<span class="dk-op">//</span>form<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'login-form'</span><span class="dk-op">]</span><span class="dk-op">//</span>button<span class="dk-op">[</span><span class="dk-num">@type</span><span class="dk-op">=</span><span class="tok-str">'submit'</span><span class="dk-op">]</span>
+
+<span class="tok-com">// 1 result: the Subscribe button</span>
+<span class="dk-op">//</span>form<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'newsletter-form'</span><span class="dk-op">]</span><span class="dk-op">//</span>button<span class="dk-op">[</span><span class="dk-num">@type</span><span class="dk-op">=</span><span class="tok-str">'submit'</span><span class="dk-op">]</span></code></pre>
+</div>
+</section>
+<section id="xp-sibling" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">3.17 Siblings: <code class="inline-code">following-sibling</code>, <code class="inline-code">preceding-sibling</code></h3>
+<p><strong class="text-white">Siblings</strong> are tags with the same parent. Use them when the target element is hard to identify but sits next to an easy one, such as an input after its label.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li><code class="inline-code">following-sibling::</code>: siblings <strong class="text-white">after</strong> the anchor.</li><li><code class="inline-code">preceding-sibling::</code>: siblings <strong class="text-white">before</strong> the anchor, which CSS cannot do.</li><li>Add <code class="inline-code">[1]</code> to get the one <strong class="text-white">closest to the anchor</strong>, in either direction.</li></ul>
+<p>For example:</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Syntax</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>anchor<span class="dk-op">/</span><span class="dk-kw">following-sibling::</span>tagname
+<span class="dk-op">//</span>anchor<span class="dk-op">/</span><span class="dk-kw">preceding-sibling::</span>tagname</code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Sample HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;label</span> for=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>Email<span class="tok-kw">&lt;/label</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> id=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>
+
+<span class="tok-kw">&lt;ul</span> id=<span class="tok-str">"menu"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/"</span><span class="tok-kw">&gt;</span>Home<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span> class=<span class="tok-str">"active"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/products"</span><span class="tok-kw">&gt;</span>Products<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/contact"</span><span class="tok-kw">&gt;</span>Contact<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/ul</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">XPath example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// The email field right after the label</span>
+<span class="dk-op">//</span>label<span class="dk-op">[</span><span class="dk-num">@for</span><span class="dk-op">=</span><span class="tok-str">'email'</span><span class="dk-op">]</span><span class="dk-op">/</span>following-sibling<span class="dk-op">::</span>input<span class="dk-op">[</span>1<span class="dk-op">]</span>
+
+<span class="tok-com">// 1 result: the item before the selected one (Home)</span>
+<span class="dk-op">//</span>li<span class="dk-op">[</span><span class="dk-num">@class</span><span class="dk-op">=</span><span class="tok-str">'active'</span><span class="dk-op">]</span><span class="dk-op">/</span>preceding-sibling<span class="dk-op">::</span>li
+
+<span class="tok-com">// 1 result: the item after the selected one (Contact)</span>
+<span class="dk-op">//</span>li<span class="dk-op">[</span><span class="dk-num">@class</span><span class="dk-op">=</span><span class="tok-str">'active'</span><span class="dk-op">]</span><span class="dk-op">/</span>following-sibling<span class="dk-op">::</span>li</code></pre>
+</div>
+</section>
+<section id="xp-following" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">3.18 Before and after across the whole page: <code class="inline-code">following</code>, <code class="inline-code">preceding</code></h3>
+<p>These two axes <strong class="text-white">do not require the same parent</strong>. Imagine reading the HTML source from top to bottom: any element appearing after or before the anchor is considered.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li><code class="inline-code">following::</code>: every element that starts <strong class="text-white">after the anchor’s closing tag</strong>, so the anchor’s children are not included.</li><li><code class="inline-code">preceding::</code>: every element that has closed its tag <strong class="text-white">before the anchor</strong>, so the anchor’s parents and grandparents are not included.</li><li>The scope is wide, so <code class="inline-code">[1]</code> is usually added to get the one closest to the anchor.</li></ul>
+<p>For example, a form followed by a menu:</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Syntax</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>anchor<span class="dk-op">/</span><span class="dk-kw">following::</span>tagname
+<span class="dk-op">//</span>anchor<span class="dk-op">/</span><span class="dk-kw">preceding::</span>tagname</code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Sample HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;form</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> id=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"password"</span> id=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/forgot-password"</span><span class="tok-kw">&gt;</span>Forgot password?<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"submit"</span><span class="tok-kw">&gt;</span>Log in<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"reset"</span><span class="tok-kw">&gt;</span>Clear<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/form</span><span class="tok-kw">&gt;</span>
+
+<span class="tok-kw">&lt;ul</span> id=<span class="tok-str">"menu"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/"</span><span class="tok-kw">&gt;</span>Home<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span> class=<span class="tok-str">"active"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/products"</span><span class="tok-kw">&gt;</span>Products<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/contact"</span><span class="tok-kw">&gt;</span>Contact<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/ul</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">XPath example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// The "Forgot password?" link</span>
+<span class="dk-op">//</span>input<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'pass'</span><span class="dk-op">]</span><span class="dk-op">/</span>following<span class="dk-op">::</span>a<span class="dk-op">[</span>1<span class="dk-op">]</span>
+
+<span class="tok-com">// 4 results: the forgot password link and the three menu links</span>
+<span class="dk-op">//</span>input<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'pass'</span><span class="dk-op">]</span><span class="dk-op">/</span>following<span class="dk-op">::</span>a
+
+<span class="tok-com">// The "Clear" button: the nearest button above the menu</span>
+<span class="dk-op">//</span>ul<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'menu'</span><span class="dk-op">]</span><span class="dk-op">/</span>preceding<span class="dk-op">::</span>button<span class="dk-op">[</span>1<span class="dk-op">]</span></code></pre>
+</div>
+</section>
+<section id="xp-self" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">3.19 Including itself: <code class="inline-code">self</code>, <code class="inline-code">...-or-self</code></h3>
+<p><code class="inline-code">self::</code> is only <strong class="text-white">the anchor element itself</strong>. The two <code class="inline-code">...-or-self</code> axes are the familiar axes plus the anchor.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li><code class="inline-code">self::a</code>: keeps the anchor <strong class="text-white">if it is an a tag</strong>, otherwise returns nothing.</li><li><code class="inline-code">ancestor-or-self::</code>: the anchor and every tag wrapping it.</li><li><code class="inline-code">descendant-or-self::</code>: the anchor and every tag inside it.</li></ul>
+<p>For example:</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Syntax</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-op">//</span>anchor<span class="dk-op">/</span><span class="dk-kw">self::</span>tagname
+<span class="dk-op">//</span>anchor<span class="dk-op">/</span><span class="dk-kw">ancestor-or-self::</span>tagname
+<span class="dk-op">//</span>anchor<span class="dk-op">/</span><span class="dk-kw">descendant-or-self::</span>tagname</code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Sample HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;form</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> id=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> type=<span class="tok-str">"password"</span> id=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/form</span><span class="tok-kw">&gt;</span>
+
+<span class="tok-kw">&lt;ul</span> id=<span class="tok-str">"menu"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/"</span><span class="tok-kw">&gt;</span>Home<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span> class=<span class="tok-str">"active"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/products"</span><span class="tok-kw">&gt;</span>Products<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;li</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"/contact"</span><span class="tok-kw">&gt;</span>Contact<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/li</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/ul</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">XPath example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// 1 result: the "Contact" link itself</span>
+<span class="dk-op">//</span>a<span class="dk-op">[</span><span class="dk-fn">text</span>()<span class="dk-op">=</span><span class="tok-str">'Contact'</span><span class="dk-op">]</span><span class="dk-op">/</span>self<span class="dk-op">::</span>a
+
+<span class="tok-com">// 0 results: the anchor is a, not li</span>
+<span class="dk-op">//</span>a<span class="dk-op">[</span><span class="dk-fn">text</span>()<span class="dk-op">=</span><span class="tok-str">'Contact'</span><span class="dk-op">]</span><span class="dk-op">/</span>self<span class="dk-op">::</span>li
+
+<span class="tok-com">// 2 results: the email field and the form wrapping it</span>
+<span class="dk-op">//</span>input<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'email'</span><span class="dk-op">]</span><span class="dk-op">/</span>ancestor-or-self<span class="dk-op">::</span><span class="dk-op">*</span><span class="dk-op">[</span>self<span class="dk-op">::</span>input or self<span class="dk-op">::</span>form<span class="dk-op">]</span>
+
+<span class="tok-com">// 7 results: ul, 3 li, 3 a</span>
+<span class="dk-op">//</span>ul<span class="dk-op">[</span><span class="dk-num">@id</span><span class="dk-op">=</span><span class="tok-str">'menu'</span><span class="dk-op">]</span><span class="dk-op">/</span>descendant-or-self<span class="dk-op">::</span><span class="dk-op">*</span></code></pre>
+</div>
+</section>
+<section id="xp-dynamic" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">3.20 Dynamic locators: <code class="inline-code">String.format</code></h3>
+<p>A shopping site has many products with the same structure, differing only in name. Instead of one XPath per product, write <strong class="text-white">one template</strong> with a placeholder and fill in the name when needed.</p>
+<ul class="list-disc pl-5 space-y-1.5"><li><code class="inline-code">%s</code> is the placeholder. <code class="inline-code">String.format(xpath, "IPhone")</code> replaces <code class="inline-code">%s</code> with <code class="inline-code">IPhone</code>.</li><li>Reading the XPath in the example: find the link with the exact name, go <strong class="text-white">up</strong> to the <code class="inline-code">h2</code> tag, <strong class="text-white">across</strong> to the following <code class="inline-code">actions</code> block, then <strong class="text-white">down</strong> to the button.</li><li>The value passed in must not contain a single quote, because it would close the string early and break the XPath syntax.</li></ul>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Syntax</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-type">String</span> xpath = <span class="tok-str">"//tagname[@attribute='%s']"</span>;
+driver.<span class="dk-fn">findElement</span>(<span class="dk-type">By</span>.<span class="dk-fn">xpath</span>(<span class="dk-type">String</span>.<span class="dk-fn">format</span>(xpath, value)));</code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Sample HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;div</span> class=<span class="tok-str">"product-info"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;h2</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"#"</span> title=<span class="tok-str">"Sony Xperia"</span><span class="tok-kw">&gt;</span>Sony Xperia<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/h2</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;div</span> class=<span class="tok-str">"actions"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Buy<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span> class=<span class="tok-str">"product-info"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;h2</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;a</span> href=<span class="tok-str">"#"</span> title=<span class="tok-str">"IPhone"</span><span class="tok-kw">&gt;</span>IPhone<span class="tok-kw">&lt;/a</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/h2</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;div</span> class=<span class="tok-str">"actions"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;button</span><span class="tok-kw">&gt;</span>Buy<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Java example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// The buy button located by product name</span>
+<span class="dk-type">String</span> xpath = <span class="tok-str">"//a[@title='%s']/parent::h2/following-sibling::div[@class='actions']/button"</span>;
+driver.<span class="dk-fn">findElement</span>(<span class="dk-type">By</span>.<span class="dk-fn">xpath</span>(<span class="dk-type">String</span>.<span class="dk-fn">format</span>(xpath, <span class="tok-str">"Sony Xperia"</span>))).<span class="dk-fn">click</span>();</code></pre>
+</div>
+</section>
+</section>
+<section id="relative" class="scroll-mt-20 space-y-6">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">4. Relative Locator (Selenium 4)</h2>
+<p>Finds an element by its on-screen position relative to an anchor element. The anchor is a <code class="inline-code">By</code> or a <code class="inline-code">WebElement</code>. The examples assume the inputs are stacked top to bottom and the two buttons sit side by side.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Java</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-kw">import</span> <span class="dk-kw">static</span> org.openqa.selenium.support.locators.RelativeLocator.with;</code></pre>
+</div>
+<section id="rel-above" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">4.1 <code class="inline-code">above()</code></h3>
+<p>Element above the anchor element.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Syntax</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-fn">with</span>(<span class="dk-type">By</span>.<span class="dk-fn">tagName</span>(<span class="tok-str">"tag"</span>)).<span class="dk-fn">above</span>(anchor)</code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Sample HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;label</span> for=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>Email<span class="tok-kw">&lt;/label</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> id=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;input</span> type=<span class="tok-str">"password"</span> id=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"submit"</span> class=<span class="tok-str">"btn-primary"</span><span class="tok-kw">&gt;</span>Log in<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"reset"</span><span class="tok-kw">&gt;</span>Clear<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Java example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// The input above the password field: the email field</span>
+driver.<span class="dk-fn">findElement</span>(<span class="dk-fn">with</span>(<span class="dk-type">By</span>.<span class="dk-fn">tagName</span>(<span class="tok-str">"input"</span>)).<span class="dk-fn">above</span>(<span class="dk-type">By</span>.<span class="dk-fn">id</span>(<span class="tok-str">"pass"</span>)));</code></pre>
+</div>
+</section>
+<section id="rel-below" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">4.2 <code class="inline-code">below()</code></h3>
+<p>Element below the anchor element.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Syntax</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-fn">with</span>(<span class="dk-type">By</span>.<span class="dk-fn">tagName</span>(<span class="tok-str">"tag"</span>)).<span class="dk-fn">below</span>(anchor)</code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Sample HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;label</span> for=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>Email<span class="tok-kw">&lt;/label</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> id=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;input</span> type=<span class="tok-str">"password"</span> id=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"submit"</span> class=<span class="tok-str">"btn-primary"</span><span class="tok-kw">&gt;</span>Log in<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"reset"</span><span class="tok-kw">&gt;</span>Clear<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Java example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// The input below the email field: the password field</span>
+driver.<span class="dk-fn">findElement</span>(<span class="dk-fn">with</span>(<span class="dk-type">By</span>.<span class="dk-fn">tagName</span>(<span class="tok-str">"input"</span>)).<span class="dk-fn">below</span>(<span class="dk-type">By</span>.<span class="dk-fn">id</span>(<span class="tok-str">"email"</span>)));</code></pre>
+</div>
+</section>
+<section id="rel-left" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">4.3 <code class="inline-code">toLeftOf()</code></h3>
+<p>Element to the left of the anchor element.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Syntax</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-fn">with</span>(<span class="dk-type">By</span>.<span class="dk-fn">tagName</span>(<span class="tok-str">"tag"</span>)).<span class="dk-fn">toLeftOf</span>(anchor)</code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Sample HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;label</span> for=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>Email<span class="tok-kw">&lt;/label</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> id=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;input</span> type=<span class="tok-str">"password"</span> id=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"submit"</span> class=<span class="tok-str">"btn-primary"</span><span class="tok-kw">&gt;</span>Log in<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"reset"</span><span class="tok-kw">&gt;</span>Clear<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Java example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// The button left of the Clear button: the Log in button</span>
+driver.<span class="dk-fn">findElement</span>(<span class="dk-fn">with</span>(<span class="dk-type">By</span>.<span class="dk-fn">tagName</span>(<span class="tok-str">"button"</span>)).<span class="dk-fn">toLeftOf</span>(<span class="dk-type">By</span>.<span class="dk-fn">cssSelector</span>(<span class="tok-str">"button[type='reset']"</span>)));</code></pre>
+</div>
+</section>
+<section id="rel-right" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">4.4 <code class="inline-code">toRightOf()</code></h3>
+<p>Element to the right of the anchor element.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Syntax</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-fn">with</span>(<span class="dk-type">By</span>.<span class="dk-fn">tagName</span>(<span class="tok-str">"tag"</span>)).<span class="dk-fn">toRightOf</span>(anchor)</code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Sample HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;label</span> for=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>Email<span class="tok-kw">&lt;/label</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> id=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;input</span> type=<span class="tok-str">"password"</span> id=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"submit"</span> class=<span class="tok-str">"btn-primary"</span><span class="tok-kw">&gt;</span>Log in<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"reset"</span><span class="tok-kw">&gt;</span>Clear<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Java example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// The button right of the Log in button: the Clear button</span>
+driver.<span class="dk-fn">findElement</span>(<span class="dk-fn">with</span>(<span class="dk-type">By</span>.<span class="dk-fn">tagName</span>(<span class="tok-str">"button"</span>)).<span class="dk-fn">toRightOf</span>(<span class="dk-type">By</span>.<span class="dk-fn">className</span>(<span class="tok-str">"btn-primary"</span>)));</code></pre>
+</div>
+</section>
+<section id="rel-near" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">4.5 <code class="inline-code">near()</code></h3>
+<p>Element near the anchor element, within 50px by default.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-syntax">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Syntax</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-fn">with</span>(<span class="dk-type">By</span>.<span class="dk-fn">tagName</span>(<span class="tok-str">"tag"</span>)).<span class="dk-fn">near</span>(anchor)</code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Sample HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;label</span> for=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span>Email<span class="tok-kw">&lt;/label</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;input</span> type=<span class="tok-str">"email"</span> id=<span class="tok-str">"email"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;input</span> type=<span class="tok-str">"password"</span> id=<span class="tok-str">"pass"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"submit"</span> class=<span class="tok-str">"btn-primary"</span><span class="tok-kw">&gt;</span>Log in<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;button</span> type=<span class="tok-str">"reset"</span><span class="tok-kw">&gt;</span>Clear<span class="tok-kw">&lt;/button</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-example">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Java example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// The input near the "Email" label</span>
+driver.<span class="dk-fn">findElement</span>(<span class="dk-fn">with</span>(<span class="dk-type">By</span>.<span class="dk-fn">tagName</span>(<span class="tok-str">"input"</span>)).<span class="dk-fn">near</span>(<span class="dk-type">By</span>.<span class="dk-fn">cssSelector</span>(<span class="tok-str">"label[for='email']"</span>)));</code></pre>
+</div>
+</section>
+<section id="rel-chain" class="scroll-mt-20 space-y-4">
+<h3 class="text-xl font-bold text-white">4.6 Chaining conditions</h3>
+<p>Call several methods in a row to narrow the results. The element must satisfy all conditions.</p>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Syntax</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="dk-fn">with</span>(<span class="dk-type">By</span>.<span class="dk-fn">tagName</span>(<span class="tok-str">"tag"</span>)).<span class="dk-fn">below</span>(anchor_1).<span class="dk-fn">toLeftOf</span>(anchor_2)</code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden box-html">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Sample HTML</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;input</span> id=<span class="tok-str">"school"</span> placeholder=<span class="tok-str">"School"</span><span class="tok-kw">&gt;</span><span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;div</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> id=<span class="tok-str">"price-from"</span> placeholder=<span class="tok-str">"Price from"</span><span class="tok-kw">&gt;</span>
+  <span class="tok-kw">&lt;input</span> id=<span class="tok-str">"price-to"</span> placeholder=<span class="tok-str">"Price to"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;/div</span><span class="tok-kw">&gt;</span></code></pre>
+</div>
+<div class="code-box rounded-lg border border-[#2b313a] bg-[#16191d] overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-[#1c2026] border-b border-[#2b313a] text-sm text-slate-400">
+<span class="font-mono font-medium">Java example</span>
+<button onclick="copyCode(this)" class="copy-btn text-slate-300 hover:text-white transition font-medium">Copy</button>
+</div>
+<pre class="p-4 overflow-x-auto text-sm leading-6"><code><span class="tok-com">// The input below the "school" field and left of the "price-to" field</span>
+<span class="dk-type">By</span> target = <span class="dk-fn">with</span>(<span class="dk-type">By</span>.<span class="dk-fn">tagName</span>(<span class="tok-str">"input"</span>))
+        .<span class="dk-fn">below</span>(<span class="dk-type">By</span>.<span class="dk-fn">id</span>(<span class="tok-str">"school"</span>))
+        .<span class="dk-fn">toLeftOf</span>(<span class="dk-type">By</span>.<span class="dk-fn">id</span>(<span class="tok-str">"price-to"</span>));
+driver.<span class="dk-fn">findElement</span>(target);</code></pre>
+</div>
+</section>
+</section>
+<section id="lookup" class="scroll-mt-20 space-y-6">
+<h2 class="text-2xl font-bold text-white pb-2 border-b border-[#2b313a]">5. Quick reference table</h2>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead class="text-slate-400 border-b border-[#2b313a]"><tr><th class="py-3 px-4 font-semibold">Search by</th><th class="py-3 px-4 font-semibold">By</th><th class="py-3 px-4 font-semibold">CSS</th><th class="py-3 px-4 font-semibold">XPath</th></tr></thead>
+<tbody class="divide-y divide-[#2b313a]">
+<tr><td class="py-3 px-4 align-top font-semibold text-white">id</td><td class="py-3 px-4 align-top"><code class="inline-code">By.id("email")</code></td><td class="py-3 px-4 align-top"><code class="inline-code">#email</code></td><td class="py-3 px-4 align-top"><code class="inline-code">//*[@id='email']</code></td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white">name</td><td class="py-3 px-4 align-top"><code class="inline-code">By.name("username")</code></td><td class="py-3 px-4 align-top"><code class="inline-code">[name='username']</code></td><td class="py-3 px-4 align-top"><code class="inline-code">//*[@name='username']</code></td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white">class</td><td class="py-3 px-4 align-top"><code class="inline-code">By.className("btn-primary")</code></td><td class="py-3 px-4 align-top"><code class="inline-code">.btn-primary</code></td><td class="py-3 px-4 align-top"><code class="inline-code">//*[contains(@class,'btn-primary')]</code></td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white">Tag name</td><td class="py-3 px-4 align-top"><code class="inline-code">By.tagName("a")</code></td><td class="py-3 px-4 align-top"><code class="inline-code">a</code></td><td class="py-3 px-4 align-top"><code class="inline-code">//a</code></td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white">Link text</td><td class="py-3 px-4 align-top"><code class="inline-code">By.linkText("Contact")</code></td><td class="py-3 px-4 align-top"><span class="text-slate-500">not supported</span></td><td class="py-3 px-4 align-top"><code class="inline-code">//a[text()='Contact']</code></td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white">Direct child</td><td class="py-3 px-4 align-top"></td><td class="py-3 px-4 align-top"><code class="inline-code">ul &gt; li</code></td><td class="py-3 px-4 align-top"><code class="inline-code">//ul/li</code></td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white">2nd element</td><td class="py-3 px-4 align-top"></td><td class="py-3 px-4 align-top"><code class="inline-code">li:nth-of-type(2)</code></td><td class="py-3 px-4 align-top"><code class="inline-code">//li[2]</code></td></tr>
+<tr><td class="py-3 px-4 align-top font-semibold text-white">Go up to parent</td><td class="py-3 px-4 align-top"></td><td class="py-3 px-4 align-top"><span class="text-slate-500">not supported</span></td><td class="py-3 px-4 align-top"><code class="inline-code">//a/parent::li</code></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</article>
+        </main>
+        </div>
+    </div>
+
+    <script src="../lessons.js"></script>
+    <script src="../lesson-nav.js"></script>
+    <script>
+        function copyCode(button) {
+            const pre = button.closest('.code-box').querySelector('pre');
+            const text = pre.innerText;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                const original = button.innerText;
+                button.innerText = 'Copied!';
+                button.classList.add('text-green-600', 'font-medium');
+                setTimeout(() => {
+                    button.innerText = original;
+                    button.classList.remove('text-green-600', 'font-medium');
+                }, 1500);
+            } catch (err) {
+                button.innerText = 'Copy failed';
+            }
+            document.body.removeChild(textarea);
+        }
+
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        const drawerBackdrop = document.getElementById('drawerBackdrop');
+        const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+
+        function toggleDrawer(show) {
+            mobileDrawer.classList.toggle('hidden', !show);
+        }
+        mobileMenuBtn.addEventListener('click', () => toggleDrawer(true));
+        drawerBackdrop.addEventListener('click', () => toggleDrawer(false));
+        closeDrawerBtn.addEventListener('click', () => toggleDrawer(false));
+        document.querySelectorAll('.drawer-link').forEach(link => {
+            link.addEventListener('click', () => toggleDrawer(false));
+        });
+
+        document.querySelectorAll('.sidebar-link').forEach(link => {
+            link.addEventListener('click', (event) => {
+                if (!link.classList.contains('active')) return;
+                event.preventDefault();
+                window.scrollTo({ top: 0 });
+            });
+        });
+
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        function setSidebarCollapsed(collapsed) {
+            document.documentElement.classList.toggle('sidebar-collapsed', collapsed);
+            const label = collapsed ? 'Expand menu' : 'Collapse menu';
+            sidebarToggle.setAttribute('aria-expanded', String(!collapsed));
+            sidebarToggle.setAttribute('aria-label', label);
+            sidebarToggle.title = label;
+            try { localStorage.setItem('automation-sidebar-collapsed', collapsed ? '1' : ''); } catch (e) {}
+        }
+        sidebarToggle.addEventListener('click', () => {
+            setSidebarCollapsed(!document.documentElement.classList.contains('sidebar-collapsed'));
+        });
+        try { setSidebarCollapsed(localStorage.getItem('automation-sidebar-collapsed') === '1'); } catch (e) {}
+    </script>
+</body>
+</html>

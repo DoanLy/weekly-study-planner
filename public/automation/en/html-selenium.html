@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML and Web Elements in Selenium</title>
+    <meta name="claude:search" content="An English lesson on while and do-while loops in Java: syntax, comparison with for, infinite loops, break, continue and exercises.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #121417;
+            color: #d1d5db;
+        }
+        code, pre {
+            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        }
+        /* Highlighting tokens similar to One Dark / screenshot */
+        .tok-kw { color: #c678dd; font-weight: 500; } /* Keyword */
+        .tok-str { color: #98c379; } /* String */
+        .tok-com { color: #6e7681; font-style: italic; } /* Comment */
+        .tok-fn { color: #e5c07b; font-weight: 500; } /* Method/Function */
+        .tok-num { color: #d19a66; } /* Number */
+        .tok-type { color: #61afef; } /* Class/Type */
+        
+        .inline-code {
+            background-color: #21252b;
+            color: #e5e7eb;
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.875em;
+            border: 1px solid #30363d;
+        }
+        /* Style Codelearn inline badge - Dark Mode */
+        .inline-code-pink {
+            background-color: rgba(244, 63, 94, 0.15);
+            color: #fb7185;
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+            font-weight: 500;
+            border: 1px solid rgba(244, 63, 94, 0.3);
+        }
+        /* Dark theme code block */
+        .dark-code-block {
+            background-color: #16191d;
+            color: #e5e7eb;
+            border: 1px solid #2b313a;
+            border-radius: 8px;
+        }
+        .dk-kw { color: #c678dd; }
+        .dk-type { color: #61afef; }
+        .dk-fn { color: #e5c07b; }
+        .dk-str { color: #98c379; }
+        .dk-num { color: #d19a66; }
+        .dk-op { color: #56b6c2; }
+        .dk-com { color: #6e7681; font-style: italic; }
+        .sidebar-link.active {
+            color: #ff7b72;
+            font-weight: 600;
+            border-left-color: #ff7b72;
+            background-color: rgba(255, 123, 114, 0.1);
+        }
+        /* Thẻ bài tập: Gợi ý / Code mẫu bấm để mở */
+        .exercise summary {
+            cursor: pointer;
+            color: #f1f5f9;
+            font-weight: 500;
+            width: 100%;
+            padding: 0.25rem 0;
+        }
+        .exercise summary:hover { color: #ffffff; }
+        .exercise summary:focus-visible { outline: 2px solid #61afef; outline-offset: 4px; border-radius: 4px; }
+        /* Menu trái: nhóm bài học 2 cấp, thu gọn/mở rộng được */
+        html { color-scheme: dark; }
+        .course-group summary { cursor: pointer; list-style: none; }
+        .course-group summary::-webkit-details-marker { display: none; }
+        .course-group .chevron { transition: transform .15s; }
+        .course-group[open] .chevron { transform: rotate(90deg); }
+        @media (min-width: 1024px) {
+            #sidebar { width: 15rem; padding-left: 0.75rem; padding-right: 0.75rem; }
+            html.sidebar-collapsed #sidebar { width: 3rem; padding-left: 0.375rem; padding-right: 0.375rem; }
+            html.sidebar-collapsed #sidebar .sidebar-body { display: none; }
+            html.sidebar-collapsed #sidebar .sidebar-head { justify-content: center; }
+            html.sidebar-collapsed #sidebarToggle svg { transform: rotate(180deg); }
+        }
+        /* Tóm tắt lý thuyết của một phương thức: Trả về + Lưu ý */
+        .method-info {
+            display: grid;
+            grid-template-columns: 7.5rem minmax(0, 1fr);
+            gap: 0.5rem 0.75rem;
+            font-size: 0.9375rem;
+        }
+        @media (max-width: 639px) {
+            .method-info { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+            .method-info dd { margin-bottom: 0.5rem; overflow-wrap: anywhere; }
+        }
+        .method-info dt { color: #8b949e; font-weight: 600; }
+        .method-info ul { list-style: disc; padding-left: 1.1rem; }
+        .method-info li + li { margin-top: 0.35rem; }
+        :is(#java-compare, #java-search, #java-clean, #java-info) .inline-code { border-color: transparent; padding: 0.05rem 0.3rem; }
+        .method-info li::marker { color: #6e7681; }
+        /* Bảng lỗi hay gặp: code dài tự xuống dòng thay vì đẩy bảng tràn ngang */
+        #mistakes table { table-layout: fixed; }
+        #mistakes th, #mistakes td { overflow-wrap: anywhere; }
+        /* Thanh tìm chữ trong bài: góc phải (mobile nằm trong header) */
+        #searchBar { position: sticky; top: 0; z-index: 30; display: flex; justify-content: flex-end; align-items: center; height: 3.5rem; padding: 0 1rem; background: #121417; }
+        @media (max-width: 1023px) {
+            #searchBar { position: fixed; right: 0; left: 3.75rem; z-index: 45; padding: 0 0.75rem 0 0; background: transparent; }
+        }
+        #searchBox { display: flex; align-items: center; gap: 0.25rem; width: 22rem; max-width: 100%; padding: 0.25rem 0.375rem 0.25rem 0.75rem; border: 1px solid #2b313a; border-radius: 8px; background: #16191d; }
+        #searchBox:focus-within { border-color: #61afef; }
+        #searchInput { flex: 1; min-width: 0; background: transparent; outline: none; font-size: 0.875rem; color: #e5e7eb; }
+        #searchInput::-webkit-search-cancel-button { display: none; }
+        #searchCount { font-size: 0.75rem; color: #8b949e; white-space: nowrap; }
+        #searchBox button { display: flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border-radius: 6px; color: #94a3b8; }
+        #searchBox button:hover:not(:disabled) { background: #21252b; color: #fff; }
+        #searchBox button:disabled { opacity: 0.35; }
+        #searchResults { position: absolute; top: calc(100% - 0.25rem); right: 1rem; width: 30rem; max-width: calc(100% - 1rem); max-height: 70vh; overflow-y: auto; padding: 0.375rem; border: 1px solid #2b313a; border-radius: 8px; background: #16191d; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5); font-size: 0.8125rem; }
+        @media (max-width: 1023px) { #searchResults { right: 0.75rem; } }
+        .search-heading { padding: 0.5rem 0.75rem 0.25rem; font-weight: 600; color: #e5e7eb; }
+        .search-row { display: block; width: 100%; padding: 0.375rem 0.75rem; border-radius: 6px; text-align: left; color: #cbd5e1; }
+        .search-row:hover, .search-row:focus-visible { background: #21252b; }
+        .search-mark { background: #5c4a12; color: #fff; border-radius: 2px; }
+        ::highlight(search) { background-color: #5c4a12; color: #fff; }
+        ::highlight(search-current) { background-color: #fbbf24; color: #111; }
+        /* CSS riêng của bài, chỉ áp dụng trong <article> */
+:root{color-scheme:dark;--bg:#121417;--panel:#16191d;--bar:#1c2026;--line:#2b313a;--ink:#d1d5db;--mute:#9aa4b2;--red:#ff7b72}
+article{
+code,pre,.m{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+a{color:#7cb8f5}strong,h1,h2,h3{color:#fff}
+:focus-visible{outline:2px solid #61afef;outline-offset:2px}
+h1{font-size:36px;line-height:1.15;margin:0 0 40px}
+h2{font-size:24px;margin:56px 0 24px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font-size:20px;margin:0 0 14px}
+h4{font:600 16px/1.5 'JetBrains Mono',monospace;color:var(--red);margin:0 0 10px}
+.sub{margin-top:40px}.item{border-top:1px solid var(--line);padding-top:20px;margin-top:24px}
+p{margin:0 0 12px}li{margin:6px 0}
+.err{background:#2c2410;border:1px solid #5c4918;border-radius:8px;padding:12px 16px;color:#f3e5ab}ol,ul{padding-left:24px}
+p code,li code,td code{background:#21252b;border:1px solid #30363d;border-radius:4px;padding:1px 5px;font-size:.875em;color:#e5e7eb;overflow-wrap:anywhere}
+.code-box{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:16px 0}
+.bar{display:flex;justify-content:space-between;align-items:center;min-height:40px;padding:0 16px;background:var(--bar);border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}
+.res{border-top:1px solid var(--line)}
+.copy{background:none;border:0;color:#cbd5e1;font:500 14px Inter,sans-serif;padding:10px 0;cursor:pointer}.copy:hover{color:#fff}
+pre{margin:0;padding:16px;overflow-x:auto;font-size:14px;line-height:1.7;color:#e5e7eb}
+.nt,.k,.kd,.kr,.kc,.kt,.kn{color:#c678dd}.na,.nf,.fm{color:#e5c07b}.s,.s1,.s2,.sb{color:#98c379}.c,.c1,.cm,.cp,.ch{color:#8b949e;font-style:italic}.mi,.mh,.m .mi,.nb{color:#d19a66}.nc{color:#61afef}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 20px}
+th{text-align:left;color:var(--mute);font-weight:600}
+th,td{padding:11px 14px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td.m{color:var(--red);font-size:14px}
+.anat{display:flex;flex-wrap:wrap;gap:16px 4px;justify-content:center;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:28px 16px;margin:16px 0 20px}
+.anat span{display:grid;justify-items:center;gap:8px}.anat b{font:500 18px 'JetBrains Mono',monospace;padding:0 3px 6px;border-bottom:2px solid}
+.anat i{font-style:normal;font-size:13px}.a1{color:#c678dd}.a2{color:#e5c07b}.a3{color:#98c379}.a4{color:#fff}
+.tabs{justify-content:flex-start;gap:8px;padding:8px 12px}
+.tabs button{min-height:44px;padding:0 16px;border-radius:6px;border:1px solid #3d4550;background:none;color:#cbd5e1;font:500 15px Inter,sans-serif;cursor:pointer}
+.tabs [aria-pressed=true]{background:var(--red);border-color:var(--red);color:#121417}
+#stageNote{padding:14px 16px 0}
+#stage pre{display:none}#stage pre.on{display:block}
+.ex{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:24px;margin-top:28px}
+.ex .code-box{background:#1c2025}.ex small{font-size:14px;font-weight:400;color:var(--mute);margin-left:6px}
+details{border-top:1px solid var(--line);padding-top:12px;margin-top:16px}
+summary{cursor:pointer;color:#f1f5f9;font-weight:500;padding:8px 0}
+@media(max-width:600px){h1{font-size:32px}.ex{padding:16px}.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;display:grid;grid-template-columns:7.5em 1fr;align-items:start}.stack td>*{justify-self:start}.stack td::before{content:attr(data-l);color:var(--mute);font:14px/1.7 Inter,sans-serif}}
+ol{list-style:decimal}ul{list-style:disc}h2,h3{font-weight:700}h1{font-weight:700}section,.ex{scroll-margin-top:5rem}
+}
+    </style>
+    <link rel="stylesheet" href="../lesson-titles.css">
+</head>
+<body class="antialiased selection:bg-amber-500/30 selection:text-white">
+
+    <!-- Top Header -->
+    <header class="lg:hidden sticky top-0 z-40 bg-[#121417]/95 backdrop-blur border-b border-[#2b313a]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-md text-slate-400 hover:bg-[#21252b] hover:text-white" aria-label="Open table of contents">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="px-4 sm:px-6 lg:px-0 flex flex-col lg:flex-row">
+        
+        <!-- Sidebar TOC -->
+        <aside id="sidebar" class="hidden lg:block lg:shrink-0 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto py-4 border-r border-[#2b313a]">
+            <div class="sidebar-head flex items-center justify-between gap-2 mb-3">
+                <span class="sidebar-body px-3 text-xs font-bold uppercase tracking-wider text-slate-500">Lessons</span>
+                <button id="sidebarToggle" type="button" class="p-1.5 rounded-md text-slate-400 hover:bg-[#21252b] hover:text-white" aria-expanded="true" aria-label="Collapse menu" title="Collapse menu">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/></svg>
+                </button>
+            </div>
+            <div class="sidebar-body">
+                <nav class="text-sm" aria-label="Lessons menu" data-lesson-menu="sidebar"></nav>
+            </div>
+        </aside>
+
+        <!-- Mobile Drawer Overlay -->
+        <div id="mobileDrawer" class="fixed inset-0 z-50 hidden lg:hidden">
+            <div class="fixed inset-0 bg-black/70 backdrop-blur-sm" id="drawerBackdrop"></div>
+            <div class="fixed inset-y-0 left-0 w-72 bg-[#16191d] border-r border-[#2b313a] shadow-xl p-6 overflow-y-auto">
+                <div class="flex items-center justify-between mb-6">
+                    <span class="font-bold text-white">Lesson contents</span>
+                    <button id="closeDrawerBtn" class="p-1.5 rounded-md text-slate-400 hover:bg-[#21252b] hover:text-white">✕</button>
+                </div>
+                <nav class="text-sm" aria-label="Lessons menu" data-lesson-menu="drawer"></nav>
+            </div>
+        </div>
+
+        <!-- Cột nội dung: thanh tìm kiếm + bài viết -->
+        <div class="flex-1 min-w-0">
+        <div id="searchBar" role="search">
+            <div id="searchBox">
+                <input id="searchInput" type="search" placeholder="Search this lesson..." aria-label="Search this lesson" autocomplete="off" spellcheck="false">
+                <span id="searchCount" aria-live="polite"></span>
+                <button id="searchPrev" type="button" aria-label="Previous result" title="Previous result (Shift+Enter)" disabled>&uarr;</button>
+                <button id="searchNext" type="button" aria-label="Next result" title="Next result (Enter)" disabled>&darr;</button>
+                <button id="searchClear" type="button" aria-label="Clear search" title="Clear (Esc)">&times;</button>
+            </div>
+            <div id="searchResults" hidden></div>
+        </div>
+
+        <!-- Article Content -->
+        <main class="min-w-0 py-8 lg:pt-2 lg:px-10 max-w-4xl lg:mx-auto">
+            <article class="text-[16px] leading-relaxed text-slate-300">
+<h1>HTML and Web Elements</h1>
+<section id="web" data-spy><h2>1. What a web page is made of</h2><section id="html-css-js" data-spy class="sub"><h3>1.1 HTML, CSS and JavaScript</h3><p>A web page has three parts. Think of it like building a house:</p><table class="stack"><thead><tr><th>Part</th><th>Role</th><th>In the house</th><th>File extension</th></tr></thead><tbody><tr><td data-l="Part" class=m><div>HTML</div></td><td data-l="Role"><div>Creates the <strong>structure</strong>: which elements the page has</div></td><td data-l="In the house"><div>The frame and skeleton</div></td><td data-l="File extension"><div><code>.html</code></div></td></tr><tr><td data-l="Part" class=m><div>CSS</div></td><td data-l="Role"><div>Creates the <strong>look</strong>: colors, sizes, positions</div></td><td data-l="In the house"><div>Paint and exterior decoration</div></td><td data-l="File extension"><div><code>.css</code></div></td></tr><tr><td data-l="Part" class=m><div>JavaScript</div></td><td data-l="Role"><div>Creates the <strong>behavior</strong>: what happens when you click</div></td><td data-l="In the house"><div>Windows that open and close</div></td><td data-l="File extension"><div><code>.js</code></div></td></tr></tbody></table><p>Click the three buttons below in turn to see what each part adds to the same search box.</p><div class="code-box" id="stage"><div class="bar tabs" role="group" aria-label="Choose which parts are enabled">
+<button type="button" data-s="1" aria-pressed="true">HTML</button><button type="button" data-s="2" aria-pressed="false">+ CSS</button><button type="button" data-s="3" aria-pressed="false">+ JavaScript</button></div>
+<div id="stageView"></div><p id="stageNote" aria-live="polite">Only the frame: the input and button appear, but they look plain and clicking does nothing.</p>
+<pre class="on" data-c="1"><code><span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"text"</span> <span class="na">id</span><span class="o">=</span><span class="s">"keyword"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"Enter a keyword"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">button</span> <span class="na">id</span><span class="o">=</span><span class="s">"search"</span><span class="p">&gt;</span>Search<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span> <span class="na">id</span><span class="o">=</span><span class="s">"result"</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span></code></pre>
+<pre data-c="2"><code><span class="p">#</span><span class="nn">search</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">height</span><span class="p">:</span><span class="w"> </span><span class="mi">38</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">  </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">16</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">  </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">white</span><span class="p">;</span>
+<span class="w">  </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#1d4ed8</span><span class="p">;</span>
+<span class="w">  </span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span>
+<span class="w">  </span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="kt">px</span><span class="p">;</span>
+<span class="p">}</span></code></pre>
+<pre data-c="3"><code><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">"search"</span><span class="p">).</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"click"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">keyword</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">"keyword"</span><span class="p">).</span><span class="nx">value</span><span class="p">;</span>
+<span class="w">  </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">"result"</span><span class="p">).</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Searching for: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">keyword</span><span class="p">;</span>
+<span class="p">});</span></code></pre></div></section><section id="why" data-spy class="sub"><h3>1.2 How much a tester needs to know</h3><p>Automation tests act on the elements of the interface: typing into fields, clicking buttons, selecting from dropdowns. To act on an element you must find it, and to find it you must be able to read its HTML.</p><p>So you only need to <strong>look at HTML and recognize what kind of element it is</strong>. Building an attractive, fully working website is the front-end developer’s job.</p></section></section>
+<section id="read" data-spy><h2>2. Reading an element’s HTML</h2><section id="inspect" data-spy class="sub"><h3>2.1 Inspect to view the HTML</h3><ol><li>Right-click the element and choose <strong>Inspect</strong>.</li><li>DevTools opens on the <strong>Elements</strong> tab with the element’s HTML line highlighted.</li><li>Read the tag name and attributes such as <code>id</code>, <code>name</code>, <code>type</code>.</li><li>Look at the <strong>Styles</strong> tab to see the CSS. Untick a line to turn that CSS off and watch the interface change.</li></ol><p>You can try editing right in DevTools. The changes exist only in your browser and are lost when the page reloads.</p></section><section id="element" data-spy class="sub"><h3>2.2 Parts of an element</h3><div class="anat" role="img" aria-label="An element consists of an opening tag with a tag name, attributes and values, followed by the content and a closing tag">
+<span class="a1"><b>&lt;button</b><i>tag name</i></span><span class="a2"><b>id</b><i>attribute</i></span><span class="a3"><b>="login"&gt;</b><i>value</i></span><span class="a4"><b>Log in</b><i>content (text)</i></span><span class="a1"><b>&lt;/button&gt;</b><i>closing tag</i></span></div><p>The <strong>tag name</strong> tells you the type of element. <strong>Attributes</strong> and their <strong>values</strong> describe it further. The <strong>content</strong> is the text or other elements inside it.</p><p>Most tags have an opening and a closing tag. <code>&lt;input&gt;</code>, <code>&lt;img&gt;</code> and <code>&lt;br&gt;</code> (line break) <strong>have no closing tag</strong> because they hold no content.</p></section><section id="page" data-spy class="sub"><h3>2.3 Where an element sits in the page</h3><p>Tags are nested inside each other. <code>&lt;head&gt;</code> holds information about the page, <code>&lt;body&gt;</code> holds what the user sees. The elements you test are inside <code>&lt;body&gt;</code>.</p><div class="code-box"><div class="bar"><span>index.html</span><button class="copy" type="button">Copy</button></div><pre id="c1"><code><span class="cp">&lt;!DOCTYPE html&gt;</span>
+<span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>Automation Testing<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span> <span class="na">href</span><span class="o">=</span><span class="s">"style.css"</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Hello<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">"script.js"</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span></code></pre></div><p><code>&lt;title&gt;</code> is the text on the browser tab, and also the value that <code>driver.getTitle()</code> returns. <code>&lt;link&gt;</code> connects a CSS file, <code>&lt;script&gt;</code> connects a JavaScript file.</p></section></section>
+<section id="locator" data-spy><h2>3. From HTML to locators</h2><p>A locator is how you tell Selenium which element to find. Use the information you just read with Inspect:</p><div class="code-box"><div class="bar"><span>HTML</span><button class="copy" type="button">Copy</button></div><pre id="c2"><code><span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"text"</span> <span class="na">id</span><span class="o">=</span><span class="s">"firstname"</span> <span class="na">name</span><span class="o">=</span><span class="s">"firstname"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"First name"</span><span class="p">&gt;</span></code></pre></div><div class="code-box"><div class="bar"><span>Selenium</span><button class="copy" type="button">Copy</button></div><pre id="c3"><code><span class="n">driver</span><span class="p">.</span><span class="na">findElement</span><span class="p">(</span><span class="n">By</span><span class="p">.</span><span class="na">id</span><span class="p">(</span><span class="s">"firstname"</span><span class="p">));</span>
+<span class="n">driver</span><span class="p">.</span><span class="na">findElement</span><span class="p">(</span><span class="n">By</span><span class="p">.</span><span class="na">name</span><span class="p">(</span><span class="s">"firstname"</span><span class="p">));</span>
+<span class="n">driver</span><span class="p">.</span><span class="na">findElement</span><span class="p">(</span><span class="n">By</span><span class="p">.</span><span class="na">cssSelector</span><span class="p">(</span><span class="s">"input[placeholder='First name']"</span><span class="p">));</span>
+<span class="n">driver</span><span class="p">.</span><span class="na">findElement</span><span class="p">(</span><span class="n">By</span><span class="p">.</span><span class="na">xpath</span><span class="p">(</span><span class="s">"//input[@id='firstname']"</span><span class="p">));</span></code></pre></div><p>All four find the same input. Prefer <code>id</code> if it exists and does not change, then <code>name</code>, and only then CSS or XPath.</p></section>
+<section id="elements" data-spy><h2>4. Common elements</h2><p>This table helps you guess the tag from what you see. Inspect to be sure.</p><table class="stack"><thead><tr><th>What you see</th><th>Usual tag</th><th>See</th></tr></thead><tbody><tr><td data-l="What you see"><div>Single-line input</div></td><td data-l="Tag" class=m><div>&lt;input type=&quot;text&quot;&gt;</div></td><td data-l="See"><div><a href="#textbox">4.1</a></div></td></tr><tr><td data-l="What you see"><div>Multi-line input</div></td><td data-l="Tag" class=m><div>&lt;textarea&gt;</div></td><td data-l="See"><div><a href="#textarea">4.2</a></div></td></tr><tr><td data-l="What you see"><div>Button</div></td><td data-l="Tag" class=m><div>&lt;button&gt;</div></td><td data-l="See"><div><a href="#button">4.3</a></div></td></tr><tr><td data-l="What you see"><div>Square box, multiple choice</div></td><td data-l="Tag" class=m><div>&lt;input type=&quot;checkbox&quot;&gt;</div></td><td data-l="See"><div><a href="#choose">4.4</a></div></td></tr><tr><td data-l="What you see"><div>Round button, single choice</div></td><td data-l="Tag" class=m><div>&lt;input type=&quot;radio&quot;&gt;</div></td><td data-l="See"><div><a href="#choose">4.4</a></div></td></tr><tr><td data-l="What you see"><div>Dropdown list</div></td><td data-l="Tag" class=m><div>&lt;select&gt;</div></td><td data-l="See"><div><a href="#dropdown">4.5</a></div></td></tr><tr><td data-l="What you see"><div>Link</div></td><td data-l="Tag" class=m><div>&lt;a&gt;</div></td><td data-l="See"><div><a href="#link">4.6</a></div></td></tr><tr><td data-l="What you see"><div>Image</div></td><td data-l="Tag" class=m><div>&lt;img&gt;</div></td><td data-l="See"><div><a href="#image">4.7</a></div></td></tr><tr><td data-l="What you see"><div>Text, headings, field names</div></td><td data-l="Tag" class=m><div>&lt;h1&gt;, &lt;span&gt;, &lt;label&gt;</div></td><td data-l="See"><div><a href="#text">4.8</a></div></td></tr><tr><td data-l="What you see"><div>Table</div></td><td data-l="Tag" class=m><div>&lt;table&gt;</div></td><td data-l="See"><div><a href="#table">4.9</a></div></td></tr><tr><td data-l="What you see"><div>File picker</div></td><td data-l="Tag" class=m><div>&lt;input type=&quot;file&quot;&gt;</div></td><td data-l="See"><div><a href="#upload">4.10</a></div></td></tr></tbody></table><section id="textbox" data-spy class="sub"><h3>4.1 Textbox</h3><p>Uses the <code>&lt;input&gt;</code> tag. The <code>type</code> attribute decides what kind of data the field accepts. <code>placeholder</code> is the faded hint text that disappears once you start typing.</p><div class="code-box"><div class="bar"><span>Example</span><button class="copy" type="button">Copy</button></div><pre id="c4"><code><span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"text"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"Full name"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"password"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"Password"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"email"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"Email"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"number"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"Age"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"tel"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"Phone number"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"search"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"Keyword"</span><span class="p">&gt;</span></code></pre><div class="bar res">Result in the browser</div><div class="view" data-from="c4"></div></div><p>The browser checks <code>email</code> on form submit, but loosely: <code>a@b</code> is still accepted. <code>tel</code> does not validate the phone number format. Both are worth writing test cases for.</p><div class="code-box"><div class="bar"><span>Selenium actions</span><button class="copy" type="button">Copy</button></div><pre id="c5"><code><span class="n">WebElement</span><span class="w"> </span><span class="n">firstName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">driver</span><span class="p">.</span><span class="na">findElement</span><span class="p">(</span><span class="n">By</span><span class="p">.</span><span class="na">id</span><span class="p">(</span><span class="s">"firstname"</span><span class="p">));</span>
+<span class="n">firstName</span><span class="p">.</span><span class="na">sendKeys</span><span class="p">(</span><span class="s">"An"</span><span class="p">);</span>
+
+<span class="n">firstName</span><span class="p">.</span><span class="na">getDomProperty</span><span class="p">(</span><span class="s">"value"</span><span class="p">);</span><span class="w">        </span><span class="c1">// "An"</span>
+<span class="n">firstName</span><span class="p">.</span><span class="na">getDomAttribute</span><span class="p">(</span><span class="s">"placeholder"</span><span class="p">);</span><span class="w"> </span><span class="c1">// "First name"</span>
+<span class="n">firstName</span><span class="p">.</span><span class="na">getText</span><span class="p">();</span><span class="w">                      </span><span class="c1">// ""</span></code></pre></div><p class="err"><strong>Common mistake:</strong> using <code>getText()</code> to read what was just typed and getting an empty string. That text is not between two tags; read it from <code>value</code>.</p></section><section id="textarea" data-spy class="sub"><h3>4.2 Textarea</h3><p>A multi-line input, often used for addresses and notes. Unlike <code>&lt;input&gt;</code>, this tag has a closing tag. Selenium types into and reads it like a textbox.</p><div class="code-box"><div class="bar"><span>Example</span><button class="copy" type="button">Copy</button></div><pre id="c6"><code><span class="p">&lt;</span><span class="nt">textarea</span> <span class="na">id</span><span class="o">=</span><span class="s">"address"</span> <span class="na">rows</span><span class="o">=</span><span class="s">"3"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"Address"</span><span class="p">&gt;&lt;/</span><span class="nt">textarea</span><span class="p">&gt;</span></code></pre><div class="bar res">Result in the browser</div><div class="view" data-from="c6"></div></div></section><section id="button" data-spy class="sub"><h3>4.3 Button</h3><p>A button can be written with <code>&lt;button&gt;</code> or <code>&lt;input&gt;</code>. With <code>&lt;button&gt;</code>, the text sits between the two tags. With <code>&lt;input&gt;</code>, the text is in <code>value</code>.</p><p><code>submit</code> sends the form, <code>reset</code> restores the initial values, <code>button</code> does nothing until JavaScript is added.</p><div class="code-box"><div class="bar"><span>Example</span><button class="copy" type="button">Copy</button></div><pre id="c7"><code><span class="p">&lt;</span><span class="nt">form</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"text"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"Type, then click Reset"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"submit"</span><span class="p">&gt;</span>Log in<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"reset"</span> <span class="na">value</span><span class="o">=</span><span class="s">"Reset"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">value</span><span class="o">=</span><span class="s">"Button"</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span></code></pre><div class="bar res">Result in the browser</div><div class="view" data-from="c7"></div></div><div class="code-box"><div class="bar"><span>Selenium actions</span><button class="copy" type="button">Copy</button></div><pre id="c8"><code><span class="n">driver</span><span class="p">.</span><span class="na">findElement</span><span class="p">(</span><span class="n">By</span><span class="p">.</span><span class="na">id</span><span class="p">(</span><span class="s">"submit"</span><span class="p">)).</span><span class="na">click</span><span class="p">();</span></code></pre></div><p class="err"><strong>Common mistake:</strong> it looks like a button, so you assume it is a <code>&lt;button&gt;</code>. Many buttons are really <code>&lt;a&gt;</code> or <code>&lt;div&gt;</code> tags styled with CSS. Always Inspect before writing a locator.</p></section><section id="choose" data-spy class="sub"><h3>4.4 Checkbox and radio</h3><p>A checkbox allows multiple selections; click again to untick. A radio button allows only one choice in a group.</p><div class="code-box"><div class="bar"><span>Example</span><button class="copy" type="button">Copy</button></div><pre id="c9"><code><span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"checkbox"</span> <span class="na">name</span><span class="o">=</span><span class="s">"skill"</span> <span class="na">value</span><span class="o">=</span><span class="s">"java"</span> <span class="na">checked</span><span class="p">&gt;</span> Java<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"checkbox"</span> <span class="na">name</span><span class="o">=</span><span class="s">"skill"</span> <span class="na">value</span><span class="o">=</span><span class="s">"sql"</span><span class="p">&gt;</span> SQL<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"radio"</span> <span class="na">name</span><span class="o">=</span><span class="s">"gender"</span> <span class="na">value</span><span class="o">=</span><span class="s">"female"</span><span class="p">&gt;</span> Female<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"radio"</span> <span class="na">name</span><span class="o">=</span><span class="s">"gender"</span> <span class="na">value</span><span class="o">=</span><span class="s">"male"</span><span class="p">&gt;</span> Male<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span></code></pre><div class="bar res">Result in the browser</div><div class="view" data-from="c9"></div></div><p>With a checkbox, check <code>isSelected()</code> first, because clicking a ticked box unticks it. Radios share the same <code>name</code>, so add <code>value</code> to tell them apart.</p><div class="code-box"><div class="bar"><span>Selenium actions</span><button class="copy" type="button">Copy</button></div><pre id="c10"><code><span class="n">WebElement</span><span class="w"> </span><span class="n">agree</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">driver</span><span class="p">.</span><span class="na">findElement</span><span class="p">(</span><span class="n">By</span><span class="p">.</span><span class="na">id</span><span class="p">(</span><span class="s">"agree"</span><span class="p">));</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">agree</span><span class="p">.</span><span class="na">isSelected</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">agree</span><span class="p">.</span><span class="na">click</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="n">driver</span><span class="p">.</span><span class="na">findElement</span><span class="p">(</span><span class="n">By</span><span class="p">.</span><span class="na">cssSelector</span><span class="p">(</span><span class="s">"input[name='gender'][value='male']"</span><span class="p">)).</span><span class="na">click</span><span class="p">();</span></code></pre></div><p class="err"><strong>Common mistake:</strong> both Male and Female can be selected. The cause is that the two radios don’t share the same <code>name</code>, so the browser treats them as two separate groups.</p></section><section id="dropdown" data-spy class="sub"><h3>4.5 Dropdown</h3><p><code>&lt;select&gt;</code> is the outer box and each <code>&lt;option&gt;</code> is one choice. The user sees the text inside <code>&lt;option&gt;</code>, while <code>value</code> is what gets sent to the server.</p><div class="code-box"><div class="bar"><span>Example</span><button class="copy" type="button">Copy</button></div><pre id="c11"><code><span class="p">&lt;</span><span class="nt">select</span> <span class="na">id</span><span class="o">=</span><span class="s">"month"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"1"</span><span class="p">&gt;</span>January<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"2"</span><span class="p">&gt;</span>February<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"3"</span><span class="p">&gt;</span>March<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">select</span><span class="p">&gt;</span></code></pre><div class="bar res">Result in the browser</div><div class="view" data-from="c11"></div></div><div class="code-box"><div class="bar"><span>Selenium actions</span><button class="copy" type="button">Copy</button></div><pre id="c12"><code><span class="n">Select</span><span class="w"> </span><span class="n">month</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Select</span><span class="p">(</span><span class="n">driver</span><span class="p">.</span><span class="na">findElement</span><span class="p">(</span><span class="n">By</span><span class="p">.</span><span class="na">id</span><span class="p">(</span><span class="s">"month"</span><span class="p">)));</span>
+<span class="n">month</span><span class="p">.</span><span class="na">selectByVisibleText</span><span class="p">(</span><span class="s">"March"</span><span class="p">);</span><span class="w">  </span><span class="c1">// by the text the user sees</span>
+<span class="n">month</span><span class="p">.</span><span class="na">selectByValue</span><span class="p">(</span><span class="s">"3"</span><span class="p">);</span><span class="w">            </span><span class="c1">// by the option’s value</span>
+
+<span class="n">month</span><span class="p">.</span><span class="na">getFirstSelectedOption</span><span class="p">().</span><span class="na">getText</span><span class="p">();</span><span class="w">  </span><span class="c1">// "March"</span></code></pre></div><p class="err"><strong>Common mistake:</strong> using <code>Select</code> on a dropdown built from <code>&lt;div&gt;</code> or <code>&lt;ul&gt;</code>, and Selenium throws <code>UnexpectedTagNameException</code>. For this kind, click to open the dropdown, then click the option.</p></section><section id="link" data-spy class="sub"><h3>4.6 Link</h3><p>The <code>href</code> attribute is the address opened on click. Inside <code>&lt;a&gt;</code> there can be text, an image or an icon.</p><div class="code-box"><div class="bar"><span>Example</span><button class="copy" type="button">Copy</button></div><pre id="c13"><code><span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">"login.html"</span><span class="p">&gt;</span>Already have an account?<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span></code></pre><div class="bar res">Result in the browser</div><div class="view" data-from="c13"></div></div><div class="code-box"><div class="bar"><span>Selenium actions</span><button class="copy" type="button">Copy</button></div><pre id="c14"><code><span class="n">driver</span><span class="p">.</span><span class="na">findElement</span><span class="p">(</span><span class="n">By</span><span class="p">.</span><span class="na">linkText</span><span class="p">(</span><span class="s">"Already have an account?"</span><span class="p">)).</span><span class="na">click</span><span class="p">();</span></code></pre></div></section><section id="image" data-spy class="sub"><h3>4.7 Images</h3><p><code>src</code> is the image’s address: a file name if the image is in the project, or a URL if it is on another site. <code>width</code> and <code>height</code> are in pixels; set only one and the image keeps its aspect ratio.</p><p><code>alt</code> is the alternative text shown when the image fails to load. To show text on hover, use <code>title</code>.</p><div class="code-box"><div class="bar"><span>Example</span><button class="copy" type="button">Copy</button></div><pre id="c15"><code><span class="p">&lt;</span><span class="nt">img</span> <span class="na">src</span><span class="o">=</span><span class="s">"logo.png"</span> <span class="na">alt</span><span class="o">=</span><span class="s">"Company logo"</span> <span class="na">title</span><span class="o">=</span><span class="s">"Home"</span> <span class="na">height</span><span class="o">=</span><span class="s">"80"</span><span class="p">&gt;</span></code></pre><div class="bar res">Result in the browser</div><div class="view" data-from="c15"></div></div><p class="err"><strong>Common mistake:</strong> the image doesn’t show because <code>src</code> has the wrong file name, folder or extension.</p></section><section id="text" data-spy class="sub"><h3>4.8 Headings, text and labels</h3><p><code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code> are headings; the smaller the number, the larger the text. <code>&lt;div&gt;</code> and <code>&lt;p&gt;</code> take up a whole line, <code>&lt;span&gt;</code> sits on the same line as the content next to it.</p><p><code>&lt;label&gt;</code> is the name of a field. When the label’s <code>for</code> matches the field’s <code>id</code>, clicking the text also selects the field.</p><div class="code-box"><div class="bar"><span>Example</span><button class="copy" type="button">Copy</button></div><pre id="c16"><code><span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Heading h1<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">h4</span><span class="p">&gt;</span>Heading h4<span class="p">&lt;/</span><span class="nt">h4</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Text trong p<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">span</span><span class="p">&gt;</span>Span 1<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">span</span><span class="p">&gt;</span>Span 2<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">br</span><span class="p">&gt;&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"city"</span><span class="p">&gt;</span>City<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"text"</span> <span class="na">id</span><span class="o">=</span><span class="s">"city"</span><span class="p">&gt;</span></code></pre><div class="bar res">Result in the browser</div><div class="view" data-from="c16"></div></div><div class="code-box"><div class="bar"><span>Selenium actions</span><button class="copy" type="button">Copy</button></div><pre id="c17"><code><span class="n">driver</span><span class="p">.</span><span class="na">findElement</span><span class="p">(</span><span class="n">By</span><span class="p">.</span><span class="na">tagName</span><span class="p">(</span><span class="s">"h2"</span><span class="p">)).</span><span class="na">getText</span><span class="p">();</span><span class="w">  </span><span class="c1">// "Create a new account"</span></code></pre></div><p class="err"><strong>Common mistake:</strong> confusing a heading with <code>&lt;head&gt;</code>. <code>&lt;head&gt;</code> holds page information and is not displayed, while headings are <code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code>.</p></section><section id="table" data-spy class="sub"><h3>4.9 Tables</h3><p><code>&lt;tr&gt;</code> is a <strong>row</strong>. In each row, <code>&lt;th&gt;</code> is a header cell and <code>&lt;td&gt;</code> is a data <strong>cell</strong>. There is no separate tag for columns: column 2 is simply the 2nd <code>&lt;td&gt;</code> of each row.</p><div class="code-box"><div class="bar"><span>Example</span><button class="copy" type="button">Copy</button></div><pre id="c18"><code><span class="p">&lt;</span><span class="nt">table</span> <span class="na">id</span><span class="o">=</span><span class="s">"users"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">thead</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Name<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Address<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Phone<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">thead</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">tbody</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>Nguyen Van A<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>Ho Chi Minh City<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>0900000001<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>Tran Thi B<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>Hanoi<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>0900000002<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">tbody</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">table</span><span class="p">&gt;</span></code></pre><div class="bar res">Result in the browser</div><div class="view" data-from="c18"></div></div><p>To read one cell, find the row by a known value, then take the cell in the column you need. XPath counts from 1.</p><div class="code-box"><div class="bar"><span>Selenium actions</span><button class="copy" type="button">Copy</button></div><pre id="c19"><code><span class="n">String</span><span class="w"> </span><span class="n">address</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">driver</span><span class="p">.</span><span class="na">findElement</span><span class="p">(</span><span class="n">By</span><span class="p">.</span><span class="na">xpath</span><span class="p">(</span>
+<span class="w">        </span><span class="s">"//table[@id='users']//tr[td[text()='Nguyen Van A']]/td[2]"</span><span class="p">)).</span><span class="na">getText</span><span class="p">();</span>
+<span class="c1">// "Ho Chi Minh City"</span></code></pre></div><p class="err"><strong>Common mistake:</strong> the XPath <code>//table/tr</code> finds no rows. The browser adds <code>&lt;tbody&gt;</code> automatically, so <code>&lt;tr&gt;</code> is not directly under <code>&lt;table&gt;</code>. Use <code>//table//tr</code>.</p></section><section id="upload" data-spy class="sub"><h3>4.10 File upload and other types</h3><div class="code-box"><div class="bar"><span>Example</span><button class="copy" type="button">Copy</button></div><pre id="c20"><code><span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"file"</span> <span class="na">id</span><span class="o">=</span><span class="s">"avatar"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"date"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"time"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"color"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"range"</span> <span class="na">min</span><span class="o">=</span><span class="s">"0"</span> <span class="na">max</span><span class="o">=</span><span class="s">"100"</span><span class="p">&gt;</span></code></pre><div class="bar res">Result in the browser</div><div class="view" data-from="c20"></div></div><p><code>date</code> picks a date, <code>time</code> picks only hours and minutes; for both, use <code>datetime-local</code>. <code>color</code> picks a color, <code>range</code> is a slider.</p><p>To upload, pass the file path directly with <code>sendKeys()</code>:</p><div class="code-box"><div class="bar"><span>Selenium actions</span><button class="copy" type="button">Copy</button></div><pre id="c21"><code><span class="n">driver</span><span class="p">.</span><span class="na">findElement</span><span class="p">(</span><span class="n">By</span><span class="p">.</span><span class="na">id</span><span class="p">(</span><span class="s">"avatar"</span><span class="p">)).</span><span class="na">sendKeys</span><span class="p">(</span><span class="s">"C:\\data\\avatar.png"</span><span class="p">);</span></code></pre></div><p class="err"><strong>Common mistake:</strong> clicking the file picker button. The window that opens belongs to the operating system, so Selenium cannot control it.</p></section></section>
+<section id="dynamic" data-spy><h2>5. When CSS and JavaScript affect elements</h2><section id="css" data-spy class="sub"><h3>5.1 CSS changes the look</h3><p>CSS selects an element and styles it: <code>h2</code> selects by tag name, <code>#signup</code> by id, <code>.error</code> by class. This is the same syntax used in <code>By.cssSelector()</code>.</p><div class="code-box"><div class="bar"><span>Example</span><button class="copy" type="button">Copy</button></div><pre id="c22"><code><span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="nt">h2</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#1d4ed8</span><span class="p">;</span><span class="w"> </span><span class="k">text-align</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">#</span><span class="nn">signup</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">white</span><span class="p">;</span><span class="w"> </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="kc">green</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
+
+<span class="p">&lt;</span><span class="nt">h2</span><span class="p">&gt;</span>Create a new account<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">button</span> <span class="na">id</span><span class="o">=</span><span class="s">"signup"</span><span class="p">&gt;</span>Sign Up<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span></code></pre><div class="bar res">Result in the browser</div><div class="view" data-from="c22"></div></div></section><section id="js" data-spy class="sub"><h3>5.2 JavaScript hides and shows elements</h3><p>Click Start: the button disappears, Loading appears, and 2 seconds later you see Hello World!</p><div class="code-box"><div class="bar"><span>Example</span><button class="copy" type="button">Copy</button></div><pre id="c23"><code><span class="p">&lt;</span><span class="nt">button</span> <span class="na">id</span><span class="o">=</span><span class="s">"start"</span><span class="p">&gt;</span>Start<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">id</span><span class="o">=</span><span class="s">"loading"</span> <span class="na">hidden</span><span class="p">&gt;</span>Loading...<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">id</span><span class="o">=</span><span class="s">"finish"</span> <span class="na">hidden</span><span class="p">&gt;</span>Hello World!<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+
+<span class="p">&lt;</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">"start"</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">loading</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">"loading"</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">finish</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">"finish"</span><span class="p">);</span>
+
+<span class="w">  </span><span class="nx">start</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"click"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">start</span><span class="p">.</span><span class="nx">hidden</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span><span class="w">        </span><span class="c1">// hide the Start button</span>
+<span class="w">    </span><span class="nx">loading</span><span class="p">.</span><span class="nx">hidden</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span><span class="w">     </span><span class="c1">// show Loading</span>
+<span class="w">    </span><span class="nx">setTimeout</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nx">loading</span><span class="p">.</span><span class="nx">hidden</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span><span class="w">    </span><span class="c1">// hide Loading after 2 seconds</span>
+<span class="w">      </span><span class="nx">finish</span><span class="p">.</span><span class="nx">hidden</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span><span class="w">    </span><span class="c1">// show Hello World!</span>
+<span class="w">    </span><span class="p">},</span><span class="w"> </span><span class="mf">2000</span><span class="p">);</span>
+<span class="w">  </span><span class="p">});</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span></code></pre><div class="bar res">Result in the browser</div><div class="view" data-from="c23"></div></div><p>Selenium runs faster than the web page, so reading the text right after clicking returns nothing yet. Wait for the element to be visible before reading:</p><div class="code-box"><div class="bar"><span>Selenium actions</span><button class="copy" type="button">Copy</button></div><pre id="c24"><code><span class="n">driver</span><span class="p">.</span><span class="na">findElement</span><span class="p">(</span><span class="n">By</span><span class="p">.</span><span class="na">id</span><span class="p">(</span><span class="s">"start"</span><span class="p">)).</span><span class="na">click</span><span class="p">();</span>
+
+<span class="n">WebDriverWait</span><span class="w"> </span><span class="n">wait</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">WebDriverWait</span><span class="p">(</span><span class="n">driver</span><span class="p">,</span><span class="w"> </span><span class="n">Duration</span><span class="p">.</span><span class="na">ofSeconds</span><span class="p">(</span><span class="mi">10</span><span class="p">));</span>
+<span class="n">WebElement</span><span class="w"> </span><span class="n">finish</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wait</span><span class="p">.</span><span class="na">until</span><span class="p">(</span>
+<span class="w">        </span><span class="n">ExpectedConditions</span><span class="p">.</span><span class="na">visibilityOfElementLocated</span><span class="p">(</span><span class="n">By</span><span class="p">.</span><span class="na">id</span><span class="p">(</span><span class="s">"finish"</span><span class="p">)));</span>
+<span class="n">finish</span><span class="p">.</span><span class="na">getText</span><span class="p">();</span><span class="w">  </span><span class="c1">// "Hello World!"</span></code></pre></div></section></section>
+<section id="practice" data-spy><h2>6. Exercises</h2><div id="exercise-1" data-spy class="ex"><h3>Exercise 1: Create basic elements <small>Easy</small></h3><p>Write an HTML page containing: a heading, textbox, textarea, dropdown, checkbox, radio, button, link and table. Only correct structure is needed, no CSS.</p><p>Expected result:</p><div class="code-box"><div class="view" data-from="c25"></div></div><details><summary>Hint</summary><ul><li>Create an <code>index.html</code> file on your computer and open it in a browser. Or use <strong>W3Schools Spaces</strong> as in the lesson: create a new Space, write in <code>index.html</code>, click Save then Run.</li><li>Use <code>&lt;br&gt;</code> for line breaks.</li><li>The two radios must share the same <code>name</code>.</li><li>When you finish, Inspect each element and say its tag name out loud.</li></ul></details><details><summary>Sample code</summary><div class="code-box"><div class="bar"><span>Bai1.html</span><button class="copy" type="button">Copy</button></div><pre id="c25"><code><span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>HTML Exercise<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+
+<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"name"</span><span class="p">&gt;</span>Name<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"text"</span> <span class="na">id</span><span class="o">=</span><span class="s">"name"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"Enter name"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">br</span><span class="p">&gt;&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+
+<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"note"</span><span class="p">&gt;</span>Notes<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">textarea</span> <span class="na">id</span><span class="o">=</span><span class="s">"note"</span><span class="p">&gt;&lt;/</span><span class="nt">textarea</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">br</span><span class="p">&gt;&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+
+<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"language"</span><span class="p">&gt;</span>Language<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">select</span> <span class="na">id</span><span class="o">=</span><span class="s">"language"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"java"</span><span class="p">&gt;</span>Java<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"js"</span><span class="p">&gt;</span>JavaScript<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"py"</span><span class="p">&gt;</span>Python<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">select</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">br</span><span class="p">&gt;&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+
+<span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"checkbox"</span> <span class="na">name</span><span class="o">=</span><span class="s">"skill"</span><span class="p">&gt;</span> Selenium<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"radio"</span> <span class="na">name</span><span class="o">=</span><span class="s">"level"</span> <span class="na">value</span><span class="o">=</span><span class="s">"junior"</span><span class="p">&gt;</span> Junior<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"radio"</span> <span class="na">name</span><span class="o">=</span><span class="s">"level"</span> <span class="na">value</span><span class="o">=</span><span class="s">"senior"</span><span class="p">&gt;</span> Senior<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">br</span><span class="p">&gt;&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+
+<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span><span class="p">&gt;</span>Save<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">"https://www.w3schools.com"</span><span class="p">&gt;</span>W3Schools<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">br</span><span class="p">&gt;&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+
+<span class="p">&lt;</span><span class="nt">table</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Name<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Phone<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>Nguyen Van A<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>0900000001<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">table</span><span class="p">&gt;</span></code></pre></div></details></div><div id="exercise-2" data-spy class="ex"><h3>Exercise 2: Account registration form <small>Medium</small></h3><p>Open Facebook’s sign-up page, Inspect each element and rewrite the form’s HTML. The form needs a logo, heading, First name, Last name, date of birth, gender, address, email, password, password confirmation, a terms agreement checkbox, a Sign Up button and a login link.</p><p>The form is laid out top to bottom; no centering and no functionality needed yet. The date lists only need a few values.</p><p>Expected result:</p><div class="code-box"><div class="view" data-from="c26"></div></div><details><summary>Hint</summary><ul><li>The faded text in an input is the <code>placeholder</code>.</li><li>The date of birth uses three separate <code>&lt;select&gt;</code> elements: day, month, year.</li><li>Put <code>&lt;input type=&quot;radio&quot;&gt;</code> inside a <code>&lt;label&gt;</code>, sharing <code>name=&quot;gender&quot;</code>.</li><li>Use <code>height</code> to shrink the logo.</li><li>Give each field an <code>id</code>. Most of the Selenium examples in the lesson work on this form.</li></ul></details><details><summary>Sample code</summary><div class="code-box"><div class="bar"><span>Bai2.html</span><button class="copy" type="button">Copy</button></div><pre id="c26"><code><span class="p">&lt;</span><span class="nt">img</span> <span class="na">src</span><span class="o">=</span><span class="s">"logo.png"</span> <span class="na">alt</span><span class="o">=</span><span class="s">"Logo"</span> <span class="na">height</span><span class="o">=</span><span class="s">"60"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">h2</span><span class="p">&gt;</span>Create a new account<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>It's quick and easy.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+
+<span class="p">&lt;</span><span class="nt">form</span> <span class="na">id</span><span class="o">=</span><span class="s">"signup"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"text"</span> <span class="na">id</span><span class="o">=</span><span class="s">"firstname"</span> <span class="na">name</span><span class="o">=</span><span class="s">"firstname"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"First name"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"text"</span> <span class="na">id</span><span class="o">=</span><span class="s">"lastname"</span> <span class="na">name</span><span class="o">=</span><span class="s">"lastname"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"Last name"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">br</span><span class="p">&gt;&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+
+  <span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;</span>Date of birth<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">select</span> <span class="na">id</span><span class="o">=</span><span class="s">"day"</span> <span class="na">name</span><span class="o">=</span><span class="s">"day"</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"1"</span><span class="p">&gt;</span>1<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"2"</span><span class="p">&gt;</span>2<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"3"</span><span class="p">&gt;</span>3<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">select</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">select</span> <span class="na">id</span><span class="o">=</span><span class="s">"month"</span> <span class="na">name</span><span class="o">=</span><span class="s">"month"</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"1"</span><span class="p">&gt;</span>January<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"2"</span><span class="p">&gt;</span>February<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"3"</span><span class="p">&gt;</span>March<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">select</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">select</span> <span class="na">id</span><span class="o">=</span><span class="s">"year"</span> <span class="na">name</span><span class="o">=</span><span class="s">"year"</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"1999"</span><span class="p">&gt;</span>1999<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"2000"</span><span class="p">&gt;</span>2000<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"2010"</span><span class="p">&gt;</span>2010<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">select</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">br</span><span class="p">&gt;&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+
+  <span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;</span>Gender<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"radio"</span> <span class="na">name</span><span class="o">=</span><span class="s">"gender"</span> <span class="na">value</span><span class="o">=</span><span class="s">"female"</span><span class="p">&gt;</span> Female<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"radio"</span> <span class="na">name</span><span class="o">=</span><span class="s">"gender"</span> <span class="na">value</span><span class="o">=</span><span class="s">"male"</span><span class="p">&gt;</span> Male<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">br</span><span class="p">&gt;&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+
+  <span class="p">&lt;</span><span class="nt">textarea</span> <span class="na">id</span><span class="o">=</span><span class="s">"address"</span> <span class="na">name</span><span class="o">=</span><span class="s">"address"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"Address"</span><span class="p">&gt;&lt;/</span><span class="nt">textarea</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">br</span><span class="p">&gt;&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"email"</span> <span class="na">id</span><span class="o">=</span><span class="s">"email"</span> <span class="na">name</span><span class="o">=</span><span class="s">"email"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"Email"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">br</span><span class="p">&gt;&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"password"</span> <span class="na">id</span><span class="o">=</span><span class="s">"password"</span> <span class="na">name</span><span class="o">=</span><span class="s">"password"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"Password"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"password"</span> <span class="na">id</span><span class="o">=</span><span class="s">"confirm"</span> <span class="na">name</span><span class="o">=</span><span class="s">"confirm"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"Confirm password"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">br</span><span class="p">&gt;&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+
+  <span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"checkbox"</span> <span class="na">id</span><span class="o">=</span><span class="s">"agree"</span> <span class="na">name</span><span class="o">=</span><span class="s">"agree"</span><span class="p">&gt;</span> I agree to the Terms<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">br</span><span class="p">&gt;&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"submit"</span> <span class="na">id</span><span class="o">=</span><span class="s">"submit"</span><span class="p">&gt;</span>Sign Up<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
+
+<span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">"login.html"</span><span class="p">&gt;</span>Already have an account?<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span></code></pre></div></details></div></section>
+<section id="reference" data-spy><h2>7. Quick reference</h2><section id="ref-type" data-spy class="sub"><h3>7.1 Input types</h3><table class="stack"><thead><tr><th>type</th><th>Element</th></tr></thead><tbody><tr><td data-l="type" class=m><div>text</div></td><td data-l="Element"><div>Regular text input</div></td></tr><tr><td data-l="type" class=m><div>password</div></td><td data-l="Element"><div>Password field, characters hidden</div></td></tr><tr><td data-l="type" class=m><div>email</div></td><td data-l="Element"><div>Email input</div></td></tr><tr><td data-l="type" class=m><div>number</div></td><td data-l="Element"><div>Number input</div></td></tr><tr><td data-l="type" class=m><div>tel</div></td><td data-l="Element"><div>Phone number input</div></td></tr><tr><td data-l="type" class=m><div>search</div></td><td data-l="Element"><div>Search box</div></td></tr><tr><td data-l="type" class=m><div>checkbox</div></td><td data-l="Element"><div>Multiple choice</div></td></tr><tr><td data-l="type" class=m><div>radio</div></td><td data-l="Element"><div>Single choice in a group</div></td></tr><tr><td data-l="type" class=m><div>submit</div></td><td data-l="Element"><div>Form submit button</div></td></tr><tr><td data-l="type" class=m><div>reset</div></td><td data-l="Element"><div>Button that resets the form</div></td></tr><tr><td data-l="type" class=m><div>button</div></td><td data-l="Element"><div>Plain button, needs JavaScript</div></td></tr><tr><td data-l="type" class=m><div>file</div></td><td data-l="Element"><div>Upload file</div></td></tr><tr><td data-l="type" class=m><div>date</div></td><td data-l="Element"><div>Date picker</div></td></tr><tr><td data-l="type" class=m><div>time</div></td><td data-l="Element"><div>Time picker</div></td></tr><tr><td data-l="type" class=m><div>color</div></td><td data-l="Element"><div>Color picker</div></td></tr><tr><td data-l="type" class=m><div>range</div></td><td data-l="Element"><div>Slider</div></td></tr></tbody></table></section><section id="ref-attr" data-spy class="sub"><h3>7.2 Common attributes</h3><table class="stack"><thead><tr><th>Attribute</th><th>Meaning</th><th>Common on</th></tr></thead><tbody><tr><td data-l="Attribute" class=m><div>id</div></td><td data-l="Meaning"><div>Identifier, should not repeat within a page</div></td><td data-l="Common on"><div>Every tag</div></td></tr><tr><td data-l="Attribute" class=m><div>class</div></td><td data-l="Meaning"><div>Group name for applying CSS; many tags can share it</div></td><td data-l="Common on"><div>Every tag</div></td></tr><tr><td data-l="Attribute" class=m><div>name</div></td><td data-l="Meaning"><div>Field name on form submit, used to group radios</div></td><td data-l="Common on"><div><code>input</code>, <code>select</code>, <code>textarea</code></div></td></tr><tr><td data-l="Attribute" class=m><div>type</div></td><td data-l="Meaning"><div>Element type</div></td><td data-l="Common on"><div><code>input</code>, <code>button</code></div></td></tr><tr><td data-l="Attribute" class=m><div>value</div></td><td data-l="Meaning"><div>Field value</div></td><td data-l="Common on"><div><code>input</code>, <code>option</code></div></td></tr><tr><td data-l="Attribute" class=m><div>placeholder</div></td><td data-l="Meaning"><div>Hint text inside the field</div></td><td data-l="Common on"><div><code>input</code>, <code>textarea</code></div></td></tr><tr><td data-l="Attribute" class=m><div>for</div></td><td data-l="Meaning"><div>Links a label to a field’s <code>id</code></div></td><td data-l="Common on"><div><code>label</code></div></td></tr><tr><td data-l="Attribute" class=m><div>href</div></td><td data-l="Meaning"><div>Address to open</div></td><td data-l="Common on"><div><code>a</code></div></td></tr><tr><td data-l="Attribute" class=m><div>src</div></td><td data-l="Meaning"><div>Address of an image or file</div></td><td data-l="Common on"><div><code>img</code>, <code>script</code></div></td></tr><tr><td data-l="Attribute" class=m><div>alt</div></td><td data-l="Meaning"><div>Alternative text when the image fails to load</div></td><td data-l="Common on"><div><code>img</code></div></td></tr><tr><td data-l="Attribute" class=m><div>checked</div></td><td data-l="Meaning"><div>Currently selected</div></td><td data-l="Common on"><div>checkbox, radio</div></td></tr><tr><td data-l="Attribute" class=m><div>selected</div></td><td data-l="Meaning"><div>Default option</div></td><td data-l="Common on"><div><code>option</code></div></td></tr><tr><td data-l="Attribute" class=m><div>disabled</div></td><td data-l="Meaning"><div>Disabled, cannot be interacted with</div></td><td data-l="Common on"><div>Field, <code>button</code></div></td></tr><tr><td data-l="Attribute" class=m><div>required</div></td><td data-l="Meaning"><div>Required on submit</div></td><td data-l="Common on"><div>Field</div></td></tr></tbody></table></section></section>
+
+<footer class="mt-12 pt-8 border-t border-[#2b313a] text-sm text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">
+<p>HTML: Web Element &rarr; Locator</p>
+<p>Happy studying!</p>
+</footer>
+</article>
+        </main>
+        </div>
+    </div>
+
+    <script src="../lessons.js"></script>
+    <script src="../lesson-nav.js"></script>
+    <script>
+        function copyCode(button) {
+            const pre = button.closest('.code-box').querySelector('pre');
+            const text = pre.innerText;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                const original = button.innerText;
+                button.innerText = 'Copied!';
+                button.classList.add('text-green-600', 'font-medium');
+                setTimeout(() => {
+                    button.innerText = original;
+                    button.classList.remove('text-green-600', 'font-medium');
+                }, 1500);
+            } catch (err) {
+                button.innerText = 'Copy failed';
+            }
+            document.body.removeChild(textarea);
+        }
+
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        const drawerBackdrop = document.getElementById('drawerBackdrop');
+        const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+
+        function toggleDrawer(show) {
+            mobileDrawer.classList.toggle('hidden', !show);
+        }
+        mobileMenuBtn.addEventListener('click', () => toggleDrawer(true));
+        drawerBackdrop.addEventListener('click', () => toggleDrawer(false));
+        closeDrawerBtn.addEventListener('click', () => toggleDrawer(false));
+        document.querySelectorAll('.drawer-link').forEach(link => {
+            link.addEventListener('click', () => toggleDrawer(false));
+        });
+
+        document.querySelectorAll('.sidebar-link').forEach(link => {
+            link.addEventListener('click', (event) => {
+                if (!link.classList.contains('active')) return;
+                event.preventDefault();
+                window.scrollTo({ top: 0 });
+            });
+        });
+
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        function setSidebarCollapsed(collapsed) {
+            document.documentElement.classList.toggle('sidebar-collapsed', collapsed);
+            const label = collapsed ? 'Expand menu' : 'Collapse menu';
+            sidebarToggle.setAttribute('aria-expanded', String(!collapsed));
+            sidebarToggle.setAttribute('aria-label', label);
+            sidebarToggle.title = label;
+            try { localStorage.setItem('automation-sidebar-collapsed', collapsed ? '1' : ''); } catch (e) {}
+        }
+        sidebarToggle.addEventListener('click', () => {
+            setSidebarCollapsed(!document.documentElement.classList.contains('sidebar-collapsed'));
+        });
+        try { setSidebarCollapsed(localStorage.getItem('automation-sidebar-collapsed') === '1'); } catch (e) {}
+    </script>
+    <script>
+
+{
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const IMG = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80" width="200" height="80"><rect width="200" height="80" rx="8" fill="#0f766e"/><circle cx="42" cy="40" r="20" fill="#fbbf24"/><text x="76" y="50" font-family="sans-serif" font-size="30" font-weight="700" fill="#fff">LOGO</text></svg>');
+
+  // Khung kết quả: shadow DOM giữ nguyên giao diện mặc định của trình duyệt
+  const BASE = '<style>:host{all:initial;display:block;color-scheme:light;background:#fff;color:#000;padding:16px;overflow-x:auto}input,select,button,textarea{max-width:100%;margin-block:3px}</style>';
+  function render(host, code) {
+    const root = host.shadowRoot || host.attachShadow({ mode: "open" });
+    root.innerHTML = BASE + code.replaceAll('src="logo.png"', 'src="' + IMG + '"');
+    return root;
+  }
+  $$(".view").forEach(v => {
+    const root = render(v, document.getElementById(v.dataset.from).textContent);
+    root.addEventListener("submit", e => e.preventDefault());
+    root.addEventListener("click", e => { if (e.target.closest("a")) e.preventDefault(); });
+    const start = root.getElementById("start");
+    if (start) start.addEventListener("click", () => {
+      const loading = root.getElementById("loading"), finish = root.getElementById("finish");
+      start.hidden = true; loading.hidden = false;
+      setTimeout(() => { loading.hidden = true; finish.hidden = false; }, 2000);
+    });
+  });
+
+  // Demo HTML / CSS / JavaScript
+  const NOTE = {
+    1: "Only the frame: the input and button appear, but they look plain and clicking does nothing.",
+    2: "The button now has color and is bigger and easier to click. Clicking still does nothing.",
+    3: "Enter a keyword and click Search: the button now works."
+  };
+  const stage = render($("#stageView"), '<input type="text" id="keyword" placeholder="Enter a keyword"> <button id="search">Search</button><p id="result"></p>');
+  const css = document.createElement("style");
+  css.textContent = "#search{height:38px;padding:0 16px;color:#fff;background-color:#1d4ed8;border:none;border-radius:6px}";
+  let level = 1;
+  stage.getElementById("search").addEventListener("click", () => {
+    if (level === 3) stage.getElementById("result").textContent = "Searching for: " + stage.getElementById("keyword").value;
+  });
+  $$("#stage [data-s]").forEach(b => b.addEventListener("click", () => {
+    level = +b.dataset.s;
+    $$("#stage [data-s]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    $$("#stage pre").forEach(x => x.classList.toggle("on", +x.dataset.c === level));
+    $("#stageNote").textContent = NOTE[level];
+    if (level > 1) stage.append(css); else css.remove();
+    if (level < 3) stage.getElementById("result").textContent = "";
+  }));
+
+  // Sao chép code
+  $$(".copy").forEach(b => b.addEventListener("click", async () => {
+    const pre = b.closest(".code-box").querySelector("pre");
+    try { await navigator.clipboard.writeText(pre.textContent); b.textContent = "Copied!"; }
+    catch { getSelection().selectAllChildren(pre); b.textContent = "Press Ctrl+C"; }
+    setTimeout(() => b.textContent = "Copy", 1500);
+  }));
+}
+    </script>
+</body>
+</html>

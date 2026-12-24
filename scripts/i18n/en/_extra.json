@@ -1,0 +1,17 @@
+{
+"Character trong Java & Selenium": "Character in Java & Selenium",
+"String trong Java & Selenium": "String in Java & Selenium",
+"s.length() khi s == null": "s.length() when s == null",
+"Sau": "After",
+"2.1 XPath hay CSS selector": "2.1 XPath or CSS selector",
+"<div><button>Mua</button></div>": "<div><button>Buy</button></div>",
+"<div><button data-t>Mua</button></div>": "<div><button data-t>Buy</button></div>",
+"2.1 Theo id: <code class=\"inline-code\">#</code>": "2.1 By id: <code class=\"inline-code\">#</code>",
+"2.2 Theo class: <code class=\"inline-code\">.</code>": "2.2 By class: <code class=\"inline-code\">.</code>",
+"3.17 Anh em: <code class=\"inline-code\">following-sibling</code>, <code class=\"inline-code\">preceding-sibling</code>": "3.17 Siblings: <code class=\"inline-code\">following-sibling</code>, <code class=\"inline-code\">preceding-sibling</code>",
+"<code><span class=\"tok-kw\">&lt;div</span><span class=\"tok-kw\">&gt;</span><span class=\"tok-kw\">&lt;button</span><span class=\"tok-kw\">&gt;</span>Mua<span class=\"tok-kw\">&lt;/button</span><span class=\"tok-kw\">&gt;</span><span class=\"tok-kw\">&lt;/div</span><span class=\"tok-kw\">&gt;</span>": "<code><span class=\"tok-kw\">&lt;div</span><span class=\"tok-kw\">&gt;</span><span class=\"tok-kw\">&lt;button</span><span class=\"tok-kw\">&gt;</span>Buy<span class=\"tok-kw\">&lt;/button</span><span class=\"tok-kw\">&gt;</span><span class=\"tok-kw\">&lt;/div</span><span class=\"tok-kw\">&gt;</span>",
+"<span class=\"tok-kw\">&lt;div</span><span class=\"tok-kw\">&gt;</span><span class=\"tok-kw\">&lt;button</span><span class=\"tok-kw\">&gt;</span>Mua<span class=\"tok-kw\">&lt;/button</span><span class=\"tok-kw\">&gt;</span><span class=\"tok-kw\">&lt;/div</span><span class=\"tok-kw\">&gt;</span>": "<span class=\"tok-kw\">&lt;div</span><span class=\"tok-kw\">&gt;</span><span class=\"tok-kw\">&lt;button</span><span class=\"tok-kw\">&gt;</span>Buy<span class=\"tok-kw\">&lt;/button</span><span class=\"tok-kw\">&gt;</span><span class=\"tok-kw\">&lt;/div</span><span class=\"tok-kw\">&gt;</span>",
+"<span class=\"tok-kw\">&lt;div</span><span class=\"tok-kw\">&gt;</span><span class=\"tok-kw\">&lt;button</span><span class=\"tok-kw\">&gt;</span>Mua<span class=\"tok-kw\">&lt;/button</span><span class=\"tok-kw\">&gt;</span><span class=\"tok-kw\">&lt;/div</span><span class=\"tok-kw\">&gt;</span></code>": "<span class=\"tok-kw\">&lt;div</span><span class=\"tok-kw\">&gt;</span><span class=\"tok-kw\">&lt;button</span><span class=\"tok-kw\">&gt;</span>Buy<span class=\"tok-kw\">&lt;/button</span><span class=\"tok-kw\">&gt;</span><span class=\"tok-kw\">&lt;/div</span><span class=\"tok-kw\">&gt;</span></code>",
+"<code>(//button[text()='Mua'])[2]": "<code>(//button[text()='Buy'])[2]",
+"<span class=\"tok-kw\">&lt;div</span> class=<span class=\"tok-str\">\"actions\"</span><span class=\"tok-kw\">&gt;</span><span class=\"tok-kw\">&lt;button</span><span class=\"tok-kw\">&gt;</span>Mua<span class=\"tok-kw\">&lt;/button</span><span class=\"tok-kw\">&gt;</span><span class=\"tok-kw\">&lt;/div</span><span class=\"tok-kw\">&gt;</span>": "<span class=\"tok-kw\">&lt;div</span> class=<span class=\"tok-str\">\"actions\"</span><span class=\"tok-kw\">&gt;</span><span class=\"tok-kw\">&lt;button</span><span class=\"tok-kw\">&gt;</span>Buy<span class=\"tok-kw\">&lt;/button</span><span class=\"tok-kw\">&gt;</span><span class=\"tok-kw\">&lt;/div</span><span class=\"tok-kw\">&gt;</span>"
+}
